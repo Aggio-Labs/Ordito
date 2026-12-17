@@ -33,10 +33,27 @@ sa trame, montre l'historique d'un projet.
 
 &nbsp;
 
+## L'essayer
+
+Ordito demande [Node.js](https://nodejs.org) 22 ou plus récent.
+
+```sh
+npm install
+npm run dev
+```
+
+Ouvrez ensuite l'adresse affichée et choisissez un fichier IFC. Pour une
+tablette ou un téléphone sur le même réseau, `npm run dev -- --host` donne une
+adresse à ouvrir sur l'appareil.
+
+&nbsp;
+
 ## Les dossiers
 
 | Dossier | Ce qu'il contient |
 | --- | --- |
+| `src` | Le code de l'application, en TypeScript |
+| `public` | Les fichiers servis tels quels (les icônes) |
 | `Conventions` | Les règles de ce dépôt |
 | `.github` | Les workflows et les réglages des linters |
 

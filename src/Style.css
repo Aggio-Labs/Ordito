@@ -1,0 +1,146 @@
+/* Style.css - the look of Ordito: the bar, the 3D view and the status bar
+   Copyright (C) 2026  Samuel Martineau, GNU General Public License v3 */
+
+/* The colours and sizes, the brand blue of Aggio Labs first */
+:root {
+    --accent: #0b3fa8;
+    --accent-light: #c9d4ee;
+    --ink: #1c2430;
+    --ink-soft: #5b6676;
+    --paper: #f4f6fa;
+    --line: #d5dbe5;
+    --error: #b3261e;
+    --bar-height: 3.25rem;
+    --radius: 0.5rem;
+
+    color-scheme: light dark;
+}
+
+/* The page: the bar on top, the view filling the rest, the status bar at the bottom */
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+/* The bar: the name and the buttons, large enough for a finger */
+.bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: var(--bar-height);
+    padding: 0 max(0.75rem, env(safe-area-inset-right)) 0 max(0.75rem, env(safe-area-inset-left));
+    padding-top: env(safe-area-inset-top);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    margin: 0 auto 0 0;
+    font-size: 1.15rem;
+    color: var(--accent);
+}
+
+.button {
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font: inherit;
+    line-height: 2.5rem;
+    color: var(--ink);
+    cursor: pointer;
+    background: transparent;
+}
+
+.button.primary {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent);
+}
+
+.button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.button:focus-visible,
+.hidden-input:focus-visible + .button {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.hidden-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* The 3D view, and the message shown while no model is open */
+.view {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: var(--ink-soft);
+    pointer-events: none;
+}
+
+.empty[hidden] {
+    display: none;
+}
+
+.empty-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* The status bar */
+.status-bar {
+    padding: 0.25rem 0.75rem max(0.25rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+}
+
+.status {
+    min-height: 1.25rem;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+}
+
+.status.error {
+    color: var(--error);
+}
+
+/* The dark mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #e6e9ef;
+        --ink-soft: #a3acbb;
+        --paper: #141820;
+        --line: #2c3442;
+        --error: #f2b8b5;
+    }
+
+    .brand {
+        color: var(--accent-light);
+    }
+}

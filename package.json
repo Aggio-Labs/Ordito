@@ -1,0 +1,28 @@
+{
+  "name": "ordito",
+  "version": "0.1.0",
+  "description": "Ordito: a drawing and BIM application that runs in a web browser, by Aggio Labs.",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@thatopen/components": "^3.6.1",
+    "@thatopen/components-front": "^3.6.2",
+    "@thatopen/fragments": "^3.6.2",
+    "camera-controls": "^3.1.2",
+    "three": "^0.187.0",
+    "web-ifc": "^0.0.81"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plugin-static-copy": "^4.1.1"
+  }
+}

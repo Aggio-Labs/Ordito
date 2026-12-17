@@ -30,10 +30,26 @@ weft, shows the history of a project.
 
 &nbsp;
 
+## Try It
+
+Ordito needs [Node.js](https://nodejs.org) 22 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the address it shows and pick an IFC file. On a tablet or a phone on
+the same network, `npm run dev -- --host` gives an address to open there.
+
+&nbsp;
+
 ## The Folders
 
 | Folder | What it holds |
 | --- | --- |
+| `src` | The code of the application, in TypeScript |
+| `public` | The files served as they are (the icons) |
 | `Conventions` | The rules of this repository |
 | `.github` | The workflows and the settings of the linters |
 
