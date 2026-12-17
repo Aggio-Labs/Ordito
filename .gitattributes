@@ -1,0 +1,12 @@
+# The line ends every repository of Aggio Labs keeps (conventions/Files.md of
+# Aggio-Labs/.github): each repository starts its .gitattributes with these lines, down to
+# "# --- This repository ---", then adds its own (the files whose bytes must stay as they are:
+# -text). Git keeps LF in the repository and gives each computer its own line ends.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# --- This repository ---
+# IFC models (the samples used to try the viewer) are kept byte for byte, as their authoring
+# software wrote them.
+*.ifc -text

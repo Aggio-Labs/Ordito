@@ -1,0 +1,11 @@
+# What the tools make: the packages of npm, the build of Vite, the caches and the settings
+# of each computer.
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+.vite/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
