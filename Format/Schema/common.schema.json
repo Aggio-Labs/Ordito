@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json",
+  "title": "Ordito: shared definitions",
+  "description": "The pieces every file of the Ordito text format uses: names, lengths, points and references.",
+  "$defs": {
+    "id": {
+      "description": "A name unique in the project, used as the file name: letters, digits, - and _.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "gridId": {
+      "description": "The name of a grid line: A, B, 1, 2, 1.5...",
+      "type": [
+        "string",
+        "integer"
+      ],
+      "pattern": "^[A-Za-z0-9.]+$"
+    },
+    "length": {
+      "description": "A length with its unit, kept as written: 1200mm, 3.2m, 3'-6\", 4\", 4 1/2\".",
+      "type": "string",
+      "pattern": "^(-?\\d+(\\.\\d+)?(mm|cm|m)|-?(\\d+'(-\\d+( \\d+/\\d+)?\")?|\\d+( \\d+/\\d+)?\"|\\d+/\\d+\"))$"
+    },
+    "gridPoint": {
+      "description": "The crossing of two grid lines: A/1.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.]+/[A-Za-z0-9.]+$"
+    },
+    "point": {
+      "description": "A point: a grid crossing (A/1), a grid crossing moved by dx and dy, or coordinates [x, y].",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/gridPoint"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/gridPoint"
+            },
+            "dx": {
+              "$ref": "#/$defs/length"
+            },
+            "dy": {
+              "$ref": "#/$defs/length"
+            }
+          },
+          "required": [
+            "at"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/length"
+            },
+            {
+              "$ref": "#/$defs/length"
+            }
+          ],
+          "items": false,
+          "minItems": 2
+        }
+      ]
+    },
+    "ref": {
+      "description": "What a dimension measures to: a wall face (ext-south.left, .right, .axis, .start, .end), an opening (P-101, its centre; P-101.start, P-101.end) or a grid line (grid:A).",
+      "type": "string",
+      "pattern": "^(grid:[A-Za-z0-9.]+|[A-Za-z0-9][A-Za-z0-9_-]*(\\.(left|right|axis|start|end))?)$"
+    }
+  }
+}

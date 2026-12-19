@@ -1,0 +1,7 @@
+grids:
+  - { id: A, x: 0mm }
+  - { id: B, x: 3000mm }
+  - { id: C, x: 6000mm }
+  - { id: D, x: 9000mm }
+  - { id: 1, y: 0mm }
+  - { id: 2, y: 7200mm }

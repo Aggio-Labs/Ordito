@@ -1,0 +1,4 @@
+id: overall-west
+class: dimension
+between: [ext-south.left, ext-north.left]
+line: { at: A/1, dx: -1500mm }

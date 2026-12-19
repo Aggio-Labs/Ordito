@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/project.schema.json",
+  "title": "Ordito: project",
+  "description": "project.yaml: what the project is and how its lengths are shown.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "description": "The version of the format.",
+      "const": "ordito/0.1"
+    },
+    "name": {
+      "type": "string"
+    },
+    "units": {
+      "description": "How lengths are shown and dictated by default; every length in the files still carries its own unit.",
+      "enum": [
+        "mm",
+        "m",
+        "imperial"
+      ]
+    },
+    "ifc": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "IFC4",
+            "IFC4X3"
+          ]
+        }
+      },
+      "required": [
+        "schema"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "name",
+    "units"
+  ],
+  "additionalProperties": false
+}

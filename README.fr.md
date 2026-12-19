@@ -5,8 +5,10 @@
 Ordito est une application de dessin et de BIM gratuite et open source pour
 les architectes et les constructeurs, d'Aggio Labs. Elle fonctionne dans un
 navigateur web sur n'importe quel appareil (ordinateur, tablette, téléphone),
-et plus tard comme application pour Mac et Windows. Son format natif est l'IFC,
-le format ouvert du BIM, et les versions d'un modèle sont gardées avec Git.
+et plus tard comme application pour Mac et Windows. Un projet est gardé en
+[texte simple](Format/README.fr.md), qu'une personne peut lire et modifier de
+vive voix, ses versions gardées avec Git ; l'IFC, le format ouvert du BIM, est
+lu et écrit pour le partager.
 
 *Ordito* est le mot italien pour la chaîne d'un tissu : les fils tendus en
 premier, qui portent tout le reste. [Trama](https://github.com/Aggio-Labs/Trama),
@@ -54,6 +56,7 @@ adresse à ouvrir sur l'appareil.
 | --- | --- |
 | `src` | Le code de l'application, en TypeScript |
 | `public` | Les fichiers servis tels quels (les icônes) |
+| `Format` | Le format texte d'un projet : ses règles, schémas et exemple |
 | `Conventions` | Les règles de ce dépôt |
 | `.github` | Les workflows et les réglages des linters |
 

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/wall-type.schema.json",
+  "title": "Ordito: wall type",
+  "description": "types/walls/<id>.yaml: what a wall is made of, its layers listed from its left face to its right face.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/id"
+    },
+    "class": {
+      "const": "wall-type"
+    },
+    "name": {
+      "type": "string"
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "type": "string"
+          },
+          "thickness": {
+            "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/length"
+          },
+          "function": {
+            "enum": [
+              "cladding",
+              "air",
+              "membrane",
+              "sheathing",
+              "structure",
+              "insulation",
+              "finish"
+            ]
+          }
+        },
+        "required": [
+          "material",
+          "thickness"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "class",
+    "name",
+    "layers"
+  ],
+  "additionalProperties": false
+}

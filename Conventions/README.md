@@ -16,15 +16,21 @@ repeated here.
 three.js) are the most complete open source ones, and one code tried in one
 place costs a person working alone far less than three apps.*
 
-## IFC Is the Model
+## The Text Format Is the Model
 
-- The model is IFC, read and written by web-ifc through That Open Engine. The
-  application keeps no format of its own for what IFC can say; what IFC cannot
-  say (an annotation, a view) is kept beside the model, in its own file, with a
-  link to the IFC element it is about (its `GlobalId`).
+- A project is kept in the text format of Ordito (see
+  [Format/README.md](../Format/README.md)): one YAML file per element, which
+  says what the drawing means, never the geometry worked out from it. A change
+  of the format changes its README, its schemas, its example and its check
+  together, and `npm run check:format` passes on the examples.
+- IFC is the format of exchange: read to show a model on a site, written to
+  give a model to another tool. Its vocabulary (the classes, the `GlobalId`) is
+  the one of the format, so the export loses as little as it can.
 
-*Why: an open format can be read by every BIM tool, today and later, and Git can
-keep its versions; a format of our own would lock the work of its users in.*
+*Why: IFC was made to share a model between tools, not to draw in: a file of
+STEP renumbers its lines at each change and keeps the result rather than the
+intent. A text that says the intent can be read, asked for by voice and
+reviewed in Git.*
 
 ## TypeScript
 
