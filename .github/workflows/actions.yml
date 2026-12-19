@@ -1,0 +1,16 @@
+# Actions: checks the workflows of this repository with actionlint (the shared workflow of
+# Aggio-Labs/.github, see its conventions).
+name: Actions
+
+on:
+  push:
+    paths:
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actions:
+    uses: Aggio-Labs/.github/.github/workflows/actions.yml@main

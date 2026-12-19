@@ -1,0 +1,22 @@
+# HTML: checks this repository with html-validate and the settings of Aggio Labs (the shared
+# workflow of Aggio-Labs/.github, see its conventions). Copy
+# .github/linters/.htmlvalidate.json of Aggio-Labs/.github to the same path here too, for the
+# editors and the check run by hand.
+name: HTML
+
+on:
+  push:
+    paths:
+      - '**/*.htm'
+      - '**/*.html'
+      - '.github/linters/.htmlvalidate.json'
+      - '.htmlvalidateignore'
+      - '.github/workflows/html.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    uses: Aggio-Labs/.github/.github/workflows/html.yml@main
