@@ -13,7 +13,7 @@ import { Editor } from './Editor'
 import { build } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
 import { VbmParser } from './Language/Parser'
-import { language, text, type StickMethod } from './Text'
+import { language, text } from './Text'
 import { Viewer } from './Viewer'
 import { VisibilityPanel } from './VisibilityPanel'
 
@@ -47,8 +47,8 @@ const walkButton = element<HTMLButtonElement>('walk')
 const showAllButton = element<HTMLButtonElement>('show-all')
 const visibilityButton = element<HTMLButtonElement>('visibility-button')
 const visibilityBox = element<HTMLElement>('visibility')
-const sticks = element<HTMLDivElement>('sticks')
-const stickMethodButton = element<HTMLButtonElement>('stick-method')
+const sensitivityButton = element<HTMLButtonElement>('sensitivity')
+const sensitivityRange = element<HTMLDivElement>('sensitivity-range')
 const closeButton = element<HTMLButtonElement>('details-close')
 const claudeButton = element<HTMLButtonElement>('claude')
 const claudeDialog = element<HTMLDialogElement>('claude-dialog')
@@ -83,8 +83,10 @@ visibilityButton.title = text.visibility.hint
 element('visibility-title').textContent = text.visibility.title
 element('visibility-close').ariaLabel = text.details.close
 element('details').ariaLabel = text.details.title
-stickMethodButton.title = text.stickMethod
-stickMethodButton.ariaLabel = text.stickMethod
+sensitivityButton.title = text.sensitivity
+sensitivityButton.ariaLabel = text.sensitivity
+element('move-sensitivity-label').textContent = text.sensitivityMove
+element('look-sensitivity-label').textContent = text.sensitivityLook
 closeButton.ariaLabel = text.details.close
 claudeButton.title = text.claude.hint
 element('claude-title').textContent = text.claude.title
@@ -131,6 +133,7 @@ const viewer = new Viewer(view, element('move-stick'), element('look-stick'), (p
     details.show(picked, project)
     if (picked) {
         showVisibility(false)
+        showSensitivity(false)
     }
 })
 const details = new Details(
@@ -323,7 +326,6 @@ function setViewButtons(isShown: boolean): void {
     for (const button of [fitButton, cutButton, walkButton, visibilityButton]) {
         button.disabled = !isShown
     }
-    sticks.hidden = !isShown
 }
 
 // Shows or hides the text of the project; the view takes the room left.
@@ -332,6 +334,12 @@ function showText(isShown: boolean): void {
     textButton.setAttribute('aria-pressed', String(isShown))
     // The renderer follows the size of its element.
     window.dispatchEvent(new Event('resize'))
+}
+
+// Shows or hides the sliders of the sensitivity.
+function showSensitivity(isShown: boolean): void {
+    sensitivityRange.hidden = !isShown
+    sensitivityButton.setAttribute('aria-pressed', String(isShown))
 }
 
 /** The shortest and the longest range of the cut, in metres. */
@@ -354,7 +362,7 @@ async function setWalk(isWalking: boolean): Promise<void> {
         show(text.walkPreparing)
         await viewer.startWalk()
         const hasFingers = window.matchMedia('(any-pointer: coarse)').matches
-        show(hasFingers ? text.walkStartedTouch(text.stickMethods[stickMethod]) : text.walkStartedKeys)
+        show(hasFingers ? text.walkStartedTouch : text.walkStartedKeys)
         // The keys move the visitor, no longer the cursor of the text.
         ;(document.activeElement as HTMLElement | null)?.blur()
     } else {
@@ -412,23 +420,34 @@ showAllButton.addEventListener('click', () => {
 })
 visibilityButton.addEventListener('click', () => {
     viewer.unpick()
+    showSensitivity(false)
     showVisibility(visibilityBox.hidden !== false)
 })
 element('visibility-close').addEventListener('click', () => showVisibility(false))
 
-/** The layout of the sticks is kept on the device, under this key. */
-const stickMethodKey = 'ordito.sticks'
-/** The layouts of the sticks, in the order the button goes through them. */
-const stickMethods: StickMethod[] = ['both', 'left', 'right']
-let stickMethod = stickMethods.find((method) => method === localStorage.getItem(stickMethodKey)) ?? 'both'
-view.classList.add(`sticks-${stickMethod}`)
-stickMethodButton.addEventListener('click', () => {
-    view.classList.remove(`sticks-${stickMethod}`)
-    stickMethod = stickMethods[(stickMethods.indexOf(stickMethod) + 1) % stickMethods.length]
-    view.classList.add(`sticks-${stickMethod}`)
-    localStorage.setItem(stickMethodKey, stickMethod)
-    show(text.stickMethods[stickMethod])
+sensitivityButton.addEventListener('click', () => {
+    // The sliders come where the data and the window of what is visible are.
+    viewer.unpick()
+    showVisibility(false)
+    showSensitivity(sensitivityRange.hidden !== false)
 })
+// Each sensitivity is kept on the device. A slider goes from a quarter of the speed to four times,
+// its middle being the speed as it is made.
+for (const kind of ['move', 'look'] as const) {
+    const input = element<HTMLInputElement>(`${kind}-sensitivity`)
+    const output = element<HTMLOutputElement>(`${kind}-sensitivity-value`)
+    const key = `ordito.sensitivity.${kind}`
+    const update = (): void => {
+        viewer.sensitivity[kind] = 4 ** (input.valueAsNumber / 20)
+        output.textContent = `${Math.round(viewer.sensitivity[kind] * 100)} %`
+    }
+    input.value = localStorage.getItem(key) ?? '0'
+    update()
+    input.addEventListener('input', () => {
+        update()
+        localStorage.setItem(key, input.value)
+    })
+}
 closeButton.addEventListener('click', () => viewer.unpick())
 claudeButton.addEventListener('click', () => {
     claudeCopy.textContent = text.claude.copy

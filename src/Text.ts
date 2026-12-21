@@ -5,9 +5,6 @@ import type { LinkState } from './Claude'
 import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
 import type { Facet, ItemKind } from './Visibility'
 
-/** How the sticks are laid out: both, or only the one that moves, on a side. */
-export type StickMethod = 'both' | 'left' | 'right'
-
 /** The words of the panel that shows the data of an element. */
 interface DetailWords {
     title: string
@@ -128,9 +125,10 @@ interface Words {
     ghostHint: string
     ghostOn: string
     ghostOff: string
-    walkStartedTouch: (method: string) => string
-    stickMethod: string
-    stickMethods: Record<StickMethod, string>
+    walkStartedTouch: string
+    sensitivity: string
+    sensitivityMove: string
+    sensitivityLook: string
     walkStartedKeys: string
     claude: ClaudeWords
     details: DetailWords
@@ -236,13 +234,10 @@ const french: Words = {
     ghostOn: 'Les murs et les objets ne vous arrêtent plus ; les planchers vous portent toujours.',
     ghostOff: 'Les murs et les objets vous arrêtent de nouveau.',
     walkPreparing: 'Préparation de la visite…',
-    walkStartedTouch: (method) => `Visite. ${method}`,
-    stickMethod: 'Essayer une autre disposition des manettes',
-    stickMethods: {
-        both: 'Deux manettes : la gauche déplace, la droite tourne la vue.',
-        left: 'Une manette à gauche pour se déplacer, un doigt sur la vue pour regarder.',
-        right: 'Une manette à droite pour se déplacer, un doigt sur la vue pour regarder.',
-    },
+    walkStartedTouch: 'Visite : glissez un doigt à gauche de la vue pour marcher, à droite pour regarder.',
+    sensitivity: 'Régler la sensibilité des manettes',
+    sensitivityMove: 'Déplacement',
+    sensitivityLook: 'Vue',
     walkStartedKeys: 'Visite : WASD (ZQSD) ou les flèches pour marcher, Maj pour courir, glisser pour regarder.',
     claude: {
         hint: 'Laisser Claude lire et modifier ce projet en direct',
@@ -451,13 +446,10 @@ const english: Words = {
     ghostOn: 'The walls and the objects no longer stop you; the floors still carry you.',
     ghostOff: 'The walls and the objects stop you again.',
     walkPreparing: 'Preparing the visit…',
-    walkStartedTouch: (method) => `Walk. ${method}`,
-    stickMethod: 'Try another layout of the sticks',
-    stickMethods: {
-        both: 'Two sticks: the left one moves, the right one turns the view.',
-        left: 'One stick on the left to move, a finger on the view to look around.',
-        right: 'One stick on the right to move, a finger on the view to look around.',
-    },
+    walkStartedTouch: 'Walk: slide a finger on the left of the view to move, on the right to look around.',
+    sensitivity: 'Set the sensitivity of the sticks',
+    sensitivityMove: 'Movement',
+    sensitivityLook: 'Look',
     walkStartedKeys: 'Walk: WASD or the arrows to move, Shift to run, drag to look around.',
     claude: {
         hint: 'Let Claude read and change this project live',
