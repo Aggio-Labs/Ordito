@@ -1,4 +1,11 @@
-# Ordito
+<h1 align="center"><picture>
+<source media="(prefers-color-scheme: dark)"
+    srcset="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_fr_blanc.svg">
+<img src="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_fr_bleu.svg"
+    alt="Aggio Labs : Des outils pour un monde en mouvement. Open source :
+    ensemble, on repousse les frontières." width="100%">
+</picture>
+Ordito</h1>
 
 [English](README.md) | **Français**
 
