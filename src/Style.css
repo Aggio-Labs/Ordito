@@ -243,11 +243,25 @@ select.button {
 .tools {
     top: 0.75rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    justify-content: flex-end;
+    max-width: calc(100% - 1.5rem);
 }
 
 .tools .button {
     background: var(--surface);
+}
+
+/* A dot says that something is hidden */
+.tools .button.has-hidden::after {
+    margin-left: 0.4rem;
+    color: var(--accent);
+    content: "●";
+}
+
+.tools .button.has-hidden[aria-pressed="true"]::after {
+    color: inherit;
 }
 
 .tools .button[aria-pressed="true"] {
@@ -287,6 +301,7 @@ select.button {
 
 .cut-range[hidden],
 .sticks[hidden],
+#show-all[hidden],
 .details[hidden] {
     display: none;
 }
@@ -450,6 +465,102 @@ select.button {
 .details .touched {
     font-weight: 600;
     color: var(--ink);
+}
+
+.details .layers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.details .layers li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.details .layers .button {
+    flex: none;
+    margin: 0;
+    padding: 0 0.6rem;
+}
+
+.swatch {
+    flex: none;
+    align-self: stretch;
+    width: 0.6rem;
+    border-radius: 0.2rem;
+}
+
+.layer-text {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-soft);
+}
+
+.layer-text strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.details .layers .touched .layer-text strong {
+    color: var(--accent);
+}
+
+.hidden-layer .swatch,
+.hidden-layer .layer-text {
+    opacity: 0.4;
+}
+
+.everywhere {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.everywhere input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
+}
+
+/* The window of what is visible: its groups fold, its ticks are as high as a finger */
+.facet {
+    border-bottom: 1px solid var(--line);
+}
+
+.facet summary {
+    padding: 0.7rem 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tick {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 2.5rem;
+}
+
+.tick span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tick small {
+    color: var(--ink-soft);
+}
+
+.tick input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
 }
 
 .details .identifier {

@@ -221,7 +221,8 @@ type mur M1 (Mur extérieur 2x6)
     couches, de l'extérieur vers l'intérieur
         19 revêtement (Clin de bois, fini teint, posé à l'horizontale)
         11 support (Panneau OSB)
-        140 structure (Montants 2x6 et laine minérale)
+        140 structure (Montants 2x6), montants 38 aux 400
+            entre les montants, isolation (Laine minérale)
         13 finition (Gypse)
     propriétés: extérieur, porteur, résistance au feu 45 min,
         transmission thermique 0.28 W/m²K
@@ -231,6 +232,13 @@ Une couche se lit « 19 mm de revêtement », suivie de sa description :
 l'épaisseur, le rôle, puis le matériau entre parenthèses. Les rôles sont
 `revêtement`, `support`, `structure`, `isolation`, `membrane` et `finition`.
 L'épaisseur du mur est la somme de ses couches.
+
+Une couche peut avoir des montants : `montants 38 aux 400` donne leur
+épaisseur et leur espacement, d'axe en axe. La ligne indentée dessous,
+`entre les montants`, dit ce qui remplit l'espace entre eux ; elle n'ajoute rien
+à l'épaisseur du mur. Ordito dessine les montants, les lisses, la sablière
+double, et les pièces autour des ouvertures. Le linteau est dessiné de
+l'épaisseur d'un montant : le texte n'en donne pas encore la taille.
 
 ### Un type de porte ou de fenêtre
 
@@ -470,6 +478,8 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `couches, de l'extérieur vers l'intérieur` | `layers, from the outside in` |
 | `revêtement`, `support`, `structure` | `cladding`, `sheathing`, `structure` |
 | `isolation`, `membrane`, `finition` | `insulation`, `membrane`, `finish` |
+| `montants 38 aux 400` | `studs 38 every 400` |
+| `entre les montants` | `between the studs` |
 | `géométrie:`, `allège` | `geometry:`, `sill` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |

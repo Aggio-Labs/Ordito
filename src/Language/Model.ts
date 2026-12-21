@@ -68,6 +68,18 @@ export interface Layer {
     role: string
     text: string
     material?: string
+    /** Its place in its type, by which it is found again when the text has changed. */
+    place: string
+    /** The studs of a framed layer. */
+    studs?: Studs
+    /** What fills the room between its studs, as thick as they are deep. */
+    between?: Layer
+}
+
+/** The studs of a framed layer: their thickness, and the step from one to the next. */
+export interface Studs {
+    width: Millimetres
+    spacing: Millimetres
 }
 
 /** A property of an object, in the words of its text; one with no value is a plain word (*porteur*). */
@@ -270,6 +282,7 @@ export type ProblemCode =
     | 'unknownColour'
     | 'missingPart'
     | 'noContours'
+    | 'studsTooClose'
 
 /** A problem found by the check, on a line of the text (from 0). */
 export interface Problem {
@@ -443,7 +456,7 @@ const species: Record<string, Species> = {
 interface Parent {
     column: number
     node: Node
-    object?: ObjectType | Wall | Opening | Roof | PlacedObject | { level: string }
+    object?: ObjectType | Layer | Wall | Opening | Roof | PlacedObject | { level: string }
 }
 
 /**
@@ -579,12 +592,41 @@ function readStatement(
                 report('misplaced', node, node.text)
                 return undefined
             }
-            type.layers.push({
+            const layer: Layer = {
                 thickness: lengthOf(field('thickness')),
                 role: field('role')?.text ?? '',
                 text: textOf(field('text')),
                 material: field('material')?.text,
-            })
+                place: String(type.layers.length),
+            }
+            type.layers.push(layer)
+            const studs = node.namedChildren.find((child) => child.type === 'studs')
+            if (studs) {
+                const width = lengthOf(studs.childForFieldName('width'))
+                const spacing = lengthOf(studs.childForFieldName('spacing'))
+                if (type.kind !== 'wall') {
+                    report('misplaced', studs, studs.text)
+                } else if (width <= 0 || spacing <= width) {
+                    report('studsTooClose', studs, studs.text)
+                } else {
+                    layer.studs = { width, spacing }
+                }
+            }
+            return layer
+        }
+        case 'between': {
+            const layer = parentType === 'layer' ? (parent?.object as Layer | undefined) : undefined
+            if (!layer || !parent?.node.namedChildren.some((child) => child.type === 'studs')) {
+                report('misplaced', node, node.text)
+                return undefined
+            }
+            layer.between = {
+                thickness: layer.thickness,
+                role: field('role')?.text ?? '',
+                text: textOf(field('text')),
+                material: field('material')?.text,
+                place: `${layer.place} between`,
+            }
             return undefined
         }
         case 'geometry': {
@@ -892,7 +934,10 @@ function checkReferences(
     for (const type of project.types) {
         material(type.material, type.line)
         material(type.second, type.line)
-        type.layers.forEach((layer) => material(layer.material, type.line))
+        for (const layer of type.layers) {
+            material(layer.material, type.line)
+            material(layer.between?.material, type.line)
+        }
     }
 
     for (const wall of project.walls) {

@@ -19,7 +19,12 @@ export function toScene(x: Millimetres, y: Millimetres, z: Millimetres): THREE.V
 
 /** The pieces of an object, drawn as one mesh a material and a layer: a house of a thousand pieces stays light. */
 export class Pieces {
-    private readonly groups: { material: THREE.Material; layer?: Layer; shapes: THREE.BufferGeometry[] }[] = []
+    private readonly groups: {
+        material: THREE.Material
+        layer?: Layer
+        isEnclosed: boolean
+        shapes: THREE.BufferGeometry[]
+    }[] = []
 
     /**
      * Adds a piece, already in its place.
@@ -27,31 +32,36 @@ export class Pieces {
      * @param geometry - The shape of the piece, a closed solid.
      * @param material - What it is made of.
      * @param layer - The layer of the wall or the slab it is a part of.
+     * @param isEnclosed - Whether the other layers hide it on every side.
      */
-    add(geometry: THREE.BufferGeometry, material: THREE.Material, layer?: Layer): void {
-        let group = this.groups.find((known) => known.material === material && known.layer === layer)
+    add(geometry: THREE.BufferGeometry, material: THREE.Material, layer?: Layer, isEnclosed = false): void {
+        let group = this.groups.find(
+            (known) => known.material === material && known.layer === layer && known.isEnclosed === isEnclosed,
+        )
         if (!group) {
-            group = { material, layer, shapes: [] }
+            group = { material, layer, isEnclosed, shapes: [] }
             this.groups.push(group)
         }
         group.shapes.push(withTextureInMetres(outwards(geometry)))
     }
 
     /**
-     * Puts the pieces together in an object; each mesh keeps its layer in `userData.layer`.
+     * Puts the pieces together in an object; each mesh keeps its layer in `userData.layer`, and
+     * `userData.isEnclosed`, by which Visibility.ts draws it only when something shows it.
      *
      * @param name - The name of the object.
      */
     build(name: string): THREE.Group {
         const object = new THREE.Group()
         object.name = name
-        for (const { material, layer, shapes } of this.groups) {
+        for (const { material, layer, isEnclosed, shapes } of this.groups) {
             const mesh = new THREE.Mesh(mergeGeometries(shapes), material)
             shapes.forEach((shape) => shape.dispose())
             mesh.name = name
             mesh.castShadow = !material.transparent
             mesh.receiveShadow = true
             mesh.userData.layer = layer
+            mesh.userData.isEnclosed = isEnclosed
             object.add(mesh)
         }
         return object
@@ -137,6 +147,36 @@ export function box(frame: THREE.Matrix4, along: Range, across: Range, up: Range
     return new THREE.BoxGeometry(size[0], size[1], size[2])
         .translate((along[0] + along[1]) / 2000, (up[0] + up[1]) / 2000, (across[0] + across[1]) / 2000)
         .applyMatrix4(frame)
+}
+
+/**
+ * A box whose two ends along its frame are cut at an angle, as the layers of a wall at a corner.
+ *
+ * @param frame - The frame the box is in.
+ * @param along - Its ends along the frame, on its line.
+ * @param across - Its ends across it.
+ * @param up - Its bottom and its top.
+ * @param slopes - How far each end moves along for a step across; 0 for a square end.
+ */
+export function slopedBox(
+    frame: THREE.Matrix4,
+    along: Range,
+    across: Range,
+    up: Range,
+    slopes: [number, number],
+): THREE.BufferGeometry {
+    if (slopes[0] === 0 && slopes[1] === 0) {
+        return box(frame, along, across, up)
+    }
+    const geometry = box(new THREE.Matrix4(), along, across, up)
+    const position = geometry.getAttribute('position')
+    const middle = (along[0] + along[1]) / 2000
+    for (let index = 0; index < position.count; index++) {
+        const slope = position.getX(index) < middle ? slopes[0] : slopes[1]
+        position.setX(index, position.getX(index) + slope * position.getZ(index))
+    }
+    geometry.computeVertexNormals()
+    return geometry.applyMatrix4(frame)
 }
 
 /**

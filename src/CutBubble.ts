@@ -17,11 +17,17 @@ export class CutBubble {
     /** The materials that follow the bubble, each with the side it draws without it. */
     private readonly materials = new Map<THREE.Material, THREE.Side>()
     /** The radius, shared by the shaders of every material. */
-    private readonly radiusUniform = { value: 2 }
+    private readonly radiusUniform = { value: 0 }
+    /** Whether the materials now show the solids as cut. */
+    private isPainted = false
     /** The near distance of the camera, by which the shaders move the cut faces closer. */
     private readonly nearUniform = { value: 0.1 }
+    /** The radius asked for; the shaders get none while the bubble does not cut. */
+    private range = 2
     /** Whether the bubble cuts. */
     private isEnabled = false
+    /** Whether a plane cuts the models too. */
+    private hasPlane = false
 
     /**
      * @param near - The near distance of the camera.
@@ -32,25 +38,44 @@ export class CutBubble {
 
     /** The radius of the bubble, in metres. */
     get radius(): number {
-        return this.radiusUniform.value
+        return this.range
     }
 
     set radius(radius: number) {
-        this.radiusUniform.value = radius
+        this.range = radius
+        this.follow()
     }
 
-    /** Whether the bubble cuts; the materials are compiled again when it changes. */
+    /** Whether the bubble cuts. */
     get enabled(): boolean {
         return this.isEnabled
     }
 
     set enabled(enabled: boolean) {
-        if (enabled === this.isEnabled) {
+        this.isEnabled = enabled
+        this.follow()
+    }
+
+    /** Whether a plane cuts the models, whose solids are then shown as cut in the same way. */
+    set planeEnabled(enabled: boolean) {
+        this.hasPlane = enabled
+        this.follow()
+    }
+
+    /** Whether anything cuts the models: the bubble, a plane, or both. */
+    get cuts(): boolean {
+        return this.isEnabled || this.hasPlane
+    }
+
+    // Gives the shaders the radius; the materials are compiled again when the cut starts or ends.
+    private follow(): void {
+        this.radiusUniform.value = this.isEnabled ? this.range : 0
+        if (this.cuts === this.isPainted) {
             return
         }
-        this.isEnabled = enabled
+        this.isPainted = this.cuts
         for (const [material, side] of this.materials) {
-            material.side = enabled ? THREE.DoubleSide : side
+            material.side = this.cuts ? THREE.DoubleSide : side
             material.needsUpdate = true
         }
     }
@@ -74,7 +99,7 @@ export class CutBubble {
         // A sheet, as a leaf, has a back but no inside.
         const hasInside = material.userData.isSheet !== true
         material.onBeforeCompile = (shader) => {
-            if (!this.isEnabled) {
+            if (!this.cuts) {
                 return
             }
             shader.uniforms.bubbleRadius = this.radiusUniform
@@ -100,8 +125,8 @@ export class CutBubble {
                     'if (isCut) outgoingLight = bubbleColor;\n#include <opaque_fragment>',
                 )
         }
-        material.customProgramCacheKey = () => (this.isEnabled ? `cut-bubble ${hasInside}` : '')
-        if (this.isEnabled) {
+        material.customProgramCacheKey = () => (this.cuts ? `cut-bubble ${hasInside}` : '')
+        if (this.cuts) {
             material.side = THREE.DoubleSide
             material.needsUpdate = true
         }
