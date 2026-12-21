@@ -49,9 +49,16 @@ npm install
 npm run dev
 ```
 
-Ouvrez ensuite l'adresse affichée et choisissez un fichier IFC. Pour une
-tablette ou un téléphone sur le même réseau, `npm run dev -- --host` donne une
-adresse à ouvrir sur l'appareil.
+Ouvrez ensuite l'adresse affichée. La gauche contient le texte d'un projet en
+[Voice Building Modeling](Language/README.fr.md), la petite maison d'exemple
+la première fois : chaque changement s'affiche en 3D à droite, et les
+problèmes trouvés sont listés sous le texte. *Ouvrir* prend un projet `.vbm`
+ou un modèle IFC, *Enregistrer* télécharge le texte. Pour une tablette ou un
+téléphone sur le même réseau, `npm run dev -- --host` donne une adresse à
+ouvrir sur l'appareil.
+
+Le premier démarrage télécharge les outils qui construisent la grammaire en
+WebAssembly (environ 110 Mo, une seule fois).
 
 &nbsp;
 
@@ -61,7 +68,8 @@ adresse à ouvrir sur l'appareil.
 | --- | --- |
 | `src` | Le code de l'application, en TypeScript |
 | `public` | Les fichiers servis tels quels (les icônes) |
-| `Format` | Le format texte d'un projet : ses règles, schémas et exemple |
+| `Language` | Voice Building Modeling : sa description, sa grammaire et ses exemples |
+| `Format` | Le format YAML d'un projet, que le langage remplace |
 | `Conventions` | Les règles de ce dépôt |
 | `.github` | Les workflows et les réglages des linters |
 
@@ -77,7 +85,8 @@ adresse à ouvrir sur l'appareil.
 | [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Fait orbiter, déplacer et zoomer à la souris ou au doigt |
 | [Workbox](https://developer.chrome.com/docs/workbox), par [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Google, MIT; Anthony Fu et l'équipe Vite PWA, MIT | Garde l'application sur l'appareil, pour l'ouvrir sans réseau |
 | [Vite](https://vite.dev) | Evan You et l'équipe de Vite, MIT | Construit l'application |
-| [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, et l'essaie |
+| [CodeMirror](https://codemirror.net) | Marijn Haverbeke et les auteurs de CodeMirror, MIT | L'éditeur du texte d'un projet |
+| [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, l'essaie, et lit le texte dans le navigateur (web-tree-sitter) |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) et [WebAssembly](https://webassembly.org) | Le navigateur | Dessinent la vue 3D et font tourner web-ifc |
 

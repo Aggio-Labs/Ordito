@@ -25,8 +25,9 @@ place costs a person working alone far less than three apps.*
   together, and `npm run check:format` passes on the examples.
 - Its successor, the language Voice Building Modeling (files `.vbm`), is
   described in [Language/README.md](../Language/README.md), with its grammar
-  for Tree-sitter in `Language/Grammar`; until its check exists, the YAML
-  format stays the one Ordito checks. A change of the language changes its
+  for Tree-sitter in `Language/Grammar`, read and checked by `src/Language`;
+  the YAML format and its check stay until the language takes its place
+  everywhere. A change of the language changes its
   README in both languages, its grammar, its tests and its examples together,
   and `npm run grammar:test` passes.
 - IFC is the format of exchange: read to show a model on a site, written to

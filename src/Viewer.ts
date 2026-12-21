@@ -3,6 +3,7 @@
 
 import * as OBC from '@thatopen/components'
 import workerUrl from '@thatopen/fragments/worker?url'
+import * as THREE from 'three'
 
 type ViewerWorld = OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBC.SimpleRenderer>
 
@@ -22,6 +23,8 @@ export class Viewer {
     private readonly ifcLoader: OBC.IfcLoader
     /** Settles once web-ifc is set up; a model is opened only after. */
     private readonly ready: Promise<void>
+    /** The model worked out from the text of a .vbm project, replaced at each change. */
+    private textModel?: THREE.Object3D
 
     constructor(container: HTMLElement) {
         const worlds = this.components.get(OBC.Worlds)
@@ -71,9 +74,38 @@ export class Viewer {
         await this.fitAll()
     }
 
-    /** Frames every model open. */
+    /**
+     * Shows the model worked out from the text of a project, in place of the last one.
+     *
+     * @param model - The 3D objects of the project.
+     * @param frame - Whether to frame it, as when a project is first shown.
+     */
+    async showText(model: THREE.Object3D, frame: boolean): Promise<void> {
+        if (this.textModel) {
+            this.world.scene.three.remove(this.textModel)
+            this.textModel.traverse((object) => {
+                if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
+                    ;(object.geometry as THREE.BufferGeometry).dispose()
+                }
+            })
+        }
+        this.textModel = model
+        this.world.scene.three.add(model)
+        if (frame) {
+            await this.fitAll()
+        }
+    }
+
+    /** Frames every model open: the IFC models, or else the model of the text. */
     async fitAll(): Promise<void> {
-        await this.world.camera.fitToItems()
+        if (this.fragments.list.size > 0) {
+            await this.world.camera.fitToItems()
+        } else if (this.textModel) {
+            const sphere = new THREE.Box3().setFromObject(this.textModel).getBoundingSphere(new THREE.Sphere())
+            if (sphere.radius > 0) {
+                await this.world.camera.controls.fitToSphere(sphere, true)
+            }
+        }
         await this.fragments.core.update(true)
     }
 }

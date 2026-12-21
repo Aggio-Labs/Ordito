@@ -46,8 +46,15 @@ npm install
 npm run dev
 ```
 
-Then open the address it shows and pick an IFC file. On a tablet or a phone on
-the same network, `npm run dev -- --host` gives an address to open there.
+Then open the address it shows. The left side holds the text of a project in
+[Voice Building Modeling](Language/README.md), the small example house the
+first time: each change shows in 3D on the right, and the problems found are
+listed under the text. *Open* takes a `.vbm` project or an IFC model, *Save*
+downloads the text. On a tablet or a phone on the same network,
+`npm run dev -- --host` gives an address to open there.
+
+The first start downloads the tools that build the grammar in WebAssembly
+(about 110 MB, once).
 
 &nbsp;
 
@@ -57,7 +64,8 @@ the same network, `npm run dev -- --host` gives an address to open there.
 | --- | --- |
 | `src` | The code of the application, in TypeScript |
 | `public` | The files served as they are (the icons) |
-| `Format` | The text format of a project: its rules, schemas and example |
+| `Language` | Voice Building Modeling: its description, grammar and examples |
+| `Format` | The YAML format of a project, which the language replaces |
 | `Conventions` | The rules of this repository |
 | `.github` | The workflows and the settings of the linters |
 
@@ -73,7 +81,8 @@ the same network, `npm run dev -- --host` gives an address to open there.
 | [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Orbits, pans and zooms with the mouse or the fingers |
 | [Workbox](https://developer.chrome.com/docs/workbox), by [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Google, MIT; Anthony Fu and the Vite PWA team, MIT | Keeps the application on the device, to open it without network |
 | [Vite](https://vite.dev) | Evan You and the Vite team, MIT | Builds the application |
-| [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld and the Tree-sitter authors, MIT | Makes the parser of Voice Building Modeling from its grammar, and tries it |
+| [CodeMirror](https://codemirror.net) | Marijn Haverbeke and the CodeMirror authors, MIT | The editor of the text of a project |
+| [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld and the Tree-sitter authors, MIT | Makes the parser of Voice Building Modeling from its grammar, tries it, and reads the text in the browser (web-tree-sitter) |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | The language of the application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) and [WebAssembly](https://webassembly.org) | The browser | Draw the 3D view and run web-ifc |
 

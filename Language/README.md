@@ -20,9 +20,10 @@ on rdc
 > **Version 0.1, a draft.** It describes the project, the grids, the levels,
 > wall, door and window types, walls with their openings, and roofs with two
 > slopes. It will take the place of the YAML format described in
-> [Format](../Format/README.md): until the check of the language exists, that
-> format is still the one Ordito checks. The grammar is in [Grammar](Grammar),
-> and a whole house, in both languages, in [Examples](Examples).
+> [Format](../Format/README.md). The grammar is in [Grammar](Grammar), and a
+> whole house, in both languages, in [Examples](Examples). Ordito reads the
+> text, checks it and shows it in 3D as it is written (`src/Language`); the
+> properties, the export to IFC and the formatter come next.
 
 &nbsp;
 
