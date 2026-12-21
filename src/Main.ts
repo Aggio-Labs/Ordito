@@ -13,8 +13,9 @@ import { Editor } from './Editor'
 import { build } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
 import { VbmParser } from './Language/Parser'
-import { language, text } from './Text'
+import { language, text, type StickMethod } from './Text'
 import { Viewer } from './Viewer'
+import { VisibilityPanel } from './VisibilityPanel'
 
 // Finds an element of index.html that the application needs.
 function element<T extends HTMLElement>(id: string): T {
@@ -41,8 +42,13 @@ const cutButton = element<HTMLButtonElement>('cut')
 const cutRange = element<HTMLDivElement>('cut-range')
 const radiusInput = element<HTMLInputElement>('radius')
 const radiusValue = element<HTMLOutputElement>('radius-value')
+const ghostButton = element<HTMLButtonElement>('ghost')
 const walkButton = element<HTMLButtonElement>('walk')
-const stick = element<HTMLDivElement>('stick')
+const showAllButton = element<HTMLButtonElement>('show-all')
+const visibilityButton = element<HTMLButtonElement>('visibility-button')
+const visibilityBox = element<HTMLElement>('visibility')
+const sticks = element<HTMLDivElement>('sticks')
+const stickMethodButton = element<HTMLButtonElement>('stick-method')
 const closeButton = element<HTMLButtonElement>('details-close')
 const claudeButton = element<HTMLButtonElement>('claude')
 const claudeDialog = element<HTMLDialogElement>('claude-dialog')
@@ -66,8 +72,19 @@ saveButton.title = text.saveHint
 cutButton.textContent = text.cut
 cutButton.title = text.cutHint
 element('radius-label').textContent = text.cutRadius
+ghostButton.textContent = text.ghost
+ghostButton.title = text.ghostHint
 walkButton.textContent = text.walk
 walkButton.title = text.walkHint
+showAllButton.textContent = text.visibility.showAll
+showAllButton.title = text.visibility.showAllHint
+visibilityButton.textContent = text.visibility.title
+visibilityButton.title = text.visibility.hint
+element('visibility-title').textContent = text.visibility.title
+element('visibility-close').ariaLabel = text.details.close
+element('details').ariaLabel = text.details.title
+stickMethodButton.title = text.stickMethod
+stickMethodButton.ariaLabel = text.stickMethod
 closeButton.ariaLabel = text.details.close
 claudeButton.title = text.claude.hint
 element('claude-title').textContent = text.claude.title
@@ -110,11 +127,23 @@ for (const [name, example] of Object.entries(examples)) {
 /** The project last read from the text. */
 let project: Project | undefined
 
-const details = new Details(element('details'), element('details-content'), (line) => {
-    showText(true)
-    editor.goToLine(line)
+const viewer = new Viewer(view, element('move-stick'), element('look-stick'), (picked) => {
+    details.show(picked, project)
+    if (picked) {
+        showVisibility(false)
+    }
 })
-const viewer = new Viewer(view, stick, (picked) => details.show(picked, project))
+const details = new Details(
+    element('details'),
+    element('details-content'),
+    (line) => {
+        showText(true)
+        editor.goToLine(line)
+    },
+    viewer.visibility,
+    renewVisibility,
+)
+const visibilityPanel = new VisibilityPanel(element('visibility-content'), viewer.visibility, renewVisibility)
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
 const cutHeight = 1800
@@ -205,6 +234,8 @@ async function update(source: string): Promise<void> {
         found.objects.some((object) => object.kind === 'terrain'),
     )
     framed ||= drawn
+    renewVisibility()
+    fillVisibility()
     emptyBox.hidden = source.trim() !== ''
     setViewButtons(source.trim() !== '')
     const openings = found.walls.reduce((total, wall) => total + wall.openings.length, 0)
@@ -217,6 +248,29 @@ async function update(source: string): Promise<void> {
     } else if (source.trim() !== '') {
         show(text.projectFine(found.walls.length, openings, found.objects.length + found.roofs.length))
     }
+}
+
+// Shows the model as what is ticked now says, and the button that shows everything again.
+function renewVisibility(): void {
+    void viewer.renewVisibility()
+    showAllButton.hidden = !viewer.visibility.any
+    visibilityButton.classList.toggle('has-hidden', viewer.visibility.any)
+    // An element that has just been hidden is no longer the one touched.
+    details.closeIfHidden(() => viewer.unpick())
+}
+
+// Fills the window of what is visible, when it is open.
+function fillVisibility(): void {
+    if (project && viewer.model && !visibilityBox.hidden) {
+        visibilityPanel.fill(project, viewer.model)
+    }
+}
+
+// Opens or closes the window of what is visible.
+function showVisibility(isShown: boolean): void {
+    visibilityBox.hidden = !isShown
+    visibilityButton.setAttribute('aria-pressed', String(isShown))
+    fillVisibility()
 }
 
 // Offers a cut at each level of the project, and keeps the one chosen while its level exists.
@@ -266,9 +320,10 @@ async function openFile(file: File): Promise<void> {
 
 // Lets the buttons of the view be used when there is something to see.
 function setViewButtons(isShown: boolean): void {
-    for (const button of [fitButton, cutButton, walkButton]) {
+    for (const button of [fitButton, cutButton, walkButton, visibilityButton]) {
         button.disabled = !isShown
     }
+    sticks.hidden = !isShown
 }
 
 // Shows or hides the text of the project; the view takes the room left.
@@ -299,7 +354,7 @@ async function setWalk(isWalking: boolean): Promise<void> {
         show(text.walkPreparing)
         await viewer.startWalk()
         const hasFingers = window.matchMedia('(any-pointer: coarse)').matches
-        show(hasFingers ? text.walkStartedTouch : text.walkStartedKeys)
+        show(hasFingers ? text.walkStartedTouch(text.stickMethods[stickMethod]) : text.walkStartedKeys)
         // The keys move the visitor, no longer the cursor of the text.
         ;(document.activeElement as HTMLElement | null)?.blur()
     } else {
@@ -307,7 +362,9 @@ async function setWalk(isWalking: boolean): Promise<void> {
         show('')
     }
     walkButton.setAttribute('aria-pressed', String(viewer.walking))
-    stick.hidden = !viewer.walking
+    // Each visit starts with walls that stop.
+    ghostButton.hidden = !viewer.walking
+    ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
 }
 
 // Saves the text in a .vbm file, downloaded by the browser.
@@ -338,10 +395,39 @@ cutButton.addEventListener('click', () => {
     }
 })
 radiusInput.addEventListener('input', updateRadius)
+ghostButton.addEventListener('click', () => {
+    viewer.ghost = !viewer.ghost
+    ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
+    show(viewer.ghost ? text.ghostOn : text.ghostOff)
+})
 walkButton.addEventListener('click', () => {
     setWalk(!viewer.walking).catch((error: unknown) => {
         show(text.failed(error instanceof Error ? error.message : String(error)), true)
     })
+})
+showAllButton.addEventListener('click', () => {
+    viewer.visibility.clear()
+    renewVisibility()
+    fillVisibility()
+})
+visibilityButton.addEventListener('click', () => {
+    viewer.unpick()
+    showVisibility(visibilityBox.hidden !== false)
+})
+element('visibility-close').addEventListener('click', () => showVisibility(false))
+
+/** The layout of the sticks is kept on the device, under this key. */
+const stickMethodKey = 'ordito.sticks'
+/** The layouts of the sticks, in the order the button goes through them. */
+const stickMethods: StickMethod[] = ['both', 'left', 'right']
+let stickMethod = stickMethods.find((method) => method === localStorage.getItem(stickMethodKey)) ?? 'both'
+view.classList.add(`sticks-${stickMethod}`)
+stickMethodButton.addEventListener('click', () => {
+    view.classList.remove(`sticks-${stickMethod}`)
+    stickMethod = stickMethods[(stickMethods.indexOf(stickMethod) + 1) % stickMethods.length]
+    view.classList.add(`sticks-${stickMethod}`)
+    localStorage.setItem(stickMethodKey, stickMethod)
+    show(text.stickMethods[stickMethod])
 })
 closeButton.addEventListener('click', () => viewer.unpick())
 claudeButton.addEventListener('click', () => {

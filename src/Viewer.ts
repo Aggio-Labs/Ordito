@@ -1,5 +1,5 @@
 // Viewer.ts - the 3D view of Ordito: the IFC models and the model of the text it shows, the cut
-// bubble around the camera, the visit on foot, and the element one touches
+// bubble around the camera, the flight and the visit on foot, and the element one touches
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as OBC from '@thatopen/components'
@@ -11,6 +11,10 @@ import { CutBubble } from './CutBubble'
 import { related, typeOfIfc } from './Details'
 import type { Item } from './Language/Geometry'
 import type { Layer } from './Language/Model'
+import { Fly } from './Fly'
+import { Pilot } from './Pilot'
+import { Stick } from './Stick'
+import { Visibility } from './Visibility'
 import { makeObstacle, Walk } from './Walk'
 
 /** An element touched in the view: one of the text, with the layer touched, or one of an IFC model. */
@@ -24,10 +28,17 @@ const pickedColor = 0x3f7bff
 /** What the visitor walks through in an IFC model: the doors, and what is not a solid. */
 const notObstacles = [/^IFCDOOR/, /^IFCOPENING/, /^IFCSPACE$/, /^IFCSPATIALZONE$/, /^IFCANNOTATION$/, /^IFCGRID$/]
 
+/** What is seen at a point: a solid of the text or an element of an IFC model, and its distance. */
+interface Found {
+    distance: number
+    solid?: THREE.Object3D
+    ifc?: FRAGS.RaycastResult
+}
+
 type ViewerWorld = OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBC.SimpleRenderer>
 
 /**
- * The 3D view: a scene, a camera that orbits with the mouse or the fingers, and the IFC models
+ * The 3D view: a scene, a camera that flies with the mouse or the fingers, and the IFC models
  * opened in it. The models are turned into fragments (the format of That Open Engine) in a worker,
  * so the page stays responsive while a large model loads.
  */
@@ -52,6 +63,10 @@ export class Viewer {
     private textModel?: THREE.Object3D
     /** The bubble around the camera inside which nothing is drawn. */
     private readonly bubble = new CutBubble(near)
+    /** What is hidden in the model of the text. */
+    readonly visibility = new Visibility()
+    /** The flight, when there is no visit. */
+    private readonly fly: Fly
     /** The visit on foot. */
     private readonly walk: Walk
     /** The obstacles of each IFC model, gathered at its first visit. */
@@ -64,17 +79,23 @@ export class Viewer {
     private unmark?: () => void
     /** The number of the last touch: an answer that comes after another touch is dropped. */
     private pickNumber = 0
-    /** The time of the last frame, and of the last update of the fragments during a visit. */
+    /** The box of the house, by which the flight is slow near it and fast far from it. */
+    private house = new THREE.Box3()
+    /** The time of the last frame, and of the last update of the fragments during a move. */
     private readonly times = { frame: 0, fragments: 0 }
+    /** Whether the camera moved at the last frame. */
+    private isMoving = false
 
     /**
      * @param container - The element the view fills.
-     * @param stick - The stick that moves the visitor with a finger.
+     * @param moveStick - The stick that moves the camera or the visitor with a finger.
+     * @param lookStick - The stick that turns them.
      * @param onPick - Called with the element touched, or with nothing when none is.
      */
     constructor(
         container: HTMLElement,
-        stick: HTMLElement,
+        moveStick: HTMLElement,
+        lookStick: HTMLElement,
         private readonly onPick: (picked: Picked | undefined) => void,
     ) {
         const worlds = this.components.get(OBC.Worlds)
@@ -102,7 +123,15 @@ export class Viewer {
         this.fragments.core.models.materials.list.onItemSet.add(({ value }) => this.bubble.add(value))
 
         const canvas = this.world.renderer.three.domElement
-        this.walk = new Walk(canvas, stick)
+        // The camera turns on itself, and not around a point: it follows the pilot, and its own
+        // controls only take it to a view, as the one that shows everything.
+        this.world.camera.controls.disconnect()
+        const pilot = new Pilot(canvas, new Stick(moveStick), new Stick(lookStick))
+        this.fly = new Fly(pilot)
+        this.walk = new Walk(pilot)
+        pilot.onAim = (x, y) => {
+            void this.find(x, y).then((found) => found && this.fly.aimAt(found.distance))
+        }
         this.world.renderer.onBeforeUpdate.add(() => this.step())
         this.listenToTouches(canvas)
 
@@ -169,7 +198,8 @@ export class Viewer {
         }
         this.cutPlane.constant = (elevation ?? 0) / 1000
         renderer.clippingPlanes = elevation === undefined ? [] : [this.cutPlane]
-        this.renewShadows()
+        this.bubble.planeEnabled = elevation !== undefined
+        void this.renewVisibility()
     }
 
     /** Sets up web-ifc with its WASM files, served with the application under wasm/ (see vite.config.ts). */
@@ -191,6 +221,7 @@ export class Viewer {
         await this.ifcLoader.load(bytes, false, name, {
             processData: { progressCallback: (share) => onProgress(share) },
         })
+        this.measure()
         await this.fitAll()
     }
 
@@ -212,6 +243,10 @@ export class Viewer {
             })
         }
         this.textModel = model
+        if (frame) {
+            this.visibility.clear()
+        }
+        this.visibility.apply(model, this.bubble.cuts)
         model.traverse((object) => {
             if (object instanceof THREE.Mesh) {
                 this.bubble.add(object.material as THREE.Material)
@@ -220,6 +255,7 @@ export class Viewer {
         this.world.scene.three.add(model)
         this.grid.visible = !hasGround
         this.aimSun(model)
+        this.measure()
         if (this.walk.active) {
             // The visit goes on in the model as it is now written.
             this.walk.obstacles = await this.obstacles()
@@ -276,11 +312,21 @@ export class Viewer {
 
     set bubbleEnabled(enabled: boolean) {
         this.bubble.enabled = enabled
+        void this.renewVisibility()
     }
 
     /** Whether a visit on foot is under way. */
     get walking(): boolean {
         return this.walk.active
+    }
+
+    /** Whether the visitor goes through the walls and the objects, until the end of the visit. */
+    get ghost(): boolean {
+        return this.walk.isGhost
+    }
+
+    set ghost(isGhost: boolean) {
+        this.walk.isGhost = isGhost
     }
 
     /** Starts the visit of the models open; the first one of a large IFC model takes a moment. */
@@ -293,14 +339,9 @@ export class Viewer {
         const { controls, three: camera } = this.world.camera
         const place = controls.getPosition(new THREE.Vector3())
         this.viewBefore = [place, controls.getTarget(new THREE.Vector3())]
-        // It no longer answers the fingers, but still follows what it is told.
-        controls.disconnect()
         this.walk.obstacles = obstacles
         this.walk.doors = this.doors()
-        // On a site, the visit starts by the house, and not at the edge of the ground.
-        const walls = this.fragments.list.size === 0 && this.textModel ? wallsOf(this.textModel) : box
-        const house = walls.isEmpty() ? box : walls
-        this.walk.start(box, house, await this.zero(), place, camera.getWorldDirection(new THREE.Vector3()))
+        this.walk.start(box, this.house, await this.zero(), place, camera.getWorldDirection(new THREE.Vector3()))
     }
 
     /** Ends the visit, and goes back to the view before it. */
@@ -311,9 +352,25 @@ export class Viewer {
         this.walk.stop()
         const [place, target] = this.viewBefore
         const { controls } = this.world.camera
-        controls.connect(this.world.renderer!.three.domElement)
         await controls.setLookAt(place.x, place.y, place.z, target.x, target.y, target.z, false)
         await this.fragments.core.update(true)
+    }
+
+    /** Shows the model of the text as its visibility now is. */
+    async renewVisibility(): Promise<void> {
+        if (!this.textModel) {
+            return
+        }
+        this.visibility.apply(this.textModel, this.bubble.cuts)
+        this.renewShadows()
+        if (this.walk.active) {
+            this.walk.obstacles = await this.obstacles()
+        }
+    }
+
+    /** The model of the text, for what it holds. */
+    get model(): THREE.Object3D | undefined {
+        return this.textModel
     }
 
     /** Leaves the element touched, if there is one. */
@@ -326,25 +383,53 @@ export class Viewer {
         }
     }
 
-    /** Moves the visitor and the camera before each frame of a visit. */
+    /** Moves the camera before each frame, in flight or with the visitor. */
     private step(): void {
         const now = performance.now()
-        const elapsed = (now - this.times.frame) / 1000
+        const elapsed = Math.min((now - this.times.frame) / 1000, 0.1)
         this.times.frame = now
-        if (!this.walk.active) {
-            return
-        }
-        const before = [this.walk.eye, this.walk.direction]
-        this.walk.update(elapsed)
-        const { eye, direction } = this.walk
-        const target = eye.clone().add(direction)
-        void this.world.camera.controls.setLookAt(eye.x, eye.y, eye.z, target.x, target.y, target.z, false)
-        // The fragments choose what they draw by the camera: a few times a second while it moves.
-        const hasMoved = !before[0].equals(eye) || !before[1].equals(direction)
-        if (hasMoved && this.fragments.list.size > 0 && now - this.times.fragments > 200) {
+        const hasMoved = this.walk.active ? this.stepWalk(elapsed) : this.stepFly(elapsed)
+        // The fragments choose what they draw by the camera: a few times a second while it moves,
+        // and once it has stopped.
+        const isDue = hasMoved ? now - this.times.fragments > 200 : this.isMoving
+        if (isDue && this.fragments.list.size > 0) {
             this.times.fragments = now
             void this.fragments.core.update(true)
         }
+        this.isMoving = hasMoved
+    }
+
+    /** Moves the visitor, and the camera with them; returns whether they moved. */
+    private stepWalk(elapsed: number): boolean {
+        const before = [this.walk.eye, this.walk.direction]
+        this.walk.update(elapsed)
+        const { eye, direction } = this.walk
+        this.look(eye, direction)
+        return !before[0].equals(eye) || !before[1].equals(direction)
+    }
+
+    /** Moves the camera in flight; returns whether it moved. */
+    private stepFly(elapsed: number): boolean {
+        const camera = this.world.camera.threePersp
+        const surface = this.world.renderer!.three.domElement.getBoundingClientRect()
+        const distance = this.house.isEmpty() ? 0 : this.house.distanceToPoint(camera.position)
+        if (!this.fly.update(camera, surface, distance, elapsed)) {
+            return false
+        }
+        this.look(camera.position, camera.getWorldDirection(new THREE.Vector3()))
+        return true
+    }
+
+    /** Puts the camera at a place, looking in a direction. */
+    private look(eye: THREE.Vector3, direction: THREE.Vector3): void {
+        const target = eye.clone().add(direction)
+        void this.world.camera.controls.setLookAt(eye.x, eye.y, eye.z, target.x, target.y, target.z, false)
+    }
+
+    /** Works out the box of the house: the walls of a text on its site, or else all of the models. */
+    private measure(): void {
+        const walls = this.fragments.list.size === 0 && this.textModel ? wallsOf(this.textModel) : new THREE.Box3()
+        this.house = walls.isEmpty() ? this.box() : walls
     }
 
     /** The box around the models open, without the grid lines. */
@@ -382,13 +467,13 @@ export class Viewer {
         return doors
     }
 
-    /** The solids that stop and carry the visitor: everything but the doors, the leaves and the water. */
+    /** The solids that stop and carry the visitor: everything but the doors, the leaves, the water and what is hidden. */
     private async obstacles(): Promise<MeshBVH[]> {
         const obstacles: MeshBVH[] = []
         const positions: number[] = []
         const corner = new THREE.Vector3()
         const gather = (object: THREE.Object3D): void => {
-            if (object.userData.door || object.userData.isPassable) {
+            if (object.userData.door || object.userData.isPassable || !object.visible) {
                 return
             }
             if (object instanceof THREE.Mesh) {
@@ -445,10 +530,23 @@ export class Viewer {
         })
     }
 
-    /** Finds the element at a point of the page, past the bubble; marks it, and gives it to onPick. */
+    /** Marks the element at a point of the page, past the bubble, and gives it to onPick. */
     private async pick(x: number, y: number): Promise<void> {
         this.unpick()
         const number = this.pickNumber
+        const found = await this.find(x, y)
+        if (!found || number !== this.pickNumber) {
+            return
+        }
+        if (found.ifc) {
+            await this.pickIfc(found.ifc, number)
+        } else if (found.solid) {
+            this.pickText(found.solid)
+        }
+    }
+
+    /** Finds what is seen at a point of the page, past the bubble, and how far it is. */
+    private async find(x: number, y: number): Promise<Found | undefined> {
         const canvas = this.world.renderer!.three.domElement
         const camera = this.world.camera.threePersp
         const frame = canvas.getBoundingClientRect()
@@ -461,16 +559,22 @@ export class Viewer {
         caster.near = this.bubble.enabled ? this.bubble.radius : 0
 
         const solids: THREE.Object3D[] = []
-        this.textModel?.traverse((object) => {
+        this.textModel?.traverseVisible((object) => {
             if (object instanceof THREE.Mesh) {
                 solids.push(object)
             }
         })
         // What the cut at a level hides is not touched.
         const cuts = this.world.renderer!.three.clippingPlanes
-        const textHit = caster
+        const hits = caster
             .intersectObjects(solids, false)
-            .find((hit) => cuts.every((plane) => plane.distanceToPoint(hit.point) >= 0))
+            .filter((hit) => cuts.every((plane) => plane.distanceToPoint(hit.point) >= 0))
+        // Where a solid is cut one sees its inside: of two layers that touch each other, the one the
+        // ray comes out of is the one seen.
+        const textHit =
+            hits.find(
+                (hit) => hit.distance - hits[0].distance < 1e-4 && this.bubble.cuts && isFromInside(hit, caster),
+            ) ?? hits.at(0)
 
         // The fragments are asked from the edge of the bubble: a camera moved there along the ray.
         const edge = camera.clone()
@@ -482,15 +586,11 @@ export class Viewer {
                 ifcHit = hit
             }
         }
-        if (number !== this.pickNumber) {
-            return
+        const ifcDistance = ifcHit ? caster.near + ifcHit.point.distanceTo(edge.position) : Infinity
+        if (ifcHit && ifcDistance <= (textHit?.distance ?? Infinity)) {
+            return { distance: ifcDistance, ifc: ifcHit }
         }
-
-        if (ifcHit && !(textHit && textHit.distance - caster.near < ifcHit.point.distanceTo(edge.position))) {
-            await this.pickIfc(ifcHit, number)
-        } else if (textHit) {
-            this.pickText(textHit.object)
-        }
+        return textHit && { distance: textHit.distance, solid: textHit.object }
     }
 
     /** Marks an element of the text, and gives it to onPick. */
@@ -502,10 +602,12 @@ export class Viewer {
         if (!element) {
             return
         }
-        // A wall is marked without its doors and windows, which are elements of their own.
+        // A wall is marked without its doors and windows, which are elements of their own, and by the
+        // layer touched when it has some.
         const marked: [THREE.Mesh, THREE.Material][] = []
+        const layer = solid.userData.layer as Layer | undefined
         for (const part of element.children) {
-            if (part instanceof THREE.Mesh) {
+            if (part instanceof THREE.Mesh && part.userData.layer === layer) {
                 const material = part.material as THREE.Material
                 marked.push([part as THREE.Mesh, material])
                 part.material = this.pickedMaterial(material)
@@ -515,7 +617,7 @@ export class Viewer {
         this.onPick({
             source: 'text',
             item: element.userData.item as Item,
-            layer: solid.userData.layer as Layer | undefined,
+            layer,
         })
     }
 
@@ -584,6 +686,12 @@ function wallsOf(model: THREE.Object3D): THREE.Box3 {
         }
     }
     return box
+}
+
+// Whether a ray comes out of a solid where it hits it.
+function isFromInside(hit: THREE.Intersection, caster: THREE.Raycaster): boolean {
+    const normal = hit.face?.normal.clone().transformDirection(hit.object.matrixWorld)
+    return normal !== undefined && normal.dot(caster.ray.direction) > 0
 }
 
 // Where a solid is drawn: once, or at each of its copies.

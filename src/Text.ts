@@ -3,9 +3,14 @@
 
 import type { LinkState } from './Claude'
 import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
+import type { Facet, ItemKind } from './Visibility'
+
+/** How the sticks are laid out: both, or only the one that moves, on a side. */
+export type StickMethod = 'both' | 'left' | 'right'
 
 /** The words of the panel that shows the data of an element. */
 interface DetailWords {
+    title: string
     close: string
     wall: string
     door: string
@@ -28,6 +33,11 @@ interface DetailWords {
     overhang: string
     ridge: string
     layers: string
+    hide: string
+    hideElement: string
+    show: string
+    /** The box that hides a layer in every element of a type. */
+    everywhere: (type: string) => string
     properties: string
     material: string
     description: string
@@ -67,6 +77,17 @@ interface ClaudeWords {
     clash: string
 }
 
+/** The words of the window of what is visible. */
+interface VisibilityWords {
+    title: string
+    hint: string
+    showAll: string
+    showAllHint: string
+    all: string
+    facets: Record<Facet, string>
+    kinds: Record<ItemKind, string>
+}
+
 /** The words of the interface, one entry per thing shown. */
 interface Words {
     open: string
@@ -99,10 +120,17 @@ interface Words {
     cutHint: string
     cutRadius: string
     cutStarted: string
+    visibility: VisibilityWords
     walk: string
     walkHint: string
     walkPreparing: string
-    walkStartedTouch: string
+    ghost: string
+    ghostHint: string
+    ghostOn: string
+    ghostOff: string
+    walkStartedTouch: (method: string) => string
+    stickMethod: string
+    stickMethods: Record<StickMethod, string>
     walkStartedKeys: string
     claude: ClaudeWords
     details: DetailWords
@@ -166,10 +194,55 @@ const french: Words = {
     cutHint: 'Couper le modèle autour de la caméra, pour voir dans les murs',
     cutRadius: 'Portée',
     cutStarted: 'Coupe : approchez la caméra du modèle, ou augmentez la portée.',
+    visibility: {
+        title: 'Visibilité',
+        hint: 'Choisir ce qui est visible',
+        showAll: 'Tout montrer',
+        showAllHint: 'Montrer de nouveau tout ce qui est caché',
+        all: 'Tout',
+        facets: {
+            element: 'Éléments cachés un par un',
+            layer: 'Couches cachées une par une',
+            kind: 'Genres',
+            level: 'Étages',
+            role: 'Couches',
+            type: 'Types et matériaux',
+        },
+        kinds: {
+            wall: 'Mur',
+            door: 'Porte',
+            window: 'Fenêtre',
+            roof: 'Toit',
+            glazing: 'Vitrage',
+            slab: 'Dalle',
+            parapet: 'Parapet',
+            column: 'Poteau',
+            beam: 'Poutre',
+            stair: 'Escalier',
+            furniture: 'Meuble',
+            mass: 'Massif',
+            terrain: 'Terrain',
+            water: "Plan d'eau",
+            waterfall: "Chute d'eau",
+            rock: 'Rocher',
+            tree: 'Arbre',
+            woods: 'Boisé',
+        },
+    },
     walk: 'Visite',
     walkHint: 'Visiter le modèle à pied',
+    ghost: 'Traverser',
+    ghostHint: 'Passer à travers les murs et les objets pendant la visite',
+    ghostOn: 'Les murs et les objets ne vous arrêtent plus ; les planchers vous portent toujours.',
+    ghostOff: 'Les murs et les objets vous arrêtent de nouveau.',
     walkPreparing: 'Préparation de la visite…',
-    walkStartedTouch: 'Visite : la manette pour marcher, un doigt sur la vue pour regarder autour.',
+    walkStartedTouch: (method) => `Visite. ${method}`,
+    stickMethod: 'Essayer une autre disposition des manettes',
+    stickMethods: {
+        both: 'Deux manettes : la gauche déplace, la droite tourne la vue.',
+        left: 'Une manette à gauche pour se déplacer, un doigt sur la vue pour regarder.',
+        right: 'Une manette à droite pour se déplacer, un doigt sur la vue pour regarder.',
+    },
     walkStartedKeys: 'Visite : WASD (ZQSD) ou les flèches pour marcher, Maj pour courir, glisser pour regarder.',
     claude: {
         hint: 'Laisser Claude lire et modifier ce projet en direct',
@@ -200,6 +273,7 @@ const french: Words = {
         clash: 'Claude a modifié le projet en même temps que vous\u00a0; Annuler (Ctrl+Z) redonne votre texte',
     },
     details: {
+        title: 'Données',
         close: 'Fermer',
         wall: 'Mur',
         door: 'Porte',
@@ -236,6 +310,10 @@ const french: Words = {
         overhang: 'Débord',
         ridge: 'Faîte',
         layers: "Couches, de l'extérieur vers l'intérieur",
+        hide: 'Cacher',
+        hideElement: 'Cacher cet élément',
+        show: 'Montrer',
+        everywhere: (type) => `Dans tout ce qui est en ${type}`,
         properties: 'Propriétés',
         material: 'Matériau',
         description: 'Description',
@@ -293,6 +371,7 @@ const french: Words = {
             unknownColour: `je ne connais pas la couleur ${first}`,
             missingPart: `il manque à ${first} ${partsFrench[second] ?? second}`,
             noContours: `le terrain ${first} n'a aucune courbe de niveau`,
+            studsTooClose: `ces montants se touchent : « ${first} »`,
         }
         return `Ligne ${line} : ${sentences[code]}`
     },
@@ -330,10 +409,55 @@ const english: Words = {
     cutHint: 'Cut the model around the camera, to see into the walls',
     cutRadius: 'Range',
     cutStarted: 'Cut: bring the camera close to the model, or raise the range.',
+    visibility: {
+        title: 'Visibility',
+        hint: 'Choose what is visible',
+        showAll: 'Show all',
+        showAllHint: 'Show again all that is hidden',
+        all: 'All',
+        facets: {
+            element: 'Elements hidden one by one',
+            layer: 'Layers hidden one by one',
+            kind: 'Kinds',
+            level: 'Levels',
+            role: 'Layers',
+            type: 'Types and materials',
+        },
+        kinds: {
+            wall: 'Wall',
+            door: 'Door',
+            window: 'Window',
+            roof: 'Roof',
+            glazing: 'Glazing',
+            slab: 'Slab',
+            parapet: 'Parapet',
+            column: 'Column',
+            beam: 'Beam',
+            stair: 'Stair',
+            furniture: 'Furniture',
+            mass: 'Mass',
+            terrain: 'Terrain',
+            water: 'Water',
+            waterfall: 'Waterfall',
+            rock: 'Rock',
+            tree: 'Tree',
+            woods: 'Woods',
+        },
+    },
     walk: 'Walk',
     walkHint: 'Visit the model on foot',
+    ghost: 'Go through',
+    ghostHint: 'Go through the walls and the objects during the visit',
+    ghostOn: 'The walls and the objects no longer stop you; the floors still carry you.',
+    ghostOff: 'The walls and the objects stop you again.',
     walkPreparing: 'Preparing the visit…',
-    walkStartedTouch: 'Walk: the stick to move, a finger on the view to look around.',
+    walkStartedTouch: (method) => `Walk. ${method}`,
+    stickMethod: 'Try another layout of the sticks',
+    stickMethods: {
+        both: 'Two sticks: the left one moves, the right one turns the view.',
+        left: 'One stick on the left to move, a finger on the view to look around.',
+        right: 'One stick on the right to move, a finger on the view to look around.',
+    },
     walkStartedKeys: 'Walk: WASD or the arrows to move, Shift to run, drag to look around.',
     claude: {
         hint: 'Let Claude read and change this project live',
@@ -364,6 +488,7 @@ const english: Words = {
         clash: 'Claude changed the project at the same time as you; Undo (Ctrl+Z) gives your text back',
     },
     details: {
+        title: 'Data',
         close: 'Close',
         wall: 'Wall',
         door: 'Door',
@@ -400,6 +525,10 @@ const english: Words = {
         overhang: 'Overhang',
         ridge: 'Ridge',
         layers: 'Layers, from the outside in',
+        hide: 'Hide',
+        hideElement: 'Hide this element',
+        show: 'Show',
+        everywhere: (type) => `In everything of ${type}`,
         properties: 'Properties',
         material: 'Material',
         description: 'Description',
@@ -457,6 +586,7 @@ const english: Words = {
             unknownColour: `I do not know the colour ${first}`,
             missingPart: `${first} is missing ${partsEnglish[second] ?? second}`,
             noContours: `the terrain ${first} has no contour line`,
+            studsTooClose: `these studs touch each other: "${first}"`,
         }
         return `Line ${line}: ${sentences[code]}`
     },

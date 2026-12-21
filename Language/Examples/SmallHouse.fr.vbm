@@ -29,7 +29,8 @@ type mur M1 (Mur extérieur 2x6)
     couches, de l'extérieur vers l'intérieur
         19 revêtement (Clin de bois, fini teint, posé à l'horizontale)
         11 support (Panneau OSB)
-        140 structure (Montants 2x6 et laine minérale)
+        140 structure (Montants 2x6), montants 38 aux 400
+            entre les montants, isolation (Laine minérale)
         13 finition (Gypse)
     propriétés: extérieur, porteur, résistance au feu 45 min,
         transmission thermique 0.28 W/m²K

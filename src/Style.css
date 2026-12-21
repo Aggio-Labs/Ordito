@@ -244,11 +244,25 @@ select.button {
 .tools {
     top: 0.75rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    justify-content: flex-end;
+    max-width: calc(100% - 1.5rem);
 }
 
 .tools .button {
     background: var(--surface);
+}
+
+/* A dot says that something is hidden */
+.tools .button.has-hidden::after {
+    margin-left: 0.4rem;
+    color: var(--accent);
+    content: "●";
+}
+
+.tools .button.has-hidden[aria-pressed="true"]::after {
+    color: inherit;
 }
 
 .tools .button[aria-pressed="true"] {
@@ -287,35 +301,50 @@ select.button {
 }
 
 .cut-range[hidden],
-.stick[hidden],
+.sticks[hidden],
+#show-all[hidden],
 .details[hidden] {
     display: none;
 }
 
-/* The stick is for the fingers: a computer with only a mouse has its keyboard */
-.stick {
+/* The sticks are for the fingers: a computer with only a mouse has its keyboard. One moves and one
+   turns, or only the one that moves is shown, on the left or on the right */
+.sticks {
     position: absolute;
-    bottom: 4rem;
-    left: max(1.5rem, env(safe-area-inset-left));
+    inset: auto max(1.5rem, env(safe-area-inset-right)) 4rem max(1.5rem, env(safe-area-inset-left));
     z-index: 1;
     display: none;
-    place-items: center;
-    width: 7.5rem;
+    justify-content: space-between;
     height: 7.5rem;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--surface) 60%, transparent);
-    touch-action: none;
+    pointer-events: none;
     user-select: none;
 }
 
 @media (any-pointer: coarse) {
-    .stick {
-        display: grid;
+    .sticks {
+        display: flex;
     }
 }
 
+.stick,
+.stick-method {
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+    pointer-events: auto;
+}
+
+.stick {
+    display: grid;
+    place-items: center;
+    width: 7.5rem;
+    height: 7.5rem;
+    touch-action: none;
+}
+
 .knob {
+    display: grid;
+    place-items: center;
     width: 3rem;
     height: 3rem;
     border-radius: 50%;
@@ -324,7 +353,43 @@ select.button {
     pointer-events: none;
 }
 
+.knob svg {
+    width: 1.6rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stick-method {
+    position: absolute;
+    bottom: 8rem;
+    left: 2.375rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.1rem;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.sticks-left .look-stick,
+.sticks-right .look-stick {
+    display: none;
+}
+
+.sticks-right .sticks {
+    justify-content: flex-end;
+}
+
+.sticks-right .stick-method {
+    right: 2.375rem;
+    left: auto;
+}
+
 .details {
+    /* Over the mark of That Open Engine, which the view draws in its corner */
+    z-index: 2;
     bottom: 0.75rem;
     box-sizing: border-box;
     width: min(20rem, calc(100% - 1.5rem));
@@ -334,8 +399,24 @@ select.button {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     font-size: 0.875rem;
-    background: var(--surface);
+
+    /* Not quite opaque: Chromium leaves a hole in the view behind an opaque panel that scrolls */
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
     touch-action: pan-y;
+}
+
+.sticks-right .details {
+    right: auto;
+    left: max(0.75rem, env(safe-area-inset-left));
+}
+
+/* Between the range of the cut and the stick that turns */
+@media (any-pointer: coarse) {
+    .sticks-both .details {
+        top: 7rem;
+        bottom: auto;
+        max-height: max(9rem, calc(100% - 19rem));
+    }
 }
 
 .details-close {
@@ -385,6 +466,102 @@ select.button {
 .details .touched {
     font-weight: 600;
     color: var(--ink);
+}
+
+.details .layers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.details .layers li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.details .layers .button {
+    flex: none;
+    margin: 0;
+    padding: 0 0.6rem;
+}
+
+.swatch {
+    flex: none;
+    align-self: stretch;
+    width: 0.6rem;
+    border-radius: 0.2rem;
+}
+
+.layer-text {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-soft);
+}
+
+.layer-text strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.details .layers .touched .layer-text strong {
+    color: var(--accent);
+}
+
+.hidden-layer .swatch,
+.hidden-layer .layer-text {
+    opacity: 0.4;
+}
+
+.everywhere {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.everywhere input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
+}
+
+/* The window of what is visible: its groups fold, its ticks are as high as a finger */
+.facet {
+    border-bottom: 1px solid var(--line);
+}
+
+.facet summary {
+    padding: 0.7rem 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tick {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 2.5rem;
+}
+
+.tick span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tick small {
+    color: var(--ink-soft);
+}
+
+.tick input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
 }
 
 .details .identifier {
@@ -504,7 +681,7 @@ select.button {
     .details {
         top: 7rem;
         bottom: auto;
-        max-height: max(9rem, calc(100% - 19rem));
+        max-height: max(9rem, calc(100% - 22.25rem));
     }
 }
 

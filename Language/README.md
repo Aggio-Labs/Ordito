@@ -221,7 +221,8 @@ type wall M1 (Exterior wall 2x6)
     layers, from the outside in
         19 cladding (Wood siding, stained, laid horizontally)
         11 sheathing (OSB sheathing)
-        140 structure (2x6 studs and mineral wool)
+        140 structure (2x6 studs), studs 38 every 400
+            between the studs, insulation (Mineral wool)
         13 finish (Gypsum board)
     properties: exterior, load-bearing, fire rating 45 min,
         thermal transmittance 0.28 W/m²K
@@ -231,6 +232,13 @@ A layer reads "19 mm of cladding", followed by its description: the thickness,
 the role, then the material between parentheses. The roles are `cladding`,
 `sheathing`, `structure`, `insulation`, `membrane` and `finish`. The thickness
 of the wall is the sum of its layers.
+
+A layer may have studs: `studs 38 every 400` gives their thickness and their
+spacing, from centre to centre. The line indented under it, `between the studs`,
+says what fills the room between them; it adds nothing to the thickness of the
+wall. Ordito draws the studs, the bottom plate, the double top plate, and the
+pieces around the openings. The lintel is drawn as thick as a stud: the text
+does not give its size yet.
 
 ### A Door or Window Type
 
@@ -470,6 +478,8 @@ does not change: the ids, the numbers, the units and the guids.
 | `layers, from the outside in` | `couches, de l'extérieur vers l'intérieur` |
 | `cladding`, `sheathing`, `structure` | `revêtement`, `support`, `structure` |
 | `insulation`, `membrane`, `finish` | `isolation`, `membrane`, `finition` |
+| `studs 38 every 400` | `montants 38 aux 400` |
+| `between the studs` | `entre les montants` |
 | `geometry:`, `sill` | `géométrie:`, `allège` |
 | `properties:` | `propriétés:` |
 | `exterior`, `interior`, `load-bearing` | `extérieur`, `intérieur`, `porteur` |
