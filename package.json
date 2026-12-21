@@ -11,18 +11,23 @@
     "prebuild": "npm run grammar:wasm",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && tsc --noEmit -p Connector && tsc --noEmit -p Connector/Test",
     "lint": "eslint --config .github/linters/eslint.config.js . && prettier --config .github/linters/.prettierrc.json --check \"**/*.{ts,js,svelte}\"",
     "format": "prettier --config .github/linters/.prettierrc.json --write \"**/*.{ts,js,svelte}\"",
     "check:format": "node src/Format/CheckCli.ts",
     "grammar:generate": "cd Language/Grammar && tree-sitter generate",
     "grammar:test": "cd Language/Grammar && tree-sitter generate && tree-sitter test && tree-sitter parse --quiet ../Examples/SmallHouse.fr.vbm ../Examples/SmallHouse.en.vbm",
-    "grammar:wasm": "cd Language/Grammar && tree-sitter generate && tree-sitter build --wasm -o ../../public/tree-sitter-vbm.wasm"
+    "grammar:wasm": "cd Language/Grammar && tree-sitter generate && tree-sitter build --wasm -o ../../public/tree-sitter-vbm.wasm",
+    "connector:test": "node --test Connector/Test/Connector.test.ts",
+    "preconnector:test": "npm run grammar:wasm",
+    "preconnector:publish": "npm run grammar:wasm",
+    "connector:publish": "wrangler deploy --config Connector/wrangler.jsonc"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.3",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@thatopen/components": "^3.6.1",
     "@thatopen/components-front": "^3.6.2",
     "@thatopen/fragments": "^3.6.2",
@@ -31,9 +36,11 @@
     "three": "^0.187.0",
     "web-ifc": "^0.0.81",
     "web-tree-sitter": "^0.27.3",
-    "yaml": "^2.9.1"
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@types/three": "^0.187.0",
@@ -46,8 +53,10 @@
     "tree-sitter-cli": "^0.27.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
+    "undici": "^8.14.1",
     "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
-    "vite-plugin-static-copy": "^4.1.1"
+    "vite-plugin-static-copy": "^4.1.1",
+    "wrangler": "^4.176.2"
   }
 }
