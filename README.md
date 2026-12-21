@@ -56,15 +56,16 @@ time: each change shows in 3D on the right, and the problems found are listed
 under the text. *Examples* also holds Fallingwater by Frank Lloyd Wright, with
 its site and its furniture; the list beside it cuts the house at a level. *Open*
 takes a `.vbm` project or an IFC model, *Save* downloads the text. Over the 3D
-view, one finger or the mouse turns the camera on itself, two fingers or the
-right button slide it, a pinch or the wheel brings it closer, and the sticks or
-the keyboard fly it through everything; a button on the view changes the layout
-of the sticks; *Cut* opens a bubble around the camera, of the range you set,
-that shows the inside of the walls it goes through, layer by layer; *Walk*
-visits the model on foot, with the sticks or with the keyboard and the mouse,
-and *Go through* lets one pass the walls where there is no door; a touch on an
-element shows its data. On a tablet or a phone on the same network,
-`npm run dev -- --host` gives an address to open there.
+view, a finger on the left half moves the camera and one on the right half turns
+it, each like a stick that starts where the finger lands, of the sensitivity you
+set; two fingers on the same half slide it, or bring it closer by a pinch. A
+mouse turns it, slides it with its right button and brings it closer with its
+wheel, and the keyboard flies it through everything. *Cut* opens a bubble around
+the camera, of the range you set, that shows the inside of the walls it goes
+through, layer by layer; *Walk* visits the model on foot, with the sticks or
+with the keyboard and the mouse, and *Go through* lets one pass the walls where
+there is no door; a touch on an element shows its data. On a tablet or a phone
+on the same network, `npm run dev -- --host` gives an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).

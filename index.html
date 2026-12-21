@@ -32,29 +32,29 @@
                     <button id="ghost" class="button" type="button" aria-pressed="false" hidden>Traverser</button>
                     <button id="cut" class="button" type="button" aria-pressed="false" disabled>Coupe</button>
                     <button id="walk" class="button" type="button" aria-pressed="false" disabled>Visite</button>
+                    <button id="sensitivity" class="button icon-button" type="button" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 7h10M19 7h2M3 17h2M11 17h10M19 7a3 3 0 1 1-6 0a3 3 0 1 1 6 0M11 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/>
+                        </svg>
+                    </button>
                 </div>
-                <div id="cut-range" class="cut-range" hidden>
-                    <label id="radius-label" for="radius">Portée</label>
-                    <input id="radius" type="range" min="0" max="100" step="1">
-                    <output id="radius-value" for="radius"></output>
-                </div>
-                <div id="sticks" class="sticks" hidden>
-                    <button id="stick-method" class="stick-method" type="button">⇄</button>
-                    <div id="move-stick" class="stick move-stick">
-                        <div class="knob">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>
-                            </svg>
-                        </div>
+                <div class="ranges">
+                    <div id="cut-range" class="range" hidden>
+                        <label id="radius-label" for="radius">Portée</label>
+                        <input id="radius" type="range" min="0" max="100" step="1">
+                        <output id="radius-value" for="radius"></output>
                     </div>
-                    <div id="look-stick" class="stick look-stick">
-                        <div class="knob">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M2 12q10-12 20 0q-10 12-20 0M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/>
-                            </svg>
-                        </div>
+                    <div id="sensitivity-range" class="range" hidden>
+                        <label id="move-sensitivity-label" for="move-sensitivity">Déplacement</label>
+                        <input id="move-sensitivity" type="range" min="-20" max="20" step="1">
+                        <output id="move-sensitivity-value" for="move-sensitivity"></output>
+                        <label id="look-sensitivity-label" for="look-sensitivity">Vue</label>
+                        <input id="look-sensitivity" type="range" min="-20" max="20" step="1">
+                        <output id="look-sensitivity-value" for="look-sensitivity"></output>
                     </div>
                 </div>
+                <div id="move-stick" class="stick" hidden></div>
+                <div id="look-stick" class="stick" hidden></div>
                 <aside id="details" class="details" hidden>
                     <button id="details-close" class="details-close" type="button">×</button>
                     <div id="details-content"></div>

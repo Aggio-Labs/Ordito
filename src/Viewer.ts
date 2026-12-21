@@ -62,6 +62,8 @@ export class Viewer {
     private textModel?: THREE.Object3D
     /** The bubble around the camera inside which nothing is drawn. */
     private readonly bubble = new CutBubble(near)
+    /** What the person asks of the camera. */
+    private readonly pilot: Pilot
     /** The flight, when there is no visit. */
     private readonly fly: Fly
     /** The visit on foot. */
@@ -85,8 +87,8 @@ export class Viewer {
 
     /**
      * @param container - The element the view fills.
-     * @param moveStick - The stick that moves the camera or the visitor with a finger.
-     * @param lookStick - The stick that turns them.
+     * @param moveStick - The dot of the stick that moves the camera or the visitor.
+     * @param lookStick - The dot of the stick that turns them.
      * @param onPick - Called with the element touched, or with nothing when none is.
      */
     constructor(
@@ -123,10 +125,10 @@ export class Viewer {
         // The camera turns on itself, and not around a point: it follows the pilot, and its own
         // controls only take it to a view, as the one that shows everything.
         this.world.camera.controls.disconnect()
-        const pilot = new Pilot(canvas, new Stick(moveStick), new Stick(lookStick))
-        this.fly = new Fly(pilot)
-        this.walk = new Walk(pilot)
-        pilot.onAim = (x, y) => {
+        this.pilot = new Pilot(canvas, new Stick(moveStick), new Stick(lookStick))
+        this.fly = new Fly(this.pilot)
+        this.walk = new Walk(this.pilot)
+        this.pilot.onAim = (x, y) => {
             void this.find(x, y).then((found) => found && this.fly.aimAt(found.distance))
         }
         this.world.renderer.onBeforeUpdate.add(() => this.step())
@@ -304,6 +306,11 @@ export class Viewer {
 
     set bubbleEnabled(enabled: boolean) {
         this.bubble.enabled = enabled
+    }
+
+    /** How strongly the camera answers the sticks and the mouse: 1 as it is made, 2 twice as fast. */
+    get sensitivity(): Pilot['sensitivity'] {
+        return this.pilot.sensitivity
     }
 
     /** Whether a visit on foot is under way. */

@@ -50,17 +50,21 @@ export class Pilot {
     onAim?: (x: number, y: number) => void
     /** The point of the page the last zoom was made at. */
     readonly aim = new THREE.Vector2()
+    /** How strongly the camera answers: 1 as it is made, 2 twice as fast. */
+    readonly sensitivity = { move: 1, look: 1 }
     /** The keys held. */
     private readonly held = new Set<string>()
-    /** The fingers on the view, by their number. */
+    /** The fingers that hold a stick, by their number. */
+    private readonly holding = new Map<number, Stick>()
+    /** The mouse and the other fingers on the view, by their number. */
     private readonly pointers = new Map<number, Pointer>()
     /** What was asked and not yet used. */
     private asked: Gestures = nothing()
 
     /**
-     * @param surface - The canvas, dragged to look around.
-     * @param moveStick - The stick that moves: ahead, back and to the sides.
-     * @param lookStick - The stick that turns the head.
+     * @param surface - The canvas.
+     * @param moveStick - The stick of the left half, that moves: ahead, back and to the sides.
+     * @param lookStick - The stick of the right half, that turns the head.
      */
     constructor(
         private readonly surface: HTMLElement,
@@ -78,19 +82,22 @@ export class Pilot {
         taken.yaw += (this.axis('turnLeft') - this.axis('turnRight')) * turn.key * seconds
         // Pushed a little, the stick turns slowly, to aim with care.
         const { push } = this.lookStick
-        const pace = push.length() * turn.stick * seconds
+        const pace = push.length() * turn.stick * this.sensitivity.look * seconds
         taken.yaw -= push.x * pace
         taken.pitch += push.y * pace
         return taken
     }
 
-    /** The move the stick and the keys ask for: to the right, up, and ahead, one at most in all. */
+    /** The move the keys and the stick ask for: to the right, up, and ahead; each is one at most. */
     get move(): THREE.Vector3 {
+        const { push } = this.moveStick
         return new THREE.Vector3(
-            this.axis('right') - this.axis('left') + this.moveStick.push.x,
+            this.axis('right') - this.axis('left'),
             this.axis('up') - this.axis('down'),
-            this.axis('forward') - this.axis('back') + this.moveStick.push.y,
-        ).clampLength(0, 1)
+            this.axis('forward') - this.axis('back'),
+        )
+            .clampLength(0, 1)
+            .addScaledVector(new THREE.Vector3(push.x, 0, push.y), this.sensitivity.move)
     }
 
     /** Whether to go fast. */
@@ -118,21 +125,33 @@ export class Pilot {
         window.addEventListener('blur', () => this.held.clear())
     }
 
-    /** One finger turns the head, two slide the view and come closer; so do the mouse and its wheel. */
+    /**
+     * A finger holds the stick of its half of the view; two in the same half slide the view and come
+     * closer. The mouse turns the head, or slides the view with its right button.
+     */
     private listenToView(): void {
         const { surface, pointers } = this
         surface.addEventListener('pointerdown', (event) => {
             // The keys go to the view, no longer to the list or the text last used.
             ;(document.activeElement as HTMLElement | null)?.blur()
-            const isSliding = event.pointerType === 'mouse' && (event.button !== 0 || event.shiftKey)
-            pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, isSliding })
             surface.setPointerCapture(event.pointerId)
+            const isMouse = event.pointerType === 'mouse'
+            if (!isMouse && this.holdStick(event)) {
+                return
+            }
+            const isSliding = !isMouse || event.button !== 0 || event.shiftKey
+            pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, isSliding })
             if (isSliding || pointers.size === 2) {
                 const { middle } = this.pair()
                 this.onAim?.(middle.x, middle.y)
             }
         })
         surface.addEventListener('pointermove', (event) => {
+            const stick = this.holding.get(event.pointerId)
+            if (stick) {
+                stick.follow(event.clientX, event.clientY)
+                return
+            }
             const pointer = pointers.get(event.pointerId)
             if (!pointer) {
                 return
@@ -142,9 +161,9 @@ export class Pilot {
             pointer.x = event.clientX
             pointer.y = event.clientY
             if (pointers.size === 1 && !pointer.isSliding) {
-                // The view follows the finger.
-                this.asked.yaw += x * turn.drag
-                this.asked.pitch += y * turn.drag
+                // The view follows the mouse.
+                this.asked.yaw += x * turn.drag * this.sensitivity.look
+                this.asked.pitch += y * turn.drag * this.sensitivity.look
                 return
             }
             const after = this.pair()
@@ -154,7 +173,11 @@ export class Pilot {
                 this.aim.copy(after.middle)
             }
         })
-        const release = (event: PointerEvent): void => void pointers.delete(event.pointerId)
+        const release = (event: PointerEvent): void => {
+            this.holding.get(event.pointerId)?.release()
+            this.holding.delete(event.pointerId)
+            pointers.delete(event.pointerId)
+        }
         surface.addEventListener('pointerup', release)
         surface.addEventListener('pointercancel', release)
         surface.addEventListener('contextmenu', (event) => event.preventDefault())
@@ -176,6 +199,30 @@ export class Pilot {
             },
             { passive: false },
         )
+    }
+
+    /**
+     * Gives a finger that lands the stick of its half. When another finger holds it already, both
+     * let it go to slide the view together: returns false.
+     */
+    private holdStick(event: PointerEvent): boolean {
+        if (this.pointers.size > 0) {
+            return false
+        }
+        const view = this.surface.getBoundingClientRect()
+        const stick = event.clientX < view.left + view.width / 2 ? this.moveStick : this.lookStick
+        for (const [id, held] of this.holding) {
+            if (held === stick) {
+                const { x, y } = held.finger
+                held.release()
+                this.holding.delete(id)
+                this.pointers.set(id, { x, y, isSliding: true })
+                return false
+            }
+        }
+        this.holding.set(event.pointerId, stick)
+        stick.hold(event.clientX, event.clientY)
+        return true
     }
 
     /** The middle of the first two fingers, and how far apart they are, 0 for one alone. */
