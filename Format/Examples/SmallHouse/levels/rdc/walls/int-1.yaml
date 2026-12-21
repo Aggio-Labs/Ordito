@@ -1,0 +1,8 @@
+id: int-1
+class: wall
+type: M2
+axis: { from: B/1, to: B/2 }
+justify: center
+top: etage
+openings:
+  - { id: P-102, type: P3, offset: 1800mm }

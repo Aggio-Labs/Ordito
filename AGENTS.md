@@ -4,8 +4,9 @@ Instructions for any AI model or coding agent working in this repository (Claude
 Code, Codex, Cursor, Copilot, Gemini...).
 
 Ordito is a drawing and BIM application of Aggio Labs that runs in a web
-browser on any device. Its native format is IFC, and the versions of a model are
-kept with Git. Its first step is a site viewer of IFC models.
+browser on any device. A project is kept in its text format (see
+[Format/README.md](Format/README.md)), whose versions are kept with Git; IFC is
+the format of exchange. Its first step is a site viewer of IFC models.
 
 ## Read the conventions first
 
@@ -22,6 +23,7 @@ kept with Git. Its first step is a site viewer of IFC models.
 npm run check
 npm run lint
 npm run build
+npm run check:format
 npx markdownlint-cli2@latest "**/*.md" "#node_modules"
 npx html-validate@latest -c .github/linters/.htmlvalidate.json index.html
 npx -p stylelint@latest -p stylelint-config-standard@latest stylelint \

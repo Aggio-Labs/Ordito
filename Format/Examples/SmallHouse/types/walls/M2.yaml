@@ -1,0 +1,7 @@
+id: M2
+class: wall-type
+name: Cloison, montants 2x4
+layers:
+  - { material: Gypse, thickness: 13mm, function: finish }
+  - { material: Montants 2x4, thickness: 89mm, function: structure }
+  - { material: Gypse, thickness: 13mm, function: finish }

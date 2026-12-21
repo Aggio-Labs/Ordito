@@ -1,0 +1,29 @@
+# Build: builds Ordito and checks the example projects of its text format (npm run build,
+# npm run check:format), on each push and each pull request; the types, ESLint and Prettier
+# are checked by typescript.yml. It needs no secret.
+# Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the packages
+        run: npm ci
+      - name: Build the application
+        run: npm run build
+      - name: Check the example projects of the text format
+        run: npm run check:format

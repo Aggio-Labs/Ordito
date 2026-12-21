@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/grids.schema.json",
+  "title": "Ordito: grids",
+  "description": "grids.yaml: the grid lines every element is placed by. A line with x runs north-south at that x; a line with y runs east-west at that y.",
+  "type": "object",
+  "properties": {
+    "grids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/gridId"
+          },
+          "x": {
+            "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/length"
+          },
+          "y": {
+            "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/length"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "x"
+            ]
+          },
+          {
+            "required": [
+              "y"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "grids"
+  ],
+  "additionalProperties": false
+}

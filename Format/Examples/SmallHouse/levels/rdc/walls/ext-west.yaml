@@ -1,0 +1,8 @@
+id: ext-west
+class: wall
+type: M1
+axis: { from: A/1, to: A/2 }
+justify: left
+top: etage
+openings:
+  - { id: F-105, type: F2, offset: 3600mm, sill: 1100mm }

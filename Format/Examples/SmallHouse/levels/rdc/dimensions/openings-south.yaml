@@ -1,0 +1,4 @@
+id: openings-south
+class: dimension
+between: [ext-west.left, P-101, F-104, ext-east.left]
+line: { at: A/1, dy: -900mm }

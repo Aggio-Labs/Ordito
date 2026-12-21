@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/dimension.schema.json",
+  "title": "Ordito: dimension",
+  "description": "levels/<level>/dimensions/<id>.yaml: a dimension, or a chain of dimensions, between what it names.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/id"
+    },
+    "class": {
+      "const": "dimension"
+    },
+    "between": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/ref"
+      }
+    },
+    "line": {
+      "description": "A point the dimension line passes through.",
+      "$ref": "https://raw.githubusercontent.com/Aggio-Labs/Ordito/main/Format/Schema/common.schema.json#/$defs/point"
+    }
+  },
+  "required": [
+    "id",
+    "class",
+    "between",
+    "line"
+  ],
+  "additionalProperties": false
+}
