@@ -20,10 +20,11 @@ au rdc
 > **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les
 > niveaux, les types de murs, de portes et de fenêtres, les murs avec leurs
 > ouvertures, et les toits à deux versants. Elle remplacera le format YAML
-> décrit dans [Format](../Format/README.fr.md) : tant que la vérification du
-> langage n'existe pas, c'est encore lui qu'Ordito vérifie. La grammaire est
-> dans [Grammar](Grammar). Une maison complète, dans les deux
-> langues, est dans [Examples](Examples).
+> décrit dans [Format](../Format/README.fr.md). La grammaire est dans
+> [Grammar](Grammar), et une maison complète, dans les deux langues, dans
+> [Examples](Examples). Ordito lit le texte, le vérifie et l'affiche en 3D à
+> mesure qu'il est écrit (`src/Language`) ; les propriétés, l'export IFC et le
+> formateur viennent ensuite.
 
 &nbsp;
 

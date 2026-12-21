@@ -6,7 +6,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run grammar:wasm",
     "dev": "vite",
+    "prebuild": "npm run grammar:wasm",
     "build": "vite build",
     "preview": "vite preview",
     "check": "tsc --noEmit",
@@ -14,9 +16,13 @@
     "format": "prettier --config .github/linters/.prettierrc.json --write \"**/*.{ts,js,svelte}\"",
     "check:format": "node src/Format/CheckCli.ts",
     "grammar:generate": "cd Language/Grammar && tree-sitter generate",
-    "grammar:test": "cd Language/Grammar && tree-sitter generate && tree-sitter test && tree-sitter parse --quiet ../Examples/SmallHouse.fr.vbm ../Examples/SmallHouse.en.vbm"
+    "grammar:test": "cd Language/Grammar && tree-sitter generate && tree-sitter test && tree-sitter parse --quiet ../Examples/SmallHouse.fr.vbm ../Examples/SmallHouse.en.vbm",
+    "grammar:wasm": "cd Language/Grammar && tree-sitter generate && tree-sitter build --wasm -o ../../public/tree-sitter-vbm.wasm"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
     "@thatopen/components": "^3.6.1",
     "@thatopen/components-front": "^3.6.2",
     "@thatopen/fragments": "^3.6.2",
@@ -24,6 +30,7 @@
     "camera-controls": "^3.1.2",
     "three": "^0.187.0",
     "web-ifc": "^0.0.81",
+    "web-tree-sitter": "^0.27.3",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

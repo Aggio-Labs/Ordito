@@ -12,16 +12,25 @@
     <body>
         <header class="bar">
             <h1 class="brand">Ordito</h1>
+            <button id="toggle-text" class="button" type="button" aria-pressed="true">Texte</button>
+            <button id="example" class="button" type="button">Exemple</button>
             <label id="open" class="button primary" for="file">
-                <span id="open-text">Ouvrir un IFC</span>
+                <span id="open-text">Ouvrir</span>
             </label>
-            <input id="file" class="hidden-input" type="file" accept=".ifc">
+            <input id="file" class="hidden-input" type="file" accept=".ifc,.vbm">
+            <button id="save" class="button" type="button">Enregistrer</button>
             <button id="fit" class="button" type="button" disabled>Voir tout</button>
         </header>
-        <main id="view" class="view">
-            <div id="empty" class="empty">
-                <p id="empty-title" class="empty-title">Aucun modèle ouvert</p>
-                <p id="empty-hint">Choisissez un fichier IFC, ou glissez-le ici.</p>
+        <main class="workspace">
+            <section id="text-pane" class="text-pane">
+                <div id="editor" class="editor"></div>
+                <ul id="problems" class="problems"></ul>
+            </section>
+            <div id="view" class="view">
+                <div id="empty" class="empty">
+                    <p id="empty-title" class="empty-title">Aucun modèle ouvert</p>
+                    <p id="empty-hint">Écrivez un projet à gauche, ou ouvrez un fichier .vbm ou IFC.</p>
+                </div>
             </div>
         </main>
         <footer class="status-bar">
