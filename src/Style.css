@@ -243,7 +243,10 @@ select.button {
 .tools {
     top: 0.75rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    justify-content: flex-end;
+    max-width: calc(100% - 1.5rem);
 }
 
 .tools .button {
@@ -297,36 +300,50 @@ select.button {
 }
 
 .cut-range[hidden],
+.sticks[hidden],
 #show-all[hidden],
-.stick[hidden],
 .details[hidden] {
     display: none;
 }
 
-/* The stick is for the fingers: a computer with only a mouse has its keyboard */
-.stick {
+/* The sticks are for the fingers: a computer with only a mouse has its keyboard. One moves and one
+   turns, or only the one that moves is shown, on the left or on the right */
+.sticks {
     position: absolute;
-    bottom: 4rem;
-    left: max(1.5rem, env(safe-area-inset-left));
+    inset: auto max(1.5rem, env(safe-area-inset-right)) 4rem max(1.5rem, env(safe-area-inset-left));
     z-index: 1;
     display: none;
-    place-items: center;
-    width: 7.5rem;
+    justify-content: space-between;
     height: 7.5rem;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--surface) 60%, transparent);
-    touch-action: none;
+    pointer-events: none;
     user-select: none;
 }
 
 @media (any-pointer: coarse) {
-    .stick {
-        display: grid;
+    .sticks {
+        display: flex;
     }
 }
 
+.stick,
+.stick-method {
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+    pointer-events: auto;
+}
+
+.stick {
+    display: grid;
+    place-items: center;
+    width: 7.5rem;
+    height: 7.5rem;
+    touch-action: none;
+}
+
 .knob {
+    display: grid;
+    place-items: center;
     width: 3rem;
     height: 3rem;
     border-radius: 50%;
@@ -335,26 +352,70 @@ select.button {
     pointer-events: none;
 }
 
+.knob svg {
+    width: 1.6rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stick-method {
+    position: absolute;
+    bottom: 8rem;
+    left: 2.375rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.1rem;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.sticks-left .look-stick,
+.sticks-right .look-stick {
+    display: none;
+}
+
+.sticks-right .sticks {
+    justify-content: flex-end;
+}
+
+.sticks-right .stick-method {
+    right: 2.375rem;
+    left: auto;
+}
+
 .details {
+    /* Over the mark of That Open Engine, which the view draws in its corner */
+    z-index: 2;
     bottom: 0.75rem;
-    /* Over the mark of That Open Company, which has a z-index of its own */
-    z-index: 1000;
     box-sizing: border-box;
     width: min(20rem, calc(100% - 1.5rem));
-    max-height: calc(100% - 5.25rem);
+    max-height: calc(100% - 8.25rem);
     padding: 0.75rem 1rem;
     overflow: auto;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     font-size: 0.875rem;
-    /* Not quite opaque: Chromium may leave out a part of the canvas it takes to be behind */
-    background: color-mix(in srgb, var(--surface) 98%, transparent);
+
+    /* Not quite opaque: Chromium leaves a hole in the view behind an opaque panel that scrolls */
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
     touch-action: pan-y;
 }
 
-/* The range of the cut takes a line above the data */
-.cut-range:not([hidden]) ~ .details {
-    max-height: calc(100% - 8.25rem);
+.sticks-right .details {
+    right: auto;
+    left: max(0.75rem, env(safe-area-inset-left));
+}
+
+/* Between the range of the cut and the stick that turns */
+@media (any-pointer: coarse) {
+    .sticks-both .details {
+        top: 7rem;
+        bottom: auto;
+        max-height: max(9rem, calc(100% - 19rem));
+    }
 }
 
 .details-close {
@@ -554,21 +615,11 @@ select.button {
         flex-basis: 100%;
     }
 
-    /* The data under the buttons, or under the range of the cut */
+    /* The data under the range of the cut, above the stick */
     .details {
-        top: 3.75rem;
-        bottom: auto;
-        max-height: max(9rem, calc(100% - 4.5rem));
-    }
-
-    .cut-range:not([hidden]) ~ .details {
         top: 7rem;
-        max-height: max(9rem, calc(100% - 7.75rem));
-    }
-
-    /* The stick stays in reach during a visit */
-    .stick:not([hidden]) ~ .details {
-        max-height: max(9rem, calc(100% - 19rem));
+        bottom: auto;
+        max-height: max(9rem, calc(100% - 22.25rem));
     }
 }
 

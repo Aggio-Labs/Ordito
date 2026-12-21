@@ -12,7 +12,7 @@ import { Editor } from './Editor'
 import { build } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
 import { VbmParser } from './Language/Parser'
-import { language, text } from './Text'
+import { language, text, type StickMethod } from './Text'
 import { Viewer } from './Viewer'
 import { VisibilityPanel } from './VisibilityPanel'
 
@@ -41,11 +41,13 @@ const cutButton = element<HTMLButtonElement>('cut')
 const cutRange = element<HTMLDivElement>('cut-range')
 const radiusInput = element<HTMLInputElement>('radius')
 const radiusValue = element<HTMLOutputElement>('radius-value')
+const ghostButton = element<HTMLButtonElement>('ghost')
 const walkButton = element<HTMLButtonElement>('walk')
-const stick = element<HTMLDivElement>('stick')
 const showAllButton = element<HTMLButtonElement>('show-all')
 const visibilityButton = element<HTMLButtonElement>('visibility-button')
 const visibilityBox = element<HTMLElement>('visibility')
+const sticks = element<HTMLDivElement>('sticks')
+const stickMethodButton = element<HTMLButtonElement>('stick-method')
 const closeButton = element<HTMLButtonElement>('details-close')
 
 document.documentElement.lang = language
@@ -63,6 +65,8 @@ saveButton.title = text.saveHint
 cutButton.textContent = text.cut
 cutButton.title = text.cutHint
 element('radius-label').textContent = text.cutRadius
+ghostButton.textContent = text.ghost
+ghostButton.title = text.ghostHint
 walkButton.textContent = text.walk
 walkButton.title = text.walkHint
 showAllButton.textContent = text.visibility.showAll
@@ -72,6 +76,8 @@ visibilityButton.title = text.visibility.hint
 element('visibility-title').textContent = text.visibility.title
 element('visibility-close').ariaLabel = text.details.close
 element('details').ariaLabel = text.details.title
+stickMethodButton.title = text.stickMethod
+stickMethodButton.ariaLabel = text.stickMethod
 closeButton.ariaLabel = text.details.close
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
@@ -91,7 +97,7 @@ for (const [name, example] of Object.entries(examples)) {
 /** The project last read from the text. */
 let project: Project | undefined
 
-const viewer = new Viewer(view, stick, (picked) => {
+const viewer = new Viewer(view, element('move-stick'), element('look-stick'), (picked) => {
     details.show(picked, project)
     if (picked) {
         showVisibility(false)
@@ -259,6 +265,7 @@ function setViewButtons(isShown: boolean): void {
     for (const button of [fitButton, cutButton, walkButton, visibilityButton]) {
         button.disabled = !isShown
     }
+    sticks.hidden = !isShown
 }
 
 // Shows or hides the text of the project; the view takes the room left.
@@ -289,7 +296,7 @@ async function setWalk(isWalking: boolean): Promise<void> {
         show(text.walkPreparing)
         await viewer.startWalk()
         const hasFingers = window.matchMedia('(any-pointer: coarse)').matches
-        show(hasFingers ? text.walkStartedTouch : text.walkStartedKeys)
+        show(hasFingers ? text.walkStartedTouch(text.stickMethods[stickMethod]) : text.walkStartedKeys)
         // The keys move the visitor, no longer the cursor of the text.
         ;(document.activeElement as HTMLElement | null)?.blur()
     } else {
@@ -297,7 +304,9 @@ async function setWalk(isWalking: boolean): Promise<void> {
         show('')
     }
     walkButton.setAttribute('aria-pressed', String(viewer.walking))
-    stick.hidden = !viewer.walking
+    // Each visit starts with walls that stop.
+    ghostButton.hidden = !viewer.walking
+    ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
 }
 
 // Saves the text in a .vbm file, downloaded by the browser.
@@ -328,6 +337,11 @@ cutButton.addEventListener('click', () => {
     }
 })
 radiusInput.addEventListener('input', updateRadius)
+ghostButton.addEventListener('click', () => {
+    viewer.ghost = !viewer.ghost
+    ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
+    show(viewer.ghost ? text.ghostOn : text.ghostOff)
+})
 walkButton.addEventListener('click', () => {
     setWalk(!viewer.walking).catch((error: unknown) => {
         show(text.failed(error instanceof Error ? error.message : String(error)), true)
@@ -343,6 +357,20 @@ visibilityButton.addEventListener('click', () => {
     showVisibility(visibilityBox.hidden !== false)
 })
 element('visibility-close').addEventListener('click', () => showVisibility(false))
+
+/** The layout of the sticks is kept on the device, under this key. */
+const stickMethodKey = 'ordito.sticks'
+/** The layouts of the sticks, in the order the button goes through them. */
+const stickMethods: StickMethod[] = ['both', 'left', 'right']
+let stickMethod = stickMethods.find((method) => method === localStorage.getItem(stickMethodKey)) ?? 'both'
+view.classList.add(`sticks-${stickMethod}`)
+stickMethodButton.addEventListener('click', () => {
+    view.classList.remove(`sticks-${stickMethod}`)
+    stickMethod = stickMethods[(stickMethods.indexOf(stickMethod) + 1) % stickMethods.length]
+    view.classList.add(`sticks-${stickMethod}`)
+    localStorage.setItem(stickMethodKey, stickMethod)
+    show(text.stickMethods[stickMethod])
+})
 closeButton.addEventListener('click', () => viewer.unpick())
 saveButton.addEventListener('click', save)
 exampleSelect.addEventListener('change', () => {
