@@ -39,7 +39,11 @@ weft, shows the history of a project.
 
 ## Try It
 
-Ordito needs [Node.js](https://nodejs.org) 22 or later.
+Ordito is published at <https://aggio-labs.github.io/Ordito/> at each change
+of `main`: open it on any device, and add it to the home screen of a tablet or
+a phone to use it as an app.
+
+To run it on a computer, Ordito needs [Node.js](https://nodejs.org) 22 or later.
 
 ```sh
 npm install

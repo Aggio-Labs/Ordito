@@ -42,7 +42,12 @@ sa trame, montre l'historique d'un projet.
 
 ## L'essayer
 
-Ordito demande [Node.js](https://nodejs.org) 22 ou plus récent.
+Ordito est publié à <https://aggio-labs.github.io/Ordito/> à chaque
+changement de `main` : ouvrez-le sur n'importe quel appareil, et ajoutez-le à
+l'écran d'accueil d'une tablette ou d'un téléphone pour l'utiliser comme une
+application.
+
+Pour le lancer sur un ordinateur, Ordito demande [Node.js](https://nodejs.org) 22 ou plus récent.
 
 ```sh
 npm install

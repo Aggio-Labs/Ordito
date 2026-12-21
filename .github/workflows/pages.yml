@@ -1,0 +1,54 @@
+# Pages: builds Ordito and publishes it on GitHub Pages (https://aggio-labs.github.io/Ordito/), to
+# open it on a tablet or a phone with no computer; on each push to main, or by hand from the
+# Actions tab. It needs no secret, but Pages turned on with GitHub Actions as its source
+# (Settings > Pages).
+# Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time; a newer push waits for the one running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the packages
+        run: npm ci
+      # The site is served under /Ordito/, the name of the repository.
+      - name: Build the application
+        run: npm run build
+        env:
+          ORDITO_BASE: /Ordito/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Publishing on Pages writes to it, and proves who publishes with a token of OpenID Connect.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish on Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
