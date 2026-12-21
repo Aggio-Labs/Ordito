@@ -48,6 +48,7 @@ const showAllButton = element<HTMLButtonElement>('show-all')
 const visibilityButton = element<HTMLButtonElement>('visibility-button')
 const visibilityBox = element<HTMLElement>('visibility')
 const sensitivityButton = element<HTMLButtonElement>('sensitivity')
+const sticksInput = element<HTMLInputElement>('has-sticks')
 const sensitivityRange = element<HTMLDivElement>('sensitivity-range')
 const closeButton = element<HTMLButtonElement>('details-close')
 const claudeButton = element<HTMLButtonElement>('claude')
@@ -85,6 +86,7 @@ element('visibility-close').ariaLabel = text.details.close
 element('details').ariaLabel = text.details.title
 sensitivityButton.title = text.sensitivity
 sensitivityButton.ariaLabel = text.sensitivity
+element('has-sticks-label').textContent = text.sticks
 element('move-sensitivity-label').textContent = text.sensitivityMove
 element('look-sensitivity-label').textContent = text.sensitivityLook
 closeButton.ariaLabel = text.details.close
@@ -336,7 +338,7 @@ function showText(isShown: boolean): void {
     window.dispatchEvent(new Event('resize'))
 }
 
-// Shows or hides the sliders of the sensitivity.
+// Shows or hides the settings of the sticks: their switch and the sliders of the sensitivity.
 function showSensitivity(isShown: boolean): void {
     sensitivityRange.hidden = !isShown
     sensitivityButton.setAttribute('aria-pressed', String(isShown))
@@ -362,7 +364,8 @@ async function setWalk(isWalking: boolean): Promise<void> {
         show(text.walkPreparing)
         await viewer.startWalk()
         const hasFingers = window.matchMedia('(any-pointer: coarse)').matches
-        show(hasFingers ? text.walkStartedTouch : text.walkStartedKeys)
+        const touchHint = viewer.hasSticks ? text.walkStartedTouch : text.walkStartedNoSticks
+        show(hasFingers ? touchHint : text.walkStartedKeys)
         // The keys move the visitor, no longer the cursor of the text.
         ;(document.activeElement as HTMLElement | null)?.blur()
     } else {
@@ -430,6 +433,15 @@ sensitivityButton.addEventListener('click', () => {
     viewer.unpick()
     showVisibility(false)
     showSensitivity(sensitivityRange.hidden !== false)
+})
+// The sticks are off until the person turns them on; the choice is kept on the device.
+const sticksKey = 'ordito.sticks.on'
+sticksInput.checked = localStorage.getItem(sticksKey) === 'true'
+viewer.hasSticks = sticksInput.checked
+sticksInput.addEventListener('change', () => {
+    viewer.hasSticks = sticksInput.checked
+    localStorage.setItem(sticksKey, String(sticksInput.checked))
+    show(sticksInput.checked ? text.sticksOn : text.sticksOff)
 })
 // Each sensitivity is kept on the device. A slider goes from a quarter of the speed to four times,
 // its middle being the speed as it is made.

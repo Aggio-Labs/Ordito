@@ -317,6 +317,15 @@ export class Viewer {
         void this.renewVisibility()
     }
 
+    /** Whether the fingers hold the sticks. */
+    get hasSticks(): boolean {
+        return this.pilot.hasSticks
+    }
+
+    set hasSticks(hasSticks: boolean) {
+        this.pilot.hasSticks = hasSticks
+    }
+
     /** How strongly the camera answers the sticks and the mouse: 1 as it is made, 2 twice as fast. */
     get sensitivity(): Pilot['sensitivity'] {
         return this.pilot.sensitivity

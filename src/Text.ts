@@ -126,6 +126,10 @@ interface Words {
     ghostOn: string
     ghostOff: string
     walkStartedTouch: string
+    walkStartedNoSticks: string
+    sticks: string
+    sticksOn: string
+    sticksOff: string
     sensitivity: string
     sensitivityMove: string
     sensitivityLook: string
@@ -235,7 +239,11 @@ const french: Words = {
     ghostOff: 'Les murs et les objets vous arrêtent de nouveau.',
     walkPreparing: 'Préparation de la visite…',
     walkStartedTouch: 'Visite : glissez un doigt à gauche de la vue pour marcher, à droite pour regarder.',
-    sensitivity: 'Régler la sensibilité des manettes',
+    walkStartedNoSticks: 'Visite : allumez les manettes, dans les réglages sur la vue, pour marcher avec les doigts.',
+    sticks: 'Manettes',
+    sticksOn: 'Manettes : glissez un doigt à gauche de la vue pour vous déplacer, à droite pour regarder.',
+    sticksOff: "Sans manettes : un doigt tourne la vue, deux doigts la glissent ou l'approchent.",
+    sensitivity: 'Régler les manettes et la sensibilité',
     sensitivityMove: 'Déplacement',
     sensitivityLook: 'Vue',
     walkStartedKeys: 'Visite : WASD (ZQSD) ou les flèches pour marcher, Maj pour courir, glisser pour regarder.',
@@ -447,7 +455,11 @@ const english: Words = {
     ghostOff: 'The walls and the objects stop you again.',
     walkPreparing: 'Preparing the visit…',
     walkStartedTouch: 'Walk: slide a finger on the left of the view to move, on the right to look around.',
-    sensitivity: 'Set the sensitivity of the sticks',
+    walkStartedNoSticks: 'Walk: turn on the sticks, in the settings on the view, to move with the fingers.',
+    sticks: 'Sticks',
+    sticksOn: 'Sticks: slide a finger on the left of the view to move, on the right to look around.',
+    sticksOff: 'No sticks: one finger turns the view, two fingers slide it or bring it closer.',
+    sensitivity: 'Set the sticks and the sensitivity',
     sensitivityMove: 'Movement',
     sensitivityLook: 'Look',
     walkStartedKeys: 'Walk: WASD or the arrows to move, Shift to run, drag to look around.',
