@@ -1,6 +1,7 @@
 # Build: builds Ordito, checks the example projects of its text format and tries the grammar of
-# Voice Building Modeling (npm run build, npm run check:format, npm run grammar:test), on each push and each pull request; the types, ESLint and Prettier
-# are checked by typescript.yml. It needs no secret.
+# Voice Building Modeling and the connector of Claude (npm run build, npm run check:format, npm run
+# grammar:test, npm run connector:test), on each push and each pull request; the types, ESLint and
+# Prettier are checked by typescript.yml. It needs no secret.
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 name: Build
 
@@ -29,3 +30,5 @@ jobs:
         run: npm run check:format
       - name: Try the grammar of Voice Building Modeling
         run: npm run grammar:test
+      - name: Try the connector of Claude
+        run: npm run connector:test

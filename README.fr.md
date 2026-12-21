@@ -80,6 +80,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | `src` | Le code de l'application, en TypeScript |
 | `public` | Les fichiers servis tels quels (les icônes) |
 | `Language` | Voice Building Modeling : sa description, sa grammaire et ses exemples |
+| `Connector` | Le connecteur qui laisse Claude modifier un projet ouvert dans Ordito |
 | `Format` | Le format YAML d'un projet, que le langage remplace |
 | `Conventions` | Les règles de ce dépôt |
 | `.github` | Les workflows et les réglages des linters |
@@ -99,6 +100,9 @@ WebAssembly (environ 110 Mo, une seule fois).
 | [Vite](https://vite.dev) | Evan You et l'équipe de Vite, MIT | Construit l'application |
 | [CodeMirror](https://codemirror.net) | Marijn Haverbeke et les auteurs de CodeMirror, MIT | L'éditeur du texte d'un projet |
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, l'essaie, et lit le texte dans le navigateur (web-tree-sitter) |
+| [Model Context Protocol](https://modelcontextprotocol.io) et [Zod](https://zod.dev) | Anthropic et les contributeurs de MCP, MIT; Colin McDonnell, MIT | Donnent à Claude les outils du connecteur, et vérifient ce qu'il envoie |
+| [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur ; Wrangler le publie et l'essaie |
+| [undici](https://undici.nodejs.org) | L'équipe de Node.js, MIT | Ouvre le projet comme une page, dans les essais du connecteur |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) et [WebAssembly](https://webassembly.org) | Le navigateur | Dessinent la vue 3D et font tourner web-ifc |
 
