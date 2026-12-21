@@ -11,6 +11,7 @@ import { CutBubble } from './CutBubble'
 import { related, typeOfIfc } from './Details'
 import type { Item } from './Language/Geometry'
 import type { Layer } from './Language/Model'
+import { Visibility } from './Visibility'
 import { makeObstacle, Walk } from './Walk'
 
 /** An element touched in the view: one of the text, with the layer touched, or one of an IFC model. */
@@ -52,6 +53,8 @@ export class Viewer {
     private textModel?: THREE.Object3D
     /** The bubble around the camera inside which nothing is drawn. */
     private readonly bubble = new CutBubble(near)
+    /** What is hidden in the model of the text. */
+    readonly visibility = new Visibility()
     /** The visit on foot. */
     private readonly walk: Walk
     /** The obstacles of each IFC model, gathered at its first visit. */
@@ -169,7 +172,8 @@ export class Viewer {
         }
         this.cutPlane.constant = (elevation ?? 0) / 1000
         renderer.clippingPlanes = elevation === undefined ? [] : [this.cutPlane]
-        this.renewShadows()
+        this.bubble.planeEnabled = elevation !== undefined
+        void this.renewVisibility()
     }
 
     /** Sets up web-ifc with its WASM files, served with the application under wasm/ (see vite.config.ts). */
@@ -212,6 +216,10 @@ export class Viewer {
             })
         }
         this.textModel = model
+        if (frame) {
+            this.visibility.clear()
+        }
+        this.visibility.apply(model, this.bubble.cuts)
         model.traverse((object) => {
             if (object instanceof THREE.Mesh) {
                 this.bubble.add(object.material as THREE.Material)
@@ -276,6 +284,7 @@ export class Viewer {
 
     set bubbleEnabled(enabled: boolean) {
         this.bubble.enabled = enabled
+        void this.renewVisibility()
     }
 
     /** Whether a visit on foot is under way. */
@@ -314,6 +323,23 @@ export class Viewer {
         controls.connect(this.world.renderer!.three.domElement)
         await controls.setLookAt(place.x, place.y, place.z, target.x, target.y, target.z, false)
         await this.fragments.core.update(true)
+    }
+
+    /** Shows the model of the text as its visibility now is. */
+    async renewVisibility(): Promise<void> {
+        if (!this.textModel) {
+            return
+        }
+        this.visibility.apply(this.textModel, this.bubble.cuts)
+        this.renewShadows()
+        if (this.walk.active) {
+            this.walk.obstacles = await this.obstacles()
+        }
+    }
+
+    /** The model of the text, for what it holds. */
+    get model(): THREE.Object3D | undefined {
+        return this.textModel
     }
 
     /** Leaves the element touched, if there is one. */
@@ -382,13 +408,13 @@ export class Viewer {
         return doors
     }
 
-    /** The solids that stop and carry the visitor: everything but the doors, the leaves and the water. */
+    /** The solids that stop and carry the visitor: everything but the doors, the leaves, the water and what is hidden. */
     private async obstacles(): Promise<MeshBVH[]> {
         const obstacles: MeshBVH[] = []
         const positions: number[] = []
         const corner = new THREE.Vector3()
         const gather = (object: THREE.Object3D): void => {
-            if (object.userData.door || object.userData.isPassable) {
+            if (object.userData.door || object.userData.isPassable || !object.visible) {
                 return
             }
             if (object instanceof THREE.Mesh) {
@@ -461,16 +487,22 @@ export class Viewer {
         caster.near = this.bubble.enabled ? this.bubble.radius : 0
 
         const solids: THREE.Object3D[] = []
-        this.textModel?.traverse((object) => {
+        this.textModel?.traverseVisible((object) => {
             if (object instanceof THREE.Mesh) {
                 solids.push(object)
             }
         })
         // What the cut at a level hides is not touched.
         const cuts = this.world.renderer!.three.clippingPlanes
-        const textHit = caster
+        const hits = caster
             .intersectObjects(solids, false)
-            .find((hit) => cuts.every((plane) => plane.distanceToPoint(hit.point) >= 0))
+            .filter((hit) => cuts.every((plane) => plane.distanceToPoint(hit.point) >= 0))
+        // Where a solid is cut one sees its inside: of two layers that touch each other, the one the
+        // ray comes out of is the one seen.
+        const textHit =
+            hits.find(
+                (hit) => hit.distance - hits[0].distance < 1e-4 && this.bubble.cuts && isFromInside(hit, caster),
+            ) ?? hits.at(0)
 
         // The fragments are asked from the edge of the bubble: a camera moved there along the ray.
         const edge = camera.clone()
@@ -502,10 +534,12 @@ export class Viewer {
         if (!element) {
             return
         }
-        // A wall is marked without its doors and windows, which are elements of their own.
+        // A wall is marked without its doors and windows, which are elements of their own, and by the
+        // layer touched when it has some.
         const marked: [THREE.Mesh, THREE.Material][] = []
+        const layer = solid.userData.layer as Layer | undefined
         for (const part of element.children) {
-            if (part instanceof THREE.Mesh) {
+            if (part instanceof THREE.Mesh && part.userData.layer === layer) {
                 const material = part.material as THREE.Material
                 marked.push([part as THREE.Mesh, material])
                 part.material = this.pickedMaterial(material)
@@ -515,7 +549,7 @@ export class Viewer {
         this.onPick({
             source: 'text',
             item: element.userData.item as Item,
-            layer: solid.userData.layer as Layer | undefined,
+            layer,
         })
     }
 
@@ -584,6 +618,12 @@ function wallsOf(model: THREE.Object3D): THREE.Box3 {
         }
     }
     return box
+}
+
+// Whether a ray comes out of a solid where it hits it.
+function isFromInside(hit: THREE.Intersection, caster: THREE.Raycaster): boolean {
+    const normal = hit.face?.normal.clone().transformDirection(hit.object.matrixWorld)
+    return normal !== undefined && normal.dot(caster.ray.direction) > 0
 }
 
 // Where a solid is drawn: once, or at each of its copies.

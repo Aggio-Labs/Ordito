@@ -14,6 +14,7 @@ import { read, type Level, type Project } from './Language/Model'
 import { VbmParser } from './Language/Parser'
 import { language, text } from './Text'
 import { Viewer } from './Viewer'
+import { VisibilityPanel } from './VisibilityPanel'
 
 // Finds an element of index.html that the application needs.
 function element<T extends HTMLElement>(id: string): T {
@@ -42,6 +43,9 @@ const radiusInput = element<HTMLInputElement>('radius')
 const radiusValue = element<HTMLOutputElement>('radius-value')
 const walkButton = element<HTMLButtonElement>('walk')
 const stick = element<HTMLDivElement>('stick')
+const showAllButton = element<HTMLButtonElement>('show-all')
+const visibilityButton = element<HTMLButtonElement>('visibility-button')
+const visibilityBox = element<HTMLElement>('visibility')
 const closeButton = element<HTMLButtonElement>('details-close')
 
 document.documentElement.lang = language
@@ -61,6 +65,13 @@ cutButton.title = text.cutHint
 element('radius-label').textContent = text.cutRadius
 walkButton.textContent = text.walk
 walkButton.title = text.walkHint
+showAllButton.textContent = text.visibility.showAll
+showAllButton.title = text.visibility.showAllHint
+visibilityButton.textContent = text.visibility.title
+visibilityButton.title = text.visibility.hint
+element('visibility-title').textContent = text.visibility.title
+element('visibility-close').ariaLabel = text.details.close
+element('details').ariaLabel = text.details.title
 closeButton.ariaLabel = text.details.close
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
@@ -80,11 +91,23 @@ for (const [name, example] of Object.entries(examples)) {
 /** The project last read from the text. */
 let project: Project | undefined
 
-const details = new Details(element('details'), element('details-content'), (line) => {
-    showText(true)
-    editor.goToLine(line)
+const viewer = new Viewer(view, stick, (picked) => {
+    details.show(picked, project)
+    if (picked) {
+        showVisibility(false)
+    }
 })
-const viewer = new Viewer(view, stick, (picked) => details.show(picked, project))
+const details = new Details(
+    element('details'),
+    element('details-content'),
+    (line) => {
+        showText(true)
+        editor.goToLine(line)
+    },
+    viewer.visibility,
+    renewVisibility,
+)
+const visibilityPanel = new VisibilityPanel(element('visibility-content'), viewer.visibility, renewVisibility)
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
 const cutHeight = 1800
@@ -151,6 +174,8 @@ async function update(source: string): Promise<void> {
         found.objects.some((object) => object.kind === 'terrain'),
     )
     framed ||= drawn
+    renewVisibility()
+    fillVisibility()
     emptyBox.hidden = source.trim() !== ''
     setViewButtons(source.trim() !== '')
     const openings = found.walls.reduce((total, wall) => total + wall.openings.length, 0)
@@ -159,6 +184,29 @@ async function update(source: string): Promise<void> {
     } else if (source.trim() !== '') {
         show(text.projectFine(found.walls.length, openings, found.objects.length + found.roofs.length))
     }
+}
+
+// Shows the model as what is ticked now says, and the button that shows everything again.
+function renewVisibility(): void {
+    void viewer.renewVisibility()
+    showAllButton.hidden = !viewer.visibility.any
+    visibilityButton.classList.toggle('has-hidden', viewer.visibility.any)
+    // An element that has just been hidden is no longer the one touched.
+    details.closeIfHidden(() => viewer.unpick())
+}
+
+// Fills the window of what is visible, when it is open.
+function fillVisibility(): void {
+    if (project && viewer.model && !visibilityBox.hidden) {
+        visibilityPanel.fill(project, viewer.model)
+    }
+}
+
+// Opens or closes the window of what is visible.
+function showVisibility(isShown: boolean): void {
+    visibilityBox.hidden = !isShown
+    visibilityButton.setAttribute('aria-pressed', String(isShown))
+    fillVisibility()
 }
 
 // Offers a cut at each level of the project, and keeps the one chosen while its level exists.
@@ -208,7 +256,7 @@ async function openFile(file: File): Promise<void> {
 
 // Lets the buttons of the view be used when there is something to see.
 function setViewButtons(isShown: boolean): void {
-    for (const button of [fitButton, cutButton, walkButton]) {
+    for (const button of [fitButton, cutButton, walkButton, visibilityButton]) {
         button.disabled = !isShown
     }
 }
@@ -285,6 +333,16 @@ walkButton.addEventListener('click', () => {
         show(text.failed(error instanceof Error ? error.message : String(error)), true)
     })
 })
+showAllButton.addEventListener('click', () => {
+    viewer.visibility.clear()
+    renewVisibility()
+    fillVisibility()
+})
+visibilityButton.addEventListener('click', () => {
+    viewer.unpick()
+    showVisibility(visibilityBox.hidden !== false)
+})
+element('visibility-close').addEventListener('click', () => showVisibility(false))
 closeButton.addEventListener('click', () => viewer.unpick())
 saveButton.addEventListener('click', save)
 exampleSelect.addEventListener('change', () => {

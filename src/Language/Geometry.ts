@@ -4,7 +4,8 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import { cutColourOf, Palette } from './Materials'
+import { cutAround, frameWall, type Panel } from './Framing'
+import { cutColourOf, finishOf, Palette } from './Materials'
 import {
     pointOf,
     thicknessOf,
@@ -13,12 +14,13 @@ import {
     type ObjectType,
     type Opening,
     type PlacedObject,
+    type Point,
     type Project,
     type Roof,
     type Wall,
 } from './Model'
 import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
-import { box, frameOf, Pieces, toScene, type Range } from './Shapes'
+import { box, frameOf, Pieces, slopedBox, toScene, type Range } from './Shapes'
 
 /** What a 3D object stands for, kept in its `userData.item`. */
 export type Item =
@@ -70,11 +72,9 @@ export function build(project: Project): THREE.Group {
 }
 
 /** The part of a wall one of its openings takes, along the wall and up. */
-interface Hole {
+interface Hole extends Panel {
     opening: Opening
     type: ObjectType
-    along: Range
-    up: Range
 }
 
 /** A wall, cut around its openings, with its doors and windows. */
@@ -97,23 +97,16 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
 
     // The layers, from the exterior face inwards; a type with none is one solid.
     const slices: { layer?: Layer; across: Range }[] = []
-    let face = across[1]
+    let outer = across[1]
     for (const layer of type?.layers ?? []) {
         if (layer.thickness > 0) {
-            slices.push({ layer, across: [face - layer.thickness, face] })
-            face -= layer.thickness
+            slices.push({ layer, across: [outer - layer.thickness, outer] })
+            outer -= layer.thickness
         }
     }
     if (slices.length === 0) {
         slices.push({ across })
     }
-    const part = (along: Range, up: Range): void => {
-        for (const { layer, across: slice } of slices) {
-            const material = palette.get(layer?.material ?? type?.material, 'plain', 0xe7e2da, cutColourOf(layer))
-            pieces.add(box(frame, along, slice, up), material, layer)
-        }
-    }
-
     // The holes, along the wall, each with its bottom and top.
     const holes = wall.openings
         .flatMap((opening): Hole[] => {
@@ -131,32 +124,88 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
         })
         .sort((a, b) => a.along[0] - b.along[0])
 
-    const fillings: THREE.Object3D[] = []
-    let done = 0
+    const face: Panel = { along: [0, length], up: [0, height] }
+    const corners = cornersOf(project, wall)
+    for (const { layer, across: slice } of slices) {
+        const put = (panels: Panel[], part: Layer | undefined, slopes: [number, number], isEnclosed = false): void => {
+            const [look, colour] = finishOf(part)
+            const material = palette.get(part?.material ?? type?.material, look, colour, cutColourOf(part))
+            for (const { along, up } of panels) {
+                const ends: [number, number] = [
+                    along[0] === face.along[0] ? slopes[0] : 0,
+                    along[1] === face.along[1] ? slopes[1] : 0,
+                ]
+                pieces.add(slopedBox(frame, along, slice, up, ends), material, part, isEnclosed)
+            }
+        }
+        if (layer?.studs) {
+            const framed: Panel = { along: squareEnds(length, slice, corners), up: face.up }
+            const { members, studs, between } = frameWall(framed, holes, layer.studs)
+            put(members, layer, [0, 0])
+            put(studs, layer, [0, 0], true)
+            if (layer.between) {
+                put(between, layer.between, [0, 0], true)
+            }
+        } else {
+            put(cutAround(face, holes), layer, corners)
+        }
+    }
+
     const middle = (across[0] + across[1]) / 2
-    for (const hole of holes) {
-        if (hole.along[0] > done) {
-            part([done, hole.along[0]], [0, height])
-        }
-        const start = Math.max(done, hole.along[0])
-        if (hole.along[1] > start) {
-            if (hole.up[0] > 0) {
-                part([start, hole.along[1]], [0, hole.up[0]])
-            }
-            if (hole.up[1] < height) {
-                part([start, hole.along[1]], [hole.up[1], height])
-            }
-            fillings.push(buildFilling(palette, wall, frame, hole, middle))
-        }
-        done = Math.max(done, hole.along[1])
-    }
-    if (done < length) {
-        part([done, length], [0, height])
-    }
+    const fillings = holes.map((hole) => buildFilling(palette, wall, frame, hole, middle))
     const object = pieces.build(wall.name)
     object.userData.item = { kind: 'wall', wall } satisfies Item
     fillings.forEach((filling) => object.add(filling))
     return object
+}
+
+/**
+ * How the two ends of a wall are cut where it turns a corner with one like it, so that each layer
+ * meets its own: how far the end moves along the wall for a step across it, 0 for a square end.
+ */
+function cornersOf(project: Project, wall: Wall): [number, number] {
+    const [from, to] = [pointOf(project, wall.from), pointOf(project, wall.to)]
+    if (!from || !to) {
+        return [0, 0]
+    }
+    const thickness = (one: Wall): number => thicknessOf(project.types.find((type) => type.name === one.type))
+    const meets = (a: Point, b: Point): boolean => Math.hypot(a.x - b.x, a.y - b.y) < 1
+    const turnTo = (a: [Point, Point], b: [Point, Point]): number => {
+        const [ax, ay, bx, by] = [a[1].x - a[0].x, a[1].y - a[0].y, b[1].x - b[0].x, b[1].y - b[0].y]
+        return Math.atan2(ax * by - ay * bx, ax * bx + ay * by)
+    }
+    const slope = (end: Point, isStart: boolean): number => {
+        const others = project.walls.flatMap((other): [Point, Point, Wall][] => {
+            const ends = [pointOf(project, other.from), pointOf(project, other.to)]
+            const touches = ends.some((point) => point && meets(point, end))
+            return other !== wall && other.level === wall.level && touches ? [[ends[0]!, ends[1]!, other]] : []
+        })
+        const [next] = others
+        // Only a plain corner: two walls, one after the other, of the same thickness and height.
+        if (
+            others.length !== 1 ||
+            !next[0] ||
+            !next[1] ||
+            !meets(isStart ? next[1] : next[0], end) ||
+            next[2].justify !== wall.justify ||
+            next[2].base !== wall.base ||
+            thickness(next[2]) !== thickness(wall) ||
+            wallHeight(project, next[2]) !== wallHeight(project, wall)
+        ) {
+            return 0
+        }
+        const turn = isStart ? turnTo([next[0], next[1]], [from, to]) : turnTo([from, to], [next[0], next[1]])
+        return Math.abs(turn) > 2 ? 0 : (isStart ? -1 : 1) * Math.tan(turn / 2)
+    }
+    return [slope(from, true), slope(to, false)]
+}
+
+/**
+ * The ends of a framed layer, which are square: at a corner, the wall that comes to it goes through,
+ * and the one that leaves it stops against the first.
+ */
+function squareEnds(length: number, across: Range, corners: [number, number]): Range {
+    return [Math.max(...across.map((at) => at * corners[0])), length + Math.max(...across.map((at) => at * corners[1]))]
 }
 
 /** The door or the window in a hole: a leaf, or glass with its bars when it has some. */

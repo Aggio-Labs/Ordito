@@ -180,7 +180,7 @@ export class Ground {
         top.castShadow = true
         const edge = new THREE.BufferGeometry()
         edge.setAttribute('position', new THREE.Float32BufferAttribute(sides, 3))
-        group.add(top, new THREE.Mesh(withTextureInMetres(edge), materialOf('rock', 0x75695c)))
+        group.add(top, new THREE.Mesh(withTextureInMetres(edge), materialOf('rock', 0x75695c, 0x4a3d30)))
         return group
     }
 

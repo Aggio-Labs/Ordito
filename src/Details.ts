@@ -4,6 +4,7 @@
 
 import type { ItemAttribute, ItemData } from '@thatopen/fragments'
 import type { Item } from './Language/Geometry'
+import { cutColourOf } from './Language/Materials'
 import {
     thicknessOf,
     wallHeight,
@@ -16,6 +17,7 @@ import {
 } from './Language/Model'
 import { text } from './Text'
 import type { Picked } from './Viewer'
+import { layerKey, nameOf, typeOf, type Visibility } from './Visibility'
 
 /** A line of the panel: a label, its value, and whether it is the part touched. */
 interface Row {
@@ -30,6 +32,12 @@ interface Sheet {
     subtitle?: string
     /** The groups of rows, each under its title but the first. */
     groups: { title?: string; rows: Row[] }[]
+    /** The layers of an element of the text, each with what hides it. */
+    layers?: { type: ObjectType; touched?: Layer }
+    /** The element of the text, which can be hidden. */
+    item?: Item
+    /** The elements of the same type, itself included. */
+    others?: Item[]
     guid?: string
     /** The line of the text the element is written on, from 0. */
     line?: number
@@ -39,15 +47,22 @@ const words = text.details
 
 /** The panel of the data of an element. */
 export class Details {
+    /** The element of the text shown. */
+    private item?: Item
+
     /**
      * @param panel - The element of the panel, hidden while nothing is touched.
      * @param content - The part of the panel that is filled.
      * @param goToLine - Shows a line of the text, from 0.
+     * @param visibility - What is hidden in the view.
+     * @param onHide - Called when the panel hides something, or shows it again.
      */
     constructor(
         private readonly panel: HTMLElement,
         private readonly content: HTMLElement,
         private readonly goToLine: (line: number) => void,
+        private readonly visibility: Visibility,
+        private readonly onHide: () => void,
     ) {}
 
     /**
@@ -61,12 +76,28 @@ export class Details {
         if (picked?.source === 'ifc') {
             sheet = ifcSheet(picked.data, picked.typeSets)
         } else if (picked && project) {
-            sheet = textSheet(picked.item, picked.layer, project)
+            sheet = {
+                ...textSheet(picked.item, picked.layer, project),
+                item: picked.item,
+                others: othersOf(picked.item, project),
+            }
         }
+        this.item = sheet?.item
         this.panel.hidden = !sheet
         if (sheet) {
             this.fill(sheet)
             this.panel.scrollTop = 0
+        }
+    }
+
+    /**
+     * Leaves the element shown when it has been hidden.
+     *
+     * @param leave - Leaves the element touched in the view, which hides the panel.
+     */
+    closeIfHidden(leave: () => void): void {
+        if (this.item && this.visibility.has('element', nameOf(this.item))) {
+            leave()
         }
     }
 
@@ -87,6 +118,10 @@ export class Details {
                 list.append(...cells)
             }
             parts.push(list)
+            // The layers come after what the element is, before its properties.
+            if (group === sheet.groups[0] && sheet.layers && sheet.item) {
+                parts.push(...this.layerList(sheet.item, sheet.others ?? [], sheet.layers.type, sheet.layers.touched))
+            }
         }
         if (sheet.guid) {
             const guid = make('p', `${words.identifier} : ${sheet.guid}`)
@@ -101,7 +136,62 @@ export class Details {
             button.addEventListener('click', () => this.goToLine(line))
             parts.push(button)
         }
+        const { item } = sheet
+        if (item) {
+            const button = make('button', words.hideElement)
+            button.type = 'button'
+            button.classList.add('button')
+            button.addEventListener('click', () => {
+                this.visibility.set('element', nameOf(item), true)
+                this.onHide()
+            })
+            parts.push(button)
+        }
         this.content.replaceChildren(...parts)
+    }
+
+    /** The layers of an element, each with the colour it is cut in and a button that hides it. */
+    private layerList(item: Item, others: Item[], type: ObjectType, touched: Layer | undefined): HTMLElement[] {
+        const box = document.createElement('input')
+        box.type = 'checkbox'
+        const everywhere = make('label', words.everywhere(type.name))
+        everywhere.classList.add('everywhere')
+        everywhere.prepend(box)
+
+        const list = document.createElement('ul')
+        list.classList.add('layers')
+        for (const layer of type.layers.flatMap((each) => (each.between ? [each, each.between] : [each]))) {
+            const swatch = document.createElement('span')
+            swatch.classList.add('swatch')
+            swatch.style.background = `#${cutColourOf(layer).toString(16).padStart(6, '0')}`
+            const name = make('strong', `${layer.thickness} ${layer.role}`)
+            const label = document.createElement('span')
+            label.classList.add('layer-text')
+            label.append(name, make('span', layer.text))
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.classList.add('button')
+            const row = document.createElement('li')
+            row.classList.toggle('touched', layer === touched)
+            row.append(swatch, label, button)
+            const isHidden = (): boolean => this.visibility.has('layer', layerKey(item, layer))
+            const follow = (): void => {
+                button.textContent = isHidden() ? words.show : words.hide
+                button.ariaLabel = `${button.textContent} ${layer.role}`
+                row.classList.toggle('hidden-layer', isHidden())
+            }
+            button.addEventListener('click', () => {
+                const willHide = !isHidden()
+                for (const each of box.checked ? others : [item]) {
+                    this.visibility.set('layer', layerKey(each, layer), willHide)
+                }
+                follow()
+                this.onHide()
+            })
+            follow()
+            list.append(row)
+        }
+        return [make('h3', words.layers), list, everywhere]
     }
 }
 
@@ -110,6 +200,15 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, content: string): H
     const made = document.createElement(tag)
     made.textContent = content
     return made
+}
+
+// The walls or the objects of the same type as an element, itself included.
+function othersOf(item: Item, project: Project): Item[] {
+    const all: Item[] = [
+        ...project.walls.map((wall): Item => ({ kind: 'wall', wall })),
+        ...project.objects.map((object): Item => ({ kind: 'object', object })),
+    ]
+    return all.filter((other) => other.kind === item.kind && typeOf(other) === typeOf(item))
 }
 
 // The sheet of an element of the text.
@@ -191,12 +290,9 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
                     { label: words.axis, value: words.justify[wall.justify] },
                 ],
             },
-            {
-                title: words.layers,
-                rows: layerRows(type, touched),
-            },
             { title: words.properties, rows: propertyRows([...(type?.properties ?? []), ...wall.properties]) },
         ],
+        layers: type?.layers.length ? { type, touched } : undefined,
         guid: wall.guid,
         line: wall.line,
     }
@@ -231,21 +327,12 @@ function objectSheet(
         subtitle: type?.text,
         groups: [
             { rows: rows.filter(({ value }) => value !== '') },
-            { title: words.layers, rows: layerRows(type, touched) },
             { title: words.properties, rows: propertyRows([...(type?.properties ?? []), ...object.properties]) },
         ],
+        layers: type?.layers.length ? { type, touched } : undefined,
         guid: object.guid,
         line: object.line,
     }
-}
-
-// The rows of the layers of a type, the one touched marked.
-function layerRows(type: ObjectType | undefined, touched: Layer | undefined): Row[] {
-    return (type?.layers ?? []).map((layer) => ({
-        label: `${layer.thickness} ${layer.role}`,
-        value: layer.text,
-        isTouched: layer === touched,
-    }))
 }
 
 // The rows of the properties of the text; a plain word (*porteur*) is true.
