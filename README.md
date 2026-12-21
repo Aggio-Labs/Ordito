@@ -53,9 +53,11 @@ npm run dev
 Then open the address it shows. The left side holds the text of a project in
 [Voice Building Modeling](Language/README.md), the small example house the
 first time: each change shows in 3D on the right, and the problems found are
-listed under the text. *Open* takes a `.vbm` project or an IFC model, *Save*
-downloads the text. On a tablet or a phone on the same network,
-`npm run dev -- --host` gives an address to open there.
+listed under the text. *Examples* also holds Fallingwater by Frank Lloyd
+Wright, with its site and its furniture; the list beside it cuts the house at a
+level. *Open* takes a `.vbm` project or an IFC model, *Save* downloads the
+text. On a tablet or a phone on the same network, `npm run dev -- --host` gives
+an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).

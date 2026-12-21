@@ -58,8 +58,10 @@ npm run dev
 Ouvrez ensuite l'adresse affichée. La gauche contient le texte d'un projet en
 [Voice Building Modeling](Language/README.fr.md), la petite maison d'exemple
 la première fois : chaque changement s'affiche en 3D à droite, et les
-problèmes trouvés sont listés sous le texte. *Ouvrir* prend un projet `.vbm`
-ou un modèle IFC, *Enregistrer* télécharge le texte. Pour une tablette ou un
+problèmes trouvés sont listés sous le texte. *Exemples* contient aussi la
+Maison sur la cascade de Frank Lloyd Wright, avec son site et son mobilier ; la
+liste à côté coupe la maison à un étage. *Ouvrir* prend un projet `.vbm` ou un
+modèle IFC, *Enregistrer* télécharge le texte. Pour une tablette ou un
 téléphone sur le même réseau, `npm run dev -- --host` donne une adresse à
 ouvrir sur l'appareil.
 
