@@ -1,0 +1,391 @@
+# Voice Building Modeling
+
+[English](README.md) | **Français**
+
+Le langage d'Ordito : un bâtiment écrit en phrases simples, en français ou en
+anglais, qu'on peut lire à voix haute, dicter, et suivre ligne par ligne dans
+Git. Ses fichiers portent l'extension `.vbm`.
+
+```text
+type fenêtre F1 (Fenêtre du salon)
+    géométrie: 1500 x 1200, allège 900
+    propriétés: extérieure, transmission thermique 1.22 W/m²K
+
+au rdc
+    mur sud en M1, de A/1 à B/1, face extérieure sur l'axe, jusqu'au toit
+        fenêtre F-101 en F1, centrée à 5750
+```
+
+> [!NOTE]
+> **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les
+> niveaux, les types de murs, de portes et de fenêtres, les murs avec leurs
+> ouvertures, et les toits à deux versants. Elle remplacera le format YAML
+> décrit dans [Format](../Format/README.fr.md) : tant que la grammaire n'existe
+> pas, c'est encore lui qu'Ordito vérifie. Une maison complète, dans les deux
+> langues, est dans [Examples](Examples).
+
+&nbsp;
+
+## Les principes
+
+- **La lecture d'abord.** Une ligne se lit comme une phrase : « mur sud en M1,
+  de A/1 à B/1 ». Quand un choix rend le texte plus simple à lire ou à dicter,
+  il passe avant ce qui serait plus simple à programmer.
+- **L'intention, pas la géométrie.** On écrit qu'un mur va de A/1 à B/1 ;
+  Ordito en calcule la géométrie, qui n'est jamais écrite.
+- **Des références, pas des coordonnées.** Un objet s'accroche aux grilles,
+  aux niveaux, aux types et aux autres objets. Déplacer la grille B déplace
+  tous les murs tracés dessus.
+- **Deux langues, un seul projet.** Les mots du langage existent en français
+  et en anglais ; les identifiants, les nombres et les guid sont les mêmes dans
+  les deux. Un projet se traduit ligne pour ligne.
+- **Aucune typographie propre à une langue.** Ni guillemets, ni espace avant
+  les deux-points, ni séparateur de milliers : le même fichier s'écrit pareil
+  sur un clavier français ou anglais.
+- **Une seule façon d'écrire chaque chose.** Le formateur remet chaque ligne
+  dans sa forme, pour qu'un même changement donne toujours le même diff.
+- **Tout ce que l'IFC demande, sans encombrer la lecture.** Les guid sont en
+  bout de ligne, en pâle, et la classe IFC se déduit du genre de l'objet.
+
+*Pourquoi : un projet doit pouvoir être relu, dicté et modifié par une personne
+ou par une IA sans ouvrir de logiciel, et son historique dans Git doit se lire
+comme le journal du chantier.*
+
+&nbsp;
+
+## Un fichier
+
+Un projet tient dans un fichier `.vbm`, écrit en UTF-8. Ses parties viennent
+toujours dans cet ordre :
+
+1. le projet et son bâtiment ;
+2. les grilles ;
+3. les niveaux ;
+4. les types : murs, portes, fenêtres ;
+5. un bloc par niveau, avec ce qui y est posé.
+
+La première ligne dit la langue du fichier : `en français` ou `in English`.
+Tous les mots du langage d'un fichier sont dans cette langue.
+
+&nbsp;
+
+## L'écriture
+
+### Les lignes et l'indentation
+
+- **Une ligne, une chose.** Un objet, une couche ou une liste de propriétés.
+- **L'indentation dit ce qui appartient à quoi** : 4 espaces par niveau,
+  jamais de tabulation. Une porte indentée sous un mur est dans ce mur.
+- **Une ligne trop longue continue** sur la suivante, indentée de 4 espaces
+  de plus. Seules les lignes `propriétés:` en ont besoin pour l'instant.
+- **Une virgule sépare les parties d'une ligne.** Dans une liste, le dernier
+  élément vient après `et` (`and`) : `sud, est, nord et ouest`.
+
+### Les textes libres
+
+Tout texte écrit par une personne va **entre parenthèses** : un nom, une
+description, un matériau.
+
+```text
+19 revêtement (Clin de bois, fini teint, posé à l'horizontale)
+```
+
+À l'intérieur, les virgules, les deux-points, les points-virgules et les `#`
+sont du texte, et Ordito les ignore. Une parenthèse ouverte dans le texte doit
+être fermée : `(Fenêtre (côté rue))`.
+
+*Pourquoi : on décrit souvent avec des virgules ; elles ne doivent jamais se
+mélanger avec celles du langage.*
+
+### Les nombres
+
+- Sans séparateur de milliers, avec un point décimal : `10000`, `0.28`.
+- **Les longueurs sont en millimètres**, sauf si une unité est écrite après le
+  nombre : `3.2 m`, `120 cm`.
+- Une pente s'écrit en hauteur sur longueur : `6/12`.
+- Les propriétés gardent leur unité habituelle : `45 min`, `0.28 W/m²K`.
+  `W/m²K` s'écrit sans parenthèses, pour ne pas les confondre avec un texte.
+
+### Les identifiants
+
+Un identifiant nomme une chose pour qu'on y fasse référence : `M1`, `P-101`,
+`sud`, `rdc`, `A`. Il est fait de lettres, de chiffres, de `-` et de `_`, et
+**ne se traduit pas** : le mur `sud` s'appelle `sud` aussi en anglais.
+
+- Une intersection de grilles s'écrit `A/1`.
+- Chaque identifiant est unique dans son genre : il n'y a qu'un type `M1`,
+  qu'un niveau `rdc`, qu'un objet `P-101`.
+
+### Le guid
+
+Le guid est l'identifiant IFC d'un objet : 22 caractères, gardés d'un export à
+l'autre. Il suit un **point-virgule** à la fin de la ligne de l'objet :
+
+```text
+        porte P-101 en P1, centrée à 1957; 1AyKucnkDErx6mjPMX20Gi
+```
+
+- **Il est écrit** sur ce qu'on désigne et suit dans le temps : le projet, le
+  bâtiment, les niveaux, les murs, les portes, les fenêtres et les toits.
+- **Il est calculé** pour le reste : un type à partir du guid du projet et de
+  son identifiant, un versant de toit à partir du guid du toit. Il reste le
+  même tant qu'on ne renomme pas le type.
+- **Un objet sans guid en reçoit un** du formateur, à la première écriture.
+  Personne n'a à le taper ni à le dicter.
+- L'éditeur l'affiche en pâle, comme un commentaire.
+
+### Les commentaires
+
+Tout ce qui suit `#`, hors des parenthèses, est un commentaire jusqu'à la fin
+de la ligne. Ordito l'ignore et le garde à sa place.
+
+```text
+    # Porte arrière à confirmer avec le client.
+```
+
+&nbsp;
+
+## Le projet
+
+```text
+projet (Petite maison), en français; 3r13O7VsPB2wPI1xLFT5qY
+    bâtiment (Maison); 2SkQU6Ii9BLBxOjmyMgmDz
+```
+
+La ligne `projet` donne le nom du projet et la langue du fichier. Le bâtiment
+est indenté dessous.
+
+## Les grilles
+
+```text
+grilles
+    A à x 0
+    B à x 10000
+    1 à y 0
+    2 à y 8000
+```
+
+Une grille à `x` va du sud au nord ; une grille à `y` va d'ouest en est.
+
+## Les niveaux
+
+```text
+niveaux
+    rdc (Rez-de-chaussée) à 0; 3VZv2EmjnEF8lkX3QKXKNG
+    toit (Toit) à 2700; 1Ine0fA2r7qBZZxXK1zA4u
+```
+
+Chaque niveau a un identifiant, un nom entre parenthèses et une élévation.
+
+&nbsp;
+
+## Les types
+
+Une définition de type commence toujours par `type`, puis le genre de l'objet,
+son identifiant et son nom. Ses lignes viennent dans cet ordre : la forme
+(`couches` ou `géométrie:`), puis `propriétés:`.
+
+### Un type de mur
+
+```text
+type mur M1 (Mur extérieur 2x6)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de bois, fini teint, posé à l'horizontale)
+        11 support (Panneau OSB)
+        140 structure (Montants 2x6 et laine minérale)
+        13 finition (Gypse)
+    propriétés: extérieur, porteur, résistance au feu 45 min,
+        transmission thermique 0.28 W/m²K
+```
+
+Une couche se lit « 19 mm de revêtement », suivie de sa description :
+l'épaisseur, le rôle, puis le matériau entre parenthèses. Les rôles sont
+`revêtement`, `support`, `structure`, `isolation`, `membrane` et `finition`.
+L'épaisseur du mur est la somme de ses couches.
+
+### Un type de porte ou de fenêtre
+
+```text
+type fenêtre F1 (Fenêtre du salon)
+    géométrie: 1500 x 1200, allège 900
+    propriétés: extérieure, transmission thermique 1.22 W/m²K
+```
+
+- `géométrie:` donne la largeur puis la hauteur, et pour une fenêtre son
+  allège, la hauteur de son appui au-dessus du niveau.
+- Une porte s'écrit de la même façon, sans allège.
+
+### La géométrie et les propriétés
+
+Les deux lignes restent séparées parce qu'elles ne jouent pas le même rôle :
+
+- **`géométrie:` donne la forme.** La changer déplace ou redessine l'objet.
+  À l'export, elle devient les attributs de l'objet IFC (`OverallWidth`,
+  `OverallHeight`).
+- **`propriétés:` renseigne sans rien déplacer.** À l'export, elle va dans
+  les jeux de propriétés normalisés (`Pset_WallCommon`, `Pset_DoorCommon`,
+  `Pset_WindowCommon`).
+
+Un diff montre ainsi d'un coup d'œil si un changement touche le dessin ou
+seulement l'information.
+
+Les propriétés s'écrivent en mots de tous les jours, séparées par des virgules.
+Une propriété vraie ou fausse s'écrit par son seul nom ; celle qui a une valeur
+la donne après son nom.
+
+| Propriété | IFC |
+| --- | --- |
+| `extérieur`, `extérieure` | `IsExternal` vrai |
+| `intérieur`, `intérieure` | `IsExternal` faux |
+| `porteur`, `porteuse` | `LoadBearing` vrai |
+| `résistance au feu 45 min` | `FireRating` |
+| `transmission thermique 0.28 W/m²K` | `ThermalTransmittance` |
+
+Le masculin et le féminin sont acceptés tous les deux, pour qu'on dise
+« fenêtre extérieure » et « mur extérieur » comme on parle.
+
+&nbsp;
+
+## Ce qui est posé
+
+Un bloc `au` réunit ce qui est posé sur un niveau.
+
+```text
+au rdc
+    mur sud en M1, de A/1 à B/1, face extérieure sur l'axe, jusqu'au toit
+        porte P-101 en P1, centrée à 1957
+        fenêtre F-101 en F1, centrée à 5750
+```
+
+### Un mur
+
+`mur`, son identifiant, `en` et son type, puis :
+
+- **son tracé** : `de A/1 à B/1`, d'un point à un autre ;
+- **sa position sur le tracé** : `face extérieure sur l'axe`,
+  `face intérieure sur l'axe` ou `centré sur l'axe` ;
+- **son haut** : `jusqu'au toit`, le niveau où il s'arrête, ou une hauteur,
+  `hauteur 2400`.
+
+Le côté extérieur d'un mur est à sa droite, en regardant de son début vers sa
+fin. Une maison tracée dans le sens inverse des aiguilles d'une montre, comme
+l'exemple (sud, est, nord, ouest), a donc son extérieur dehors.
+
+### Une porte ou une fenêtre
+
+Elle est indentée sous son mur : `porte` ou `fenêtre`, son identifiant, `en`
+et son type, puis `centrée à` et la distance du début du mur jusqu'à son
+centre, le long du tracé. Une fenêtre peut donner sa propre allège
+(`allège 1000`) quand elle diffère de celle de son type.
+
+### Un toit
+
+```text
+au toit
+    toit T1 à deux versants sur sud, est, nord et ouest, faîte de A à B
+        géométrie: pente 6/12, débord 450, épaisseur 200
+        propriétés: extérieur, transmission thermique 0.16 W/m²K
+```
+
+- `à deux versants` donne sa forme ; `sur` nomme les murs qui le portent ;
+  `faîte de A à B` donne la direction du faîte, au milieu des murs.
+- `géométrie:` donne la pente, le débord (mesuré à l'horizontale depuis la
+  face extérieure des murs) et l'épaisseur.
+- Un toit n'a pas de type pour l'instant : sa géométrie et ses propriétés
+  sont écrites sur lui.
+
+&nbsp;
+
+## La classe IFC
+
+Elle se déduit du genre de l'objet et n'est pas écrite. Pour en imposer une
+autre, on l'ajoute à la fin de la ligne, avant le guid :
+
+```text
+    mur vitrine en M3, de A/1 à B/1, jusqu'au toit, classe IFC IfcCurtainWall
+```
+
+| Genre | Objet IFC | Type IFC |
+| --- | --- | --- |
+| `projet` | `IfcProject`, `IfcSite` | |
+| `bâtiment` | `IfcBuilding` | |
+| `grilles` | `IfcGrid`, `IfcGridAxis` | |
+| un niveau | `IfcBuildingStorey` | |
+| `mur` | `IfcWall`, `IfcMaterialLayerSetUsage` | `IfcWallType`, `IfcMaterialLayerSet` |
+| `porte` | `IfcDoor` dans un `IfcOpeningElement` | `IfcDoorType` |
+| `fenêtre` | `IfcWindow` dans un `IfcOpeningElement` | `IfcWindowType` |
+| `toit` | `IfcRoof`, une `IfcSlab` par versant | |
+
+&nbsp;
+
+## Les deux langues
+
+Chaque mot du langage a son jumeau. Ce qui n'est pas un mot du langage ne
+change pas : les identifiants, les nombres, les unités et les guid.
+
+| Français | English |
+| --- | --- |
+| `projet`, `en français` | `project`, `in English` |
+| `bâtiment` | `building` |
+| `grilles`, `A à x 0` | `grids`, `A at x 0` |
+| `niveaux`, `rdc (...) à 0` | `levels`, `rdc (...) at 0` |
+| `type mur`, `type porte`, `type fenêtre` | `type wall`, `type door`, `type window` |
+| `couches, de l'extérieur vers l'intérieur` | `layers, from the outside in` |
+| `revêtement`, `support`, `structure` | `cladding`, `sheathing`, `structure` |
+| `isolation`, `membrane`, `finition` | `insulation`, `membrane`, `finish` |
+| `géométrie:`, `allège` | `geometry:`, `sill` |
+| `propriétés:` | `properties:` |
+| `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
+| `résistance au feu` | `fire rating` |
+| `transmission thermique` | `thermal transmittance` |
+| `au rdc` | `on rdc` |
+| `mur sud en M1` | `wall sud of M1` |
+| `de A/1 à B/1` | `from A/1 to B/1` |
+| `face extérieure sur l'axe` | `exterior face on the axis` |
+| `face intérieure sur l'axe` | `interior face on the axis` |
+| `centré sur l'axe` | `centred on the axis` |
+| `jusqu'au toit`, `hauteur` | `up to toit`, `height` |
+| `porte`, `fenêtre`, `centrée à` | `door`, `window`, `centred at` |
+| `toit T1 à deux versants sur` | `roof T1 with two slopes over` |
+| `faîte de A à B` | `ridge from A to B` |
+| `pente`, `débord`, `épaisseur` | `pitch`, `overhang`, `thickness` |
+| `et` | `and` |
+| `classe IFC` | `IFC class` |
+
+Ordito traduit les mots du langage tout seul. Les textes entre parenthèses se
+traduisent à la main ou par l'IA ; les deux fichiers de [Examples](Examples)
+sont le même projet, ligne pour ligne.
+
+&nbsp;
+
+## La coloration
+
+L'éditeur colore chaque catégorie de mots, pour qu'une ligne se lise comme une
+phrase et que ce qui compte ressorte.
+
+| Catégorie | Exemples | Rendu |
+| --- | --- | --- |
+| Genre | `mur`, `porte`, `type`, `au` | noir, gras |
+| Nom d'un objet | `sud`, `P-101`, `M1` dans `type mur M1` | bleu |
+| Référence | `M1`, `A/1`, `toit` dans une ligne de mur | sarcelle |
+| Valeur | `1957`, `6/12`, `0.28 W/m²K` | vert |
+| Texte libre | `(Porte d'entrée)` | brun |
+| Mot de liaison | `en`, `de`, `à`, `centrée à`, `sur l'axe` | gris |
+| Commentaire | `# Porte arrière à confirmer` | gris, italique |
+| Guid, classe IFC | `; 1AyKucnkDErx6mjPMX20Gi` | très pâle, italique |
+
+&nbsp;
+
+## Questions ouvertes
+
+Ces points seront fixés avec la grammaire, avant la version 1 :
+
+- **La version du langage** dans la première ligne du projet, pour que chaque
+  changement du langage ait son script de migration.
+- **Les unités impériales** (`3'-6"`, `36"`), que le format YAML accepte.
+- **Un projet en plusieurs fichiers**, un par niveau par exemple, quand il
+  devient long.
+- **Les points décalés** d'une intersection de grilles, et les coordonnées
+  sans grille.
+- La suite des objets : dalles, pièces, escaliers, poteaux et poutres, murs
+  joints entre eux, cotes, et les détails 2D.
