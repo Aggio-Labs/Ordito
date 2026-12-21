@@ -65,8 +65,10 @@ coupe la maison à un étage. *Ouvrir* prend un projet `.vbm` ou un modèle IFC,
 caméra une bulle, de la portée voulue, qui montre l'intérieur des murs qu'elle
 traverse, couche par couche ; *Visite* parcourt le modèle à pied, avec la
 manette et un doigt ou avec le clavier et la souris ; toucher un élément montre
-ses données. Pour une tablette ou un téléphone sur le même réseau,
-`npm run dev -- --host` donne une adresse à ouvrir sur l'appareil.
+ses données et ses couches, que l'on peut cacher une à une ; *Visibilité* coche
+ce qui est montré, par genre, étage, couche ou type. Pour une tablette ou un
+téléphone sur le même réseau, `npm run dev -- --host` donne une adresse à ouvrir
+sur l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en
 WebAssembly (environ 110 Mo, une seule fois).
