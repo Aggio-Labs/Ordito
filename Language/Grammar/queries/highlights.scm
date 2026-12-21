@@ -15,6 +15,11 @@
 (building kind: _ @kind)
 (grids) @kind
 (levels) @kind
+(materials) @kind
+(made_of kind: _ @kind)
+(object kind: _ @kind)
+(void kind: _ @kind)
+(contour kind: _ @kind)
 (type kind: _ @kind)
 (layers ["couches" "layers"] @kind)
 (geometry kind: _ @kind)
@@ -28,6 +33,9 @@
 (grid name: (identifier) @name)
 (level name: (identifier) @name)
 (type name: (identifier) @name)
+(material name: (identifier) @name)
+(object name: (identifier) @name)
+(void name: (identifier) @name)
 (wall name: (identifier) @name)
 (opening name: (identifier) @name)
 (roof name: (identifier) @name)
@@ -40,7 +48,12 @@
 (roof walls: (identifier) @reference)
 (roof from: (identifier) @reference)
 (roof to: (identifier) @reference)
-(point) @reference
+(point x: (identifier) @reference)
+(point y: (identifier) @reference)
+(object type: (identifier) @reference)
+(layer material: (identifier) @reference)
+(made_of material: (identifier) @reference)
+(made_of second: (identifier) @reference)
 
 ; The values.
 (number) @value
@@ -48,6 +61,12 @@
 (unit) @value
 (role) @value
 (flag) @value
+(look) @value
+(shade) @value
+(material colour: (identifier) @value)
+(shape_name) @value
+(species) @value
+(offset towards: _ @value)
 
 ; The rest of each line, in grey, so it reads as a sentence: the linking words.
 [
@@ -62,4 +81,9 @@
   (wall)
   (opening)
   (roof)
+  (material)
+  (made_of)
+  (object)
+  (void)
+  (contour)
 ] @link
