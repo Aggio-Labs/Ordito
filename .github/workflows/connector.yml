@@ -1,0 +1,52 @@
+# Connector: publishes the connector of Claude (Connector/README.md) on Cloudflare Workers, at
+# https://ordito-claude.aggiolabs.app; on each push to main that changes what it is made of, or by
+# hand from the Actions tab. It needs the secret CLOUDFLARE_API_TOKEN, a token of Cloudflare made
+# from its template "Edit Cloudflare Workers"; without it, nothing is published. It is tried by
+# build.yml (npm run connector:test).
+# Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+name: Connector
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Connector/**'
+      - 'Language/**'
+      - 'src/Language/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/connector.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time; a newer push waits for the one running.
+concurrency:
+  group: connector
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Say that the token is missing
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::The connector is not published, the secret CLOUDFLARE_API_TOKEN is missing."
+      - uses: actions/checkout@v5
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-node@v5
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the packages
+        if: env.HAS_TOKEN == 'true'
+        run: npm ci
+      - name: Publish on Cloudflare
+        if: env.HAS_TOKEN == 'true'
+        run: npm run connector:publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
