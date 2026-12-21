@@ -1,11 +1,9 @@
 <h1 align="center"><picture>
 <source media="(prefers-color-scheme: dark)"
-    srcset="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_fr_blanc.svg">
-<img src="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_fr_bleu.svg"
-    alt="Aggio Labs : Des outils pour un monde en mouvement. Open source :
-    ensemble, on repousse les frontières." width="100%">
-</picture>
-Ordito</h1>
+    srcset="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/produits/ordito/svg/ordito_banniere_fr_sombre.svg">
+<img src="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/produits/ordito/svg/ordito_banniere_fr_clair.svg"
+    alt="Ordito : dessin et BIM, avec Git et IA, par Aggio Labs" width="100%">
+</picture></h1>
 
 [English](README.md) | **Français**
 
