@@ -61,6 +61,12 @@ body {
     background: transparent;
 }
 
+/* A list of the bar, no wider than its buttons */
+select.button {
+    max-width: 11rem;
+    text-overflow: ellipsis;
+}
+
 .button.primary {
     border-color: var(--accent);
     color: #fff;

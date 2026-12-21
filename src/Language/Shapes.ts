@@ -1,0 +1,244 @@
+// Language/Shapes.ts - the shapes the objects of a project of Voice Building Modeling are made of:
+// boxes, outlines raised to a height, profiles swept along a path, put together by material
+// Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+
+import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import type { Millimetres, Point } from './Model'
+
+/** The two ends of a measure, in millimetres. */
+export type Range = [Millimetres, Millimetres]
+
+/**
+ * Turns a point of the plan and an elevation, in millimetres, into the 3D space of the view,
+ * in metres: x to the east, y up, and the north towards -z.
+ */
+export function toScene(x: Millimetres, y: Millimetres, z: Millimetres): THREE.Vector3 {
+    return new THREE.Vector3(x / 1000, z / 1000, -y / 1000)
+}
+
+/** The pieces of an object, drawn as one mesh a material: a house of a thousand pieces stays light. */
+export class Pieces {
+    private readonly byMaterial = new Map<THREE.Material, THREE.BufferGeometry[]>()
+
+    /**
+     * Adds a piece, already in its place.
+     *
+     * @param geometry - The shape of the piece.
+     * @param material - What it is made of.
+     */
+    add(geometry: THREE.BufferGeometry, material: THREE.Material): void {
+        const pieces = this.byMaterial.get(material) ?? []
+        pieces.push(withTextureInMetres(geometry))
+        this.byMaterial.set(material, pieces)
+    }
+
+    /**
+     * Puts the pieces together in an object.
+     *
+     * @param name - The name of the object.
+     */
+    build(name: string): THREE.Group {
+        const group = new THREE.Group()
+        group.name = name
+        for (const [material, pieces] of this.byMaterial) {
+            const mesh = new THREE.Mesh(mergeGeometries(pieces), material)
+            pieces.forEach((piece) => piece.dispose())
+            mesh.name = name
+            mesh.castShadow = !material.transparent
+            mesh.receiveShadow = true
+            group.add(mesh)
+        }
+        return group
+    }
+}
+
+/**
+ * Lays the textures in metres on the faces of a shape, along the two axes each face runs the most
+ * along, so the stones have the same size on every wall.
+ *
+ * @param source - The shape, in its place in the scene.
+ */
+export function withTextureInMetres(source: THREE.BufferGeometry): THREE.BufferGeometry {
+    const geometry = source.index ? source.toNonIndexed() : source
+    if (!geometry.getAttribute('normal')) {
+        geometry.computeVertexNormals()
+    }
+    const position = geometry.getAttribute('position')
+    const normal = geometry.getAttribute('normal')
+    const uv = new Float32Array(position.count * 2)
+    for (let index = 0; index < position.count; index += 3) {
+        // The three corners of a triangle share their axes, or the texture would tear.
+        const sum = (axis: 'getX' | 'getY' | 'getZ'): number =>
+            Math.abs(normal[axis](index) + normal[axis](index + 1) + normal[axis](index + 2))
+        const [x, y, z] = [sum('getX'), sum('getY'), sum('getZ')]
+        for (let corner = index; corner < index + 3; corner++) {
+            const flat = y >= x && y >= z
+            uv[corner * 2] = !flat && x > z ? position.getZ(corner) : position.getX(corner)
+            uv[corner * 2 + 1] = flat ? position.getZ(corner) : position.getY(corner)
+        }
+    }
+    geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
+    for (const name of Object.keys(geometry.attributes)) {
+        if (name !== 'position' && name !== 'normal' && name !== 'uv') {
+            geometry.deleteAttribute(name)
+        }
+    }
+    return geometry
+}
+
+/**
+ * A box between two ends along each axis of a frame, in millimetres.
+ *
+ * @param frame - The frame the box is in: x along, y up, z across.
+ * @param along - Its ends along the frame.
+ * @param across - Its ends across it.
+ * @param up - Its bottom and its top.
+ */
+export function box(frame: THREE.Matrix4, along: Range, across: Range, up: Range): THREE.BufferGeometry {
+    const size = [along[1] - along[0], up[1] - up[0], across[1] - across[0]].map((value) => value / 1000)
+    return new THREE.BoxGeometry(size[0], size[1], size[2])
+        .translate((along[0] + along[1]) / 2000, (up[0] + up[1]) / 2000, (across[0] + across[1]) / 2000)
+        .applyMatrix4(frame)
+}
+
+/**
+ * The frame of a line of the plan: along it from its start, up from an elevation, and across it
+ * towards its right, which is the exterior of a wall.
+ *
+ * @param from - The start of the line.
+ * @param to - Its end.
+ * @param elevation - The elevation the frame starts from.
+ */
+export function frameOf(from: Point, to: Point, elevation: Millimetres): THREE.Matrix4 {
+    const along = toScene(to.x - from.x, to.y - from.y, 0).normalize()
+    const up = new THREE.Vector3(0, 1, 0)
+    const across = new THREE.Vector3().crossVectors(along, up)
+    return new THREE.Matrix4().makeBasis(along, up, across).setPosition(toScene(from.x, from.y, elevation))
+}
+
+/**
+ * An outline of the plan raised between two elevations, with its holes.
+ *
+ * @param outline - The points around it.
+ * @param holes - The outlines of its holes.
+ * @param up - Its bottom and its top.
+ * @param rounding - The radius of its edges, 0 when they are sharp.
+ */
+export function raise(outline: Point[], holes: Point[][], up: Range, rounding = 0): THREE.BufferGeometry {
+    const path = (points: Point[]): THREE.Vector2[] =>
+        points.map((point) => new THREE.Vector2(point.x / 1000, point.y / 1000))
+    const shape = new THREE.Shape(path(outline))
+    shape.holes = holes.map((hole) => new THREE.Path(path(hole)))
+    const height = (up[1] - up[0]) / 1000
+    const radius = Math.min(rounding / 1000, height * 0.49)
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: height - 2 * radius,
+        bevelEnabled: radius > 0,
+        bevelThickness: radius,
+        bevelSize: radius,
+        bevelOffset: -radius,
+        bevelSegments: 4,
+    })
+    return geometry
+        .translate(0, 0, radius)
+        .rotateX(-Math.PI / 2)
+        .translate(0, up[0] / 1000, 0)
+}
+
+/**
+ * A profile swept along a path of the plan, its corners mitred. A path that ends where it starts
+ * is closed.
+ *
+ * @param path - The points of the path.
+ * @param profile - The points around the profile, across the path (its right first) and up.
+ * @param elevation - The elevation the profile is measured from.
+ */
+export function sweep(path: Point[], profile: [number, number][], elevation: Millimetres): THREE.BufferGeometry {
+    const points = path.filter(
+        (point, index) => index === 0 || Math.hypot(point.x - path[index - 1].x, point.y - path[index - 1].y) > 1,
+    )
+    const last = points.length - 1
+    const closed = last > 2 && Math.hypot(points[last].x - points[0].x, points[last].y - points[0].y) <= 1
+    const right = (index: number): Point => {
+        const [start, end] = [points[index], points[index + 1]]
+        const length = Math.hypot(end.x - start.x, end.y - start.y)
+        return { x: (end.y - start.y) / length, y: -(end.x - start.x) / length }
+    }
+    // At a corner, the profile is stretched along the bisector so both sides keep their width.
+    const rings = points.map((point, index) => {
+        const before = right(index > 0 ? index - 1 : closed ? last - 1 : 0)
+        const after = right(index < last ? index : closed ? 0 : last - 1)
+        const stretch = 1 / Math.max(0.2, 1 + before.x * after.x + before.y * after.y)
+        const [x, y] = [(before.x + after.x) * stretch, (before.y + after.y) * stretch]
+        return profile.map(([across, up]) => toScene(point.x + x * across, point.y + y * across, elevation + up))
+    })
+    const positions: number[] = []
+    const face = (...corners: THREE.Vector3[]): void => corners.forEach(({ x, y, z }) => positions.push(x, y, z))
+    for (let ring = 0; ring < last; ring++) {
+        for (let index = 0; index < profile.length; index++) {
+            const next = (index + 1) % profile.length
+            const [a, b, c, d] = [rings[ring][index], rings[ring + 1][index], rings[ring + 1][next], rings[ring][next]]
+            face(a, b, c)
+            face(a, c, d)
+        }
+    }
+    if (!closed) {
+        for (let index = 1; index < profile.length - 1; index++) {
+            face(rings[0][0], rings[0][index], rings[0][index + 1])
+            face(rings[last][0], rings[last][index + 1], rings[last][index])
+        }
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    geometry.computeVertexNormals()
+    return geometry
+}
+
+/**
+ * The profile of a parapet, a rectangle whose top is rounded.
+ *
+ * @param across - Its two faces, across the path.
+ * @param up - Its bottom and its top.
+ * @param rounding - The radius of its two top edges.
+ */
+export function parapetProfile(across: Range, up: Range, rounding: Millimetres): [number, number][] {
+    const radius = Math.min(rounding, (across[1] - across[0]) / 2, up[1] - up[0])
+    if (radius <= 0) {
+        return [
+            [across[0], up[0]],
+            [across[1], up[0]],
+            [across[1], up[1]],
+            [across[0], up[1]],
+        ]
+    }
+    const steps = 5
+    const arc = (centre: number, start: number): [number, number][] =>
+        Array.from({ length: steps + 1 }, (_, step) => {
+            const angle = start + (step / steps) * (Math.PI / 2)
+            return [centre + radius * Math.cos(angle), up[1] - radius + radius * Math.sin(angle)]
+        })
+    return [
+        [across[0], up[0]],
+        [across[1], up[0]],
+        ...arc(across[1] - radius, 0),
+        ...arc(across[0] + radius, Math.PI / 2),
+    ]
+}
+
+/**
+ * Whether a point is inside an outline.
+ *
+ * @param point - The point.
+ * @param outline - The points around the outline.
+ */
+export function isInside(point: Point, outline: Point[]): boolean {
+    let inside = false
+    for (let index = 0, before = outline.length - 1; index < outline.length; before = index++) {
+        const [a, b] = [outline[index], outline[before]]
+        if (a.y > point.y !== b.y > point.y && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) {
+            inside = !inside
+        }
+    }
+    return inside
+}

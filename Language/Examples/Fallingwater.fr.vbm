@@ -1,0 +1,788 @@
+# Maison sur la cascade (Fallingwater), Frank Lloyd Wright, 1936 à 1939, Mill Run, Pennsylvanie.
+# Fallingwater.en.vbm est le même projet en anglais : chaque ligne y a sa jumelle.
+# Les murs, les dalles et les niveaux suivent les plans cotés et l'élévation est publiés par
+# ArchEyes, relevés à quelques centimètres près. Le relief, le ruisseau, les rochers, les arbres,
+# les teintes et une partie du mobilier sont estimés d'après des descriptions.
+# Le nord du projet est celui des plans, vers la colline ; le ruisseau coule d'est en ouest.
+
+projet (Maison sur la cascade), en français; 3NZOxC7fA9gEu4Z8VcnBAe
+    bâtiment (Résidence Kaufmann); 19X9NWPAteyHfalBHgl_iu
+
+grilles
+    A à x -8440
+    B à x 0
+    C à x 300
+    D à x 4940
+    E à x 8270
+    F à x 11860
+    G à x 15760
+    H à x 19140
+    J à x 24730
+    K à x 29980
+    L à x 34630
+    1 à y -1860
+    2 à y 0
+    3 à y 4870
+    4 à y 8340
+    5 à y 11540
+    6 à y 14410
+    7 à y 16970
+    8 à y 21810
+
+niveaux
+    ruisseau (Ruisseau) à -2920; 1CXh$8xxX76GG_pA6kTuNU
+    rdc (Rez-de-chaussée) à 0; 2ynpYI_gU9DBYL$AOV9b5L
+    premier (Premier étage) à 2845; 3ZeY0oduHBAnKPTfdvJzKm
+    second (Second étage) à 5264; 3OaW50hlku_nFRciVitDgR
+    toit (Toit) à 7811; 21YJ1wXjDmGKcorhinbRES
+    sommet (Sommet de la tour de pierre) à 9995; 0pJLXTdtFvD$6_SBlsKk18
+
+matériaux
+    beton (Béton peint, ocre clair) aspect béton, couleur ocre clair
+    gres (Grès de Pottsville, posé en lits inégaux) aspect pierre, couleur beige
+    dalles (Dalles de grès cirées) aspect dallage, couleur gris clair
+    acier (Acier peint, rouge cherokee) aspect métal, couleur cherokee
+    vitre (Verre clair) aspect verre, couleur A9CFD6
+    noyer (Noyer noir de Caroline du Nord) aspect bois, couleur noyer clair
+    laine (Coussins de laine crème) aspect tissu, couleur crème
+    laine-rouge (Coussins de laine rouge) aspect tissu, couleur rouge
+    laine-ocre (Coussins de laine jaune) aspect tissu, couleur jaune
+    fourrure (Peau de mouton) aspect tissu, couleur blanc
+    enduit (Enduit intérieur) aspect uni, couleur crème
+    liege (Carreaux de liège des salles de bain) aspect dallage, couleur ocre
+    email (Émail blanc) aspect uni, couleur blanc
+    fonte (Fonte noire) aspect métal, couleur noir
+    gravier (Gravier beige des toits) aspect gravier, couleur beige clair
+    sous-bois (Sol de la forêt) aspect herbe, couleur 8A8A5C
+    roc (Roc du ravin) aspect roche, couleur gris
+    eau (Eau de Bear Run) aspect eau, couleur 5F857E
+    feuillage (Feuillage de chênes et d'érables) aspect uni, couleur 6F7F45
+    automne (Feuillage qui tourne à l'automne) aspect uni, couleur orange
+    rhododendron (Rhododendrons) aspect uni, couleur 3F5636
+
+type mur MP (Mur de pierre)
+    couches, de l'extérieur vers l'intérieur
+        300 revêtement (Grès, lits en saillie) en gres
+        300 structure (Grès et mortier) en gres
+    propriétés: extérieur, porteur
+
+type mur MB (Mur de béton)
+    couches, de l'extérieur vers l'intérieur
+        130 structure (Béton armé, peint) en beton
+        20 finition (Enduit) en enduit
+    propriétés: extérieur, porteur
+
+type mur CL (Cloison)
+    couches, de l'extérieur vers l'intérieur
+        120 finition (Enduit sur lattes) en enduit
+    propriétés: intérieur
+
+type porte PE (Porte d'entrée vitrée)
+    géométrie: 1000 x 2100, divisée en 1 x 5
+    matériau: acier et vitre
+    propriétés: extérieure
+
+type porte PI (Porte intérieure en noyer)
+    géométrie: 760 x 2030
+    matériau: noyer
+    propriétés: intérieure
+
+type fenêtre FB (Bande vitrée de la tour)
+    géométrie: 1500 x 1500, allège 700, divisée en 2 x 4
+    matériau: acier et vitre
+    propriétés: extérieure
+
+type vitrage VS (Vitrage à bandes horizontales)
+    géométrie: module 1300 x 480, cadre 45
+    matériau: acier et vitre
+
+type vitrage VP (Portes-fenêtres des terrasses)
+    géométrie: module 900 x 1200, cadre 50
+    matériau: acier et vitre
+
+type dalle DP (Plateau de béton et dalles de grès)
+    couches, de haut en bas
+        40 finition (Dalles de grès cirées) en dalles
+        450 structure (Béton armé en caissons) en beton
+    propriétés: porteuse
+
+type dalle DE (Plancher d'étage)
+    couches, de haut en bas
+        40 finition (Dalles de grès) en dalles
+        220 structure (Béton armé) en beton
+    propriétés: porteuse
+
+type dalle DT (Toit de béton et de gravier, au bord arrondi)
+    couches, de haut en bas
+        20 revêtement (Gravier) en gravier
+        190 structure (Béton armé) en beton
+    géométrie: bord arrondi 80
+    propriétés: extérieure
+
+type dalle DL (Dalle mince au bord arrondi)
+    géométrie: épaisseur 200, bord arrondi 90
+    matériau: beton
+
+type dalle DD (Dallage sur le sol)
+    géométrie: épaisseur 150
+    matériau: dalles
+
+type dalle DB (Carrelage de liège)
+    géométrie: épaisseur 10
+    matériau: liege
+
+type parapet GR (Parapet du grand plateau)
+    géométrie: 200 x 1580, bord arrondi 90
+    matériau: beton
+
+type parapet GE (Parapet des terrasses)
+    géométrie: 200 x 1140, bord arrondi 90
+    matériau: beton
+
+type parapet GB (Parapet bas)
+    géométrie: 150 x 560, bord arrondi 70
+    matériau: beton
+
+type poutre PT (Poutre de la pergola)
+    géométrie: 220 x 260
+    matériau: beton
+
+type escalier ES (Escalier suspendu au-dessus du ruisseau)
+    géométrie: largeur 1750, épaisseur 70, suspendu
+    matériau: beton et acier
+
+type escalier EP (Escalier de pierre)
+    géométrie: largeur 950
+    matériau: dalles
+
+type meuble TD (Table à dîner)
+    géométrie: forme table, 940 x 2000 x 720
+    matériau: noyer
+
+type meuble TB (Table basse)
+    géométrie: forme table, 900 x 900 x 330
+    matériau: noyer
+
+type meuble TC (Tabouret à trois pieds)
+    géométrie: forme tabouret, 420 x 420 x 440
+    matériau: noyer et laine-rouge
+
+type meuble PF (Pouf rouge)
+    géométrie: forme cylindre, 600 x 600 x 300
+    matériau: laine-rouge
+
+type meuble PJ (Pouf jaune)
+    géométrie: forme cylindre, 600 x 600 x 300
+    matériau: laine-ocre
+
+type meuble BS (Banquette du sud)
+    géométrie: forme banquette, 6200 x 850 x 760
+    matériau: noyer et laine
+
+type meuble BO (Banquette de l'ouest)
+    géométrie: forme banquette, 3500 x 850 x 760
+    matériau: noyer et laine
+
+type meuble BE (Banquette de l'est)
+    géométrie: forme banquette, 2300 x 850 x 760
+    matériau: noyer et laine
+
+type meuble BU (Bureau)
+    géométrie: forme bureau, 1550 x 750 x 720
+    matériau: noyer
+
+type meuble CH (Chaise)
+    géométrie: forme chaise, 450 x 480 x 850
+    matériau: noyer et laine-rouge
+
+type meuble FA (Fauteuil)
+    géométrie: forme fauteuil, 800 x 800 x 760
+    matériau: noyer et laine-ocre
+
+type meuble ET (Bibliothèque)
+    géométrie: forme étagère, 1500 x 320 x 1900
+    matériau: noyer
+
+type meuble EB (Bibliothèque basse)
+    géométrie: forme étagère, 2400 x 400 x 1050
+    matériau: noyer
+
+type meuble LG (Grand lit)
+    géométrie: forme lit, 1950 x 2050 x 500
+    matériau: noyer et laine
+
+type meuble LS (Lit simple)
+    géométrie: forme lit, 1050 x 1950 x 480
+    matériau: noyer et laine-rouge
+
+type meuble AR (Garde-robe)
+    géométrie: forme armoire, 2500 x 560 x 2000
+    matériau: noyer
+
+type meuble LA (Lampe à abat-jour)
+    géométrie: forme lampe, 340 x 340 x 1300
+    matériau: noyer et laine
+
+type meuble TF (Peau de mouton)
+    géométrie: forme tapis, 2200 x 1500 x 25
+    matériau: fourrure et fourrure
+
+type meuble BR (Bouilloire sphérique du foyer)
+    géométrie: forme sphère, 560 x 560 x 560
+    matériau: acier
+
+type meuble CC (Comptoir de la cuisine)
+    géométrie: forme comptoir, 3300 x 620 x 900
+    matériau: acier et email
+
+type meuble CU (Cuisinière)
+    géométrie: forme comptoir, 900 x 700 x 880
+    matériau: email et fonte
+
+type meuble TU (Baignoire)
+    géométrie: forme baignoire, 1650 x 720 x 480
+    matériau: email
+
+type meuble WC (Toilette basse)
+    géométrie: forme toilette, 380 x 640 x 640
+    matériau: email
+
+type meuble LV (Lavabo)
+    géométrie: forme lavabo, 560 x 440 x 820
+    matériau: email
+
+type meuble CT (Chaise longue de terrasse)
+    géométrie: forme banquette, 1900 x 750 x 560
+    matériau: noyer et laine-ocre
+
+au ruisseau
+    # Les trois piles de béton et la pile de pierre qui portent la maison
+    massif pile-pierre en gres, contour D/3 décalé 940 ouest 930 nord,
+            D/3 décalé 290 ouest 930 nord,
+            D/5 décalé 290 ouest 60 nord et D/5 décalé 940 ouest 60 nord, hauteur 2430, base -1000; 0lyrciG3FxMeEJeprPx5b4
+    massif pile-1 en beton, contour E/3 décalé 290 ouest 190 nord, E/3 décalé 200 est 190 nord,
+            E/6 décalé 200 est 610 sud et E/6 décalé 290 ouest 610 sud, hauteur 2430, base -1000; 0pfr4fLIZ3vZbDgs3urb$a
+    massif pile-2 en beton, contour F/3 décalé 220 ouest 190 nord, F/3 décalé 270 est 190 nord,
+            F/6 décalé 270 est 610 sud et F/6 décalé 220 ouest 610 sud, hauteur 2430, base -1000; 26jC9xQVh0XoB1aoZO4a7J
+    massif pile-3 en beton, contour G/3 décalé 510 ouest 190 nord, G/3 décalé 20 ouest 190 nord,
+            G/6 décalé 20 ouest 610 sud et G/6 décalé 510 ouest 610 sud, hauteur 2430, base -1000; 3PIaD8CxaSylcxvDYcbnlo
+    # L'escalier qui descend du salon jusqu'à l'eau
+    dalle palier-eau en DL, contour G/2 décalé 260 ouest 2400 nord, G/2 décalé 1290 est 2400 nord,
+            G/3 décalé 1290 est 420 sud et G/3 décalé 260 ouest 420 sud, dessus à 250; 3c0LmIuMe1wfKIjHwTHRgX
+    escalier escalier-eau en ES, de G/3 décalé 60 ouest 1440 sud à F/3 décalé 40 est 1440 sud,
+            jusqu'au rdc, base 250, 17 marches; 3fIbfqDKkwJcxjFutftBj8
+    # Le bassin de baignade et son muret
+    plan d'eau bassin en eau, contour G/3 décalé 490 est 1580 nord, J/3 décalé 430 ouest 1580 nord,
+            J/4 décalé 430 ouest 460 nord et G/4 décalé 490 est 460 nord, dessus à 450; 1au2gIqmttkvtQp$k9ylmB
+    massif muret-bassin en gres, contour G/3 décalé 140 est 1180 nord,
+            J/3 décalé 30 ouest 1180 nord,
+            J/3 décalé 30 ouest 1610 nord et G/3 décalé 140 est 1610 nord, hauteur 2000,
+            base -1300; 0oDkfiUaFjwTfdpNsxbR5u
+    massif mur-bassin en gres, contour H/4 décalé 1640 ouest 460 nord, H/4 décalé 1460 est 460 nord,
+            H/4 décalé 1460 est 960 nord et H/4 décalé 1640 ouest 960 nord, hauteur 3400,
+            base -900; 1su3acUXea6bI0$93LUxgb
+    escalier escalier-bassin en EP,
+            de J/4 décalé 2130 ouest 1420 nord à H/4 décalé 1440 ouest 1420 nord, jusqu'au rdc,
+            base 300, 15 marches; 1xgUyBk8CTeocJFByuuaxo
+
+au rdc
+    # Le site : les courbes de niveau du ravin, du lit du ruisseau et de la colline
+    terrain vallon en sous-bois, contour A/1 décalé 5560 ouest 14140 sud,
+            L/1 décalé 9370 est 14140 sud,
+            L/8 décalé 9370 est 10190 nord et A/8 décalé 5560 ouest 10190 nord; 39_ifQRC2nXfsk0Pm48JmL
+        courbe à -3700, par E/2 décalé 230 est 1200 nord, G/2 décalé 240 est 1800 nord,
+                K/2 décalé 20 est 1800 nord et L/2 décalé 9370 est 300 nord
+        courbe à -3450, par D/3 décalé 40 ouest 130 nord, D/3 décalé 60 est 1870 sud,
+                D/2 décalé 960 est 500 nord,
+                E/2 décalé 970 ouest 900 sud et E/1 décalé 930 est 760 nord
+        courbe à -9600, par D/3 décalé 1940 ouest 270 sud, D/3 décalé 1840 ouest 2270 sud,
+                D/2 décalé 940 ouest 600 sud, D/1 décalé 1260 est 940 sud,
+                E/1 décalé 30 est 740 sud et E/1 décalé 1630 est 1640 sud
+        courbe à -9700, par A/2 décalé 5560 ouest, A/2 décalé 3440 est,
+                B/1 décalé 660 nord et D/1 décalé 440 ouest 1840 sud
+        courbe à -2600, par D/4 décalé 1340 ouest 1440 sud, D/3 décalé 440 ouest 1430 nord,
+                E/3 décalé 1730 est 1530 nord et G/3 décalé 60 ouest 1130 nord
+        courbe à -3100, par G/3 décalé 440 est 1530 nord et J/3 décalé 230 ouest 1530 nord
+        courbe à -3000, par G/4 décalé 540 est 460 nord, G/5 décalé 1240 est 1540 sud,
+                J/5 décalé 430 ouest 1540 sud et J/4 décalé 30 ouest 340 sud
+        courbe à -2600, par J/3 décalé 770 est 1630 nord, K/4 décalé 20 est 1640 sud,
+                L/3 décalé 1370 est 730 nord et L/3 décalé 9370 est 1870 sud
+        courbe à -900, par D/5 décalé 260 est 1060 nord et G/5 décalé 160 ouest 1060 nord
+        courbe à -250, par D/7 décalé 460 est 530 nord, E/7 décalé 330 est 870 sud,
+                G/6 décalé 140 est 690 nord, G/5 décalé 640 est 240 sud,
+                J/5 décalé 170 est 340 sud, J/4 décalé 1270 est 260 nord,
+                K/4 décalé 480 ouest 40 sud,
+                L/4 décalé 370 est 340 sud et L/3 décalé 9370 est 1630 nord
+        courbe à -300, par D/7 décalé 460 est 1730 nord, E/7 décalé 730 est 630 nord,
+                G/7 décalé 140 est 770 sud,
+                H/6 décalé 860 est 10 sud et J/5 décalé 230 ouest 760 nord
+        courbe à -900, par C/5 décalé 400 est 760 nord, C/7 décalé 400 est 470 sud,
+                D/7 décalé 440 ouest 470 sud et D/7 décalé 440 ouest 1170 sud
+        courbe à -800, par B/6 décalé 2700 ouest 110 sud,
+                B/7 décalé 2700 ouest 670 sud et B/7 décalé 100 est 670 sud
+        courbe à 200, par D/8 décalé 460 est 1210 sud, E/7 décalé 730 est 2230 nord,
+                G/7 décalé 530 nord, H/7 décalé 90 est 130 nord, J/7 décalé 730 ouest 1070 sud,
+                K/6 décalé 870 ouest 1410 sud,
+                L/5 décalé 630 ouest 60 nord et L/5 décalé 9370 est 1040 sud
+        courbe à 2600, par E/8 décalé 530 est 690 nord et F/8 décalé 1340 est 490 nord
+        courbe à 6400, par A/8 décalé 5560 ouest 9190 nord, A/8 décalé 3840 est 7690 nord,
+                D/8 décalé 1940 ouest 5690 nord, E/8 décalé 30 est 3990 nord,
+                F/8 décalé 1640 est 3190 nord, H/8 décalé 90 est 210 sud,
+                J/8 décalé 730 ouest 1510 sud, K/7 décalé 870 ouest 230 nord,
+                L/7 décalé 630 ouest 1170 sud et L/6 décalé 9370 est 90 nord
+        courbe à 8400, par D/8 décalé 1060 est 9990 nord et L/8 décalé 9370 est 2690 nord
+        courbe à 1500, par A/7 décalé 160 ouest 1930 nord,
+                B/8 décalé 4000 ouest 1810 sud et B/7 décalé 600 ouest 2230 nord
+        courbe à 0, par A/7 décalé 5560 ouest 970 sud, A/6 décalé 360 ouest 790 nord,
+                B/5 décalé 4200 ouest 660 nord et B/5 décalé 200 ouest 60 nord
+        courbe à -4200, par A/4 décalé 5560 ouest 160 nord, A/4 décalé 3440 est 740 sud,
+                B/4 décalé 740 sud et D/4 décalé 2240 ouest 440 sud
+        courbe à -8700, par A/3 décalé 5560 ouest 1470 sud, A/3 décalé 3440 est 1470 sud,
+                B/3 décalé 1170 sud et C/3 décalé 1900 est 730 nord
+        courbe à -8700, par A/1 décalé 5560 ouest 1440 sud, A/1 décalé 3440 est 1440 sud,
+                B/1 décalé 3140 sud, D/1 décalé 940 ouest 5040 sud,
+                E/1 décalé 270 ouest 4440 sud et E/1 décalé 1630 est 2740 sud
+        courbe à -2600, par F/1 décalé 1460 ouest 1440 sud, G/1 décalé 240 est 840 sud,
+                J/1 décalé 730 ouest 240 sud,
+                K/1 décalé 20 est 840 sud et L/1 décalé 9370 est 1140 sud
+        courbe à -300, par F/1 décalé 360 ouest 4640 sud, G/1 décalé 240 est 3140 sud,
+                K/1 décalé 1980 ouest 2240 sud,
+                L/1 décalé 1370 est 2240 sud et L/1 décalé 9370 est 3140 sud
+        courbe à -5200, par A/1 décalé 5560 ouest 6140 sud,
+                B/1 décalé 7640 sud et E/1 décalé 270 ouest 8640 sud
+        courbe à -2800, par A/1 décalé 5560 ouest 11640 sud,
+                C/1 décalé 1700 est 12940 sud et F/1 décalé 1360 ouest 10640 sud
+        courbe à -200, par G/1 décalé 760 ouest 13940 sud et L/1 décalé 9370 est 13940 sud
+    # Bear Run, en haut puis en bas de la chute de 6 m
+    plan d'eau bear-run-haut en eau, contour D/4 décalé 1040 ouest 1640 sud,
+            D/3 décalé 1060 ouest 670 nord, D/3 décalé 940 ouest 1980 sud, D/2 décalé 120 nord,
+            E/1 décalé 1570 ouest 20 sud, E/1 décalé 120 ouest 170 nord,
+            F/1 décalé 1590 ouest 700 sud, F/1 décalé 860 ouest 1640 sud,
+            K/1 décalé 20 est 1540 sud, L/1 décalé 9370 est 2140 sud,
+            L/3 décalé 9370 est 1070 sud, K/4 décalé 20 est 1240 sud,
+            J/4 décalé 170 est 1340 sud et G/4 décalé 60 ouest 1440 sud, dessus à -2920; 3acKYrsJVlaqVtfhfxEU3Y
+    plan d'eau bear-run-bas en eau, contour A/3 décalé 5560 ouest 570 sud,
+            D/3 décalé 1640 ouest 1430 nord, D/3 décalé 340 ouest 1870 sud,
+            D/2 décalé 460 est 200 nord, E/1 décalé 1270 ouest 260 nord,
+            F/1 décalé 1360 ouest 440 sud, F/1 décalé 1360 ouest 5440 sud,
+            D/1 décalé 1940 ouest 5740 sud et A/1 décalé 5560 ouest 2740 sud, dessus à -9000; 0$Kr0Qup9PflMOo1iE8iOn
+    chute d'eau chute en eau, le long de D/3 décalé 1060 ouest 670 nord,
+            D/3 décalé 940 ouest 1980 sud, D/2 décalé 120 nord, E/1 décalé 1570 ouest 20 sud,
+            E/1 décalé 120 ouest 170 nord et F/1 décalé 1590 ouest 700 sud, hauteur 6080,
+            dessus à -2900; 1KRn05cbnpcFxWUMq2wq9E
+    # Les rochers du ravin et de la rive
+    rocher rocher-1 en roc, à A/7 décalé 2140 est 370 sud, 4600 x 5200 x 1500, tourné 10; 3yaW0Sg3CblCMpfQJuZcvb
+    rocher rocher-2 en roc, à B/8 décalé 3200 ouest 1310 sud, 4300 x 3600 x 2300, tourné 35; 3PC_oFAL8K92QK5i1NIWVp
+    rocher rocher-3 en roc, à A/5 décalé 3240 est 540 sud, 4600 x 3600 x 2600, tourné 60; 2NIxSLJeNCwq0P6a$$_McN
+    rocher rocher-4 en roc, à B/4 décalé 1300 ouest 1560 nord, 4200 x 3000 x 3000, tourné 15; 09zBadxibqHkkqT_04jjDM
+    rocher rocher-5 en roc, à C/4 décalé 1500 est 360 nord, 3600 x 3200 x 3600, tourné 5; 1hUeIw2C0awt1IO43bBAHE
+    rocher rocher-6 en roc, à C/3 décalé 2000 est 1430 nord, 2600 x 2600 x 3000, tourné 70; 3Jbtvtn3a065ba8to4u2iT
+    rocher rocher-7 en roc, à B/3 décalé 2600 ouest 430 nord, 3200 x 2400 x 2000, tourné 20; 1Rc2SV1ebDiBGbfTVUoW3R
+    rocher rocher-8 en roc, à D/1 décalé 1640 ouest 6340 sud, 3600 x 2800 x 2100, tourné 30; 1vWN4ohDcQw9Eab2c7qeNb
+    rocher rocher-9 en roc, à E/1 décalé 1430 est 3240 sud, 3000 x 2400 x 3600, tourné 75; 1XYPjJUSUHIYme9v6pwNjQ
+    rocher rocher-10 en roc, à F/1 décalé 560 ouest 1840 sud, 2400 x 1800 x 1500, tourné 10; 2_RkNyZN8YSPj8hfi5dQGy
+    rocher rocher-11 en roc, à B/1 décalé 4200 ouest 2740 sud, 3000 x 2200 x 1500, tourné 50; 2xaB9LOnMiXuNs5$qBa2AK
+    rocher rocher-12 en roc, à C/1 décalé 200 est 1440 sud, 1900 x 1500 x 1100, tourné 15; 3g5MzOEBtYTVMoxepwEE2v
+    rocher rocher-13 en roc, à A/2 décalé 1640 est 600 nord, 2100 x 1600 x 1200, tourné 65; 0$TfquiGfUjv8xA7oE4EBg
+    rocher rocher-14 en roc, à J/3 décalé 2170 est 670 sud, 2200 x 1600 x 1700, tourné 20; 0PRwSIAQ3uDg$6HdmRutVS
+    rocher rocher-15 en roc, à H/2 décalé 1760 est 900 sud, 1800 x 1300 x 1600, tourné 40; 3mwdQT8tTvdk$g$afpnz2f
+    rocher rocher-16 en roc, à L/2 décalé 3570 est 2100 nord, 2500 x 1700 x 1800, tourné 25; 0isQVtZweW3IMctBcZkFj4
+    rocher rocher-17 en roc, à F/1 décalé 1140 est 860 nord, 1500 x 1200 x 1500, tourné 30; 10RMcIHdtwElIwkE$WmTTb
+    # La forêt
+    boisé foret-colline en feuillage, feuillu, contour A/8 décalé 4560 ouest 1690 nord,
+            D/8 décalé 940 ouest 690 nord, E/8 décalé 730 est 4190 nord,
+            J/8 décalé 2730 ouest 1310 sud, L/7 décalé 1630 ouest 470 sud,
+            L/6 décalé 8370 est 590 nord,
+            L/8 décalé 8370 est 9190 nord et A/8 décalé 4560 ouest 9190 nord, hauteur 17 m,
+            46 arbres; 2kpvK$6rnf3FLxnqTCWbMn
+    boisé erables en automne, feuillu, contour A/8 décalé 4560 ouest 810 sud,
+            L/7 décalé 8370 est 470 sud,
+            L/8 décalé 8370 est 8690 nord et A/8 décalé 4560 ouest 8690 nord, hauteur 13 m,
+            9 arbres; 27ol_n_j1EAEYWhkv87qyx
+    boisé pruches en rhododendron, conifère, contour A/8 décalé 4560 ouest 1810 sud,
+            L/6 décalé 8370 est 90 nord,
+            L/8 décalé 8370 est 9190 nord et A/8 décalé 4560 ouest 9190 nord, hauteur 19 m,
+            16 arbres; 0VnwLBnNSd6xn2z7a7Qg$x
+    boisé foret-sud en feuillage, feuillu, contour G/1 décalé 1240 est 13140 sud,
+            L/1 décalé 8370 est 13140 sud,
+            L/1 décalé 8370 est 5140 sud et G/1 décalé 1240 est 6640 sud, hauteur 15 m,
+            11 arbres; 0hGOOoW80J02id7hRfTnHx
+    boisé rhododendrons-colline en rhododendron, arbuste, contour A/7 décalé 4560 ouest 970 sud,
+            B/7 décalé 1000 ouest 2030 nord, E/8 décalé 730 est 2010 sud,
+            J/7 décalé 730 ouest 470 sud, L/5 décalé 8370 est 40 sud,
+            L/7 décalé 8370 est 1030 nord,
+            H/8 décalé 860 est 310 sud et A/8 décalé 4560 ouest 2190 nord, hauteur 1900, 70 arbres; 0klFIrgxqTcUvx$jvCb_vw
+    boisé rhododendrons-rives en rhododendron, arbuste, contour A/3 décalé 4560 ouest 130 nord,
+            B/3 décalé 1000 ouest 630 nord,
+            B/5 décalé 1000 ouest 540 sud et A/6 décalé 4560 ouest 90 nord, hauteur 1500, 26 arbres; 2J2TMttTqMSNUt5jQCCEQj
+    boisé rhododendrons-sud en rhododendron, arbuste, contour F/1 décalé 640 est 2640 sud,
+            K/1 décalé 1980 ouest 2340 sud, K/1 décalé 1980 ouest 7140 sud,
+            E/1 décalé 1230 est 11640 sud, A/1 décalé 3560 ouest 10640 sud,
+            A/1 décalé 3560 ouest 6640 sud et D/1 décalé 1060 est 8640 sud, hauteur 1400,
+            34 arbres; 000o2YgLFzUhlHgO52yorN
+    # Le pont et ses murets
+    dalle pont en DD, contour K/1 décalé 2070 sud, L/1 décalé 2070 sud,
+            L/4 décalé 1240 sud et K/4 décalé 1240 sud, dessus à -100; 2XvmLPYbatFjt4bTUNk68b
+    dalle arche-du-pont en DL, contour K/1 décalé 180 ouest 640 sud, L/1 décalé 180 est 640 sud,
+            L/4 décalé 180 est 1590 sud et K/4 décalé 180 ouest 1590 sud, dessus à -250; 392GobX88egW$mbj50j_BH
+    parapet pont-ouest en GE, le long de K/1 décalé 100 est 590 sud et K/4 décalé 100 est 1640 sud,
+            base -450; 30$GNquxSs6PH87VlQn4O9
+    parapet pont-est en GE, le long de L/1 décalé 100 ouest 590 sud et L/4 décalé 100 ouest 1640 sud,
+            base -450; 10pF5ZDDkyCftldVX5hEI7
+    massif culee-nord-ouest en gres, contour J/3 décalé 1630 nord, K/3 décalé 220 est 1630 nord,
+            K/4 décalé 220 est 190 sud et J/4 décalé 190 sud, hauteur 3600, base -3100; 1TguHORgU5k2fBOZopbEPE
+    massif culee-nord-est en gres, contour L/3 décalé 230 ouest 1630 nord,
+            L/3 décalé 1710 est 1630 nord,
+            L/4 décalé 1710 est 190 sud et L/4 décalé 230 ouest 190 sud, hauteur 3600,
+            base -3100; 24rySVytmu7uZSvyrbCT_4
+    massif culee-sud-ouest en gres, contour K/1 décalé 1830 ouest 2070 sud,
+            K/1 décalé 220 est 2070 sud,
+            K/1 décalé 220 est 390 sud et K/1 décalé 1830 ouest 390 sud, hauteur 3600,
+            base -3100; 3LzR0ERBYpiWGH_lSeEACU
+    massif mur-chemin en gres, contour L/1 décalé 230 ouest 6940 sud,
+            L/1 décalé 1710 est 6940 sud,
+            L/1 décalé 1710 est 390 sud et L/1 décalé 230 ouest 390 sud, hauteur 1600,
+            base -1000; 3Q$XwepgnVLPxNVlxHWmyW
+    # Le grand plateau en porte-à-faux : le salon entre ses deux terrasses
+    dalle plateau en DP, contour B/2 décalé 100 est 100 nord, H/2 décalé 100 ouest 100 nord,
+            H/4 décalé 100 ouest 480 nord, G/4 décalé 60 ouest 480 nord,
+            G/6 décalé 60 ouest 110 sud, E/6 décalé 70 ouest 110 sud,
+            E/6 décalé 70 ouest 890 nord, D/6 décalé 100 ouest 890 nord,
+            D/7 décalé 100 ouest 100 sud, C/7 décalé 100 est 100 sud,
+            C/5 décalé 100 est 100 nord, D/5 décalé 1540 ouest 100 nord,
+            D/3 décalé 1540 ouest 100 sud et B/3 décalé 100 est 100 sud; 0ZMSGQJ2fEEsw0M_vJosp2
+        trémie vide-escalier, contour F/3 décalé 90 est 2370 sud, G/3 décalé 1360 ouest 2370 sud,
+                G/3 décalé 1360 ouest 520 sud et F/3 décalé 90 est 520 sud; 1BbjnifNXf$RLhOF0fpfrd
+    parapet parapet-salon en GR, le long de D/4 décalé 1640 ouest 260 nord, D/3 décalé 1640 ouest,
+            B/3, B/2, H/2 et H/4 décalé 480 nord, face extérieure sur l'axe, base -490; 1pdjNMyh6g4fPwj$yU3Orh
+    dalle loggia en DP, contour G/4 décalé 480 nord, H/4 décalé 140 est 480 nord,
+            H/5 décalé 140 est 1260 nord et G/5 décalé 1260 nord; 2_vINn879IO_frVljXanTR
+    dalle carport en DD, contour D/7 décalé 60 est 30 nord, D/7 décalé 60 est 930 nord,
+            E/7 décalé 730 est 30 nord, G/7 décalé 240 est 1270 sud,
+            H/6 décalé 2360 est 810 sud, J/5 décalé 930 ouest 240 sud,
+            G/5 décalé 640 est 540 sud, G/6 décalé 140 est 90 nord,
+            E/6 décalé 130 est 90 nord,
+            E/6 décalé 130 est 1090 nord et D/6 décalé 60 est 1090 nord, dessus à -60; 085xFhGLd_4AUjPvQ8Mwuo
+    # La tour de pierre, du sol au sommet, et le massif du foyer
+    mur tour-ouest en MP, de C/7 à C/5, face extérieure sur l'axe, jusqu'au sommet, base -1500; 1uikg8Y2Bxg46gJ2FbdLEi
+        fenêtre F-201 en FB, centrée à 2600, allège 4750; 124G0Jg2d4RpdR4ajsipWX
+        fenêtre F-301 en FB, centrée à 2600, allège 7300; 3aRYi36dXqUCOFUEAFhgZJ
+    mur tour-nord en MP, de D/7 à C/7, face extérieure sur l'axe, jusqu'au sommet, base -800; 0NvYOZdle0ctNDO77510St
+        porte P-102 en PE, centrée à 3300; 0wdUxp2GE5m9BPXDx$efa7
+    mur tour-est en MP, de D/6 décalé 510 sud à D/7, face extérieure sur l'axe, jusqu'au sommet, base -800; 1ADoc9P5xLiRos1BIRCz7Q
+    massif tour-sud-ouest en gres, contour C/5, C/5 décalé 1100 est,
+            C/5 décalé 1100 est 510 nord et C/5 décalé 510 nord, jusqu'au sommet, base -1500; 3UmeF1zuXF9bc74oT9i1qm
+    massif foyer-bas en gres, contour D/4 décalé 1160 ouest, D/4 décalé 150 est,
+            D/4 décalé 150 est 1060 nord, D/4 décalé 590 ouest 1060 nord,
+            D/5 décalé 590 ouest 690 sud, D/5 décalé 150 est 690 sud,
+            D/5 décalé 150 est 160 nord et D/5 décalé 1160 ouest 160 nord, hauteur 3400,
+            base -1500; 03m7J790$_DnsA9leizzva
+    massif cheminee en gres, contour D/4 décalé 1160 ouest, D/4 décalé 150 est,
+            D/5 décalé 150 est 160 nord et D/5 décalé 1160 ouest 160 nord, jusqu'au sommet,
+            base 1900; 2ZesRMD_ttNn_tTICICp5K
+    massif pilier-cuisine en gres, contour D/5 décalé 590 ouest 1230 nord,
+            D/5 décalé 150 est 1230 nord,
+            D/6 décalé 150 est 910 sud et D/6 décalé 590 ouest 910 sud, jusqu'au premier; 2ZO713Iht51W0FymLOZftA
+    # Les murs de pierre du rez-de-chaussée
+    mur nord-1 en MP, de G/6 à E/6, face extérieure sur l'axe, hauteur 3385, base -800; 25YBCe5yx6k_X6dboCWP64
+    mur nord-2 en MP, de E/6 à E/6 décalé 1010 nord, face extérieure sur l'axe, hauteur 3385, base -800; 0A2fYZk2CCMCnrb$qs8wBa
+    mur nord-3 en MP, de E/6 décalé 1010 nord à D/6 décalé 1010 nord, face extérieure sur l'axe, hauteur 3385, base -800; 1arLTuoOIUnEsMtIYOja9N
+    mur est en MP, de G/4 décalé 1350 sud à G/6, face extérieure sur l'axe, hauteur 2585; 2kMbj8ksH6BzgNi3Z_OaN8
+        porte P-101 en PE, centrée à 5180; 06NlMUWBIhku3kzzTZXE8U
+    massif pilier-ouest en gres, contour D/3 décalé 1150 ouest 480 sud,
+            D/3 décalé 260 ouest 480 sud,
+            D/3 décalé 260 ouest 260 nord et D/3 décalé 1150 ouest 260 nord, hauteur 2385; 3k$SWSiz6YCboBuQ4duYFQ
+    massif pilier-est en gres, contour F/3 décalé 580 ouest 480 sud, F/3 décalé 330 est 480 sud,
+            F/3 décalé 330 est 260 nord et F/3 décalé 580 ouest 260 nord, hauteur 2385; 1QRmVS4YwO488BsTns7m8A
+    massif vestibule-ouest en gres, contour F/5 décalé 600 ouest 650 sud,
+            F/5 décalé 530 est 650 sud, F/5 décalé 530 est 210 sud,
+            F/5 décalé 170 ouest 210 sud,
+            F/5 décalé 170 ouest 1230 nord et F/5 décalé 600 ouest 1230 nord, hauteur 2585; 0CDikXd2wVUGDwgYao1ti9
+    massif vestibule-est en gres, contour G/5 décalé 1440 ouest 650 sud,
+            G/5 décalé 560 ouest 650 sud,
+            G/5 décalé 560 ouest 20 nord et G/5 décalé 1440 ouest 20 nord, hauteur 2585; 1n5P0anh$TdVY5MlHUJhvc
+    massif mur-loggia en gres, contour G/5 décalé 700 est 1040 nord, H/5 décalé 140 est 1040 nord,
+            H/6 décalé 140 est 1270 sud et G/6 décalé 700 est 1270 sud, hauteur 6590,
+            base -1000; 1LPbJG10kv$LB5FQkIIAcQ
+    massif grand-mur en gres, contour H/5 décalé 1640 ouest 1320 sud, J/5 décalé 920 ouest 1320 sud,
+            J/4 décalé 920 ouest 1520 nord, J/4 décalé 1520 nord,
+            J/5 décalé 860 sud et H/5 décalé 1640 ouest 860 sud, hauteur 8800, base -3210; 0KSq0hXY45IXZ5os2zBVGn
+    # Les vitrages : aucun mur entre le salon et le ruisseau
+    vitrage salon-sud en VS, le long de D/2 décalé 630 ouest 120 nord et F/2 décalé 120 nord,
+            hauteur 1300, base 1085; 3it_5T6ccY9VUGs$qZfaIl
+    vitrage salon-ouest en VP, le long de D/3 décalé 630 ouest 480 sud et D/2 décalé 630 ouest 120 nord,
+            hauteur 2385; 3Ry5FN62vpglgDyIzfTv7z
+    vitrage salon-est en VP, le long de F/2 décalé 120 nord et F/3 décalé 480 sud, hauteur 2385; 2V3ZitCgcMguV7cP72kcih
+    vitrage baie-ouest en VS, le long de D/4 décalé 1160 ouest 160 nord,
+            D/4 décalé 1520 ouest 160 nord,
+            D/3 décalé 1520 ouest 100 nord et D/3 décalé 1150 ouest 100 nord, hauteur 1300,
+            base 1085; 30xzqbu$mph5hLFKeScy3w
+    vitrage salon-nord-est en VS, le long de F/3 décalé 330 est 170 sud,
+            G/3 décalé 380 ouest 170 sud et G/4 décalé 380 ouest 1350 sud, hauteur 2385; 0QpVHarNQgPNr$zyuzTBiy
+    vitrage trappe en VS, le long de F/2 décalé 90 est 2420 nord, G/2 décalé 1280 ouest 2420 nord,
+            G/3 décalé 710 ouest 2190 sud, G/3 décalé 510 ouest 1450 sud,
+            G/3 décalé 710 ouest 690 sud et G/3 décalé 1280 ouest 440 sud, hauteur 1000; 21TXHRsSKyD524lv6K1p27
+    vitrage cuisine-sud en VS, le long de C/5 décalé 1100 est 120 nord et D/5 décalé 1160 ouest 120 nord,
+            hauteur 2585; 37ZbNVUIX8KldwbbObC6uc
+    # La pièce du personnel, contre le rocher
+    dalle sol-personnel en DP, contour B/6 décalé 3060 ouest 510 sud, C/6 décalé 510 sud,
+            C/7 décalé 270 sud et B/7 décalé 3060 ouest 270 sud; 3uAUhzZRCuoxe5AEJm4fpA
+    mur personnel-sud en MP, de B/6 décalé 3060 ouest 410 sud à C/6 décalé 410 sud, face extérieure sur l'axe, hauteur 700, base -1500; 32No$uFwb3lvMtlF1koVio
+    vitrage personnel en VS, le long de B/7 décalé 2900 ouest 270 sud,
+            B/6 décalé 2900 ouest 260 sud et C/6 décalé 260 sud, hauteur 2585; 0MH4ZPCcg21EvZGAY8iLeM
+    massif personnel-ouest en gres, contour B/6 décalé 3060 ouest 1090 nord,
+            B/6 décalé 2500 ouest 1090 nord,
+            B/7 décalé 2500 ouest 270 sud et B/7 décalé 3060 ouest 270 sud, hauteur 4000,
+            base -1450; 30nfsqjImNxgxlldaHvBSN
+    # Le mobilier du salon
+    rocher rocher-du-foyer en roc, à D/5 décalé 1410 est 1290 sud, 2500 x 2600 x 420, base -40,
+            tourné 20; 1jl4woVWCTs7y7Ezuvu3FU
+    meuble bouilloire en BR, à D/4 décalé 180 ouest 1410 nord, base 700; 3hY_jbHs7EqGBMrCt2KK6y
+    meuble table-diner en TD, à E/5 décalé 130 est 1160 nord; 3c$K$bbM1yFUjVwuZjIdiw
+    meuble tabouret-1 en TC, à E/6 décalé 720 ouest 1310 sud; 1K1qY9XwiJItm4BBUmOiS2
+    meuble tabouret-2 en TC, à E/5 décalé 720 ouest 860 nord; 0cZOkUSkWSnTsKFP0TwZMW
+    meuble tabouret-3 en TC, à E/6 décalé 980 est 1310 sud; 2U_jxzMLKqrf57onqrnfY1
+    meuble tabouret-4 en TC, à E/5 décalé 980 est 860 nord; 1tL5yTIP12D9KgT0U$pxaG
+    meuble banquette-sud en BS, à E/2 décalé 190 ouest 740 nord, tourné 180; 2nLFx6bgojws4BVx1FhxvA
+    meuble banquette-ouest en BO, à D/4 décalé 880 ouest 1540 sud, tourné 90; 1luIuMVQhbdzcf5Br03JCc
+    meuble banquette-est en BE, à G/4 décalé 1060 ouest 160 nord, tourné 270; 0Hk_MgyIL62Ade9hYJfEL3
+    meuble bureau-salon en BU, à F/3 décalé 110 ouest 930 nord; 0bKl2_awXI$oWr24$3s5HJ
+    meuble chaise-salon en CH, à F/4 décalé 110 ouest 1640 sud, tourné 180; 2RUPXoBVRh6YbOc6Gq1jgP
+    meuble biblio-est en ET, à G/5 décalé 860 ouest 1190 sud, tourné 270; 2injkI$2qB903B0EnDGR1p
+    meuble buffet en EB, à D/6 décalé 1560 est 190 nord; 33kXi5D$aSAwzssxDlrIJ2
+    meuble table-basse-1 en TB, à E/2 décalé 1570 ouest 2300 nord; 3cS0W0Gm$51rvCXUXj0Zuh
+    meuble table-basse-2 en TB, à E/2 décalé 1030 est 2300 nord; 2qPMwYDu5GwES5Ta_cmr8r
+    meuble table-basse-3 en TB, à D/4 décalé 460 est 1540 sud; 0o2w8NA8iZQkbqCHS4NPcp
+    meuble table-basse-4 en TB, à F/4 décalé 1440 est 160 nord; 1nWdn51441B7B1gi6iHE1t
+    meuble pouf-1 en PF, à E/3 décalé 370 ouest 2170 sud; 1goNmxhQlD4tXrctgNY2b1
+    meuble pouf-2 en PJ, à D/3 décalé 1060 est 1570 sud; 00arfSdkFz8AV2z9AxtaeG
+    meuble pouf-3 en PF, à F/3 décalé 1560 ouest 1670 sud; 29CAFDUmuFOlM9u0RhQGQO
+    meuble pouf-4 en PJ, à D/4 décalé 1360 est 640 sud; 0XZkC1GkJw61imvd3fK2rN
+    meuble pouf-5 en PF, à F/4 décalé 840 est 1160 nord; 0oWgZOStLTvl1k8Xv9hVcl
+    meuble peau-1 en TF, à E/4 décalé 970 ouest 240 sud, tourné 20; 3f$XHAYeKTlyn6c8LkI233
+    meuble peau-2 en TF, à E/3 décalé 30 est 970 sud; 0WpVprNyry8sx_7_nd6COj
+    meuble lampe-1 en LA, à F/2 décalé 560 ouest 1100 nord; 1xwkyow3SJe1KcaGNdlfAu
+    meuble lampe-2 en LA, à D/4 décalé 140 ouest 340 sud; 02KZ55t3XOx28w8rztMvLT
+    meuble fauteuil-1 en FA, à E/4 décalé 630 est 1160 nord, tourné 300; 0THckhkAavr4_rnXEKDK_0
+    meuble comptoir en CC, à C/6 décalé 930 est 610 sud, tourné 90; 3ni8DyrYJwFKn58cgKpqVF
+    meuble cuisiniere en CU, à D/5 décalé 990 ouest 710 nord, tourné 270; 3u5ChsQ3Vpa26cyqdYqvTM
+    meuble table-cuisine en TB, à D/6 décalé 2040 ouest 890 nord, base 0; 3925PmGSnVHwQwiTV252jo
+    meuble transat-1 en CT, à C/2 décalé 800 est 2400 nord, tourné 90; 3T3tjiKY6$zsLlhjZ8o1Ho
+    meuble transat-2 en CT, à H/3 décalé 1240 ouest 2270 sud, tourné 270; 07Z9kWcGrX09cl$sdfQOqk
+    meuble transat-3 en CT, à H/3 décalé 1240 ouest 530 nord, tourné 270; 0yam5J8iXR0qYRr0ZObQsS
+    meuble fauteuil-personnel en FA, à B/6 décalé 1400 ouest 890 nord; 1aP2CHbhF$CXxzeU6EAmSu
+    # Les escaliers et le vestibule
+    escalier escalier-1 en EP, de F/6 décalé 660 ouest 1160 sud à G/6 décalé 1160 ouest 1160 sud,
+            jusqu'au premier, 15 marches; 2V4u3piFYWKH$Y1P5UHWf0
+
+au premier
+    # La dalle au-dessus du salon, et sa pergola de huit vides à l'est
+    dalle pergola-salon en DL, contour D/1 décalé 1640 ouest 140 sud, G/1 décalé 50 est 140 sud,
+            G/4 décalé 50 est 1440 sud, F/4 décalé 140 est 1440 sud,
+            F/4 décalé 140 est 560 nord et D/4 décalé 1640 ouest 560 nord, dessus à -260; 3kDdoyRZND_clUNdcW7X17
+        trémie vide-pergola-1, contour F/1 décalé 390 est 110 nord, G/1 décalé 200 ouest 110 nord,
+                G/1 décalé 200 ouest 870 nord et F/1 décalé 390 est 870 nord; 0bgtIsQ$uKE9ZuRjiwjCeN
+        trémie vide-pergola-2, contour F/2 décalé 390 est 770 sud, G/2 décalé 200 ouest 770 sud,
+                G/2 décalé 200 ouest 10 sud et F/2 décalé 390 est 10 sud; 0yYBB142oQFmUpk4uDLFrj
+        trémie vide-pergola-3, contour F/2 décalé 390 est 210 nord, G/2 décalé 200 ouest 210 nord,
+                G/2 décalé 200 ouest 970 nord et F/2 décalé 390 est 970 nord; 2kNKSBp33wVRXDXMr$5fS1
+        trémie vide-pergola-4, contour F/2 décalé 390 est 1190 nord, G/2 décalé 200 ouest 1190 nord,
+                G/2 décalé 200 ouest 1950 nord et F/2 décalé 390 est 1950 nord; 0aRpDhzk1HUyQF4X6XZVYD
+        trémie vide-pergola-5, contour F/2 décalé 390 est 2170 nord, G/2 décalé 200 ouest 2170 nord,
+                G/3 décalé 200 ouest 1940 sud et F/3 décalé 390 est 1940 sud; 3f2Xh2yz_ZSU_DkHcrHdo1
+        trémie vide-pergola-6, contour F/3 décalé 390 est 1710 sud, G/3 décalé 200 ouest 1710 sud,
+                G/3 décalé 200 ouest 950 sud et F/3 décalé 390 est 950 sud; 3fqVaF08J1O1VEuLlndSB2
+        trémie vide-pergola-7, contour F/3 décalé 390 est 730 sud, G/3 décalé 200 ouest 730 sud,
+                G/3 décalé 200 ouest 30 nord et F/3 décalé 390 est 30 nord; 0sqimf8gcAYsUae1ALHlZR
+        trémie vide-pergola-8, contour F/3 décalé 390 est 250 nord, G/3 décalé 200 ouest 250 nord,
+                G/3 décalé 200 ouest 1010 nord et F/3 décalé 390 est 1010 nord; 0BmIbwd2I82QqjK$E_nORq
+    # Le plancher de l'étage et ses terrasses
+    dalle plancher-1 en DE, contour D/1 décalé 610 ouest 60 nord, F/1 décalé 100 est 60 nord,
+            F/4 décalé 100 est 1560 sud, J/4 décalé 580 ouest 1560 sud,
+            J/5 décalé 580 ouest 1140 sud, G/5 décalé 60 ouest 1140 sud,
+            G/6 décalé 60 ouest 960 nord, E/6 décalé 30 est 960 nord,
+            E/7 décalé 30 est 100 sud, D/7 décalé 100 ouest 100 sud,
+            C/7 décalé 100 est 100 sud, C/7 décalé 100 est 930 nord,
+            A/7 décalé 80 est 930 nord, A/5 décalé 80 est 1180 nord,
+            C/5 décalé 100 est 1180 nord, C/5 décalé 100 est 100 nord,
+            C/5 décalé 1800 est 100 nord, C/5 décalé 1800 est 460 sud,
+            D/5 décalé 1040 ouest 460 sud,
+            D/4 décalé 1040 ouest 560 nord et D/4 décalé 610 ouest 560 nord; 2jSORVNBEWGF3GXVpOkWZE
+        trémie vide-escalier-1, contour F/5 décalé 660 ouest 1210 nord,
+                G/5 décalé 1160 ouest 1210 nord,
+                G/6 décalé 1160 ouest 660 sud et F/6 décalé 660 ouest 660 sud; 0fTHmUA1qwYWROjnyjfOwU
+    parapet parapet-maitre en GE, le long de D/4 décalé 650 ouest 1110 sud, D/1 décalé 650 ouest,
+            F/1 décalé 170 est, F/4 décalé 170 est 1620 sud,
+            J/4 décalé 510 ouest 1620 sud et J/5 décalé 510 ouest 1320 sud,
+            face extérieure sur l'axe, base -260; 32G5Fk0sAEJ4gLJu6pdY0d
+    parapet parapet-ouest en GE, le long de C/7 décalé 1010 nord, A/7 décalé 1010 nord,
+            A/5 décalé 1110 nord et C/5 décalé 1110 nord, face extérieure sur l'axe, base -260; 02cqaW4nEglnMEbT_HD6ci
+    # Les murs et les vitrages
+    vitrage chambre-sud en VP, le long de D/4 décalé 550 ouest 1110 sud et E/4 décalé 1410 est 1110 sud,
+            hauteur 2235; 0FsJ1kDD2VB1JaslO_ozAi
+    vitrage chambre-ouest en VS, le long de D/4 décalé 550 ouest et D/4 décalé 550 ouest 1110 sud,
+            hauteur 2235; 2gdhdUa1dtc5d2lCna7qgM
+    parapet allege-est en GE, le long de E/4 décalé 1410 est 1110 sud,
+            E/4 décalé 1410 est 1620 sud et F/4 décalé 170 est 1620 sud,
+            face extérieure sur l'axe, base -260; 1PA6_w4W6lHwOOvP$zz5kR
+    vitrage bandeau-sud en VS, le long de E/4 décalé 1410 est 1520 sud,
+            G/4 décalé 100 ouest 1520 sud et G/4 décalé 100 ouest 840 sud, hauteur 1355, base 880; 1LAFN217y$9oqHHJoDQ_Sx
+    mur invite-est en MP, de G/4 décalé 870 sud à G/5 décalé 1240 nord, face extérieure sur l'axe, hauteur 2235; 2s$Hi_il_LyAaZZjaQri3T
+        porte P-203 en PE, centrée à 4650; 3wtid0JeP9eIgQPjZSCMyZ
+    vitrage coin-escalier en VS, le long de G/6 décalé 160 ouest 1110 sud,
+            G/6 décalé 160 ouest 860 nord et F/6 décalé 590 est 860 nord, hauteur 1935, base 300; 0XMN_bXEKTH2t$POD7bgQX
+    parapet allege-escalier en GB, le long de G/5 décalé 1240 nord,
+            G/6 décalé 1060 nord et F/6 décalé 720 est 1060 nord, face extérieure sur l'axe,
+            base -260; 1BqfNAGHCWBbSo_d1E3whZ
+    massif pilier-nord-est en gres, contour G/5 décalé 600 ouest 1240 nord, G/5 décalé 1240 nord,
+            G/6 décalé 910 sud et G/6 décalé 600 ouest 910 sud, hauteur 2235; 26pn39IE2b2eTyN4njl8EV
+    mur nord-hall en MB, de F/6 décalé 1710 ouest 1060 nord à E/6 décalé 90 est 1060 nord, face extérieure sur l'axe, hauteur 2235; 17AzVgD45riw_z9IxbJNy8
+    mur bain-est en MB, de E/6 décalé 90 est 1060 nord à E/7 décalé 90 est, face extérieure sur l'axe, hauteur 2235; 1XjFCo3u9cjeSksbizIV5P
+    mur bain-nord en MB, de E/7 décalé 90 est à D/7, face extérieure sur l'axe, hauteur 2235; 0chvNHIdfD_s6_iv5zpuGu
+    mur bain-sud en CL, de D/6 décalé 460 sud à E/6 décalé 90 est 460 sud, centré sur l'axe, hauteur 2235; 2_ElAVNcbunsQPcZxIId0F
+        porte P-204 en PI, centrée à 600; 0rD1tnPYW6e00p509yiCRa
+    mur hall-sud en CL, de D/5 décalé 150 est 1210 nord à F/5 décalé 660 ouest 1210 nord, centré sur l'axe, hauteur 2235; 3TtfMKEpB3Khq0cf7v2u1C
+        porte P-201 en PI, centrée à 1500; 2Bhz4MV7fXmPbjl8ACNQXh
+        porte P-205 en PI, centrée à 5500; 0gGBm6KS0CocLwzh_4tW$C
+    mur chambre-est en CL, de E/5 décalé 1410 est 1210 nord à E/4 décalé 1410 est 1110 sud, centré sur l'axe, hauteur 2235; 0_bgGqbHZnFuMNXH$giE12
+        porte P-206 en PI, centrée à 4900; 0VPvxxh3Ht5SyjHVy5CawP
+    mur bains-refend en CL, de E/5 décalé 1410 est 1090 sud à F/5 décalé 90 est 1090 sud, centré sur l'axe, hauteur 2235; 2CujosX7eh4tnWyqCiVCL4
+    mur invite-ouest en CL, de F/5 décalé 90 est 100 nord à F/4 décalé 90 est 1520 sud, centré sur l'axe, hauteur 2235; 1TXgnUuT0$zcfhJWrOeLbE
+    mur invite-nord en CL, de F/5 décalé 660 ouest 100 nord à G/5 décalé 600 ouest 100 nord, centré sur l'axe, hauteur 2235; 1om3ZY$qf4ND9eR$u1$PXD
+        porte P-202 en PI, centrée à 1450; 3mS9u0bZG3zhMCJqQ2tHLL
+    vitrage vestiaire-sud en VS, le long de C/5 décalé 1100 est 160 nord,
+            C/5 décalé 1820 est 160 nord,
+            C/5 décalé 1820 est 380 sud et D/5 décalé 1160 ouest 380 sud, hauteur 2235; 23O5346FuyXowcg77y5a84
+    # La passerelle vers la colline
+    dalle passerelle en DE, contour F/6 décalé 1710 ouest 970 nord, F/6 décalé 720 est 970 nord,
+            F/8 décalé 720 est 90 nord et F/8 décalé 1710 ouest 90 nord; 0B3$zI9USMyBy7jWXKVxMW
+    parapet passerelle-ouest en GE, le long de F/8 décalé 1710 ouest et F/6 décalé 1710 ouest 1060 nord,
+            face extérieure sur l'axe, base -60; 26tuJU5b55O4JjPO_MIJH7
+    parapet passerelle-est en GE, le long de F/6 décalé 720 est 1060 nord et F/8 décalé 720 est,
+            face extérieure sur l'axe, base -60; 3nZEhEOAV0NBQ$Tfm1Z139
+    massif mur-passerelle en gres, contour E/8 décalé 1080 est, F/8 décalé 120 est,
+            F/8 décalé 120 est 890 nord et E/8 décalé 1080 est 890 nord, hauteur 5500,
+            base -2000; 2HRNgDG71DTA1HJX$bh9jO
+    # Les poutres de la pergola, de la maison à la colline
+    poutre poutre-1 en PT, de G/6 décalé 1690 ouest 990 nord à G/7 décalé 1690 ouest 1330 nord,
+            dessus à -360; 32OZH4xev3lsQou_VZq74V
+    poutre poutre-2 en PT, de G/6 décalé 750 ouest 990 nord à G/7 décalé 750 ouest 1030 nord,
+            dessus à -360; 3SK7P3mOwBmQal_7092Pxg
+    poutre poutre-3 en PT, de G/6 décalé 150 est 1310 sud à G/7 décalé 150 est 930 nord,
+            dessus à -360; 3YHGcVdDGAheYSRlS0plX1
+    poutre poutre-4 en PT, de G/6 décalé 1180 est 1310 sud à G/7 décalé 1180 est 730 nord,
+            dessus à -360; 2sQ$oaH5vw4DY$AqA9abfR
+    poutre poutre-5 en PT, de H/6 décalé 1160 ouest 1310 sud à H/7 décalé 1160 ouest 630 nord,
+            dessus à -360; 1auL13M7zFPWGx2z2qQrf5
+    poutre poutre-6 en PT, de H/6 décalé 200 ouest 1310 sud à H/7 décalé 200 ouest 430 nord,
+            dessus à -360; 2rl6DW3nXtCKPZl20vegd2
+    poutre poutre-7 en PT, de H/6 décalé 840 est 1420 sud à H/7 décalé 840 est 230 nord,
+            dessus à -360; 0zfJAAtIc8dHz6kDfXIr60
+    poutre poutre-8 en PT, de H/5 décalé 1800 est 940 sud à H/7 décalé 1800 est 130 nord,
+            dessus à -360; 0z4EPgIubIeE0_luIxw9I8
+    poutre poutre-9 en PT, de H/5 décalé 2650 est 940 sud à H/7 décalé 2650 est 70 sud,
+            dessus à -360; 2PmRXAN9DY9ZXzQOe9SI$r
+    poutre poutre-10 en PT, de J/5 décalé 2050 ouest 940 sud à J/7 décalé 2050 ouest 270 sud,
+            dessus à -360; 2va93s$II4koBhpfCjmXYD
+    poutre poutre-11 en PT, de J/5 décalé 900 ouest 940 sud à J/7 décalé 900 ouest 570 sud,
+            dessus à -360; 3SR$SZ8IgKfBBZDe$L$x_l
+    poutre poutre-rive en PT, de H/5 décalé 140 est 1320 nord à J/5 décalé 790 ouest 1320 nord,
+            dessus à -360; 2EebTGhDAaeAdUIpJvUJh4
+    # Le mobilier
+    meuble lit-maitre en LG, à E/5 décalé 330 est 1180 sud, tourné 270; 3U915_xAFHeNn4TRcCduHL
+    meuble bureau-maitre en BU, à D/4 décalé 310 est 340 sud; 3beGyazZSZyxhKmiu366eI
+    meuble chaise-maitre en CH, à D/4 décalé 310 est 410 nord, tourné 180; 3Ec$3SIb9BzhPC2Bw3GENs
+    meuble garde-robe-maitre en AR, à E/5 décalé 220 ouest 840 nord; 24rFw43lGNaQ7kaQuIclDy
+    meuble tapis-maitre en TF, à D/4 décalé 1560 est 1560 nord, tourné 90; 13SG7WIW0F5xkbTxP9FwIN
+    meuble fauteuil-maitre en FA, à D/4 décalé 1360 est 140 sud, tourné 45; 03Dz9fBzUv_KHtYYaS1eVv
+    meuble lampe-maitre en LA, à E/4 décalé 1130 est 660 nord; 0Qp7dyAOf02lXEEQlW7V_Y
+    meuble lit-vestiaire en LS, à D/6 décalé 1640 ouest 190 nord, tourné 270; 0ge4PpG6_4JYJ7uixuFGtO
+    meuble bureau-vestiaire en BU, à C/5 décalé 1200 est 1060 nord, tourné 90; 0Sw4tNa559UEQVmJAa65Z5
+    meuble garde-robe-vestiaire en AR, à D/7 décalé 1940 ouest 920 sud; 0jhhwOKJUuY$DClfo3Xt1g
+    meuble lit-invite en LS, à G/4 décalé 1610 ouest 1360 nord, tourné 270; 3ftJQ7vX8L$w7xdxsgZP7d
+    meuble garde-robe-invite en AR, à G/5 décalé 1860 ouest 290 sud; 1XwYKpzQDEtCFKwIQzQAwH
+    meuble bureau-invite en BU, à F/4 décalé 590 est 540 sud, tourné 90; 05FrxmgFjaMfvWqz8R1$pi
+    meuble lampe-invite en LA, à G/4 décalé 860 ouest 460 nord; 1EE5dBmWM_cNmbjDOpr3oi
+    dalle sol-bain-1 en DB, contour D/6 décalé 60 est 390 sud, E/6 décalé 70 ouest 390 sud,
+            E/7 décalé 70 ouest 170 sud et D/7 décalé 60 est 170 sud, dessus à 10; 24zn09ah8iRsOwZYsFzpK_
+    dalle sol-bain-2 en DB, contour E/4 décalé 1490 est 1340 sud, F/4 décalé 20 est 1340 sud,
+            F/5 décalé 20 est 1060 nord et E/5 décalé 1490 est 1060 nord, dessus à 10; 0w1Y4q0ljAwfdsCRfHKPjp
+    meuble baignoire-1 en TU, à E/7 décalé 570 ouest 1170 sud, tourné 90; 1NNMgOteWNZihEtPbs5rhA
+    meuble toilette-1 en WC, à D/6 décalé 660 est 10 sud, tourné 180; 02unLtBiXGhlkdFs4nhWt9
+    meuble lavabo-1 en LV, à E/6 décalé 1570 ouest 110 sud, tourné 180; 3R5pTOp53sZmEKKnucs8TH
+    meuble baignoire-2 en TU, à F/5 décalé 1710 ouest 10 nord, tourné 90; 1d_Oen8cysBYYJ5PfoA3N1
+    meuble lavabo-2 en LV, à F/5 décalé 260 ouest 560 nord, tourné 270; 1pQK9zIcW5WpTBOd0e9hND
+    meuble toilette-2 en WC, à F/5 décalé 460 ouest 640 sud, tourné 180; 2UJV6GThWSLzp3AykUIZ5H
+    meuble toilette-3 en WC, à F/5 décalé 1760 ouest 1540 sud; 1NqGpi1DeJkmGw$JFUu3zn
+    meuble lavabo-3 en LV, à F/4 décalé 360 ouest 1040 sud, tourné 180; 0o8lY44q2SI1oZeSl34xMD
+    meuble chaise-longue-1 en CT, à D/2 décalé 360 est 1500 nord, tourné 90; 1qKdGdzAf4hnhdkH2gUKMQ
+    meuble chaise-longue-2 en CT, à D/3 décalé 360 est 870 sud, tourné 90; 2uAQ0UJPsAIyGU0ETHQJDQ
+    meuble chaise-longue-3 en CT, à H/4 décalé 1360 est 560 nord; 1B7V5rEESnJQn3vKSkZCAu
+    meuble chaise-longue-4 en CT, à A/6 décalé 1940 est 890 nord, tourné 90; 08bEcn525TlIA0i8E3ijj$
+    meuble table-terrasse en TB, à E/2 décalé 470 ouest 1800 nord; 2XWo$sS8pjJoUaEocPaZnS
+    meuble pouf-terrasse-1 en PF, à E/2 décalé 830 est 2400 nord; 3qvxcC$2cl21nFFcj7beXb
+    meuble pouf-terrasse-2 en PJ, à E/2 décalé 830 est 1300 nord; 3MhotkHsFfLdTCVZ0XPuHq
+    # L'escalier vers le second étage
+    escalier escalier-2 en EP, de F/6 décalé 960 ouest 340 nord à E/6 décalé 230 est 340 nord,
+            jusqu'au second, 13 marches; 2oxZDs21ZufAUlJvhGOJg1
+
+au second
+    # Le long toit de gravier, en porte-à-faux aux deux bouts
+    dalle toit-long en DT, contour C/3 décalé 1360 est 1200 nord, J/3 décalé 1320 est 1200 nord,
+            J/5 décalé 1320 est 1090 sud, G/5 décalé 290 est 1090 sud,
+            G/7 décalé 290 est 1270 sud, E/7 décalé 290 est 1270 sud,
+            E/7 décalé 290 est 180 nord, D/7 décalé 140 ouest 180 nord,
+            D/4 décalé 140 ouest 840 nord et C/4 décalé 1360 est 840 nord, dessus à -80; 1OBoWYKNN_jz4NB3_HxxUc
+        trémie vide-escalier-2, contour E/6 décalé 210 est 160 sud, F/6 décalé 960 ouest 160 sud,
+                F/6 décalé 960 ouest 840 nord et E/6 décalé 210 est 840 nord; 0uU_uFGiTw0rSoTkeck72R
+    # Le plancher, la terrasse et la galerie
+    dalle plancher-2 en DE, contour D/4 décalé 60 est 60 nord, G/4 décalé 260 ouest 60 nord,
+            G/5 décalé 260 ouest 1360 nord, F/5 décalé 540 est 1360 nord,
+            F/6 décalé 540 est 740 nord, E/6 décalé 30 est 740 nord,
+            E/7 décalé 30 est 100 sud, D/7 décalé 100 ouest 100 sud,
+            D/5 décalé 100 ouest 460 nord et D/5 décalé 60 est 460 nord; 1FTs78KSnkL0CvqBQTWMab
+        trémie vide-escalier-3, contour E/6 décalé 210 est 160 sud, F/6 décalé 960 ouest 160 sud,
+                F/6 décalé 960 ouest 740 nord et E/6 décalé 210 est 740 nord; 3$T9lZ9CHaX5yHmuMGyggF
+    dalle sol-bureau en DE, contour C/5 décalé 100 est 100 nord, C/5 décalé 1800 est 100 nord,
+            C/5 décalé 1800 est 460 sud, D/5 décalé 1040 ouest 460 sud,
+            D/5 décalé 1040 ouest 100 nord, D/5 décalé 100 ouest 100 nord,
+            D/7 décalé 100 ouest 100 sud et C/7 décalé 100 est 100 sud; 1pUsVyzRA9HBL90cwr8ZKR
+    parapet parapet-haut en GE, le long de D/4 décalé 150 est, G/4 décalé 190 ouest,
+            G/6 décalé 190 ouest 1410 sud et G/6 décalé 1330 ouest 1410 sud,
+            face extérieure sur l'axe, base -100; 0ibsQrb4hsXEJL15T9Eq8l
+    vitrage bureau-sud en VS, le long de C/5 décalé 1100 est 160 nord, C/5 décalé 1820 est 160 nord,
+            C/5 décalé 1820 est 380 sud et D/5 décalé 1160 ouest 380 sud, hauteur 2337; 0dTpM6BNyc2YPQY3xSr4zQ
+    vitrage galerie-sud en VP, le long de D/5 décalé 150 est 870 nord et F/5 décalé 310 est 870 nord,
+            hauteur 2337; 0cBhMEsjHMNsnQrjpRT7TM
+    massif pilier-galerie en gres, contour F/6 décalé 310 est 1410 sud,
+            G/6 décalé 1330 ouest 1410 sud,
+            G/6 décalé 1330 ouest 810 sud et F/6 décalé 310 est 810 sud, hauteur 2400; 1OLXzFa$zI0ZNzwRUcsvN_
+    vitrage alcove-est en VS, le long de F/5 décalé 310 est 870 nord,
+            F/5 décalé 590 est 870 nord et F/6 décalé 590 est 800 nord, hauteur 2337; 2E2jQmK7iKTMSS8oXQc6VK
+    mur galerie-nord en MB, de F/6 décalé 590 est 800 nord à E/6 décalé 90 est 800 nord, face extérieure sur l'axe, hauteur 2337; 3g6Cu1t1sImw6$_lciUAoq
+    mur bain-haut-est en MB, de E/6 décalé 90 est 800 nord à E/7 décalé 90 est, face extérieure sur l'axe, hauteur 2337; 3HQTM7tr6UymYmWeLMUJ_3
+    mur bain-haut-nord en MB, de E/7 décalé 90 est à D/7, face extérieure sur l'axe, hauteur 2337; 3aeMU$e5aFUzfYBg8B_vOy
+    mur bain-haut-sud en CL, de D/6 décalé 410 sud à E/6 décalé 90 est 410 sud, centré sur l'axe, hauteur 2337; 2fEIJ1NqEiO2Xoj22eMgnR
+        porte P-302 en PI, centrée à 700; 0uH2X93BKqzg1vND6r3fPq
+    mur alcove-ouest en CL, de F/6 décalé 880 ouest 650 nord à F/6 décalé 880 ouest 910 sud, centré sur l'axe, hauteur 2337; 0VK5AEF4HY21vvKZBo$3rt
+    meuble bureau-etude en BU, à C/5 décalé 1200 est 1160 nord, tourné 90; 1wW4T5iL1A2Peyvnq_NSba
+    meuble chaise-etude en CH, à C/5 décalé 1900 est 1160 nord, tourné 270; 0UCRlskHyZKPH_iqT4_6vS
+    meuble biblio-etude en ET, à C/7 décalé 2300 est 820 sud; 1raJV3jMDFNz6PX44UZaHR
+    meuble lit-etude en LS, à D/6 décalé 1640 ouest 90 nord, tourné 270; 2sunC3pkY_MdCR3h_jEp1Z
+    meuble fauteuil-etude en FA, à D/5 décalé 2040 ouest 560 nord, tourné 200; 233m0ymTzwoQH32onJVHBe
+    meuble lit-alcove en LS, à F/6 décalé 110 ouest 260 sud; 3R$iuxkONPgQzEOdRogcpW
+    meuble biblio-galerie en EB, à E/6 décalé 1270 ouest 660 sud; 3TUmov52K6AkdUg$UZhDzX
+    meuble baignoire-3 en TU, à E/7 décalé 570 ouest 1170 sud, tourné 90; 1EhjDl5t_zNonYwxpf2itC
+    meuble toilette-4 en WC, à D/6 décalé 660 est 90 nord, tourné 180; 0v6GTKuLNt541_rHA3Uy5M
+    meuble lavabo-4 en LV, à E/6 décalé 1570 ouest 60 sud, tourné 180; 2gh9YVmNKDonICUau6GZjF
+    meuble chaise-longue-5 en CT, à E/5 décalé 1270 ouest 1240 sud; 36F8aH7AJ7x7vQgStJSo2g
+    meuble chaise-longue-6 en CT, à F/5 décalé 1360 ouest 1240 sud; 0H8i5yxgm8uNBWrHzjwv2$
+
+au toit
+    # Les toits de la galerie et du bureau, entre les murs de la tour
+    dalle toit-galerie en DT, contour D/5 décalé 140 ouest 360 nord, F/5 décalé 1240 est 360 nord,
+            F/6 décalé 1240 est 1240 nord, E/6 décalé 290 est 1240 nord,
+            E/7 décalé 290 est 180 nord et D/7 décalé 140 ouest 180 nord, dessus à 0; 0G5uG7WSsONAgEjcLgqB3f
+    dalle toit-bureau en DT, contour C/5 décalé 150 est 360 nord, C/5 décalé 1300 est 360 nord,
+            C/5 décalé 1300 est 790 sud, D/5 décalé 540 ouest 790 sud,
+            D/7 décalé 540 ouest 170 sud et C/7 décalé 150 est 170 sud, dessus à 0; 1VIXcte9i7eE069O6fzXoq
