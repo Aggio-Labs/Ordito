@@ -50,6 +50,8 @@ export class Pilot {
     onAim?: (x: number, y: number) => void
     /** The point of the page the last zoom was made at. */
     readonly aim = new THREE.Vector2()
+    /** Whether the fingers hold the sticks; or else one turns the head, and two come closer. */
+    hasSticks = false
     /** How strongly the camera answers: 1 as it is made, 2 twice as fast. */
     readonly sensitivity = { move: 1, look: 1 }
     /** The keys held. */
@@ -126,8 +128,9 @@ export class Pilot {
     }
 
     /**
-     * A finger holds the stick of its half of the view; two in the same half slide the view and come
-     * closer. The mouse turns the head, or slides the view with its right button.
+     * With the sticks, a finger holds the one of its half of the view, and two in the same half slide
+     * the view. Without them, one finger turns the head, and two slide the view and come closer. The
+     * mouse turns the head, or slides the view with its right button.
      */
     private listenToView(): void {
         const { surface, pointers } = this
@@ -136,10 +139,10 @@ export class Pilot {
             ;(document.activeElement as HTMLElement | null)?.blur()
             surface.setPointerCapture(event.pointerId)
             const isMouse = event.pointerType === 'mouse'
-            if (!isMouse && this.holdStick(event)) {
+            if (!isMouse && this.hasSticks && this.holdStick(event)) {
                 return
             }
-            const isSliding = !isMouse || event.button !== 0 || event.shiftKey
+            const isSliding = isMouse ? event.button !== 0 || event.shiftKey : this.hasSticks
             pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, isSliding })
             if (isSliding || pointers.size === 2) {
                 const { middle } = this.pair()
@@ -161,14 +164,15 @@ export class Pilot {
             pointer.x = event.clientX
             pointer.y = event.clientY
             if (pointers.size === 1 && !pointer.isSliding) {
-                // The view follows the mouse.
+                // The view follows the mouse or the finger.
                 this.asked.yaw += x * turn.drag * this.sensitivity.look
                 this.asked.pitch += y * turn.drag * this.sensitivity.look
                 return
             }
             const after = this.pair()
             this.asked.slide.add(after.middle).sub(before.middle)
-            if (before.spread > 0 && after.spread > 0) {
+            // With the sticks, the thumbs would come closer without meaning to.
+            if (!this.hasSticks && before.spread > 0 && after.spread > 0) {
                 this.asked.zoom += Math.log(after.spread / before.spread)
                 this.aim.copy(after.middle)
             }

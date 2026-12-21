@@ -63,19 +63,19 @@ cascade de Frank Lloyd Wright, avec son site et son mobilier ; la liste à côt�
 coupe la maison à un étage. *Ouvrir* prend un projet `.vbm` ou un modèle IFC,
 *Enregistrer* télécharge le texte, et *Claude* laisse [Claude modifier le
 projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la vue 3D, un
-doigt sur la moitié gauche déplace la caméra et un doigt sur la moitié droite la
-tourne, chacun comme une manette qui part de l'endroit touché, de la sensibilité
-voulue ; deux doigts sur la même moitié la font glisser, ou l'approchent en
-pinçant. La souris la tourne, la fait glisser avec son bouton droit et
-l'approche avec sa molette, et le clavier la fait voler à travers tout. *Coupe*
-ouvre autour de la caméra une bulle, de la portée voulue, qui montre l'intérieur
-des murs qu'elle traverse, couche par couche ; *Visite* parcourt le modèle à
-pied, avec les manettes ou avec le clavier et la souris, et *Traverser* laisse
-passer à travers les murs là où il n'y a pas de porte ; toucher un élément
-montre ses données et ses couches, que l'on peut cacher une à une ; *Visibilité*
-coche ce qui est montré, par genre, étage, couche ou type. Pour une tablette ou
-un téléphone sur le même réseau, `npm run dev -- --host` donne une adresse à
-ouvrir sur l'appareil.
+doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le bouton
+droit la font glisser, un pincement ou la molette l'approche, et le clavier la
+fait voler à travers tout. Les réglages sur la vue allument deux manettes : un
+doigt sur la moitié gauche déplace alors la caméra et un doigt sur la moitié
+droite la tourne, chacun à partir de l'endroit touché, de la sensibilité voulue,
+et le pincement est coupé. *Coupe* ouvre autour de la caméra une bulle, de la
+portée voulue, qui montre l'intérieur des murs qu'elle traverse, couche par
+couche ; *Visite* parcourt le modèle à pied, avec les manettes ou avec le
+clavier et la souris, et *Traverser* laisse passer à travers les murs là où il
+n'y a pas de porte ; toucher un élément montre ses données et ses couches, que
+l'on peut cacher une à une ; *Visibilité* coche ce qui est montré, par genre,
+étage, couche ou type. Pour une tablette ou un téléphone sur le même réseau,
+`npm run dev -- --host` donne une adresse à ouvrir sur l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en
 WebAssembly (environ 110 Mo, une seule fois).
