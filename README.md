@@ -55,12 +55,13 @@ Then open the address it shows. The left side holds the text of a project in
 time: each change shows in 3D on the right, and the problems found are listed
 under the text. *Examples* also holds Fallingwater by Frank Lloyd Wright, with
 its site and its furniture; the list beside it cuts the house at a level. *Open*
-takes a `.vbm` project or an IFC model, *Save* downloads the text. Over the 3D
-view, *Cut* opens a bubble around the camera, of the range you set, that shows
-the inside of the walls it goes through, layer by layer; *Walk* visits the model
-on foot, with the stick and a finger or with the keyboard and the mouse; a touch
-on an element shows its data. On a tablet or a phone on the same network,
-`npm run dev -- --host` gives an address to open there.
+takes a `.vbm` project or an IFC model, *Save* downloads the text, and *Claude*
+lets [Claude change the project](Connector/README.md) while the 3D view follows.
+Over the 3D view, *Cut* opens a bubble around the camera, of the range you set,
+that shows the inside of the walls it goes through, layer by layer; *Walk*
+visits the model on foot, with the stick and a finger or with the keyboard and
+the mouse; a touch on an element shows its data. On a tablet or a phone on the
+same network, `npm run dev -- --host` gives an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).

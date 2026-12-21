@@ -1,6 +1,7 @@
 // Text.ts - the words Ordito shows, in French and in English
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
+import type { LinkState } from './Claude'
 import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
 
 /** The words of the panel that shows the data of an element. */
@@ -44,6 +45,28 @@ interface DetailWords {
     classes: Record<string, string>
 }
 
+/** The words of the window that connects the project to Claude. */
+interface ClaudeWords {
+    hint: string
+    title: string
+    intro: string
+    address: string
+    copy: string
+    copied: string
+    /** What to do in Claude, one step each; the first one links to its page of connectors. */
+    steps: string[]
+    secret: string
+    connect: string
+    disconnect: string
+    close: string
+    /** Where the line is, as shown in the window. */
+    states: Record<LinkState, string>
+    /** Shown in the status bar when Claude changed the project. */
+    changed: string
+    /** The same, when changes made here at the same moment were replaced. */
+    clash: string
+}
+
 /** The words of the interface, one entry per thing shown. */
 interface Words {
     open: string
@@ -81,6 +104,7 @@ interface Words {
     walkPreparing: string
     walkStartedTouch: string
     walkStartedKeys: string
+    claude: ClaudeWords
     details: DetailWords
     /** The sentence of a problem found by the check, with the line it is on (from 1). */
     problem: (code: ProblemCode, words: string[], line: number) => string
@@ -147,6 +171,34 @@ const french: Words = {
     walkPreparing: 'Préparation de la visite…',
     walkStartedTouch: 'Visite : la manette pour marcher, un doigt sur la vue pour regarder autour.',
     walkStartedKeys: 'Visite : WASD (ZQSD) ou les flèches pour marcher, Maj pour courir, glisser pour regarder.',
+    claude: {
+        hint: 'Laisser Claude lire et modifier ce projet en direct',
+        title: 'Connecter Claude',
+        intro:
+            "Claude pourra lire et modifier ce projet, et la vue 3D suivra. Le texte du projet passe par le connecteur d'Ordito, " +
+            "qui en garde une copie jusqu'à ce que vous le déconnectiez.",
+        address: 'Adresse du connecteur',
+        copy: 'Copier',
+        copied: 'Copiée',
+        steps: [
+            'Ouvrir les connecteurs de Claude',
+            'Appuyer sur «\u00a0+\u00a0», puis sur «\u00a0Ajouter un connecteur personnalisé\u00a0».',
+            'Coller cette adresse, et choisir «\u00a0Sans connexion\u00a0» si Claude demande comment se connecter.',
+            'Dans une discussion avec Claude, demander par exemple\u00a0: «\u00a0Lis mon projet Ordito\u00a0».',
+        ],
+        secret: "Gardez cette adresse pour vous\u00a0: quiconque l'a peut lire et modifier le projet.",
+        connect: 'Connecter',
+        disconnect: 'Déconnecter',
+        close: 'Fermer',
+        states: {
+            off: 'Non connecté',
+            opening: 'Connexion en cours…',
+            open: 'Connecté\u00a0: Claude voit ce projet.',
+            tooLong: 'Ce projet est trop long pour être envoyé à Claude.',
+        },
+        changed: 'Claude a modifié le projet',
+        clash: 'Claude a modifié le projet en même temps que vous\u00a0; Annuler (Ctrl+Z) redonne votre texte',
+    },
     details: {
         close: 'Fermer',
         wall: 'Mur',
@@ -283,6 +335,34 @@ const english: Words = {
     walkPreparing: 'Preparing the visit…',
     walkStartedTouch: 'Walk: the stick to move, a finger on the view to look around.',
     walkStartedKeys: 'Walk: WASD or the arrows to move, Shift to run, drag to look around.',
+    claude: {
+        hint: 'Let Claude read and change this project live',
+        title: 'Connect Claude',
+        intro:
+            'Claude will be able to read and change this project, and the 3D view will follow. The text of the project goes ' +
+            'through the connector of Ordito, which keeps a copy until you disconnect it.',
+        address: 'Address of the connector',
+        copy: 'Copy',
+        copied: 'Copied',
+        steps: [
+            'Open the connectors of Claude',
+            'Press "+ Add", then "Add custom connector".',
+            'Paste this address, and choose "No sign-in" if Claude asks how to sign in.',
+            'In a chat with Claude, ask for instance: "Read my Ordito project".',
+        ],
+        secret: 'Keep this address to yourself: whoever has it can read and change the project.',
+        connect: 'Connect',
+        disconnect: 'Disconnect',
+        close: 'Close',
+        states: {
+            off: 'Not connected',
+            opening: 'Connecting…',
+            open: 'Connected: Claude sees this project.',
+            tooLong: 'This project is too long to be sent to Claude.',
+        },
+        changed: 'Claude changed the project',
+        clash: 'Claude changed the project at the same time as you; Undo (Ctrl+Z) gives your text back',
+    },
     details: {
         close: 'Close',
         wall: 'Wall',

@@ -20,6 +20,7 @@
             </label>
             <input id="file" class="hidden-input" type="file" accept=".ifc,.vbm">
             <button id="save" class="button" type="button">Enregistrer</button>
+            <button id="claude" class="button" type="button" aria-pressed="false">Claude</button>
             <button id="fit" class="button" type="button" disabled>Voir tout</button>
         </header>
         <main class="workspace">
@@ -53,6 +54,24 @@
         <footer class="status-bar">
             <p id="status" class="status" role="status"></p>
         </footer>
+        <dialog id="claude-dialog" class="dialog" aria-labelledby="claude-title">
+            <h2 id="claude-title">Connecter Claude</h2>
+            <p id="claude-intro"></p>
+            <div id="claude-on" hidden>
+                <p id="claude-state" class="claude-state" role="status"></p>
+                <label id="claude-address-label" for="claude-address">Adresse du connecteur</label>
+                <div class="address">
+                    <input id="claude-address" type="text" readonly>
+                    <button id="claude-copy" class="button primary" type="button">Copier</button>
+                </div>
+                <ol id="claude-steps"></ol>
+                <p id="claude-secret"></p>
+            </div>
+            <div class="dialog-buttons">
+                <button id="claude-switch" class="button" type="button">Connecter</button>
+                <button id="claude-close" class="button" type="button">Fermer</button>
+            </div>
+        </dialog>
         <script type="module" src="/src/Main.ts"></script>
     </body>
 </html>
