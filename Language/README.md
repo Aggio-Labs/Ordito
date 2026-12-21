@@ -20,9 +20,9 @@ on rdc
 > **Version 0.1, a draft.** It describes the project, the grids, the levels,
 > wall, door and window types, walls with their openings, and roofs with two
 > slopes. It will take the place of the YAML format described in
-> [Format](../Format/README.md): until the grammar exists, that format is still
-> the one Ordito checks. A whole house, in both languages, is in
-> [Examples](Examples).
+> [Format](../Format/README.md): until the check of the language exists, that
+> format is still the one Ordito checks. The grammar is in [Grammar](Grammar),
+> and a whole house, in both languages, in [Examples](Examples).
 
 &nbsp;
 
@@ -375,6 +375,10 @@ what matters stands out.
 | Linking word | `of`, `from`, `to`, `centred at`, `on the axis` | grey |
 | Comment | `# Back door to confirm` | grey, italic |
 | Guid, IFC class | `; 1AyKucnkDErx6mjPMX20Gi` | very pale, italic |
+
+The grammar gives these categories to the editor under the names `@kind`,
+`@name`, `@reference`, `@value`, `@text`, `@link`, `@comment` and `@ifc`, in
+[highlights.scm](Grammar/queries/highlights.scm).
 
 &nbsp;
 

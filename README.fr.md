@@ -77,6 +77,7 @@ adresse à ouvrir sur l'appareil.
 | [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Fait orbiter, déplacer et zoomer à la souris ou au doigt |
 | [Workbox](https://developer.chrome.com/docs/workbox), par [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Google, MIT; Anthony Fu et l'équipe Vite PWA, MIT | Garde l'application sur l'appareil, pour l'ouvrir sans réseau |
 | [Vite](https://vite.dev) | Evan You et l'équipe de Vite, MIT | Construit l'application |
+| [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, et l'essaie |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) et [WebAssembly](https://webassembly.org) | Le navigateur | Dessinent la vue 3D et font tourner web-ifc |
 

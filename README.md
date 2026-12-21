@@ -73,6 +73,7 @@ the same network, `npm run dev -- --host` gives an address to open there.
 | [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Orbits, pans and zooms with the mouse or the fingers |
 | [Workbox](https://developer.chrome.com/docs/workbox), by [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Google, MIT; Anthony Fu and the Vite PWA team, MIT | Keeps the application on the device, to open it without network |
 | [Vite](https://vite.dev) | Evan You and the Vite team, MIT | Builds the application |
+| [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld and the Tree-sitter authors, MIT | Makes the parser of Voice Building Modeling from its grammar, and tries it |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | The language of the application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) and [WebAssembly](https://webassembly.org) | The browser | Draw the 3D view and run web-ifc |
 

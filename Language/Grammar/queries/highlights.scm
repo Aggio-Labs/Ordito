@@ -1,0 +1,65 @@
+; highlights.scm - the categories of words of Voice Building Modeling, which the editor of Ordito
+; colours (../README.md, Highlighting): @kind, @name, @reference, @value, @text, @link, @comment
+; and @ifc. Where two patterns take the same node, the first one wins.
+; Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+
+; What the IFC export needs, very pale: the guid and a forced IFC class.
+(guid) @ifc
+(ifc_class) @ifc
+
+(comment) @comment
+(text) @text
+
+; The kind of a line: what it is.
+(project kind: _ @kind)
+(building kind: _ @kind)
+(grids) @kind
+(levels) @kind
+(type kind: _ @kind)
+(layers ["couches" "layers"] @kind)
+(geometry kind: _ @kind)
+(properties kind: _ @kind)
+(placement kind: _ @kind)
+(wall kind: _ @kind)
+(opening kind: _ @kind)
+(roof kind: _ @kind)
+
+; The name of the object a line makes.
+(grid name: (identifier) @name)
+(level name: (identifier) @name)
+(type name: (identifier) @name)
+(wall name: (identifier) @name)
+(opening name: (identifier) @name)
+(roof name: (identifier) @name)
+
+; A name that points to an object made elsewhere.
+(placement level: (identifier) @reference)
+(wall type: (identifier) @reference)
+(opening type: (identifier) @reference)
+(top level: (identifier) @reference)
+(roof walls: (identifier) @reference)
+(roof from: (identifier) @reference)
+(roof to: (identifier) @reference)
+(point) @reference
+
+; The values.
+(number) @value
+(slope) @value
+(unit) @value
+(role) @value
+(flag) @value
+
+; The rest of each line, in grey, so it reads as a sentence: the linking words.
+[
+  (project)
+  (building)
+  (grid)
+  (level)
+  (layers)
+  (layer)
+  (geometry)
+  (properties)
+  (wall)
+  (opening)
+  (roof)
+] @link

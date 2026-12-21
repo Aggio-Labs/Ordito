@@ -20,8 +20,9 @@ au rdc
 > **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les
 > niveaux, les types de murs, de portes et de fenêtres, les murs avec leurs
 > ouvertures, et les toits à deux versants. Elle remplacera le format YAML
-> décrit dans [Format](../Format/README.fr.md) : tant que la grammaire n'existe
-> pas, c'est encore lui qu'Ordito vérifie. Une maison complète, dans les deux
+> décrit dans [Format](../Format/README.fr.md) : tant que la vérification du
+> langage n'existe pas, c'est encore lui qu'Ordito vérifie. La grammaire est
+> dans [Grammar](Grammar). Une maison complète, dans les deux
 > langues, est dans [Examples](Examples).
 
 &nbsp;
@@ -373,6 +374,10 @@ phrase et que ce qui compte ressorte.
 | Mot de liaison | `en`, `de`, `à`, `centrée à`, `sur l'axe` | gris |
 | Commentaire | `# Porte arrière à confirmer` | gris, italique |
 | Guid, classe IFC | `; 1AyKucnkDErx6mjPMX20Gi` | très pâle, italique |
+
+La grammaire donne ces catégories à l'éditeur sous les noms `@kind`, `@name`,
+`@reference`, `@value`, `@text`, `@link`, `@comment` et `@ifc`, dans
+[highlights.scm](Grammar/queries/highlights.scm).
 
 &nbsp;
 

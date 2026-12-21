@@ -1,5 +1,5 @@
-# Build: builds Ordito and checks the example projects of its text format (npm run build,
-# npm run check:format), on each push and each pull request; the types, ESLint and Prettier
+# Build: builds Ordito, checks the example projects of its text format and tries the grammar of
+# Voice Building Modeling (npm run build, npm run check:format, npm run grammar:test), on each push and each pull request; the types, ESLint and Prettier
 # are checked by typescript.yml. It needs no secret.
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 name: Build
@@ -27,3 +27,5 @@ jobs:
         run: npm run build
       - name: Check the example projects of the text format
         run: npm run check:format
+      - name: Try the grammar of Voice Building Modeling
+        run: npm run grammar:test
