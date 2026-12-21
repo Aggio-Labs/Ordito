@@ -1,0 +1,16 @@
+# Files: checks this repository with editorconfig-checker and the settings of Aggio Labs (the
+# shared workflow of Aggio-Labs/.github, see its conventions). Copy .editorconfig and
+# .gitattributes of Aggio-Labs/.github, down to their line "# --- This repository ---" to the
+# same path here too, for the editors and the check run by hand.
+name: Files
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    uses: Aggio-Labs/.github/.github/workflows/files.yml@main

@@ -13,11 +13,14 @@ kept with Git. Its first step is a site viewer of IFC models.
   then the file of each topic it lists before changing what it covers.
 - The conventions of Aggio Labs, in
   <https://github.com/Aggio-Labs/.github/tree/main/conventions>: Git, Files,
-  Markdown, and those of the languages used here (HTML, CSS).
+  Markdown, Credits, GitHub Actions, and those of the languages used here
+  (TypeScript, HTML, CSS).
 
 ## Checks to run
 
 ```sh
+npm run check
+npm run lint
 npm run build
 npx markdownlint-cli2@latest "**/*.md" "#node_modules"
 npx html-validate@latest -c .github/linters/.htmlvalidate.json index.html

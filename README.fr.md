@@ -38,19 +38,51 @@ sa trame, montre l'historique d'un projet.
 
 &nbsp;
 
+## L'essayer
+
+Ordito demande [Node.js](https://nodejs.org) 22 ou plus récent.
+
+```sh
+npm install
+npm run dev
+```
+
+Ouvrez ensuite l'adresse affichée et choisissez un fichier IFC. Pour une
+tablette ou un téléphone sur le même réseau, `npm run dev -- --host` donne une
+adresse à ouvrir sur l'appareil.
+
+&nbsp;
+
 ## Les dossiers
 
 | Dossier | Ce qu'il contient |
 | --- | --- |
+| `src` | Le code de l'application, en TypeScript |
+| `public` | Les fichiers servis tels quels (les icônes) |
 | `Conventions` | Les règles de ce dépôt |
 | `.github` | Les workflows et les réglages des linters |
+
+&nbsp;
+
+## Crédits
+
+| Quoi | Par | À quoi ça sert |
+| --- | --- | --- |
+| [That Open Engine](https://github.com/ThatOpen/engine_components) | That Open Company, MIT | La vue 3D et la conversion des modèles IFC en fragments |
+| [web-ifc](https://github.com/ThatOpen/engine_web-ifc) | That Open Company, MPL 2.0 | Lit les fichiers IFC, en WebAssembly |
+| [three.js](https://threejs.org) | Les auteurs de three.js, MIT | Dessine la vue 3D dans le navigateur (WebGL) |
+| [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Fait orbiter, déplacer et zoomer à la souris ou au doigt |
+| [Workbox](https://developer.chrome.com/docs/workbox), par [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Google, MIT; Anthony Fu et l'équipe Vite PWA, MIT | Garde l'application sur l'appareil, pour l'ouvrir sans réseau |
+| [Vite](https://vite.dev) | Evan You et l'équipe de Vite, MIT | Construit l'application |
+| [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |
+| [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) et [WebAssembly](https://webassembly.org) | Le navigateur | Dessinent la vue 3D et font tourner web-ifc |
+
+Ordito n'est affilié à aucune de ces entreprises ni à aucun de ces projets ;
+leurs noms et leurs marques appartiennent à leurs propriétaires.
 
 &nbsp;
 
 ## Licence
 
 Ordito est un logiciel libre sous la
-[GNU General Public License v3](LICENSE). Il est construit sur
-[That Open Engine](https://github.com/ThatOpen/engine_components) (MIT),
-[web-ifc](https://github.com/ThatOpen/engine_web-ifc) (MPL 2.0) et
-[three.js](https://threejs.org) (MIT).
+[GNU General Public License v3](LICENSE).

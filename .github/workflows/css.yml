@@ -1,0 +1,19 @@
+# CSS: checks this repository with Stylelint and the settings of Aggio Labs (the shared
+# workflow of Aggio-Labs/.github, see its conventions). Copy .github/linters/.stylelintrc.json
+# of Aggio-Labs/.github to the same path here too, for the editors and the check run by hand.
+name: CSS
+
+on:
+  push:
+    paths:
+      - '**/*.css'
+      - '.github/linters/.stylelintrc.json'
+      - '.github/workflows/css.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  css:
+    uses: Aggio-Labs/.github/.github/workflows/css.yml@main

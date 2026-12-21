@@ -28,25 +28,17 @@ keep its versions; a format of our own would lock the work of its users in.*
 
 ## TypeScript
 
-- Strict TypeScript (`strict` in `tsconfig.json`), as ES modules, checked by
-  `tsc` in `npm run build`: a build that fails is never committed.
-- Written like the other code of Aggio Labs: 4 spaces, 120 characters a line,
-  double quotes, a semicolon at the end of each statement; types and classes in
-  PascalCase, functions and variables in camelCase; one file a part of the
-  application, named after it in PascalCase (`Viewer.ts`).
-- Every file of code starts with its header comment (see Files):
-
-  ```ts
-  // Viewer.ts - the 3D view of Ordito and the IFC models it shows
-  // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
-  ```
-
+- The code follows the convention of TypeScript of Aggio Labs (strict types,
+  ESLint, Prettier, comments): `npm run check` and `npm run lint` pass before
+  each commit that changes it. This repository adds only:
+- One file a part of the application, named after it in PascalCase
+  (`Viewer.ts`, `Format/Check.ts`).
 - The words shown to the user are in French and in English, never written in
   the code itself: they come from `src/Text.ts`.
 
-*Why: the same look as the rest of Aggio Labs, so one person reads every
-project alike; strict types catch at build time what a site would find on a
-phone.*
+*Why: one person reads every project of Aggio Labs alike; the application
+speaks the language of the device, and a word changed in one place changes
+everywhere.*
 
 ## Dependencies
 

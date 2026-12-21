@@ -35,19 +35,50 @@ weft, shows the history of a project.
 
 &nbsp;
 
+## Try It
+
+Ordito needs [Node.js](https://nodejs.org) 22 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the address it shows and pick an IFC file. On a tablet or a phone on
+the same network, `npm run dev -- --host` gives an address to open there.
+
+&nbsp;
+
 ## The Folders
 
 | Folder | What it holds |
 | --- | --- |
+| `src` | The code of the application, in TypeScript |
+| `public` | The files served as they are (the icons) |
 | `Conventions` | The rules of this repository |
 | `.github` | The workflows and the settings of the linters |
+
+&nbsp;
+
+## Credits
+
+| What | By | What it is used for |
+| --- | --- | --- |
+| [That Open Engine](https://github.com/ThatOpen/engine_components) | That Open Company, MIT | The 3D view and the turning of IFC models into fragments |
+| [web-ifc](https://github.com/ThatOpen/engine_web-ifc) | That Open Company, MPL 2.0 | Reads the IFC files, in WebAssembly |
+| [three.js](https://threejs.org) | The three.js authors, MIT | Draws the 3D view in the browser (WebGL) |
+| [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Orbits, pans and zooms with the mouse or the fingers |
+| [Workbox](https://developer.chrome.com/docs/workbox), by [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Google, MIT; Anthony Fu and the Vite PWA team, MIT | Keeps the application on the device, to open it without network |
+| [Vite](https://vite.dev) | Evan You and the Vite team, MIT | Builds the application |
+| [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | The language of the application |
+| [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) and [WebAssembly](https://webassembly.org) | The browser | Draw the 3D view and run web-ifc |
+
+Ordito is not affiliated with these companies or projects; their names and
+marks belong to their owners.
 
 &nbsp;
 
 ## Licence
 
 Ordito is free software under the
-[GNU General Public License v3](LICENSE). It is built on
-[That Open Engine](https://github.com/ThatOpen/engine_components) (MIT),
-[web-ifc](https://github.com/ThatOpen/engine_web-ifc) (MPL 2.0) and
-[three.js](https://threejs.org) (MIT).
+[GNU General Public License v3](LICENSE).

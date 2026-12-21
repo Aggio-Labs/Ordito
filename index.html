@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#0b3fa8">
+        <meta name="description" content="Ordito : visionneuse de modèles IFC pour le chantier, d'Aggio Labs.">
+        <link rel="icon" href="/icon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/icon-192.png">
+        <title>Ordito</title>
+    </head>
+    <body>
+        <header class="bar">
+            <h1 class="brand">Ordito</h1>
+            <label id="open" class="button primary" for="file">
+                <span id="open-text">Ouvrir un IFC</span>
+            </label>
+            <input id="file" class="hidden-input" type="file" accept=".ifc">
+            <button id="fit" class="button" type="button" disabled>Voir tout</button>
+        </header>
+        <main id="view" class="view">
+            <div id="empty" class="empty">
+                <p id="empty-title" class="empty-title">Aucun modèle ouvert</p>
+                <p id="empty-hint">Choisissez un fichier IFC, ou glissez-le ici.</p>
+            </div>
+        </main>
+        <footer class="status-bar">
+            <p id="status" class="status" role="status"></p>
+        </footer>
+        <script type="module" src="/src/Main.ts"></script>
+    </body>
+</html>
