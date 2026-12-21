@@ -28,6 +28,14 @@ const squaresAcross = 150
 /** The colours of the leaves when no material is named. */
 const usualLeaves: Record<Species, number> = { broadleaf: 0x6d8240, conifer: 0x35523a, shrub: 0x55753a }
 
+/** The material of every leaf, whose colour each tree gives. */
+const leafMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.85,
+    side: THREE.DoubleSide,
+    userData: { isSheet: true },
+})
+
 /** How the ground is told from another, so it is worked out again only when its lines change. */
 let lastGround: { key: string; ground: Ground } | undefined
 
@@ -165,12 +173,9 @@ export class Ground {
         }
         surface.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3))
         surface.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
-        const painted = material.clone()
-        painted.color.set(0xffffff)
-        painted.vertexColors = true
 
         const group = new THREE.Group()
-        const top = new THREE.Mesh(surface, painted)
+        const top = new THREE.Mesh(surface, paintedOf(material))
         top.receiveShadow = true
         top.castShadow = true
         const edge = new THREE.BufferGeometry()
@@ -262,6 +267,23 @@ export class Ground {
     }
 }
 
+/** The grounds painted by their corners, made once for each material. */
+const painted = new Map<THREE.Material, THREE.Material>()
+
+// The material of a ground whose colour is given at each corner.
+function paintedOf(material: THREE.MeshStandardMaterial): THREE.Material {
+    let made = painted.get(material)
+    if (!made) {
+        const copy = material.clone()
+        copy.color.set(0xffffff)
+        copy.vertexColors = true
+        copy.userData.cutColor = 0x4a3d30
+        made = copy
+        painted.set(material, made)
+    }
+    return made
+}
+
 /**
  * Draws a waterfall along the edge it leaves: a sheet of water that falls on the right of the
  * edge, with the foam at its foot.
@@ -309,6 +331,7 @@ export function buildWaterfall(edge: Point[], up: Range, material: THREE.Materia
         }),
     )
     const group = new THREE.Group()
+    group.userData.isPassable = true
     group.add(
         new THREE.Mesh(withTextureInMetres(sheet), foam(material)),
         new THREE.Mesh(mergeGeometries(drops), materialOf('plain', 0xf2f6f6)),
@@ -329,6 +352,7 @@ function foam(water: THREE.Material): THREE.Material {
     made.color.lerp(new THREE.Color(0xffffff), 0.8)
     made.opacity = 0.88
     made.roughness = 0.6
+    made.userData.isSheet = true
     foams.set(water, made)
     return made
 }
@@ -401,7 +425,7 @@ export function buildTrees(
             continue
         }
         const shape = treeShape(species, model)
-        const foliage = new THREE.InstancedMesh(shape.leaves, materialOf('plain', 0xffffff), mine.length)
+        const foliage = new THREE.InstancedMesh(shape.leaves, leafMaterial, mine.length)
         const trunks = new THREE.InstancedMesh(shape.trunk, materialOf('wood', 0x7c6a58), mine.length)
         mine.forEach((planting, index) => {
             const size = planting.height / 1000
@@ -417,6 +441,7 @@ export function buildTrees(
                 .multiplyScalar(0.75 + random() * 0.5)
             foliage.setColorAt(index, colour)
         })
+        foliage.userData.isPassable = true
         for (const mesh of [foliage, trunks]) {
             mesh.castShadow = true
             mesh.receiveShadow = true

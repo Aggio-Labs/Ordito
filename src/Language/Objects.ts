@@ -4,7 +4,8 @@
 
 import * as THREE from 'three'
 import { buildFurniture } from './Furniture'
-import type { Palette } from './Materials'
+import type { Item } from './Geometry'
+import { cutColourOf, type Palette } from './Materials'
 import {
     pointOf,
     thicknessOf,
@@ -49,6 +50,7 @@ export function buildObjects(project: Project, palette: Palette): THREE.Object3D
         const drawn = buildObject(drawing, object)
         if (drawn) {
             drawn.name = object.name
+            drawn.userData.item = { kind: 'object', object } satisfies Item
             objects.push(drawn)
         }
     }
@@ -202,7 +204,10 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
                 return undefined
             }
             pieces.add(raise(outline, [], [raised - 20, raised]), palette.get(object.type, 'water', 0x4f7f8c))
-            break
+            // The visitor wades: the bed carries them, not the water.
+            const water = pieces.build(object.name)
+            water.userData.isPassable = true
+            return water
         }
         case 'waterfall':
             return along && along.length > 1 && object.height !== undefined
@@ -267,17 +272,16 @@ function buildSlab(
         const points = pointsOf(drawing.project, places)
         return points ? [points] : []
     })
-    const layers =
-        type.layers.length > 0
-            ? type.layers
-            : [{ thickness: thicknessOf(type), role: '', text: '', material: undefined }]
-    const thickest = Math.max(...layers.map((layer) => layer.thickness))
+    const layers = type.layers.length > 0 ? type.layers : [undefined]
+    const thickest = Math.max(...type.layers.map((layer) => layer.thickness))
     let under = top
     for (const layer of layers) {
-        const material = drawing.palette.get(layer.material ?? type.material, 'concrete', 0xd9c9a8)
-        const rounding = layer.thickness === thickest ? (type.rounding ?? 0) : 0
-        pieces.add(raise(outline, holes, [under - layer.thickness, under], rounding), material)
-        under -= layer.thickness
+        const thickness = layer?.thickness ?? thicknessOf(type)
+        const name = layer?.material ?? type.material
+        const material = drawing.palette.get(name, 'concrete', 0xd9c9a8, cutColourOf(layer))
+        const rounding = !layer || thickness === thickest ? (type.rounding ?? 0) : 0
+        pieces.add(raise(outline, holes, [under - thickness, under], rounding), material, layer)
+        under -= thickness
     }
     return pieces.build(object.name)
 }

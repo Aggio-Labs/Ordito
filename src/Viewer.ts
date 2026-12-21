@@ -1,9 +1,28 @@
-// Viewer.ts - the 3D view of Ordito and the IFC models it shows
+// Viewer.ts - the 3D view of Ordito: the IFC models and the model of the text it shows, the cut
+// bubble around the camera, the visit on foot, and the element one touches
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as OBC from '@thatopen/components'
+import type * as FRAGS from '@thatopen/fragments'
 import workerUrl from '@thatopen/fragments/worker?url'
+import type { MeshBVH } from 'three-mesh-bvh'
 import * as THREE from 'three'
+import { CutBubble } from './CutBubble'
+import { related, typeOfIfc } from './Details'
+import type { Item } from './Language/Geometry'
+import type { Layer } from './Language/Model'
+import { makeObstacle, Walk } from './Walk'
+
+/** An element touched in the view: one of the text, with the layer touched, or one of an IFC model. */
+export type Picked =
+    { source: 'text'; item: Item; layer?: Layer } | { source: 'ifc'; data: FRAGS.ItemData; typeSets: FRAGS.ItemData[] }
+
+/** The near distance of the camera, in metres: one can come close to a wall before it is cut. */
+const near = 0.1
+/** The colour of the element touched, the brand blue of Aggio Labs, lighter. */
+const pickedColor = 0x3f7bff
+/** What the visitor walks through in an IFC model: the doors, and what is not a solid. */
+const notObstacles = [/^IFCDOOR/, /^IFCOPENING/, /^IFCSPACE$/, /^IFCSPATIALZONE$/, /^IFCANNOTATION$/, /^IFCGRID$/]
 
 type ViewerWorld = OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBC.SimpleRenderer>
 
@@ -31,14 +50,41 @@ export class Viewer {
     private readonly grid: OBC.SimpleGrid
     /** The model worked out from the text of a .vbm project, replaced at each change. */
     private textModel?: THREE.Object3D
+    /** The bubble around the camera inside which nothing is drawn. */
+    private readonly bubble = new CutBubble(near)
+    /** The visit on foot. */
+    private readonly walk: Walk
+    /** The obstacles of each IFC model, gathered at its first visit. */
+    private readonly ifcObstacles = new Map<string, MeshBVH[]>()
+    /** The view before the visit, found again after it: the place of the camera and its target. */
+    private viewBefore?: [THREE.Vector3, THREE.Vector3]
+    /** The materials of the text model, each with its twin for the element touched. */
+    private readonly pickedMaterials = new Map<THREE.Material, THREE.Material>()
+    /** Puts the element touched back as it was. */
+    private unmark?: () => void
+    /** The number of the last touch: an answer that comes after another touch is dropped. */
+    private pickNumber = 0
+    /** The time of the last frame, and of the last update of the fragments during a visit. */
+    private readonly times = { frame: 0, fragments: 0 }
 
-    constructor(container: HTMLElement) {
+    /**
+     * @param container - The element the view fills.
+     * @param stick - The stick that moves the visitor with a finger.
+     * @param onPick - Called with the element touched, or with nothing when none is.
+     */
+    constructor(
+        container: HTMLElement,
+        stick: HTMLElement,
+        private readonly onPick: (picked: Picked | undefined) => void,
+    ) {
         const worlds = this.components.get(OBC.Worlds)
         this.world = worlds.create<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBC.SimpleRenderer>()
         this.world.scene = new OBC.SimpleScene(this.components)
         this.world.scene.setup()
         this.world.renderer = new OBC.SimpleRenderer(this.components, container)
         this.world.camera = new OBC.OrthoPerspectiveCamera(this.components)
+        this.world.camera.threePersp.near = near
+        this.world.camera.threePersp.updateProjectionMatrix()
         this.components.init()
         this.grid = this.components.get(OBC.Grids).create(this.world)
         this.setUpLight()
@@ -53,6 +99,12 @@ export class Viewer {
             this.world.scene.three.add(model.object)
             void this.fragments.core.update(true)
         })
+        this.fragments.core.models.materials.list.onItemSet.add(({ value }) => this.bubble.add(value))
+
+        const canvas = this.world.renderer.three.domElement
+        this.walk = new Walk(canvas, stick)
+        this.world.renderer.onBeforeUpdate.add(() => this.step())
+        this.listenToTouches(canvas)
 
         this.ifcLoader = this.components.get(OBC.IfcLoader)
         this.ready = this.setUp()
@@ -150,6 +202,7 @@ export class Viewer {
      * @param hasGround - Whether it has its own ground, in place of the grid of the floor.
      */
     async showText(model: THREE.Object3D, frame: boolean, hasGround: boolean): Promise<void> {
+        this.unpick()
         if (this.textModel) {
             this.world.scene.three.remove(this.textModel)
             this.textModel.traverse((object) => {
@@ -159,9 +212,19 @@ export class Viewer {
             })
         }
         this.textModel = model
+        model.traverse((object) => {
+            if (object instanceof THREE.Mesh) {
+                this.bubble.add(object.material as THREE.Material)
+            }
+        })
         this.world.scene.three.add(model)
         this.grid.visible = !hasGround
         this.aimSun(model)
+        if (this.walk.active) {
+            // The visit goes on in the model as it is now written.
+            this.walk.obstacles = await this.obstacles()
+            this.walk.doors = this.doors()
+        }
         if (frame) {
             await this.frameWalls(model)
         }
@@ -170,10 +233,7 @@ export class Viewer {
     // Looks at the walls of a model from the south-west, a little from above, and not at the whole of
     // its site; a model without walls is framed whole.
     private async frameWalls(model: THREE.Object3D): Promise<void> {
-        const box = new THREE.Box3()
-        for (const object of model.children.filter((child) => child.userData.isWall === true)) {
-            box.expandByObject(object)
-        }
+        const box = wallsOf(model)
         const { controls } = this.world.camera
         const sphere = box.isEmpty()
             ? new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere())
@@ -199,6 +259,377 @@ export class Viewer {
         }
         await this.fragments.core.update(true)
     }
+
+    /** The radius of the cut bubble, in metres. */
+    get bubbleRadius(): number {
+        return this.bubble.radius
+    }
+
+    set bubbleRadius(radius: number) {
+        this.bubble.radius = radius
+    }
+
+    /** Whether the bubble cuts the models around the camera. */
+    get bubbleEnabled(): boolean {
+        return this.bubble.enabled
+    }
+
+    set bubbleEnabled(enabled: boolean) {
+        this.bubble.enabled = enabled
+    }
+
+    /** Whether a visit on foot is under way. */
+    get walking(): boolean {
+        return this.walk.active
+    }
+
+    /** Starts the visit of the models open; the first one of a large IFC model takes a moment. */
+    async startWalk(): Promise<void> {
+        const obstacles = await this.obstacles()
+        const box = this.box()
+        if (this.walk.active || box.isEmpty()) {
+            return
+        }
+        const { controls, three: camera } = this.world.camera
+        const place = controls.getPosition(new THREE.Vector3())
+        this.viewBefore = [place, controls.getTarget(new THREE.Vector3())]
+        // It no longer answers the fingers, but still follows what it is told.
+        controls.disconnect()
+        this.walk.obstacles = obstacles
+        this.walk.doors = this.doors()
+        // On a site, the visit starts by the house, and not at the edge of the ground.
+        const walls = this.fragments.list.size === 0 && this.textModel ? wallsOf(this.textModel) : box
+        const house = walls.isEmpty() ? box : walls
+        this.walk.start(box, house, await this.zero(), place, camera.getWorldDirection(new THREE.Vector3()))
+    }
+
+    /** Ends the visit, and goes back to the view before it. */
+    async stopWalk(): Promise<void> {
+        if (!this.walk.active || !this.viewBefore) {
+            return
+        }
+        this.walk.stop()
+        const [place, target] = this.viewBefore
+        const { controls } = this.world.camera
+        controls.connect(this.world.renderer!.three.domElement)
+        await controls.setLookAt(place.x, place.y, place.z, target.x, target.y, target.z, false)
+        await this.fragments.core.update(true)
+    }
+
+    /** Leaves the element touched, if there is one. */
+    unpick(): void {
+        this.pickNumber++
+        if (this.unmark) {
+            this.unmark()
+            this.unmark = undefined
+            this.onPick(undefined)
+        }
+    }
+
+    /** Moves the visitor and the camera before each frame of a visit. */
+    private step(): void {
+        const now = performance.now()
+        const elapsed = (now - this.times.frame) / 1000
+        this.times.frame = now
+        if (!this.walk.active) {
+            return
+        }
+        const before = [this.walk.eye, this.walk.direction]
+        this.walk.update(elapsed)
+        const { eye, direction } = this.walk
+        const target = eye.clone().add(direction)
+        void this.world.camera.controls.setLookAt(eye.x, eye.y, eye.z, target.x, target.y, target.z, false)
+        // The fragments choose what they draw by the camera: a few times a second while it moves.
+        const hasMoved = !before[0].equals(eye) || !before[1].equals(direction)
+        if (hasMoved && this.fragments.list.size > 0 && now - this.times.fragments > 200) {
+            this.times.fragments = now
+            void this.fragments.core.update(true)
+        }
+    }
+
+    /** The box around the models open, without the grid lines. */
+    private box(): THREE.Box3 {
+        const box = new THREE.Box3()
+        for (const model of this.fragments.list.values()) {
+            box.union(model.box)
+        }
+        this.textModel?.traverse((object) => {
+            if (object instanceof THREE.Mesh) {
+                box.expandByObject(object)
+            }
+        })
+        return box
+    }
+
+    /** The height of the zero of the project: an IFC model is moved to the middle of the view. */
+    private async zero(): Promise<number> {
+        const [model] = this.fragments.list.values()
+        if (!model) {
+            return 0
+        }
+        const placed = (await model.getCoordinationMatrix()).invert()
+        return new THREE.Vector3().setFromMatrixPosition(placed).applyMatrix4(model.object.matrixWorld).y
+    }
+
+    /** The doors of the text model, which open before the visitor. */
+    private doors(): THREE.Object3D[] {
+        const doors: THREE.Object3D[] = []
+        this.textModel?.traverse((object) => {
+            if (object.userData.door) {
+                doors.push(object)
+            }
+        })
+        return doors
+    }
+
+    /** The solids that stop and carry the visitor: everything but the doors, the leaves and the water. */
+    private async obstacles(): Promise<MeshBVH[]> {
+        const obstacles: MeshBVH[] = []
+        const positions: number[] = []
+        const corner = new THREE.Vector3()
+        const gather = (object: THREE.Object3D): void => {
+            if (object.userData.door || object.userData.isPassable) {
+                return
+            }
+            if (object instanceof THREE.Mesh) {
+                const geometry = object.geometry as THREE.BufferGeometry
+                const place = geometry.getAttribute('position')
+                const count = geometry.index?.count ?? place.count
+                for (const matrix of placesOf(object as THREE.Mesh)) {
+                    for (let i = 0; i < count; i++) {
+                        corner.fromBufferAttribute(place, geometry.index?.getX(i) ?? i).applyMatrix4(matrix)
+                        positions.push(corner.x, corner.y, corner.z)
+                    }
+                }
+            }
+            object.children.forEach(gather)
+        }
+        if (this.textModel) {
+            this.textModel.updateMatrixWorld(true)
+            gather(this.textModel)
+        }
+        const text = makeObstacle(new Float32Array(positions))
+        if (text) {
+            obstacles.push(text)
+        }
+        for (const [id, model] of this.fragments.list) {
+            let known = this.ifcObstacles.get(id)
+            if (!known) {
+                known = await gatherIfc(model)
+                this.ifcObstacles.set(id, known)
+            }
+            obstacles.push(...known)
+        }
+        return obstacles
+    }
+
+    /** Listens to the short touches of the view, apart from the drags that move the camera. */
+    private listenToTouches(canvas: HTMLElement): void {
+        let start: { id: number; x: number; y: number; time: number } | undefined
+        canvas.addEventListener('pointerdown', (event) => {
+            // A second finger makes a gesture of it.
+            const isAlone = event.isPrimary && event.button === 0
+            start = isAlone
+                ? { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp }
+                : undefined
+        })
+        canvas.addEventListener('pointerup', (event) => {
+            if (
+                start?.id === event.pointerId &&
+                Math.hypot(event.clientX - start.x, event.clientY - start.y) < 8 &&
+                event.timeStamp - start.time < 500
+            ) {
+                void this.pick(event.clientX, event.clientY)
+            }
+            start = undefined
+        })
+    }
+
+    /** Finds the element at a point of the page, past the bubble; marks it, and gives it to onPick. */
+    private async pick(x: number, y: number): Promise<void> {
+        this.unpick()
+        const number = this.pickNumber
+        const canvas = this.world.renderer!.three.domElement
+        const camera = this.world.camera.threePersp
+        const frame = canvas.getBoundingClientRect()
+        const point = new THREE.Vector2(
+            ((x - frame.left) / frame.width) * 2 - 1,
+            1 - ((y - frame.top) / frame.height) * 2,
+        )
+        const caster = new THREE.Raycaster()
+        caster.setFromCamera(point, camera)
+        caster.near = this.bubble.enabled ? this.bubble.radius : 0
+
+        const solids: THREE.Object3D[] = []
+        this.textModel?.traverse((object) => {
+            if (object instanceof THREE.Mesh) {
+                solids.push(object)
+            }
+        })
+        // What the cut at a level hides is not touched.
+        const cuts = this.world.renderer!.three.clippingPlanes
+        const textHit = caster
+            .intersectObjects(solids, false)
+            .find((hit) => cuts.every((plane) => plane.distanceToPoint(hit.point) >= 0))
+
+        // The fragments are asked from the edge of the bubble: a camera moved there along the ray.
+        const edge = camera.clone()
+        edge.position.addScaledVector(caster.ray.direction, caster.near)
+        let ifcHit: FRAGS.RaycastResult | undefined
+        for (const model of this.fragments.list.values()) {
+            const hit = await model.raycast({ camera: edge, mouse: new THREE.Vector2(x, y), dom: canvas })
+            if (hit && hit.point.distanceTo(edge.position) < (ifcHit?.point.distanceTo(edge.position) ?? Infinity)) {
+                ifcHit = hit
+            }
+        }
+        if (number !== this.pickNumber) {
+            return
+        }
+
+        if (ifcHit && !(textHit && textHit.distance - caster.near < ifcHit.point.distanceTo(edge.position))) {
+            await this.pickIfc(ifcHit, number)
+        } else if (textHit) {
+            this.pickText(textHit.object)
+        }
+    }
+
+    /** Marks an element of the text, and gives it to onPick. */
+    private pickText(solid: THREE.Object3D): void {
+        let element: THREE.Object3D | null = solid
+        while (element && !element.userData.item) {
+            element = element.parent
+        }
+        if (!element) {
+            return
+        }
+        // A wall is marked without its doors and windows, which are elements of their own.
+        const marked: [THREE.Mesh, THREE.Material][] = []
+        for (const part of element.children) {
+            if (part instanceof THREE.Mesh) {
+                const material = part.material as THREE.Material
+                marked.push([part as THREE.Mesh, material])
+                part.material = this.pickedMaterial(material)
+            }
+        }
+        this.unmark = () => marked.forEach(([part, material]) => (part.material = material))
+        this.onPick({
+            source: 'text',
+            item: element.userData.item as Item,
+            layer: solid.userData.layer as Layer | undefined,
+        })
+    }
+
+    /** Marks an element of an IFC model, reads its data, and gives it to onPick. */
+    private async pickIfc(hit: FRAGS.RaycastResult, number: number): Promise<void> {
+        const { fragments: model, localId } = hit
+        const [data] = await model.getItemsData([localId], {
+            attributesDefault: true,
+            relations: {
+                IsDefinedBy: { attributes: true, relations: true },
+                HasAssociations: { attributes: true, relations: false },
+                ContainedInStructure: { attributes: true, relations: false },
+            },
+        })
+        // The property sets of its type come without their properties, asked for apart.
+        const sets = related(typeOfIfc(data ?? {}) ?? {}, 'HasPropertySets')
+        const setIds = sets.map((set) => (set._localId as FRAGS.ItemAttribute).value as number)
+        const typeSets = setIds.length
+            ? await model.getItemsData(setIds, {
+                  attributesDefault: true,
+                  relations: { HasProperties: { attributes: true, relations: false } },
+              })
+            : []
+        if (number !== this.pickNumber || !data) {
+            return
+        }
+        this.unmark = () => {
+            void model.resetHighlight([localId]).then(() => this.fragments.core.update(true))
+        }
+        this.onPick({ source: 'ifc', data, typeSets })
+        await model.highlight([localId], {
+            color: new THREE.Color(pickedColor),
+            renderedFaces: 0,
+            opacity: 1,
+            transparent: false,
+        })
+        await this.fragments.core.update(true)
+    }
+
+    /** The twin of a material for the element touched: tinted, but cut in the same colour. */
+    private pickedMaterial(material: THREE.Material): THREE.Material {
+        let twin = this.pickedMaterials.get(material)
+        if (!twin) {
+            twin = material.clone()
+            twin.side = material.userData.isSheet ? THREE.DoubleSide : THREE.FrontSide
+            if (twin instanceof THREE.MeshStandardMaterial) {
+                twin.color.lerp(new THREE.Color(pickedColor), 0.6)
+                twin.userData.cutColor ??= (material as THREE.MeshStandardMaterial).color
+                    .clone()
+                    .multiplyScalar(0.15)
+                    .getHex()
+            }
+            this.bubble.add(twin)
+            this.pickedMaterials.set(material, twin)
+        }
+        return twin
+    }
+}
+
+// The box around the walls of the model of a text, empty when it has none.
+function wallsOf(model: THREE.Object3D): THREE.Box3 {
+    const box = new THREE.Box3()
+    for (const object of model.children) {
+        if ((object.userData.item as Item | undefined)?.kind === 'wall') {
+            box.expandByObject(object)
+        }
+    }
+    return box
+}
+
+// Where a solid is drawn: once, or at each of its copies.
+function placesOf(mesh: THREE.Mesh): THREE.Matrix4[] {
+    if (!(mesh instanceof THREE.InstancedMesh)) {
+        return [mesh.matrixWorld]
+    }
+    return Array.from({ length: mesh.count }, (_, index) => {
+        const matrix = new THREE.Matrix4()
+        mesh.getMatrixAt(index, matrix)
+        return matrix.premultiply(mesh.matrixWorld)
+    })
+}
+
+// Gathers the solids of an IFC model that stop and carry the visitor, by groups of elements.
+async function gatherIfc(model: FRAGS.FragmentsModel): Promise<MeshBVH[]> {
+    const passed = new Set(Object.values(await model.getItemsOfCategories(notObstacles)).flat())
+    const ids = (await model.getItemsIdsWithGeometry()).filter((id) => !passed.has(id))
+    model.object.updateMatrixWorld(true)
+
+    const obstacles: MeshBVH[] = []
+    const place = new THREE.Matrix4()
+    const corner = new THREE.Vector3()
+    const groupSize = 500
+    for (let start = 0; start < ids.length; start += groupSize) {
+        const meshes = (await model.getItemsGeometry(ids.slice(start, start + groupSize))).flat()
+        const count = meshes.reduce((total, mesh) => total + (mesh.positions ? (mesh.indices?.length ?? 0) : 0), 0)
+        const positions = new Float32Array(count * 3)
+        let next = 0
+        for (const { positions: corners, indices, transform } of meshes) {
+            if (!corners || !indices) {
+                continue
+            }
+            place.multiplyMatrices(model.object.matrixWorld, transform)
+            for (const index of indices) {
+                corner.fromArray(corners, index * 3).applyMatrix4(place)
+                corner.toArray(positions, next)
+                next += 3
+            }
+        }
+        const obstacle = makeObstacle(positions)
+        if (obstacle) {
+            obstacles.push(obstacle)
+        }
+    }
+    return obstacles
 }
 
 // The sky all around the scene, drawn by the code from its top to the ground below, by five colours.

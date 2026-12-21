@@ -1,17 +1,35 @@
 // Language/Geometry.ts - works out the 3D geometry of a project of Voice Building Modeling: its
-// walls with the holes of their openings, its doors and windows, its roofs, its other objects
+// walls, layer by layer, with the holes of their openings, its doors and windows, its roofs, its other objects
 // (Objects.ts) and its grid lines
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import { materialOf, Palette } from './Materials'
-import { pointOf, thicknessOf, wallHeight, type ObjectType, type Project, type Roof, type Wall } from './Model'
+import { cutColourOf, Palette } from './Materials'
+import {
+    pointOf,
+    thicknessOf,
+    wallHeight,
+    type Layer,
+    type ObjectType,
+    type Opening,
+    type PlacedObject,
+    type Project,
+    type Roof,
+    type Wall,
+} from './Model'
 import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
 import { box, frameOf, Pieces, toScene, type Range } from './Shapes'
 
+/** What a 3D object stands for, kept in its `userData.item`. */
+export type Item =
+    | { kind: 'wall'; wall: Wall }
+    | { kind: 'opening'; wall: Wall; opening: Opening }
+    | { kind: 'roof'; roof: Roof }
+    | { kind: 'object'; object: PlacedObject }
+
 /** The material of the roofs and of the grid lines, made once. */
 const materials = {
-    roof: new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8, side: THREE.DoubleSide }),
+    roof: new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8 }),
     grid: new THREE.LineDashedMaterial({ color: 0x0f766e, dashSize: 0.4, gapSize: 0.25 }),
 }
 
@@ -19,8 +37,11 @@ const materials = {
 const leafThickness = 45
 
 /**
- * Builds the 3D objects of a project: one object a wall, roof and placed object, named
+ * Builds the 3D objects of a project: one object a wall, opening, roof and placed object, named
  * after it, and the grid lines; what cannot be worked out (an unknown grid or type) is left out.
+ * The object of an element holds what it stands for in `userData.item` (an Item), a part of a wall
+ * or a slab its layer in `userData.layer`, a door that swings on its hinge `userData.door`, and
+ * what the visitor goes through `userData.isPassable`.
  *
  * @param project - The project read from its text.
  */
@@ -50,8 +71,7 @@ export function build(project: Project): THREE.Group {
 
 /** The part of a wall one of its openings takes, along the wall and up. */
 interface Hole {
-    name: string
-    kind: 'door' | 'window'
+    opening: Opening
     type: ObjectType
     along: Range
     up: Range
@@ -75,19 +95,22 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
     const frame = frameOf(from, to, level.elevation + wall.base)
     const pieces = new Pieces()
 
-    // A part of the wall, one box a layer when its layers name their materials.
-    const layers = type?.layers.some((layer) => layer.material) ? type.layers : undefined
-    const plain = materialOf('plain', 0xe7e2da)
-    const part = (along: Range, up: Range): void => {
-        if (!layers) {
-            pieces.add(box(frame, along, across, up), palette.get(type?.material, 'plain', 0xe7e2da))
-            return
+    // The layers, from the exterior face inwards; a type with none is one solid.
+    const slices: { layer?: Layer; across: Range }[] = []
+    let face = across[1]
+    for (const layer of type?.layers ?? []) {
+        if (layer.thickness > 0) {
+            slices.push({ layer, across: [face - layer.thickness, face] })
+            face -= layer.thickness
         }
-        let outer = across[1]
-        for (const layer of layers) {
-            const material = layer.material ? palette.get(layer.material, 'plain', 0xe7e2da) : plain
-            pieces.add(box(frame, along, [outer - layer.thickness, outer], up), material)
-            outer -= layer.thickness
+    }
+    if (slices.length === 0) {
+        slices.push({ across })
+    }
+    const part = (along: Range, up: Range): void => {
+        for (const { layer, across: slice } of slices) {
+            const material = palette.get(layer?.material ?? type?.material, 'plain', 0xe7e2da, cutColourOf(layer))
+            pieces.add(box(frame, along, slice, up), material, layer)
         }
     }
 
@@ -104,10 +127,11 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
                 Math.min(length, opening.at + openingType.width / 2),
             ]
             const up: Range = [bottom, Math.min(height, bottom + openingType.height)]
-            return along[1] > along[0] ? [{ name: opening.name, kind: opening.kind, type: openingType, along, up }] : []
+            return along[1] > along[0] ? [{ opening, type: openingType, along, up }] : []
         })
         .sort((a, b) => a.along[0] - b.along[0])
 
+    const fillings: THREE.Object3D[] = []
     let done = 0
     const middle = (across[0] + across[1]) / 2
     for (const hole of holes) {
@@ -122,7 +146,7 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
             if (hole.up[1] < height) {
                 part([start, hole.along[1]], [hole.up[1], height])
             }
-            addFilling(pieces, palette, frame, hole, middle)
+            fillings.push(buildFilling(palette, wall, frame, hole, middle))
         }
         done = Math.max(done, hole.along[1])
     }
@@ -130,23 +154,48 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
         part([done, length], [0, height])
     }
     const object = pieces.build(wall.name)
-    // The view frames the walls when it first shows a project.
-    object.userData.isWall = true
+    object.userData.item = { kind: 'wall', wall } satisfies Item
+    fillings.forEach((filling) => object.add(filling))
     return object
 }
 
 /** The door or the window in a hole: a leaf, or glass with its bars when it has some. */
-function addFilling(pieces: Pieces, palette: Palette, frame: THREE.Matrix4, hole: Hole, middle: number): void {
-    const { type } = hole
-    if (hole.kind === 'door' && !type.second) {
+function buildFilling(palette: Palette, wall: Wall, frame: THREE.Matrix4, hole: Hole, middle: number): THREE.Object3D {
+    const { opening, type } = hole
+    const pieces = new Pieces()
+    if (opening.kind === 'door' && !type.second) {
         const leaf: Range = [middle - leafThickness / 2, middle + leafThickness / 2]
         pieces.add(box(frame, hole.along, leaf, hole.up), palette.get(type.material, 'wood', 0x8a5a33))
-        return
+    } else {
+        addGlass(pieces, frame, hole.along, hole.up, middle, type.division ?? [1, 1], type.frame ?? usualFrame, {
+            bars: palette.get(type.material, 'plain', 0xf5f5f4),
+            glass: palette.get(type.second, 'glass', 0x9cc8e8),
+        })
     }
-    addGlass(pieces, frame, hole.along, hole.up, middle, type.division ?? [1, 1], type.frame ?? usualFrame, {
-        bars: palette.get(type.material, 'plain', 0xf5f5f4),
-        glass: palette.get(type.second, 'glass', 0x9cc8e8),
-    })
+    const object = pieces.build(opening.name)
+    object.userData.item = { kind: 'opening', wall, opening } satisfies Item
+    if (opening.kind === 'door') {
+        object.userData.door = true
+        hinge(
+            object,
+            frame.clone().multiply(new THREE.Matrix4().makeTranslation(hole.along[0] / 1000, 0, middle / 1000)),
+        )
+    }
+    return object
+}
+
+/**
+ * Moves the origin of a door to its hinge, so that it turns about y, and that of each of its parts
+ * to their middle, by which Walk.ts tells how near the visitor is.
+ */
+function hinge(door: THREE.Object3D, place: THREE.Matrix4): void {
+    door.applyMatrix4(place)
+    const inverse = place.clone().invert()
+    for (const part of door.children as THREE.Mesh[]) {
+        part.geometry.applyMatrix4(inverse).computeBoundingBox()
+        part.geometry.boundingBox!.getCenter(part.position)
+        part.geometry.translate(-part.position.x, -part.position.y, -part.position.z)
+    }
 }
 
 /**
@@ -193,6 +242,7 @@ function buildRoof(project: Project, roof: Roof): THREE.Object3D | undefined {
 
     const object = new THREE.Group()
     object.name = roof.name
+    object.userData.item = { kind: 'roof', roof } satisfies Item
     const depth = roof.thickness / Math.cos(Math.atan(roof.pitch))
     for (const edge of [crossStart, crossEnd]) {
         const top = [
@@ -207,7 +257,7 @@ function buildRoof(project: Project, roof: Roof): THREE.Object3D | undefined {
     return object
 }
 
-/** A closed slab between two outlines of four points, the top and the bottom. */
+/** A closed slab between two outlines of four points, the top and the bottom, its faces turned outwards. */
 function slab(top: THREE.Vector3[], bottom: THREE.Vector3[]): THREE.BufferGeometry {
     const corners = [...top, ...bottom]
     const faces = [
@@ -218,9 +268,14 @@ function slab(top: THREE.Vector3[], bottom: THREE.Vector3[]): THREE.BufferGeomet
         [2, 6, 7, 3],
         [3, 7, 4, 0],
     ]
+    // The top may turn either way, by the slope of the roof it is; the faces follow it, since the
+    // cut tells the inside of a solid by the back of its faces.
+    const [first, second, third] = top
+    const normal = second.clone().sub(first).cross(third.clone().sub(first))
+    const outwards = normal.y > 0
     const positions: number[] = []
     for (const [a, b, c, d] of faces) {
-        for (const index of [a, b, c, a, c, d]) {
+        for (const index of outwards ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) {
             positions.push(corners[index].x, corners[index].y, corners[index].z)
         }
     }

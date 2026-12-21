@@ -3,7 +3,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import type { Look, Material } from './Model'
+import type { Layer, Look, Material } from './Model'
 import { randomFrom } from './Random'
 
 /** How a look is drawn: the size its texture covers, its relief and how much it shines. */
@@ -45,9 +45,10 @@ const made = new Map<string, THREE.MeshStandardMaterial>()
  *
  * @param look - What the surface looks like.
  * @param colour - Its colour.
+ * @param cutColor - The colour CutBubble.ts shows where it is cut, or none for its own, darkened.
  */
-export function materialOf(look: Look, colour: number): THREE.MeshStandardMaterial {
-    const key = `${look} ${colour}`
+export function materialOf(look: Look, colour: number, cutColor?: number): THREE.MeshStandardMaterial {
+    const key = `${look} ${colour} ${cutColor ?? ''}`
     const known = made.get(key)
     if (known) {
         return known
@@ -60,6 +61,9 @@ export function materialOf(look: Look, colour: number): THREE.MeshStandardMateri
         side: THREE.DoubleSide,
     })
     material.name = key
+    if (cutColor !== undefined) {
+        material.userData.cutColor = cutColor
+    }
     const texture = textureOf(look)
     if (texture) {
         material.map = texture
@@ -78,6 +82,30 @@ export function materialOf(look: Look, colour: number): THREE.MeshStandardMateri
     return material
 }
 
+/** The colours of the layers of a wall or a slab where it is cut, by their role in either language. */
+const layerColours: Record<string, number> = {
+    ...both('revêtement', 'cladding', 0x9a5b34),
+    ...both('support', 'sheathing', 0xd0a04f),
+    ...both('structure', 'structure', 0xf0d58c),
+    ...both('isolation', 'insulation', 0xf0a3b5),
+    ...both('membrane', 'membrane', 0x3b6fb5),
+    ...both('finition', 'finish', 0x8d99a8),
+}
+
+/**
+ * The colour of a layer where it is cut.
+ *
+ * @param layer - The layer, or undefined for a solid that has none.
+ */
+export function cutColourOf(layer: Layer | undefined): number {
+    return layerColours[layer?.role ?? ''] ?? 0x7a7f87
+}
+
+// An entry under its French word and its English one.
+function both<T>(french: string, english: string, value: T): Record<string, T> {
+    return { [french]: value, [english]: value }
+}
+
 /** The materials of a project, by their names. */
 export class Palette {
     private readonly materials: Map<string, Material>
@@ -93,10 +121,11 @@ export class Palette {
      * @param name - The name of a material of the project.
      * @param look - The look to fall back to.
      * @param colour - The colour to fall back to.
+     * @param cutColor - The colour shown where it is cut.
      */
-    get(name: string | undefined, look: Look, colour: number): THREE.MeshStandardMaterial {
+    get(name: string | undefined, look: Look, colour: number, cutColor?: number): THREE.MeshStandardMaterial {
         const material = name === undefined ? undefined : this.materials.get(name)
-        return material ? materialOf(material.look, material.colour) : materialOf(look, colour)
+        return material ? materialOf(material.look, material.colour, cutColor) : materialOf(look, colour, cutColor)
     }
 }
 

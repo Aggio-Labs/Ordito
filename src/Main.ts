@@ -7,9 +7,10 @@ import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
 import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
+import { Details } from './Details'
 import { Editor } from './Editor'
 import { build } from './Language/Geometry'
-import { read, type Level } from './Language/Model'
+import { read, type Level, type Project } from './Language/Model'
 import { VbmParser } from './Language/Parser'
 import { language, text } from './Text'
 import { Viewer } from './Viewer'
@@ -29,12 +30,19 @@ const openLabel = element<HTMLLabelElement>('open')
 const fitButton = element<HTMLButtonElement>('fit')
 const textButton = element<HTMLButtonElement>('toggle-text')
 const exampleSelect = element<HTMLSelectElement>('example')
-const cutSelect = element<HTMLSelectElement>('cut')
+const levelSelect = element<HTMLSelectElement>('levels')
 const saveButton = element<HTMLButtonElement>('save')
 const textPane = element<HTMLElement>('text-pane')
 const problemList = element<HTMLUListElement>('problems')
 const emptyBox = element<HTMLDivElement>('empty')
 const status = element<HTMLParagraphElement>('status')
+const cutButton = element<HTMLButtonElement>('cut')
+const cutRange = element<HTMLDivElement>('cut-range')
+const radiusInput = element<HTMLInputElement>('radius')
+const radiusValue = element<HTMLOutputElement>('radius-value')
+const walkButton = element<HTMLButtonElement>('walk')
+const stick = element<HTMLDivElement>('stick')
+const closeButton = element<HTMLButtonElement>('details-close')
 
 document.documentElement.lang = language
 element('open-text').textContent = text.open
@@ -44,10 +52,16 @@ textButton.textContent = text.text
 textButton.title = text.textHint
 exampleSelect.title = text.exampleHint
 exampleSelect.ariaLabel = text.example
-cutSelect.title = text.cutHint
-cutSelect.ariaLabel = text.cut
+levelSelect.title = text.levelsHint
+levelSelect.ariaLabel = text.levels
 saveButton.textContent = text.save
 saveButton.title = text.saveHint
+cutButton.textContent = text.cut
+cutButton.title = text.cutHint
+element('radius-label').textContent = text.cutRadius
+walkButton.textContent = text.walk
+walkButton.title = text.walkHint
+closeButton.ariaLabel = text.details.close
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
 
@@ -63,7 +77,14 @@ for (const [name, example] of Object.entries(examples)) {
     exampleSelect.add(new Option(example.label, name))
 }
 
-const viewer = new Viewer(view)
+/** The project last read from the text. */
+let project: Project | undefined
+
+const details = new Details(element('details'), element('details-content'), (line) => {
+    showText(true)
+    editor.goToLine(line)
+})
+const viewer = new Viewer(view, stick, (picked) => details.show(picked, project))
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
 const cutHeight = 1800
@@ -74,8 +95,6 @@ const storageKey = 'ordito.project.vbm'
 let fileName = language === 'fr' ? 'projet.vbm' : 'project.vbm'
 /** Whether the model of the text has been framed once; later changes keep the camera still. */
 let framed = false
-/** The levels of the last reading, which the project can be cut at. */
-let lastLevels: Level[] = []
 /** The reading waits for a pause in the typing. */
 let pending: number | undefined
 
@@ -102,7 +121,8 @@ async function update(source: string): Promise<void> {
         return
     }
     const tree = vbm.parse(source)
-    const { project, problems } = read(tree)
+    const { project: found, problems } = read(tree)
+    project = found
     const messages = problems.map((problem) => ({
         ...problem,
         message: text.problem(problem.code, problem.words, problem.line + 1),
@@ -119,36 +139,38 @@ async function update(source: string): Promise<void> {
         }),
     )
 
-    const model = build(project)
-    const drawn = project.walls.length + project.objects.length > 0
-    lastLevels = project.levels
-    offerCuts(project.levels)
+    const drawn = found.walls.length + found.objects.length > 0
+    const isFirst = !framed && drawn
+    if (isFirst) {
+        await setWalk(false)
+    }
+    offerLevels(found.levels)
     await viewer.showText(
-        model,
-        !framed && drawn,
-        project.objects.some((object) => object.kind === 'terrain'),
+        build(found),
+        isFirst,
+        found.objects.some((object) => object.kind === 'terrain'),
     )
     framed ||= drawn
     emptyBox.hidden = source.trim() !== ''
-    fitButton.disabled = source.trim() === ''
-    const openings = project.walls.reduce((total, wall) => total + wall.openings.length, 0)
+    setViewButtons(source.trim() !== '')
+    const openings = found.walls.reduce((total, wall) => total + wall.openings.length, 0)
     if (messages.length > 0) {
         show(text.projectProblems(messages.length), true)
     } else if (source.trim() !== '') {
-        show(text.projectFine(project.walls.length, openings, project.objects.length + project.roofs.length))
+        show(text.projectFine(found.walls.length, openings, found.objects.length + found.roofs.length))
     }
 }
 
 // Offers a cut at each level of the project, and keeps the one chosen while its level exists.
-function offerCuts(levels: Level[]): void {
-    const chosen = cutSelect.value
+function offerLevels(levels: Level[]): void {
+    const chosen = levelSelect.value
     const sorted = [...levels].sort((a, b) => b.elevation - a.elevation)
-    cutSelect.replaceChildren(
-        new Option(text.cutNone, ''),
+    levelSelect.replaceChildren(
+        new Option(text.levelsAll, ''),
         ...sorted.map((level) => new Option(level.text, level.name)),
     )
-    cutSelect.value = sorted.some((level) => level.name === chosen) ? chosen : ''
-    const level = levels.find((candidate) => candidate.name === cutSelect.value)
+    levelSelect.value = sorted.some((level) => level.name === chosen) ? chosen : ''
+    const level = levels.find((candidate) => candidate.name === levelSelect.value)
     viewer.cutAt(level ? level.elevation + cutHeight : undefined)
 }
 
@@ -172,15 +194,62 @@ async function openFile(file: File): Promise<void> {
         return
     }
     try {
+        await setWalk(false)
         show(text.loading)
         const bytes = new Uint8Array(await file.arrayBuffer())
         await viewer.open(bytes, file.name, (share) => show(text.converting(Math.round(share * 100))))
         emptyBox.hidden = true
-        fitButton.disabled = false
+        setViewButtons(true)
         show(text.loaded(file.name))
     } catch (error) {
         show(text.failed(error instanceof Error ? error.message : String(error)), true)
     }
+}
+
+// Lets the buttons of the view be used when there is something to see.
+function setViewButtons(isShown: boolean): void {
+    for (const button of [fitButton, cutButton, walkButton]) {
+        button.disabled = !isShown
+    }
+}
+
+// Shows or hides the text of the project; the view takes the room left.
+function showText(isShown: boolean): void {
+    textPane.hidden = !isShown
+    textButton.setAttribute('aria-pressed', String(isShown))
+    // The renderer follows the size of its element.
+    window.dispatchEvent(new Event('resize'))
+}
+
+/** The shortest and the longest range of the cut, in metres. */
+const cutRadii = { shortest: 0.3, longest: 30 }
+
+// Follows the slider of the range: each step is a share longer than the last, so that a short
+// range is set as finely as a long one.
+function updateRadius(): void {
+    const { shortest, longest } = cutRadii
+    viewer.bubbleRadius = shortest * (longest / shortest) ** (radiusInput.valueAsNumber / 100)
+    radiusValue.textContent = `${viewer.bubbleRadius.toFixed(viewer.bubbleRadius < 10 ? 1 : 0)} m`
+}
+
+// Starts or ends the visit on foot.
+async function setWalk(isWalking: boolean): Promise<void> {
+    if (isWalking === viewer.walking) {
+        return
+    }
+    if (isWalking) {
+        show(text.walkPreparing)
+        await viewer.startWalk()
+        const hasFingers = window.matchMedia('(any-pointer: coarse)').matches
+        show(hasFingers ? text.walkStartedTouch : text.walkStartedKeys)
+        // The keys move the visitor, no longer the cursor of the text.
+        ;(document.activeElement as HTMLElement | null)?.blur()
+    } else {
+        await viewer.stopWalk()
+        show('')
+    }
+    walkButton.setAttribute('aria-pressed', String(viewer.walking))
+    stick.hidden = !viewer.walking
 }
 
 // Saves the text in a .vbm file, downloaded by the browser.
@@ -201,7 +270,22 @@ fileInput.addEventListener('change', () => {
     fileInput.value = ''
 })
 
-fitButton.addEventListener('click', () => void viewer.fitAll())
+fitButton.addEventListener('click', () => void setWalk(false).then(() => viewer.fitAll()))
+cutButton.addEventListener('click', () => {
+    viewer.bubbleEnabled = !viewer.bubbleEnabled
+    cutButton.setAttribute('aria-pressed', String(viewer.bubbleEnabled))
+    cutRange.hidden = !viewer.bubbleEnabled
+    if (viewer.bubbleEnabled && !viewer.walking) {
+        show(text.cutStarted)
+    }
+})
+radiusInput.addEventListener('input', updateRadius)
+walkButton.addEventListener('click', () => {
+    setWalk(!viewer.walking).catch((error: unknown) => {
+        show(text.failed(error instanceof Error ? error.message : String(error)), true)
+    })
+})
+closeButton.addEventListener('click', () => viewer.unpick())
 saveButton.addEventListener('click', save)
 exampleSelect.addEventListener('change', () => {
     const name = exampleSelect.value as keyof typeof examples
@@ -209,13 +293,8 @@ exampleSelect.addEventListener('change', () => {
     load(examples[name].source)
     exampleSelect.value = ''
 })
-cutSelect.addEventListener('change', () => offerCuts(lastLevels))
-textButton.addEventListener('click', () => {
-    textPane.hidden = !textPane.hidden
-    textButton.setAttribute('aria-pressed', String(!textPane.hidden))
-    // The view takes the room left; its renderer follows the size of its element.
-    window.dispatchEvent(new Event('resize'))
-})
+levelSelect.addEventListener('change', () => offerLevels(project?.levels ?? []))
+textButton.addEventListener('click', () => showText(textPane.hidden !== false))
 
 // A file dropped anywhere on the page is opened.
 document.addEventListener('dragover', (event) => event.preventDefault())
@@ -226,6 +305,12 @@ document.addEventListener('drop', (event) => {
         void openFile(file)
     }
 })
+
+// The range starts at two metres: an arm's length into what one stands before.
+radiusInput.value = String(
+    Math.round((100 * Math.log(2 / cutRadii.shortest)) / Math.log(cutRadii.longest / cutRadii.shortest)),
+)
+updateRadius()
 
 // The text of the last visit, or the example the first time.
 load(localStorage.getItem(storageKey) ?? examples.SmallHouse.source)

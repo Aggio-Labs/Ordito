@@ -4,7 +4,7 @@
 
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import type { Millimetres, Point } from './Model'
+import type { Layer, Millimetres, Point } from './Model'
 
 /** The two ends of a measure, in millimetres. */
 export type Range = [Millimetres, Millimetres]
@@ -17,40 +17,77 @@ export function toScene(x: Millimetres, y: Millimetres, z: Millimetres): THREE.V
     return new THREE.Vector3(x / 1000, z / 1000, -y / 1000)
 }
 
-/** The pieces of an object, drawn as one mesh a material: a house of a thousand pieces stays light. */
+/** The pieces of an object, drawn as one mesh a material and a layer: a house of a thousand pieces stays light. */
 export class Pieces {
-    private readonly byMaterial = new Map<THREE.Material, THREE.BufferGeometry[]>()
+    private readonly groups: { material: THREE.Material; layer?: Layer; shapes: THREE.BufferGeometry[] }[] = []
 
     /**
      * Adds a piece, already in its place.
      *
-     * @param geometry - The shape of the piece.
+     * @param geometry - The shape of the piece, a closed solid.
      * @param material - What it is made of.
+     * @param layer - The layer of the wall or the slab it is a part of.
      */
-    add(geometry: THREE.BufferGeometry, material: THREE.Material): void {
-        const pieces = this.byMaterial.get(material) ?? []
-        pieces.push(withTextureInMetres(geometry))
-        this.byMaterial.set(material, pieces)
+    add(geometry: THREE.BufferGeometry, material: THREE.Material, layer?: Layer): void {
+        let group = this.groups.find((known) => known.material === material && known.layer === layer)
+        if (!group) {
+            group = { material, layer, shapes: [] }
+            this.groups.push(group)
+        }
+        group.shapes.push(withTextureInMetres(outwards(geometry)))
     }
 
     /**
-     * Puts the pieces together in an object.
+     * Puts the pieces together in an object; each mesh keeps its layer in `userData.layer`.
      *
      * @param name - The name of the object.
      */
     build(name: string): THREE.Group {
-        const group = new THREE.Group()
-        group.name = name
-        for (const [material, pieces] of this.byMaterial) {
-            const mesh = new THREE.Mesh(mergeGeometries(pieces), material)
-            pieces.forEach((piece) => piece.dispose())
+        const object = new THREE.Group()
+        object.name = name
+        for (const { material, layer, shapes } of this.groups) {
+            const mesh = new THREE.Mesh(mergeGeometries(shapes), material)
+            shapes.forEach((shape) => shape.dispose())
             mesh.name = name
             mesh.castShadow = !material.transparent
             mesh.receiveShadow = true
-            group.add(mesh)
+            mesh.userData.layer = layer
+            object.add(mesh)
         }
-        return group
+        return object
     }
+}
+
+/**
+ * Turns the faces of a closed solid outwards, whichever way its path runs: the cut tells the inside
+ * of a solid by the back of its faces.
+ *
+ * @param source - The solid.
+ */
+export function outwards(source: THREE.BufferGeometry): THREE.BufferGeometry {
+    const geometry = source.index ? source.toNonIndexed() : source
+    const position = geometry.getAttribute('position')
+    const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]
+    // Measured from one of its corners, or the volume of a small solid far away would be lost.
+    const origin = new THREE.Vector3().fromBufferAttribute(position, 0)
+    let volume = 0
+    for (let index = 0; index < position.count; index += 3) {
+        a.fromBufferAttribute(position, index).sub(origin)
+        b.fromBufferAttribute(position, index + 1).sub(origin)
+        c.fromBufferAttribute(position, index + 2).sub(origin)
+        volume += a.dot(b.cross(c))
+    }
+    if (volume >= 0) {
+        return geometry
+    }
+    for (let index = 0; index < position.count; index += 3) {
+        b.fromBufferAttribute(position, index + 1)
+        c.fromBufferAttribute(position, index + 2)
+        position.setXYZ(index + 1, c.x, c.y, c.z)
+        position.setXYZ(index + 2, b.x, b.y, b.z)
+    }
+    geometry.computeVertexNormals()
+    return geometry
 }
 
 /**

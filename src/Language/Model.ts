@@ -20,6 +20,8 @@ export interface Place {
     grids: string[]
     east: Millimetres
     north: Millimetres
+    /** The place as it is written. */
+    text: string
 }
 
 /** A grid line, at an x (running south to north) or at a y (running west to east). */
@@ -66,6 +68,12 @@ export interface Layer {
     role: string
     text: string
     material?: string
+}
+
+/** A property of an object, in the words of its text; one with no value is a plain word (*porteur*). */
+export interface Property {
+    name: string
+    value?: string
 }
 
 /** The kinds of objects that have a type. */
@@ -119,6 +127,7 @@ export interface ObjectType {
     hanging?: boolean
     material?: string
     second?: string
+    properties: Property[]
     line: number
 }
 
@@ -130,6 +139,8 @@ export interface Opening {
     /** The distance from the start of the wall to its centre, along the wall. */
     at: Millimetres
     sill?: Millimetres
+    properties: Property[]
+    guid?: string
     line: number
 }
 
@@ -149,6 +160,8 @@ export interface Wall {
     /** How far above its level the wall starts. */
     base: Millimetres
     openings: Opening[]
+    properties: Property[]
+    guid?: string
     line: number
 }
 
@@ -163,6 +176,8 @@ export interface Roof {
     pitch: number
     overhang: Millimetres
     thickness: Millimetres
+    properties: Property[]
+    guid?: string
     line: number
 }
 
@@ -218,6 +233,8 @@ export interface PlacedObject {
     size?: [Millimetres, Millimetres, Millimetres]
     voids: Place[][]
     contours: Contour[]
+    properties: Property[]
+    guid?: string
     line: number
 }
 
@@ -426,7 +443,7 @@ const species: Record<string, Species> = {
 interface Parent {
     column: number
     node: Node
-    object?: ObjectType | Wall | Roof | PlacedObject | { level: string }
+    object?: ObjectType | Wall | Opening | Roof | PlacedObject | { level: string }
 }
 
 /**
@@ -545,6 +562,7 @@ function readStatement(
                 name: field('name')?.text ?? '',
                 text: textOf(field('text')),
                 layers: [],
+                properties: [],
                 line: node.startPosition.row,
             }
             project.types.push(type)
@@ -601,9 +619,13 @@ function readStatement(
             return undefined
         }
         case 'properties':
-            // The properties go to IFC only, which this version does not write yet.
+            // Kept as written: they are shown with the object, and will go to IFC.
             if (!['type', 'roof', 'wall', 'opening', 'object'].includes(parentType ?? '')) {
                 report('misplaced', node, firstLine(node.text))
+            } else if (parent?.object) {
+                ;(parent.object as ObjectType | Wall | Opening | Roof | PlacedObject).properties.push(
+                    ...propertiesOf(node),
+                )
             }
             return undefined
         case 'placement':
@@ -627,6 +649,8 @@ function readStatement(
                 topLevel: top?.childForFieldName('level')?.text,
                 height: top?.childForFieldName('height') ? lengthOf(top.childForFieldName('height')) : undefined,
                 openings: [],
+                properties: [],
+                guid: guidOf(node),
                 line: node.startPosition.row,
             }
             project.walls.push(wall)
@@ -644,10 +668,12 @@ function readStatement(
                 type: field('type')?.text ?? '',
                 at: lengthOf(field('at')),
                 sill: sill ? lengthOf(sill.namedChildren.find((child) => child.type === 'length') ?? null) : undefined,
+                properties: [],
+                guid: guidOf(node),
                 line: node.startPosition.row,
             }
             ;(parent?.object as Wall).openings.push(opening)
-            return undefined
+            return opening
         }
         case 'roof': {
             if (parentType !== 'placement') {
@@ -666,6 +692,8 @@ function readStatement(
                 pitch: 0.5,
                 overhang: 0,
                 thickness: 200,
+                properties: [],
+                guid: guidOf(node),
                 line: node.startPosition.row,
             }
             project.roofs.push(roof)
@@ -760,6 +788,8 @@ function readObject(node: Node, level: string): PlacedObject {
         turned: 0,
         voids: [],
         contours: [],
+        properties: [],
+        guid: guidOf(node),
         line: node.startPosition.row,
     }
     for (const part of node.namedChildren) {
@@ -1024,6 +1054,7 @@ function placeOf(node: Node | null): Place {
         grids: [node?.childForFieldName('x')?.text ?? '', node?.childForFieldName('y')?.text ?? ''],
         east: 0,
         north: 0,
+        text: node?.text ?? '',
     }
     for (const offset of node?.namedChildren.filter((child) => child.type === 'offset') ?? []) {
         const distance = lengthOf(offset.childForFieldName('distance'))
@@ -1054,6 +1085,21 @@ function justifyOf(text: string): Justify {
 /** The text between the parentheses of a free text. */
 function textOf(node: Node | null): string {
     return node ? node.text.slice(1, -1) : ''
+}
+
+/** The guid written at the end of a line, after its semicolon. */
+function guidOf(node: Node): string | undefined {
+    return node.namedChildren.find((child) => child.type === 'guid')?.childForFieldName('value')?.text
+}
+
+/** The properties of a line `propriétés:`, in its own words. */
+function propertiesOf(node: Node): Property[] {
+    return node.namedChildren
+        .filter((child) => child.type === 'property')
+        .map((property) => ({
+            name: (property.childForFieldName('flag') ?? property.childForFieldName('name'))?.text ?? property.text,
+            value: property.childForFieldName('value')?.text,
+        }))
 }
 
 /** A length in millimetres, from a node `length` (a number and its unit). */
