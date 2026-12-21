@@ -73,6 +73,7 @@ export default grammar({
                 $.type,
                 $.layers,
                 $.layer,
+                $.between,
                 $.geometry,
                 $.made_of,
                 $.properties,
@@ -199,6 +200,21 @@ export default grammar({
         layer: ($) =>
             seq(
                 field('thickness', $.length),
+                field('role', $.role),
+                field('text', $.text),
+                optional(seq(word('en', 'of'), field('material', $.identifier))),
+                optional(seq(',', $.studs)),
+            ),
+
+        // A framed layer: the thickness of its studs and the step between them.
+        studs: ($) =>
+            seq(word('montants', 'studs'), field('width', $.length), word('aux', 'every'), field('spacing', $.length)),
+
+        // What fills the room between the studs of the layer above it.
+        between: ($) =>
+            seq(
+                field('kind', word('entre les montants', 'between the studs')),
+                ',',
                 field('role', $.role),
                 field('text', $.text),
                 optional(seq(word('en', 'of'), field('material', $.identifier))),
