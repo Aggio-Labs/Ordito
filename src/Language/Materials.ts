@@ -93,6 +93,25 @@ const layerColours: Record<string, number> = {
 }
 
 /**
+ * How a layer that names no material looks once those before it are hidden, by its role; the
+ * others are plain, as painted.
+ */
+const layerFinishes: Record<string, [Look, number]> = {
+    ...both<[Look, number]>('support', 'sheathing', ['wood', 0xd2ab6c]),
+    ...both<[Look, number]>('isolation', 'insulation', ['fabric', 0xeaa9b4]),
+    ...both<[Look, number]>('membrane', 'membrane', ['plain', 0x6f94c4]),
+}
+
+/**
+ * How a layer looks when it names no material: a look and a colour.
+ *
+ * @param layer - The layer, or undefined for a solid that has none.
+ */
+export function finishOf(layer: Layer | undefined): [Look, number] {
+    return layerFinishes[layer?.role ?? ''] ?? (layer?.studs ? ['wood', 0xe3c08a] : ['plain', 0xe7e2da])
+}
+
+/**
  * The colour of a layer where it is cut.
  *
  * @param layer - The layer, or undefined for a solid that has none.

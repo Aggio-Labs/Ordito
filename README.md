@@ -64,8 +64,10 @@ wheel, and the keyboard flies it through everything. *Cut* opens a bubble around
 the camera, of the range you set, that shows the inside of the walls it goes
 through, layer by layer; *Walk* visits the model on foot, with the sticks or
 with the keyboard and the mouse, and *Go through* lets one pass the walls where
-there is no door; a touch on an element shows its data. On a tablet or a phone
-on the same network, `npm run dev -- --host` gives an address to open there.
+there is no door; a touch on an element shows its data and its layers, each of
+which can be hidden; *Visibility* ticks what is shown, by kind, level, layer or
+type. On a tablet or a phone on the same network, `npm run dev -- --host` gives
+an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).

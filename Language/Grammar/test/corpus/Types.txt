@@ -89,3 +89,34 @@ type porte P9 (Porte de garage) classe IFC IfcDoorType
     (ifc_class
       class: (identifier)))
   (layers))
+
+================================================================================
+A framed layer, with what is between its studs
+================================================================================
+
+type mur M2 (Mur à montants)
+    couches, de l'extérieur vers l'intérieur
+        140 structure (Montants 2x6) en bois, montants 38 aux 400
+            entre les montants, isolation (Laine minérale)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text)
+    material: (identifier)
+    (studs
+      width: (length
+        (number))
+      spacing: (length
+        (number))))
+  (between
+    role: (role)
+    text: (text)))

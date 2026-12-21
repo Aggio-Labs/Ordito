@@ -232,22 +232,48 @@ select.button {
 }
 
 /* What floats over the view: the buttons, their sliders, the sticks, the data */
-.tools,
-.ranges,
+.controls,
 .details {
     position: absolute;
     right: max(0.75rem, env(safe-area-inset-right));
     z-index: 1;
 }
 
-.tools {
+.controls {
     top: 0.75rem;
-    display: flex;
+    z-index: 3;
+    display: grid;
     gap: 0.5rem;
+    justify-items: end;
+    max-width: calc(100% - 1.5rem);
+    pointer-events: none;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.tools .button,
+.range {
+    pointer-events: auto;
 }
 
 .tools .button {
     background: var(--surface);
+}
+
+/* A dot says that something is hidden */
+.tools .button.has-hidden::after {
+    margin-left: 0.4rem;
+    color: var(--accent);
+    content: "●";
+}
+
+.tools .button.has-hidden[aria-pressed="true"]::after {
+    color: inherit;
 }
 
 .tools .button[aria-pressed="true"] {
@@ -265,13 +291,10 @@ select.button {
 
 /* The sliders, under the buttons: the range of the cut, the sensitivity of the sticks */
 .ranges {
-    top: 3.75rem;
-    z-index: 3;
     display: grid;
     gap: 0.5rem;
     justify-items: end;
-    max-width: calc(100% - 1.5rem);
-    pointer-events: none;
+    max-width: 100%;
 }
 
 .range {
@@ -286,7 +309,6 @@ select.button {
     border-radius: var(--radius);
     font-size: 0.875rem;
     background: var(--surface);
-    pointer-events: auto;
 }
 
 .range input {
@@ -304,6 +326,7 @@ select.button {
 
 .range[hidden],
 .stick[hidden],
+#show-all[hidden],
 .details[hidden] {
     display: none;
 }
@@ -397,6 +420,102 @@ select.button {
     color: var(--ink);
 }
 
+.details .layers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.details .layers li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.details .layers .button {
+    flex: none;
+    margin: 0;
+    padding: 0 0.6rem;
+}
+
+.swatch {
+    flex: none;
+    align-self: stretch;
+    width: 0.6rem;
+    border-radius: 0.2rem;
+}
+
+.layer-text {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-soft);
+}
+
+.layer-text strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.details .layers .touched .layer-text strong {
+    color: var(--accent);
+}
+
+.hidden-layer .swatch,
+.hidden-layer .layer-text {
+    opacity: 0.4;
+}
+
+.everywhere {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.everywhere input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
+}
+
+/* The window of what is visible: its groups fold, its ticks are as high as a finger */
+.facet {
+    border-bottom: 1px solid var(--line);
+}
+
+.facet summary {
+    padding: 0.7rem 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tick {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 2.5rem;
+}
+
+.tick span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tick small {
+    color: var(--ink-soft);
+}
+
+.tick input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
+}
+
 .details .identifier {
     margin-top: 0.75rem;
     font-size: 0.75rem;
@@ -454,6 +573,12 @@ select.button {
         top: 7rem;
         bottom: auto;
         max-height: max(9rem, calc(100% - 19rem));
+    }
+
+    /* The button that goes through the walls takes a second row */
+    .controls:has(#ghost:not([hidden])) ~ .details {
+        top: 10.25rem;
+        max-height: max(9rem, calc(100% - 22.25rem));
     }
 }
 

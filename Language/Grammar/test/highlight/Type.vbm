@@ -14,3 +14,14 @@ type window F1 (Living room window)
 #                         ^ link
 #                                               ^ value
 #                                                    ^ value
+type wall M2 (Framed wall)
+    layers, from the outside in
+        140 structure (2x6 studs), studs 38 every 400
+#       ^ value
+#           ^ value
+#                                  ^ link
+#                                        ^ value
+            between the studs, insulation (Mineral wool)
+#           ^ kind
+#                              ^ value
+#                                         ^ text

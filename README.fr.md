@@ -70,9 +70,10 @@ clavier la fait voler à travers tout. *Coupe* ouvre autour de la caméra une
 bulle, de la portée voulue, qui montre l'intérieur des murs qu'elle traverse,
 couche par couche ; *Visite* parcourt le modèle à pied, avec les manettes ou
 avec le clavier et la souris, et *Traverser* laisse passer à travers les murs là
-où il n'y a pas de porte ; toucher un élément montre ses données. Pour une
-tablette ou un téléphone sur le même réseau, `npm run dev -- --host` donne une
-adresse à ouvrir sur l'appareil.
+où il n'y a pas de porte ; toucher un élément montre ses données et ses couches,
+que l'on peut cacher une à une ; *Visibilité* coche ce qui est montré, par
+genre, étage, couche ou type. Pour une tablette ou un téléphone sur le même
+réseau, `npm run dev -- --host` donne une adresse à ouvrir sur l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en
 WebAssembly (environ 110 Mo, une seule fois).
