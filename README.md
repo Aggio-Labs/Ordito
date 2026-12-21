@@ -39,7 +39,7 @@ weft, shows the history of a project.
 
 ## Try It
 
-Ordito is published at <https://aggio-labs.github.io/Ordito/> at each change
+Ordito is published at <https://ordito.aggiolabs.app> at each change
 of `main`: open it on any device, and add it to the home screen of a tablet or
 a phone to use it as an app.
 

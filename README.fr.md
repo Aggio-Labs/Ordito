@@ -42,7 +42,7 @@ sa trame, montre l'historique d'un projet.
 
 ## L'essayer
 
-Ordito est publié à <https://aggio-labs.github.io/Ordito/> à chaque
+Ordito est publié à <https://ordito.aggiolabs.app> à chaque
 changement de `main` : ouvrez-le sur n'importe quel appareil, et ajoutez-le à
 l'écran d'accueil d'une tablette ou d'un téléphone pour l'utiliser comme une
 application.

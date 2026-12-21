@@ -6,7 +6,8 @@ import { viteStaticCopy } from 'vite-plugin-static-copy'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-    // The address the application is served under: / by default, /Ordito/ on GitHub Pages (pages.yml).
+    // The address the application is served under: / by default and on ordito.aggiolabs.app; another
+    // one, such as /Ordito/ on aggio-labs.github.io, through ORDITO_BASE.
     base: process.env.ORDITO_BASE ?? '/',
     build: {
         target: 'es2023',
