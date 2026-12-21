@@ -1,0 +1,30 @@
+# Ordito
+
+Instructions for any AI model or coding agent working in this repository (Claude
+Code, Codex, Cursor, Copilot, Gemini...).
+
+Ordito is a drawing and BIM application of Aggio Labs that runs in a web
+browser on any device. Its native format is IFC, and the versions of a model are
+kept with Git. Its first step is a site viewer of IFC models.
+
+## Read the conventions first
+
+- [Conventions/README.md](Conventions/README.md): the rules of this repository,
+  then the file of each topic it lists before changing what it covers.
+- The conventions of Aggio Labs, in
+  <https://github.com/Aggio-Labs/.github/tree/main/conventions>: Git, Files,
+  Markdown, and those of the languages used here (HTML, CSS).
+
+## Checks to run
+
+```sh
+npm run build
+npx markdownlint-cli2@latest "**/*.md" "#node_modules"
+npx html-validate@latest -c .github/linters/.htmlvalidate.json index.html
+npx -p stylelint@latest -p stylelint-config-standard@latest stylelint \
+    --config .github/linters/.stylelintrc.json "src/**/*.css"
+```
+
+## The conventions of this repository
+
+@Conventions/README.md

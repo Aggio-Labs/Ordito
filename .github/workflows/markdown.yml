@@ -1,0 +1,20 @@
+# Markdown: checks the Markdown files of this repository with the latest markdownlint and the
+# settings of Aggio Labs (the shared workflow of Aggio-Labs/.github, see its
+# conventions/Markdown.md). Copy .markdownlint.jsonc of Aggio-Labs/.github to the root of
+# this repository too, for the editors and the check run by hand.
+name: Markdown
+
+on:
+  push:
+    paths:
+      - '**/*.md'
+      - '.markdownlint.jsonc'
+      - '.github/workflows/markdown.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  markdownlint:
+    uses: Aggio-Labs/.github/.github/workflows/markdownlint.yml@main
