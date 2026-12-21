@@ -1,7 +1,9 @@
-# Pages: builds Ordito and publishes it on GitHub Pages (https://aggio-labs.github.io/Ordito/), to
-# open it on a tablet or a phone with no computer; on each push to main, or by hand from the
-# Actions tab. It needs no secret, but Pages turned on with GitHub Actions as its source
-# (Settings > Pages).
+# Pages: builds Ordito and publishes it on GitHub Pages, at https://ordito.aggiolabs.app (the web
+# applications of Aggio Labs each have their subdomain of aggiolabs.app), to open it on a tablet or
+# a phone with no computer; on each push to main, or by hand from the Actions tab. It needs no
+# secret, but Pages turned on with GitHub Actions as its source and ordito.aggiolabs.app as its
+# custom domain (Settings > Pages), and a CNAME record of ordito.aggiolabs.app to
+# aggio-labs.github.io.
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 name: Pages
 
@@ -29,11 +31,9 @@ jobs:
           cache: npm
       - name: Install the packages
         run: npm ci
-      # The site is served under /Ordito/, the name of the repository.
+      # The site is served at the root of its own domain, so the address of the application is /.
       - name: Build the application
         run: npm run build
-        env:
-          ORDITO_BASE: /Ordito/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
