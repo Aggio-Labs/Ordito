@@ -13,3 +13,5 @@ Thumbs.db
 Language/Grammar/src/
 Language/Grammar/*.wasm
 public/tree-sitter-vbm.wasm
+# What wrangler keeps while the connector is tried on a computer.
+.wrangler/

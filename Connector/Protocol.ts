@@ -12,6 +12,9 @@ export interface ChangeMessage {
     text: string
 }
 
+/** What the page sends: a change, or that the project is disconnected and its text to be deleted. */
+export type PageMessage = ChangeMessage | { type: 'forget' }
+
 /** What the connector sends to the page. */
 export type RoomMessage =
     /** The text as it is now: on opening, and after each change made elsewhere. Version 0 is empty. */
@@ -22,6 +25,9 @@ export type RoomMessage =
     | { type: 'refused'; version: number; text: string; writer: Writer }
     /** The text is longer than the connector keeps. */
     | { type: 'tooLong'; limit: number }
+
+/** The code that closes the WebSocket of each page when the project is disconnected. */
+export const forgottenCode = 4001
 
 /** The longest text kept, in characters: a value of the storage holds 2 MB. */
 export const longestText = 500_000

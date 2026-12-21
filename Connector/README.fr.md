@@ -7,9 +7,9 @@ application, pendant que la vue 3D suit. C'est un serveur distant du
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP), sur Cloudflare
 Workers, à `ordito-claude.aggiolabs.app`.
 
-> [!NOTE]
-> Le connecteur est prêt, mais l'application ne l'ouvre pas encore : le bouton
-> qui donne l'adresse d'un projet vient ensuite.
+Pour connecter un projet, appuyez sur *Claude* dans Ordito, puis sur
+*Connecter*, et suivez les étapes affichées : l'adresse s'ajoute une seule fois
+aux connecteurs de Claude, et sert sur tous ses appareils.
 
 ## Comment ça marche
 
@@ -22,8 +22,8 @@ Chaque projet a une clé, 32 caractères au hasard faits par Ordito, et une piè
 | `/<clé>/mcp` | Claude | Les outils ci-dessous |
 
 - **La clé est la seule serrure.** Quiconque a l'adresse d'un projet peut le
-  lire et le modifier : elle ne se partage avec personne, et une nouvelle clé
-  ferme l'ancienne adresse.
+  lire et le modifier : elle ne se partage avec personne. *Déconnecter* efface
+  le texte du connecteur, et l'adresse ne donne plus rien.
 - **Rien n'est écrasé sans être vu.** Chaque changement dit de quelle version il
   part ; s'il part d'une version plus ancienne, il est refusé et reçoit le texte
   tel qu'il est.
@@ -55,3 +55,11 @@ La variable `CLOUDFLARE_ACCOUNT_ID` contient l'identifiant du compte.
 
 `npm run connector:test` le démarre sur l'ordinateur et l'essaie, comme Ordito
 et comme Claude.
+
+Pour l'essayer avec l'application, sur cet ordinateur :
+
+```sh
+npx wrangler dev --config Connector/wrangler.jsonc --port 8799 \
+    --var ORIGINS:http://localhost:5173
+VITE_CONNECTOR=http://localhost:8799 npm run dev
+```

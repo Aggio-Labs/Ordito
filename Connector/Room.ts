@@ -4,7 +4,7 @@
 
 import { DurableObject } from 'cloudflare:workers'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
-import { longestText, type ChangeMessage, type RoomMessage, type Writer } from './Protocol'
+import { forgottenCode, longestText, type PageMessage, type RoomMessage, type Writer } from './Protocol'
 import { toolsOf, type Project } from './Tools'
 
 /** What the Worker is given by its settings (wrangler.jsonc). */
@@ -87,11 +87,15 @@ export class Room extends DurableObject<Env> implements Project {
         return true
     }
 
-    /** Receives a change of a page: kept when it was made from the text as it is now. */
+    /** Receives a message of a page; a change is kept when it was made from the text as it is now. */
     async webSocketMessage(page: WebSocket, data: string | ArrayBuffer): Promise<void> {
-        const message = changeOf(data)
+        const message = messageOf(data)
         if (!message) {
             page.close(1003, 'Unknown message')
+            return
+        }
+        if (message.type === 'forget') {
+            await this.forget()
             return
         }
         if (message.text.length > longestText) {
@@ -113,8 +117,17 @@ export class Room extends DurableObject<Env> implements Project {
             await this.ctx.storage.setAlarm(Date.now() + forgottenAfter)
             return
         }
-        await this.ctx.storage.deleteAll()
+        await this.forget()
+    }
+
+    // Deletes the project, and tells the pages open that it is disconnected.
+    private async forget(): Promise<void> {
         this.stored = { version: 0, text: '', writer: 'page' }
+        await this.ctx.storage.deleteAlarm()
+        await this.ctx.storage.deleteAll()
+        for (const page of this.ctx.getWebSockets()) {
+            page.close(forgottenCode, 'Disconnected')
+        }
     }
 
     // Opens the WebSocket of a page and gives it the text as it is now.
@@ -157,8 +170,8 @@ function send(page: WebSocket, message: RoomMessage): void {
     }
 }
 
-// Reads a message of a page, or gives undefined when it is not a change.
-function changeOf(data: string | ArrayBuffer): ChangeMessage | undefined {
+// Reads a message of a page, or gives undefined when it is not one of its messages.
+function messageOf(data: string | ArrayBuffer): PageMessage | undefined {
     if (typeof data !== 'string') {
         return undefined
     }
@@ -171,8 +184,11 @@ function changeOf(data: string | ArrayBuffer): ChangeMessage | undefined {
         }
         throw error
     }
-    const message = value as Partial<ChangeMessage> | null
+    const message = value as { type?: unknown; base?: unknown; text?: unknown } | null
+    if (message?.type === 'forget') {
+        return { type: 'forget' }
+    }
     return message?.type === 'change' && typeof message.base === 'number' && typeof message.text === 'string'
-        ? (message as ChangeMessage)
+        ? { type: 'change', base: message.base, text: message.text }
         : undefined
 }

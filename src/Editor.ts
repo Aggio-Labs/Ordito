@@ -2,7 +2,7 @@
 // Building Modeling, with the problems of the check underlined
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
-import { defaultKeymap, history, historyKeymap, indentLess, indentMore } from '@codemirror/commands'
+import { defaultKeymap, history, historyKeymap, indentLess, indentMore, isolateHistory } from '@codemirror/commands'
 import { EditorState, StateEffect, StateField, type Range } from '@codemirror/state'
 import { Decoration, EditorView, drawSelection, highlightActiveLine, keymap, lineNumbers } from '@codemirror/view'
 import type { Run } from './Language/Parser'
@@ -73,6 +73,30 @@ export class Editor {
     /** Replaces the whole text, as when a file is opened. */
     set text(value: string) {
         this.view.dispatch({ changes: { from: 0, to: this.view.state.doc.length, insert: value } })
+    }
+
+    /**
+     * Turns the text into another by the part that differs only, so that the cursor and the lines
+     * shown stay where they are; it is undone in one step.
+     *
+     * @param value - The whole new text.
+     */
+    revise(value: string): void {
+        const before = this.text
+        const after = value.replaceAll('\r\n', '\n')
+        const shortest = Math.min(before.length, after.length)
+        let start = 0
+        while (start < shortest && before[start] === after[start]) {
+            start++
+        }
+        let end = 0
+        while (end < shortest - start && before[before.length - 1 - end] === after[after.length - 1 - end]) {
+            end++
+        }
+        this.view.dispatch({
+            changes: { from: start, to: before.length - end, insert: after.slice(start, after.length - end) },
+            annotations: isolateHistory.of('full'),
+        })
     }
 
     /**
