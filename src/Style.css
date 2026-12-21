@@ -246,11 +246,6 @@ select.button {
     gap: 0.5rem;
 }
 
-/* Over the mark of That Open Engine, which the view draws in its corner */
-.details {
-    z-index: 2;
-}
-
 .tools .button {
     background: var(--surface);
 }
@@ -377,6 +372,8 @@ select.button {
 }
 
 .details {
+    /* Over the mark of That Open Engine, which the view draws in its corner */
+    z-index: 2;
     bottom: 0.75rem;
     box-sizing: border-box;
     width: min(20rem, calc(100% - 1.5rem));
