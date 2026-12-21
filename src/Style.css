@@ -5,6 +5,7 @@
 :root {
     --accent: #0b3fa8;
     --accent-light: #c9d4ee;
+    --link: #0b3fa8;
     --ink: #1c2430;
     --ink-soft: #5b6676;
     --paper: #f4f6fa;
@@ -573,6 +574,67 @@ select.button {
     margin-top: 0.75rem;
 }
 
+/* The button lit while Claude sees the project, and the window that connects it */
+#claude[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent);
+}
+
+.dialog {
+    box-sizing: border-box;
+    width: min(34rem, calc(100% - 1.5rem));
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: var(--surface);
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 45%);
+}
+
+.dialog h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.dialog li {
+    margin: 0.4rem 0;
+}
+
+.dialog a {
+    color: var(--link);
+}
+
+.claude-state {
+    font-weight: 600;
+}
+
+.address {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.address input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
 /* The status bar */
 .status-bar {
     padding: 0.25rem 0.75rem max(0.25rem, env(safe-area-inset-bottom));
@@ -632,6 +694,7 @@ select.button {
         --line: #2c3442;
         --error: #f2b8b5;
         --surface: #1b212b;
+        --link: #93b4ff;
     }
 
     .vbm-name {

@@ -7,6 +7,7 @@ import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
 import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
+import { ClaudeLink, type LinkState } from './Claude'
 import { Details } from './Details'
 import { Editor } from './Editor'
 import { build } from './Language/Geometry'
@@ -49,6 +50,12 @@ const visibilityBox = element<HTMLElement>('visibility')
 const sticks = element<HTMLDivElement>('sticks')
 const stickMethodButton = element<HTMLButtonElement>('stick-method')
 const closeButton = element<HTMLButtonElement>('details-close')
+const claudeButton = element<HTMLButtonElement>('claude')
+const claudeDialog = element<HTMLDialogElement>('claude-dialog')
+const claudeAddress = element<HTMLInputElement>('claude-address')
+const claudeCopy = element<HTMLButtonElement>('claude-copy')
+const claudeSwitch = element<HTMLButtonElement>('claude-switch')
+const claudeClose = element<HTMLButtonElement>('claude-close')
 
 document.documentElement.lang = language
 element('open-text').textContent = text.open
@@ -79,6 +86,29 @@ element('details').ariaLabel = text.details.title
 stickMethodButton.title = text.stickMethod
 stickMethodButton.ariaLabel = text.stickMethod
 closeButton.ariaLabel = text.details.close
+claudeButton.title = text.claude.hint
+element('claude-title').textContent = text.claude.title
+element('claude-intro').textContent = text.claude.intro
+element('claude-address-label').textContent = text.claude.address
+element('claude-secret').textContent = text.claude.secret
+claudeCopy.textContent = text.claude.copy
+claudeClose.textContent = text.claude.close
+element('claude-steps').replaceChildren(
+    ...text.claude.steps.map((step, index) => {
+        const item = document.createElement('li')
+        if (index === 0) {
+            const link = document.createElement('a')
+            link.href = 'https://claude.ai/customize/connectors'
+            link.target = '_blank'
+            link.rel = 'noreferrer'
+            link.textContent = step
+            item.append(link)
+        } else {
+            item.textContent = step
+        }
+        return item
+    }),
+)
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
 
@@ -126,6 +156,8 @@ let fileName = language === 'fr' ? 'projet.vbm' : 'project.vbm'
 let framed = false
 /** The reading waits for a pause in the typing. */
 let pending: number | undefined
+/** What the next reading says when it finds no problem: that Claude made the change. */
+let news: string | undefined
 
 // Shows a message in the status bar; an error stays until the next one.
 function show(message: string, isError = false): void {
@@ -138,7 +170,29 @@ const editor = new Editor(element('editor'), (source) => {
     localStorage.setItem(storageKey, source)
     window.clearTimeout(pending)
     pending = window.setTimeout(() => void update(source), 250)
+    claude.changed()
 })
+
+const claude = new ClaudeLink({
+    get text() {
+        return editor.text
+    },
+    receive(source, isClash) {
+        editor.revise(source)
+        news = isClash ? text.claude.clash : text.claude.changed
+    },
+    showState: showClaude,
+})
+
+// Shows whether the project is connected to Claude, on the button and in its window.
+function showClaude(state: LinkState): void {
+    claudeButton.setAttribute('aria-pressed', String(state === 'open'))
+    element('claude-on').hidden = state === 'off'
+    element('claude-state').textContent = text.claude.states[state]
+    claudeAddress.value = claude.address
+    claudeSwitch.textContent = state === 'off' ? text.claude.connect : text.claude.disconnect
+    claudeSwitch.classList.toggle('primary', state === 'off')
+}
 
 // Reads the text, colours it, lists its problems, and shows its model in 3D.
 async function update(source: string): Promise<void> {
@@ -185,8 +239,12 @@ async function update(source: string): Promise<void> {
     emptyBox.hidden = source.trim() !== ''
     setViewButtons(source.trim() !== '')
     const openings = found.walls.reduce((total, wall) => total + wall.openings.length, 0)
+    const said = news
+    news = undefined
     if (messages.length > 0) {
-        show(text.projectProblems(messages.length), true)
+        show([said, text.projectProblems(messages.length)].filter(Boolean).join(' : '), true)
+    } else if (said) {
+        show(said)
     } else if (source.trim() !== '') {
         show(text.projectFine(found.walls.length, openings, found.objects.length + found.roofs.length))
     }
@@ -372,6 +430,26 @@ stickMethodButton.addEventListener('click', () => {
     show(text.stickMethods[stickMethod])
 })
 closeButton.addEventListener('click', () => viewer.unpick())
+claudeButton.addEventListener('click', () => {
+    claudeCopy.textContent = text.claude.copy
+    claudeDialog.showModal()
+})
+claudeClose.addEventListener('click', () => claudeDialog.close())
+claudeSwitch.addEventListener('click', () => {
+    if (claude.isOn) {
+        claude.turnOff()
+    } else {
+        claude.turnOn()
+    }
+})
+claudeCopy.addEventListener('click', () => {
+    // The address is selected too, to be copied by hand where the browser refuses.
+    claudeAddress.select()
+    navigator.clipboard.writeText(claudeAddress.value).then(
+        () => (claudeCopy.textContent = text.claude.copied),
+        () => undefined,
+    )
+})
 saveButton.addEventListener('click', save)
 exampleSelect.addEventListener('change', () => {
     const name = exampleSelect.value as keyof typeof examples
@@ -400,3 +478,7 @@ updateRadius()
 
 // The text of the last visit, or the example the first time.
 load(localStorage.getItem(storageKey) ?? examples.SmallHouse.source)
+
+// The connector starts from the text shown, or gives what Claude changed since the last visit.
+showClaude('off')
+claude.resume()
