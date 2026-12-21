@@ -4,6 +4,7 @@
 
 import * as THREE from 'three'
 import { MeshBVH } from 'three-mesh-bvh'
+import { steepest, type Pilot } from './Pilot'
 
 /** The height of the eyes above the feet, in metres. */
 const eyeHeight = 1.65
@@ -15,23 +16,10 @@ const bodyRadius = 0.25
 const stepHeight = 0.35
 /** The speeds, in metres a second: walking, running (Shift), and how fast the eyes climb a step. */
 const speed = { walk: 2.2, run: 5, climb: 3 }
-/** The turn of the head: radians for a pixel dragged, radians a second for a key held. */
-const turn = { drag: 0.0045, key: 1.8 }
 /** The distance at which a door opens. */
 const doorDistance = 1.6
 /** How far a door opens. */
 const doorAngle = THREE.MathUtils.degToRad(95)
-
-/** The keys, by their place on the keyboard, so that WASD is ZQSD on a French one. */
-const keys = {
-    forward: ['KeyW', 'ArrowUp'],
-    back: ['KeyS', 'ArrowDown'],
-    left: ['KeyA'],
-    right: ['KeyD'],
-    turnLeft: ['ArrowLeft'],
-    turnRight: ['ArrowRight'],
-    run: ['ShiftLeft', 'ShiftRight'],
-} as const
 
 /**
  * Gathers the triangles of a solid that stops or carries the visitor.
@@ -53,6 +41,8 @@ export class Walk {
     obstacles: MeshBVH[] = []
     /** The doors that open before the visitor, each a group that turns about its hinge. */
     doors: THREE.Object3D[] = []
+    /** Whether the visitor goes through the walls and the objects; the floors carry them still. */
+    isGhost = false
 
     /** The place of the feet. */
     private readonly feet = new THREE.Vector3()
@@ -66,25 +56,17 @@ export class Walk {
     private readonly bounds = new THREE.Box3()
     /** The height of the zero of the project. */
     private zero = 0
-    /** The keys held. */
-    private readonly held = new Set<string>()
-    /** Where the thumb pushes the stick: x to the right, y forwards, from -1 to 1. */
-    private readonly push = new THREE.Vector2()
-    /** Stops listening to the keyboard, the mouse and the fingers. */
-    private listeners?: AbortController
+    /** Whether a visit is under way. */
+    private isActive = false
 
     /**
-     * @param surface - The canvas, dragged to look around.
-     * @param stick - The stick shown to a finger, whose first child is its knob.
+     * @param pilot - What the person asks for.
      */
-    constructor(
-        private readonly surface: HTMLElement,
-        private readonly stick: HTMLElement,
-    ) {}
+    constructor(private readonly pilot: Pilot) {}
 
     /** Whether a visit is under way. */
     get active(): boolean {
-        return this.listeners !== undefined
+        return this.isActive
     }
 
     /** The place of the eyes. */
@@ -132,15 +114,13 @@ export class Walk {
         this.yaw = Math.atan2(-heading.x, -heading.z)
         this.pitch = 0
         this.fall = 0
-        this.listen()
+        this.isActive = true
     }
 
     /** Ends the visit and closes the doors. */
     stop(): void {
-        this.listeners?.abort()
-        this.listeners = undefined
-        this.held.clear()
-        this.setPush(0, 0)
+        this.isActive = false
+        this.isGhost = false
         for (const door of this.doors) {
             this.turnDoor(door, 0)
         }
@@ -154,27 +134,26 @@ export class Walk {
     update(elapsed: number): void {
         // A long pause, as when the page was hidden, is not walked at once.
         const seconds = Math.min(elapsed, 0.1)
-        this.yaw += (this.axis('turnLeft') - this.axis('turnRight')) * turn.key * seconds
+        // On foot, two fingers do no more than one.
+        const { yaw, pitch } = this.pilot.take(seconds)
+        this.yaw += yaw
+        this.pitch = THREE.MathUtils.clamp(this.pitch + pitch, -steepest, steepest)
 
-        const side = THREE.MathUtils.clamp(this.axis('right') - this.axis('left') + this.push.x, -1, 1)
-        const ahead = THREE.MathUtils.clamp(this.axis('forward') - this.axis('back') + this.push.y, -1, 1)
-        const move = new THREE.Vector3(side, 0, -ahead).clampLength(0, 1)
-        move.multiplyScalar((this.axis('run') ? speed.run : speed.walk) * seconds)
+        const asked = this.pilot.move
+        const move = new THREE.Vector3(asked.x, 0, -asked.z)
+        move.multiplyScalar((this.pilot.isFast ? speed.run : speed.walk) * seconds)
         move.applyAxisAngle(THREE.Object3D.DEFAULT_UP, this.yaw)
 
         // In steps shorter than the visitor is wide, so that no wall is jumped over.
         const steps = Math.max(1, Math.ceil(move.length() / (bodyRadius / 2)))
         for (let i = 0; i < steps; i++) {
             this.feet.addScaledVector(move, 1 / steps)
-            this.pushOut()
+            if (!this.isGhost) {
+                this.pushOut()
+            }
         }
         this.settle(seconds)
         this.swingDoors(seconds)
-    }
-
-    /** 1 when a key of a move is held, or else 0. */
-    private axis(move: keyof typeof keys): number {
-        return keys[move].some((key) => this.held.has(key)) ? 1 : 0
     }
 
     /** Pushes the visitor out of the walls, sideways only; what is lower than a step is climbed. */
@@ -273,91 +252,5 @@ export class Walk {
         const last = (door.userData.angle as number | undefined) ?? 0
         door.rotateY(angle - last)
         door.userData.angle = angle
-    }
-
-    /** Moves the stick, from -1 to 1 each way, and its knob. */
-    private setPush(x: number, y: number): void {
-        this.push.set(x, y).clampLength(0, 1)
-        const knob = this.stick.firstElementChild as HTMLElement
-        const reach = (this.stick.clientWidth - knob.offsetWidth) / 2
-        knob.style.translate = `${this.push.x * reach}px ${-this.push.y * reach}px`
-    }
-
-    /** Listens to the keyboard, to the drags on the view, and to the stick. */
-    private listen(): void {
-        this.listeners?.abort()
-        this.listeners = new AbortController()
-        const { signal } = this.listeners
-        const known = new Set<string>(Object.values(keys).flat())
-
-        window.addEventListener(
-            'keydown',
-            (event) => {
-                const target = event.target as HTMLElement
-                const isTyping = target.isContentEditable || target.tagName === 'INPUT'
-                if (known.has(event.code) && !isTyping && !event.ctrlKey && !event.metaKey && !event.altKey) {
-                    this.held.add(event.code)
-                    event.preventDefault()
-                }
-            },
-            { signal },
-        )
-        window.addEventListener('keyup', (event) => this.held.delete(event.code), { signal })
-        window.addEventListener('blur', () => this.held.clear(), { signal })
-
-        // One finger, or the mouse, looks around: the view follows it.
-        let looking: { id: number; x: number; y: number } | undefined
-        this.surface.addEventListener(
-            'pointerdown',
-            (event) => {
-                looking ??= { id: event.pointerId, x: event.clientX, y: event.clientY }
-                this.surface.setPointerCapture(event.pointerId)
-            },
-            { signal },
-        )
-        this.surface.addEventListener(
-            'pointermove',
-            (event) => {
-                if (looking?.id !== event.pointerId) {
-                    return
-                }
-                this.yaw += (event.clientX - looking.x) * turn.drag
-                this.pitch = THREE.MathUtils.clamp(this.pitch + (event.clientY - looking.y) * turn.drag, -1.45, 1.45)
-                looking = { id: event.pointerId, x: event.clientX, y: event.clientY }
-            },
-            { signal },
-        )
-        const release = (event: PointerEvent): void => {
-            if (looking?.id === event.pointerId) {
-                looking = undefined
-            }
-        }
-        this.surface.addEventListener('pointerup', release, { signal })
-        this.surface.addEventListener('pointercancel', release, { signal })
-
-        // Another finger pushes the stick at the same time.
-        const slide = (event: PointerEvent): void => {
-            const box = this.stick.getBoundingClientRect()
-            const half = box.width / 2
-            this.setPush((event.clientX - box.left - half) / half, -(event.clientY - box.top - half) / half)
-        }
-        this.stick.addEventListener(
-            'pointerdown',
-            (event) => {
-                this.stick.setPointerCapture(event.pointerId)
-                slide(event)
-            },
-            { signal },
-        )
-        this.stick.addEventListener(
-            'pointermove',
-            (event) => {
-                if (this.stick.hasPointerCapture(event.pointerId)) {
-                    slide(event)
-                }
-            },
-            { signal },
-        )
-        this.stick.addEventListener('lostpointercapture', () => this.setPush(0, 0), { signal })
     }
 }

@@ -56,10 +56,14 @@ time: each change shows in 3D on the right, and the problems found are listed
 under the text. *Examples* also holds Fallingwater by Frank Lloyd Wright, with
 its site and its furniture; the list beside it cuts the house at a level. *Open*
 takes a `.vbm` project or an IFC model, *Save* downloads the text. Over the 3D
-view, *Cut* opens a bubble around the camera, of the range you set, that shows
-the inside of the walls it goes through, layer by layer; *Walk* visits the model
-on foot, with the stick and a finger or with the keyboard and the mouse; a touch
-on an element shows its data. On a tablet or a phone on the same network,
+view, one finger or the mouse turns the camera on itself, two fingers or the
+right button slide it, a pinch or the wheel brings it closer, and the sticks or
+the keyboard fly it through everything; a button on the view changes the layout
+of the sticks; *Cut* opens a bubble around the camera, of the range you set,
+that shows the inside of the walls it goes through, layer by layer; *Walk*
+visits the model on foot, with the sticks or with the keyboard and the mouse,
+and *Go through* lets one pass the walls where there is no door; a touch on an
+element shows its data. On a tablet or a phone on the same network,
 `npm run dev -- --host` gives an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
@@ -88,7 +92,7 @@ The first start downloads the tools that build the grammar in WebAssembly
 | [That Open Engine](https://github.com/ThatOpen/engine_components) | That Open Company, MIT | The 3D view and the turning of IFC models into fragments |
 | [web-ifc](https://github.com/ThatOpen/engine_web-ifc) | That Open Company, MPL 2.0 | Reads the IFC files, in WebAssembly |
 | [three.js](https://threejs.org) | The three.js authors, MIT | Draws the 3D view in the browser (WebGL) |
-| [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Orbits, pans and zooms with the mouse or the fingers |
+| [camera-controls](https://github.com/yomotsu/camera-controls) | Yomotsu, MIT | Takes the camera to a view, as the one that shows everything |
 | [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | Garrett Johnson, MIT | Finds the walls and the floors that stop and carry the visitor |
 | [Workbox](https://developer.chrome.com/docs/workbox), by [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Google, MIT; Anthony Fu and the Vite PWA team, MIT | Keeps the application on the device, to open it without network |
 | [Vite](https://vite.dev) | Evan You and the Vite team, MIT | Builds the application |
