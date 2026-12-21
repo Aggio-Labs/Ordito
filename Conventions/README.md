@@ -23,6 +23,9 @@ place costs a person working alone far less than three apps.*
   says what the drawing means, never the geometry worked out from it. A change
   of the format changes its README, its schemas, its example and its check
   together, and `npm run check:format` passes on the examples.
+- Its successor, the language Voice Building Modeling (files `.vbm`), is
+  described in [Language/README.md](../Language/README.md); until its grammar
+  exists, the YAML format stays the one Ordito checks.
 - IFC is the format of exchange: read to show a model on a site, written to
   give a model to another tool. Its vocabulary (the classes, the `GlobalId`) is
   the one of the format, so the export loses as little as it can.
