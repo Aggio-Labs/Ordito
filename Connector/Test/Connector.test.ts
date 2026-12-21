@@ -13,7 +13,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { WebSocket } from 'undici'
 import { unstable_startWorker } from 'wrangler'
-import type { RoomMessage } from '../Protocol.ts'
+import { forgottenCode, type RoomMessage } from '../Protocol.ts'
 
 const origin = 'https://ordito.aggiolabs.app'
 const example = await readFile(new URL('../../Language/Examples/SmallHouse.fr.vbm', import.meta.url), 'utf8')
@@ -76,6 +76,16 @@ class Page {
     /** Sends the text of the page. */
     change(base: number, text: string): void {
         this.socket.send(JSON.stringify({ type: 'change', base, text }))
+    }
+
+    /** Disconnects the project. */
+    forget(): void {
+        this.socket.send(JSON.stringify({ type: 'forget' }))
+    }
+
+    /** Waits for the connector to close the page, and gives its code. */
+    closed(): Promise<number> {
+        return new Promise((resolve) => this.socket.addEventListener('close', (event) => resolve(event.code)))
     }
 
     /** Closes the page. */
@@ -180,6 +190,16 @@ void test('Claude can change the project while Ordito is closed, and the page fi
     const message = await again.next()
     assert.ok(message.type === 'project' && message.version === 2 && message.text === 'projet (Vide), en français\n')
     again.close()
+})
+
+void test('A project disconnected is deleted, and its pages are told', async () => {
+    const key = newKey()
+    const page = await openExample(key)
+    const other = await Page.open(key)
+    const closed = other.closed()
+    page.forget()
+    assert.equal(await closed, forgottenCode)
+    assert.ok((await call(await claude(key), 'read_project')).refused)
 })
 
 void test('Two projects never meet, and one never opened asks for Ordito', async () => {
