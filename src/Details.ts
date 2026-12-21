@@ -10,6 +10,7 @@ import {
     wallLength,
     type Layer,
     type ObjectType,
+    type PlacedObject,
     type Project,
     type Property,
 } from './Language/Model'
@@ -169,6 +170,10 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
         }
     }
 
+    if (item.kind === 'object') {
+        return objectSheet(item.object, touched, project, levelOf)
+    }
+
     const { wall } = item
     const type = typeOf(wall.type)
     return {
@@ -182,23 +187,65 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
                     { label: words.length, value: millimetres(wallLength(project, wall)) },
                     { label: words.height, value: millimetres(wallHeight(project, wall)) },
                     { label: words.thickness, value: millimetres(thicknessOf(type)) },
-                    { label: words.path, value: `${wall.from} → ${wall.to}` },
+                    { label: words.path, value: `${wall.from.text} → ${wall.to.text}` },
                     { label: words.axis, value: words.justify[wall.justify] },
                 ],
             },
             {
                 title: words.layers,
-                rows: (type?.layers ?? []).map((layer) => ({
-                    label: `${layer.thickness} ${layer.role}`,
-                    value: layer.text,
-                    isTouched: layer === touched,
-                })),
+                rows: layerRows(type, touched),
             },
             { title: words.properties, rows: propertyRows([...(type?.properties ?? []), ...wall.properties]) },
         ],
         guid: wall.guid,
         line: wall.line,
     }
+}
+
+// The sheet of a slab, a piece of furniture, a tree or another object of the text.
+function objectSheet(
+    object: PlacedObject,
+    touched: Layer | undefined,
+    project: Project,
+    levelOf: (name: string) => string,
+): Sheet {
+    const type = project.types.find(({ kind, name }) => kind === object.kind && name === object.type)
+    const material = project.materials.find(({ name }) => name === (type ? type.material : object.type))
+    const size = object.size ?? [type?.width, type?.height, type?.third].filter((length) => length !== undefined)
+    const path = object.from && object.to ? `${object.from.text} → ${object.to.text}` : ''
+    const rows: Row[] = [
+        { label: words.type, value: type?.name ?? '' },
+        { label: words.material, value: material ? material.text || material.name : '' },
+        { label: words.level, value: levelOf(object.level) },
+        { label: words.place, value: object.place?.text ?? '' },
+        { label: words.path, value: path },
+        { label: words.size, value: size.length > 0 ? `${size.map(round).join(' × ')} mm` : '' },
+        { label: words.thickness, value: type?.layers.length ? millimetres(thicknessOf(type)) : '' },
+        { label: words.height, value: object.height === undefined ? '' : millimetres(object.height) },
+        { label: words.top, value: object.topLevel === undefined ? '' : levelOf(object.topLevel) },
+        { label: words.steps, value: String(object.steps ?? '') },
+        { label: words.trees, value: String(object.trees ?? '') },
+    ]
+    return {
+        title: `${words.kinds[object.kind]} ${object.name}`,
+        subtitle: type?.text,
+        groups: [
+            { rows: rows.filter(({ value }) => value !== '') },
+            { title: words.layers, rows: layerRows(type, touched) },
+            { title: words.properties, rows: propertyRows([...(type?.properties ?? []), ...object.properties]) },
+        ],
+        guid: object.guid,
+        line: object.line,
+    }
+}
+
+// The rows of the layers of a type, the one touched marked.
+function layerRows(type: ObjectType | undefined, touched: Layer | undefined): Row[] {
+    return (type?.layers ?? []).map((layer) => ({
+        label: `${layer.thickness} ${layer.role}`,
+        value: layer.text,
+        isTouched: layer === touched,
+    }))
 }
 
 // The rows of the properties of the text; a plain word (*porteur*) is true.

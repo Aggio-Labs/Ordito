@@ -3,12 +3,14 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import './Style.css'
-import exampleEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
-import exampleFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
+import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
+import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
+import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
+import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
 import { Details } from './Details'
 import { Editor } from './Editor'
 import { build } from './Language/Geometry'
-import { read, type Project } from './Language/Model'
+import { read, type Level, type Project } from './Language/Model'
 import { VbmParser } from './Language/Parser'
 import { language, text } from './Text'
 import { Viewer } from './Viewer'
@@ -27,7 +29,8 @@ const fileInput = element<HTMLInputElement>('file')
 const openLabel = element<HTMLLabelElement>('open')
 const fitButton = element<HTMLButtonElement>('fit')
 const textButton = element<HTMLButtonElement>('toggle-text')
-const exampleButton = element<HTMLButtonElement>('example')
+const exampleSelect = element<HTMLSelectElement>('example')
+const levelSelect = element<HTMLSelectElement>('levels')
 const saveButton = element<HTMLButtonElement>('save')
 const textPane = element<HTMLElement>('text-pane')
 const problemList = element<HTMLUListElement>('problems')
@@ -47,8 +50,10 @@ openLabel.title = text.openHint
 fitButton.textContent = text.fit
 textButton.textContent = text.text
 textButton.title = text.textHint
-exampleButton.textContent = text.example
-exampleButton.title = text.exampleHint
+exampleSelect.title = text.exampleHint
+exampleSelect.ariaLabel = text.example
+levelSelect.title = text.levelsHint
+levelSelect.ariaLabel = text.levels
 saveButton.textContent = text.save
 saveButton.title = text.saveHint
 cutButton.textContent = text.cut
@@ -60,6 +65,18 @@ closeButton.ariaLabel = text.details.close
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
 
+/** The projects given as examples: the name of their file, and their text. */
+const examples = {
+    SmallHouse: { label: text.smallHouse, source: language === 'fr' ? smallHouseFrench : smallHouseEnglish },
+    Fallingwater: { label: text.fallingwater, source: language === 'fr' ? fallingwaterFrench : fallingwaterEnglish },
+}
+
+// The list says what it is for, then goes back to it once an example is chosen.
+exampleSelect.add(new Option(text.example, ''))
+for (const [name, example] of Object.entries(examples)) {
+    exampleSelect.add(new Option(example.label, name))
+}
+
 /** The project last read from the text. */
 let project: Project | undefined
 
@@ -68,6 +85,9 @@ const details = new Details(element('details'), element('details-content'), (lin
     editor.goToLine(line)
 })
 const viewer = new Viewer(view, stick, (picked) => details.show(picked, project))
+
+/** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
+const cutHeight = 1800
 
 /** The text is kept on the device between two visits, under this key. */
 const storageKey = 'ordito.project.vbm'
@@ -119,20 +139,39 @@ async function update(source: string): Promise<void> {
         }),
     )
 
-    const isFirst = !framed && found.walls.length > 0
+    const drawn = found.walls.length + found.objects.length > 0
+    const isFirst = !framed && drawn
     if (isFirst) {
         await setWalk(false)
     }
-    await viewer.showText(build(found), isFirst)
-    framed ||= found.walls.length > 0
+    offerLevels(found.levels)
+    await viewer.showText(
+        build(found),
+        isFirst,
+        found.objects.some((object) => object.kind === 'terrain'),
+    )
+    framed ||= drawn
     emptyBox.hidden = source.trim() !== ''
     setViewButtons(source.trim() !== '')
     const openings = found.walls.reduce((total, wall) => total + wall.openings.length, 0)
     if (messages.length > 0) {
         show(text.projectProblems(messages.length), true)
     } else if (source.trim() !== '') {
-        show(text.projectFine(found.walls.length, openings))
+        show(text.projectFine(found.walls.length, openings, found.objects.length + found.roofs.length))
     }
+}
+
+// Offers a cut at each level of the project, and keeps the one chosen while its level exists.
+function offerLevels(levels: Level[]): void {
+    const chosen = levelSelect.value
+    const sorted = [...levels].sort((a, b) => b.elevation - a.elevation)
+    levelSelect.replaceChildren(
+        new Option(text.levelsAll, ''),
+        ...sorted.map((level) => new Option(level.text, level.name)),
+    )
+    levelSelect.value = sorted.some((level) => level.name === chosen) ? chosen : ''
+    const level = levels.find((candidate) => candidate.name === levelSelect.value)
+    viewer.cutAt(level ? level.elevation + cutHeight : undefined)
 }
 
 // Puts a new text in the editor, as when a file or the example is opened, and frames it.
@@ -248,10 +287,13 @@ walkButton.addEventListener('click', () => {
 })
 closeButton.addEventListener('click', () => viewer.unpick())
 saveButton.addEventListener('click', save)
-exampleButton.addEventListener('click', () => {
-    fileName = language === 'fr' ? 'SmallHouse.fr.vbm' : 'SmallHouse.en.vbm'
-    load(language === 'fr' ? exampleFrench : exampleEnglish)
+exampleSelect.addEventListener('change', () => {
+    const name = exampleSelect.value as keyof typeof examples
+    fileName = `${name}.${language}.vbm`
+    load(examples[name].source)
+    exampleSelect.value = ''
 })
+levelSelect.addEventListener('change', () => offerLevels(project?.levels ?? []))
 textButton.addEventListener('click', () => showText(textPane.hidden !== false))
 
 // A file dropped anywhere on the page is opened.
@@ -271,4 +313,4 @@ radiusInput.value = String(
 updateRadius()
 
 // The text of the last visit, or the example the first time.
-load(localStorage.getItem(storageKey) ?? (language === 'fr' ? exampleFrench : exampleEnglish))
+load(localStorage.getItem(storageKey) ?? examples.SmallHouse.source)

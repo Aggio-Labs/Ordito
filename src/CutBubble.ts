@@ -71,6 +71,8 @@ export class CutBubble {
 
         const written = material.userData.cutColor as THREE.ColorRepresentation | undefined
         const cutColor = written === undefined ? material.color.clone().multiplyScalar(0.15) : new THREE.Color(written)
+        // A sheet, as a leaf, has a back but no inside.
+        const hasInside = material.userData.isSheet !== true
         material.onBeforeCompile = (shader) => {
             if (!this.isEnabled) {
                 return
@@ -87,7 +89,7 @@ export class CutBubble {
                     uniform vec3 bubbleColor;
                     void main() {
                         if (length(vViewPosition) < bubbleRadius) discard;
-                        bool isCut = !gl_FrontFacing && opacity >= 1.0;
+                        bool isCut = ${hasInside} && !gl_FrontFacing && opacity >= 1.0;
                         gl_FragDepth = gl_FragCoord.z;
                         if (isCut) {
                             gl_FragDepth -= bubbleNear * ${cutOffset} * gl_FragCoord.w * gl_FragCoord.w;
@@ -98,7 +100,7 @@ export class CutBubble {
                     'if (isCut) outgoingLight = bubbleColor;\n#include <opaque_fragment>',
                 )
         }
-        material.customProgramCacheKey = () => (this.isEnabled ? 'cut-bubble' : '')
+        material.customProgramCacheKey = () => (this.isEnabled ? `cut-bubble ${hasInside}` : '')
         if (this.isEnabled) {
             material.side = THREE.DoubleSide
             material.needsUpdate = true

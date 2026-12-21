@@ -18,12 +18,14 @@ on rdc
 
 > [!NOTE]
 > **Version 0.1, a draft.** It describes the project, the grids, the levels,
-> wall, door and window types, walls with their openings, and roofs with two
-> slopes. It will take the place of the YAML format described in
-> [Format](../Format/README.md). The grammar is in [Grammar](Grammar), and a
-> whole house, in both languages, in [Examples](Examples). Ordito reads the
-> text, checks it and shows it in 3D as it is written (`src/Language`); the
-> properties, the export to IFC and the formatter come next.
+> the materials, the types, walls with their openings, roofs with two slopes,
+> slabs, glazings, stairs, furniture and the site. It will take the place of the
+> YAML format described in [Format](../Format/README.md). The grammar is in
+> [Grammar](Grammar), and two houses, in both languages, in
+> [Examples](Examples): a small house, and Fallingwater by Frank Lloyd Wright,
+> which takes the language as far as it goes. Ordito reads the text, checks it
+> and shows it in 3D as it is written (`src/Language`); the properties, the
+> export to IFC and the formatter come next.
 
 &nbsp;
 
@@ -62,8 +64,9 @@ this order:
 1. the project and its building;
 2. the grids;
 3. the levels;
-4. the types: walls, doors, windows;
-5. one block per level, with what is placed on it.
+4. the materials;
+5. the types;
+6. one block per level, with what is placed on it.
 
 The first line gives the language of the file: `in English` or `en français`.
 All the words of the language in a file are in that language.
@@ -103,6 +106,7 @@ language.*
 - No thousands separator, a decimal point: `10000`, `0.28`.
 - **Lengths are in millimetres**, unless a unit is written after the number:
   `3.2 m`, `120 cm`.
+- A number may be negative: `-2920`, below level 0.
 - A pitch is written as rise over run: `6/12`.
 - Properties keep their usual unit: `45 min`, `0.28 W/m²K`. `W/m²K` is written
   without parentheses, so as not to mistake them for a text.
@@ -181,6 +185,29 @@ Each level has an id, a name between parentheses and an elevation.
 
 &nbsp;
 
+## The Materials
+
+```text
+materials
+    gres (Pottsville sandstone, laid in uneven courses) look stone, colour beige
+    beton (Painted concrete, light ochre) look concrete, colour light ochre
+    vitre (Clear glass) look glass, colour A9CFD6
+```
+
+A material has a name, a description, a look and a colour. It is written once,
+then named everywhere: in a layer (`of gres`, at the end of the line), on the
+`material:` line of a type, or right on an object of the site.
+
+- **The look** gives the texture and the relief: `plain`, `concrete`, `stone`,
+  `paving`, `rock`, `wood`, `metal`, `glass`, `fabric`, `gravel`, `grass` or
+  `water`.
+- **The colour** is said by its name, after `light` or `dark` when needed:
+  `white`, `black`, `grey`, `beige`, `ochre`, `cream`, `brown`, `walnut`, `red`,
+  `cherokee`, `orange`, `yellow`, `green`, `blue`. Six digits and letters,
+  `A9CFD6`, give an exact shade.
+
+&nbsp;
+
 ## The Types
 
 A type always starts with `type`, then the kind of the object, its id and its
@@ -216,6 +243,39 @@ type window F1 (Living room window)
 - `geometry:` gives the width then the height, and for a window its sill, the
   height of its bottom above the level.
 - A door is written the same way, without a sill.
+
+### The Other Types
+
+A slab, a glazing, a parapet, a column, a beam, a stair and a piece of furniture
+have a type too, written the same way. A slab has layers, read `from the top
+down`; the others have a `geometry:` line and a `material:` line, which names
+one or two materials of the project.
+
+```text
+type glazing VS (Glazing in horizontal bands)
+    geometry: module 1300 x 480, frame 45
+    material: acier and vitre
+
+type furniture TC (Three-legged stool)
+    geometry: shape stool, 420 x 420 x 440
+    material: noyer and laine-rouge
+```
+
+| Type | What `geometry:` says | `material:` |
+| --- | --- | --- |
+| `door`, `window` | width x height, `sill`, `divided in 2 x 4`, `frame` | the frame, then the glass |
+| `glazing` | `module`: the largest pane, `frame` | the frame, then the glass |
+| `slab` | `thickness` when it has no layers, `rounded edge` | the slab |
+| `parapet` | thickness x height, `rounded edge` | the parapet |
+| `column` | width x depth, or `round` and its diameter | the column |
+| `beam` | width x height | the beam |
+| `stair` | `width`, `thickness` of the steps, `hanging` | the steps, then the rods |
+| `furniture` | `shape`, then width x depth x height | the piece, then its cushions, its top or its shade |
+
+One says the shape of a piece of furniture, and Ordito draws its pieces:
+`table`, `desk`, `chair`, `stool`, `armchair`, `bench`, `bed`, `shelf`,
+`cabinet`, `counter`, `lamp`, `rug`, `bathtub`, `toilet`, `sink`, or simply
+`box`, `cylinder` and `sphere`.
 
 ### Geometry and Properties
 
@@ -297,6 +357,69 @@ on toit
 - A roof has no type for now: its geometry and its properties are written on
   it.
 
+### A Point off the Grids
+
+A point is a crossing of grids and, when needed, how far from it:
+`A/1 offset 1200 east 600 north`. A list of points, such as an outline, ends
+with `and`, and may go on over the next line after a comma.
+
+### The Other Objects
+
+All are written the same way: the kind, the identifier, `of` and the type (or
+the material), then their parts, parted by commas.
+
+```text
+on premier
+    slab D-1 of DE, outline A/1, B/1, B/2 and A/2
+        void T-1, outline A/1 offset 900 east 900 north,
+                A/1 offset 1900 east 900 north and A/1 offset 1900 east 3900 north
+    glazing V-1 of VS, along A/1, B/1 and B/2, up to toit, base 900
+    stair E-1 of ES, from A/1 to A/2, up to toit, 15 steps
+    furniture T-1 of TC, at A/1 offset 1200 east 600 north, turned 90
+```
+
+| Kind | `of` | Its parts |
+| --- | --- | --- |
+| `slab` | type | `outline`, `top at`; a `void` indented under it cuts a hole |
+| `glazing` | type | `along`, position on the path, top, `base` |
+| `parapet` | type | `along`, position on the path, `base` |
+| `column` | type | `at`, top, `base`, `turned` |
+| `beam` | type | `from … to …`, `top at` |
+| `stair` | type | `from … to …` going up, top, `15 steps`, `base` |
+| `furniture` | type | `at`, `turned`, `base` |
+| `mass` | material | `outline`, top, `base`: a chimney, a pier, a low wall |
+
+- The top is written as for a wall: `up to toit` or `height 2400`.
+- `base` is the height of the bottom of the object above its level, 0 when it is
+  not written; a wall takes it too, after its top.
+- `top at` is the height of the top of the object, measured from its level.
+- `turned` is an angle in degrees, counterclockwise. A piece of furniture that is
+  not turned faces the south.
+
+### The Site
+
+```text
+on rdc
+    terrain T1 of sol, outline A/1, D/1, D/5 and A/5
+        contour at -3000, through A/2, B/2 and D/3
+        contour at 0, through A/4 and D/4
+    water E1 of eau, outline A/1, D/1, D/3 and A/3, top at -2900
+    waterfall CH1 of eau, along B/3, B/2 and B/1, height 6 m, top at -2900
+    rock R1 of roc, at C/2, 2500 x 1800 x 1200, turned 20
+    tree A1, conifer, at C/4, height 18 m
+    woods B1, broadleaf, outline A/4, D/4, D/5 and A/5, height 15 m, 40 trees
+```
+
+- **A terrain** is described by its contour lines, as on a site plan; Ordito
+  works out the surface between them. Two lines close together make a cliff.
+- **A water** is a level surface: the terrain that rises above it draws its
+  banks.
+- **A waterfall** falls on the right of its path.
+- **A rock, a tree and a wood** stand on the terrain by themselves. A wood plants
+  its trees by chance in its outline, always at the same places, away from the
+  slabs, the masses and the water. A tree is `broadleaf`, `conifer` or `shrub`;
+  `of` and a material give the colour of the leaves.
+
 &nbsp;
 
 ## The IFC Class
@@ -318,6 +441,17 @@ another, it is added at the end of the line, before the guid:
 | `door` | `IfcDoor` in an `IfcOpeningElement` | `IfcDoorType` |
 | `window` | `IfcWindow` in an `IfcOpeningElement` | `IfcWindowType` |
 | `roof` | `IfcRoof`, one `IfcSlab` a slope | |
+| `slab` | `IfcSlab` | `IfcSlabType` |
+| `glazing` | `IfcCurtainWall` | `IfcCurtainWallType` |
+| `parapet` | `IfcRailing` | `IfcRailingType` |
+| `column` | `IfcColumn` | `IfcColumnType` |
+| `beam` | `IfcBeam` | `IfcBeamType` |
+| `stair` | `IfcStair` | `IfcStairType` |
+| `furniture` | `IfcFurniture` | `IfcFurnitureType` |
+| `mass` | `IfcBuildingElementProxy` | |
+| `terrain` | `IfcGeographicElement` | |
+| `water`, `waterfall` | `IfcGeographicElement` | |
+| `rock`, `tree`, `woods` | `IfcGeographicElement` | |
 
 &nbsp;
 
@@ -353,6 +487,23 @@ does not change: the ids, the numbers, the units and the guids.
 | `ridge from A to B` | `faîte de A à B` |
 | `pitch`, `overhang`, `thickness` | `pente`, `débord`, `épaisseur` |
 | `and` | `et` |
+| `materials`, `look`, `colour` | `matériaux`, `aspect`, `couleur` |
+| `material:`, `light`, `dark` | `matériau:`, `clair`, `foncé` |
+| `layers, from the top down` | `couches, de haut en bas` |
+| `offset 1200 east 600 north` | `décalé 1200 est 600 nord` |
+| `west`, `south` | `ouest`, `sud` |
+| `slab`, `void`, `glazing` | `dalle`, `trémie`, `vitrage` |
+| `parapet`, `column`, `beam` | `parapet`, `poteau`, `poutre` |
+| `stair`, `furniture`, `mass` | `escalier`, `meuble`, `massif` |
+| `terrain`, `contour at`, `through` | `terrain`, `courbe à`, `par` |
+| `water`, `waterfall`, `rock` | `plan d'eau`, `chute d'eau`, `rocher` |
+| `tree`, `woods`, `trees` | `arbre`, `boisé`, `arbres` |
+| `broadleaf`, `conifer`, `shrub` | `feuillu`, `conifère`, `arbuste` |
+| `outline`, `along`, `at` | `contour`, `le long de`, `à` |
+| `base`, `top at`, `turned`, `steps` | `base`, `dessus à`, `tourné`, `marches` |
+| `rounded edge`, `round`, `width` | `bord arrondi`, `rond`, `largeur` |
+| `divided in`, `module`, `frame` | `divisée en`, `module`, `cadre` |
+| `hanging`, `shape` | `suspendu`, `forme` |
 | `IFC class` | `classe IFC` |
 
 Ordito translates the words of the language by itself. The texts between
@@ -392,6 +543,9 @@ These points will be settled with the grammar, before version 1:
 - **Imperial units** (`3'-6"`, `36"`), which the YAML format takes.
 - **A project in several files**, one a level for instance, when it grows
   long.
-- **Points moved** from a crossing of grids, and coordinates without a grid.
-- The objects to come: slabs, rooms, stairs, columns and beams, walls joined
-  together, dimensions, and the 2D details.
+- **Curves**: a rounded wall, parapet or glazing, a winding stair.
+- **The shape of made to measure objects**: a piece of furniture, a rock or a
+  stepped ceiling that the shapes of the language cannot give.
+- **Repetition**: eight beams at the same spacing, written in one line.
+- The objects to come: rooms, ceilings, walls joined together, dimensions, and
+  the 2D details.

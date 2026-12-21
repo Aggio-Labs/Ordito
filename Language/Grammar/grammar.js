@@ -4,7 +4,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 /// <reference types="tree-sitter-cli/dsl" />
-/* global grammar, seq, choice, optional, repeat, field, token, prec, alias */
+/* global grammar, seq, choice, optional, repeat, field, token, prec, alias, repeat1 */
 
 /**
  * A word of the language, in French then in English. A French word written with an apostrophe
@@ -37,6 +37,15 @@ const words = (...pairs) => choice(...pairs.flatMap(([fr, en]) => [apostrophes(f
  */
 const list = (item) => seq(item, repeat(seq(',', item)), optional(seq(word('et', 'and'), item)))
 
+/**
+ * Two points or more, the last one after `et` or `and`; a long list goes on over the next lines
+ * after a comma.
+ * @param {GrammarSymbols<string>} $ the rules of the grammar
+ * @returns {RuleOrLiteral} the list of points
+ */
+const points = ($) =>
+    seq($.point, repeat(seq(',', optional($._line_end), $.point)), word('et', 'and'), optional($._line_end), $.point)
+
 export default grammar({
     name: 'vbm',
 
@@ -59,15 +68,21 @@ export default grammar({
                 $.grid,
                 $.levels,
                 $.level,
+                $.materials,
+                $.material,
                 $.type,
                 $.layers,
                 $.layer,
                 $.geometry,
+                $.made_of,
                 $.properties,
                 $.placement,
                 $.wall,
                 $.opening,
                 $.roof,
+                $.object,
+                $.void,
+                $.contour,
             ),
 
         // The project and its building.
@@ -109,11 +124,65 @@ export default grammar({
                 optional($.guid),
             ),
 
+        // Materials: what a surface looks like, named once and used everywhere.
+
+        materials: (_) => word('matériaux', 'materials'),
+
+        material: ($) =>
+            seq(
+                field('name', $.identifier),
+                field('text', $.text),
+                word('aspect', 'look'),
+                field('look', $.look),
+                ',',
+                word('couleur', 'colour'),
+                choice(
+                    seq(
+                        field('colour', $.identifier),
+                        optional(field('shade', alias(choice('clair', 'foncé'), $.shade))),
+                    ),
+                    seq(field('shade', alias(choice('light', 'dark'), $.shade)), field('colour', $.identifier)),
+                ),
+            ),
+
+        look: (_) =>
+            words(
+                ['uni', 'plain'],
+                ['béton', 'concrete'],
+                ['pierre', 'stone'],
+                ['dallage', 'paving'],
+                ['roche', 'rock'],
+                ['bois', 'wood'],
+                ['métal', 'metal'],
+                ['verre', 'glass'],
+                ['tissu', 'fabric'],
+                ['gravier', 'gravel'],
+                ['herbe', 'grass'],
+                ['eau', 'water'],
+            ),
+
         // Types.
 
         type: ($) =>
             seq(
-                field('kind', seq('type', words(['mur', 'wall'], ['porte', 'door'], ['fenêtre', 'window']))),
+                field(
+                    'kind',
+                    seq(
+                        'type',
+                        words(
+                            ['mur', 'wall'],
+                            ['porte', 'door'],
+                            ['fenêtre', 'window'],
+                            ['vitrage', 'glazing'],
+                            ['dalle', 'slab'],
+                            ['parapet', 'parapet'],
+                            ['poteau', 'column'],
+                            ['poutre', 'beam'],
+                            ['escalier', 'stair'],
+                            ['meuble', 'furniture'],
+                        ),
+                    ),
+                ),
                 field('name', $.identifier),
                 field('text', $.text),
                 optional($.ifc_class),
@@ -123,9 +192,17 @@ export default grammar({
             choice(
                 seq(apostrophes('couches'), ',', apostrophes("de l'extérieur vers l'intérieur")),
                 seq('layers', ',', 'from the outside in'),
+                seq(apostrophes('couches'), ',', 'de haut en bas'),
+                seq('layers', ',', 'from the top down'),
             ),
 
-        layer: ($) => seq(field('thickness', $.length), field('role', $.role), field('text', $.text)),
+        layer: ($) =>
+            seq(
+                field('thickness', $.length),
+                field('role', $.role),
+                field('text', $.text),
+                optional(seq(word('en', 'of'), field('material', $.identifier))),
+            ),
 
         role: (_) =>
             words(
@@ -141,9 +218,73 @@ export default grammar({
 
         geometry: ($) => seq(field('kind', word('géométrie:', 'geometry:')), list($._geometry_item)),
 
-        _geometry_item: ($) => choice($.size, $.sill, $.pitch, $.overhang, $.thickness),
+        _geometry_item: ($) =>
+            choice(
+                $.size,
+                $.round,
+                $.sill,
+                $.pitch,
+                $.overhang,
+                $.thickness,
+                $.width,
+                $.rounding,
+                $.division,
+                $.module,
+                $.frame,
+                $.shape,
+                $.hanging,
+            ),
 
-        size: ($) => seq(field('width', $.length), 'x', field('height', $.length)),
+        size: ($) =>
+            seq(field('width', $.length), 'x', field('height', $.length), optional(seq('x', field('third', $.length)))),
+
+        round: ($) => seq(word('rond', 'round'), $.length),
+
+        width: ($) => seq(word('largeur', 'width'), $.length),
+
+        rounding: ($) => seq(word('bord arrondi', 'rounded edge'), $.length),
+
+        division: ($) => seq(word('divisée en', 'divided in'), field('across', $.number), 'x', field('up', $.number)),
+
+        module: ($) => seq('module', field('width', $.length), 'x', field('height', $.length)),
+
+        frame: ($) => seq(word('cadre', 'frame'), $.length),
+
+        hanging: (_) => word('suspendu', 'hanging'),
+
+        // The shape of a piece of furniture, which Ordito draws at the size given.
+        shape: ($) => seq(word('forme', 'shape'), field('shape', $.shape_name)),
+
+        shape_name: (_) =>
+            words(
+                ['table', 'table'],
+                ['bureau', 'desk'],
+                ['chaise', 'chair'],
+                ['tabouret', 'stool'],
+                ['fauteuil', 'armchair'],
+                ['banquette', 'bench'],
+                ['lit', 'bed'],
+                ['étagère', 'shelf'],
+                ['armoire', 'cabinet'],
+                ['comptoir', 'counter'],
+                ['lampe', 'lamp'],
+                ['tapis', 'rug'],
+                ['sphère', 'sphere'],
+                ['boîte', 'box'],
+                ['cylindre', 'cylinder'],
+                ['baignoire', 'bathtub'],
+                ['toilette', 'toilet'],
+                ['lavabo', 'sink'],
+            ),
+
+        // What an object without layers is made of; the second material is the one of its cushions,
+        // its shade, its glass.
+        made_of: ($) =>
+            seq(
+                field('kind', word('matériau:', 'material:')),
+                field('material', $.identifier),
+                optional(seq(word('et', 'and'), field('second', $.identifier))),
+            ),
 
         sill: ($) => seq(word('allège', 'sill'), $.length),
 
@@ -194,9 +335,9 @@ export default grammar({
                 ',',
                 $.path,
                 ',',
-                field('justify', $.justify),
-                ',',
+                optional(seq(field('justify', $.justify), ',')),
                 field('top', $.top),
+                optional(seq(',', $.base)),
                 optional(seq(',', $.ifc_class)),
                 optional($.guid),
             ),
@@ -254,6 +395,87 @@ export default grammar({
                 optional($.guid),
             ),
 
+        // Every other object is a kind, a name, what it is made of (a type or a material), then its
+        // parts; the check says which parts each kind needs.
+
+        object: ($) =>
+            seq(
+                field('kind', $.object_kind),
+                field('name', $.identifier),
+                optional(seq(word('en', 'of'), field('type', $.identifier))),
+                repeat1(seq(',', optional($._line_end), $._part)),
+                optional($.guid),
+            ),
+
+        object_kind: (_) =>
+            words(
+                ['vitrage', 'glazing'],
+                ['dalle', 'slab'],
+                ['parapet', 'parapet'],
+                ['poteau', 'column'],
+                ['poutre', 'beam'],
+                ['escalier', 'stair'],
+                ['meuble', 'furniture'],
+                ['massif', 'mass'],
+                ['terrain', 'terrain'],
+                ["plan d'eau", 'water'],
+                ["chute d'eau", 'waterfall'],
+                ['rocher', 'rock'],
+                ['arbre', 'tree'],
+                ['boisé', 'woods'],
+            ),
+
+        _part: ($) =>
+            choice(
+                $.outline,
+                $.along,
+                $.path,
+                $.place,
+                $.justify,
+                $.top,
+                $.base,
+                $.raised,
+                $.turned,
+                $.steps,
+                $.trees,
+                $.species,
+                $.size,
+                $.ifc_class,
+            ),
+
+        outline: ($) => seq(word('contour', 'outline'), points($)),
+
+        along: ($) => seq(word('le long de', 'along'), points($)),
+
+        place: ($) => seq(word('à', 'at'), $.point),
+
+        base: ($) => seq('base', $.length),
+
+        raised: ($) => seq(word('dessus à', 'top at'), $.length),
+
+        turned: ($) => seq(word('tourné', 'turned'), $.number),
+
+        steps: ($) => seq($.number, word('marches', 'steps')),
+
+        trees: ($) => seq($.number, word('arbres', 'trees')),
+
+        species: (_) => words(['feuillu', 'broadleaf'], ['conifère', 'conifer'], ['arbuste', 'shrub']),
+
+        // A hole through a slab, under it.
+        void: ($) =>
+            seq(field('kind', word('trémie', 'void')), field('name', $.identifier), ',', $.outline, optional($.guid)),
+
+        // A line of equal height of a terrain, under it.
+        contour: ($) =>
+            seq(
+                field('kind', word('courbe', 'contour')),
+                word('à', 'at'),
+                field('elevation', $.length),
+                ',',
+                word('par', 'through'),
+                points($),
+            ),
+
         // What the IFC export needs.
 
         ifc_class: ($) => seq(choice('classe IFC', 'IFC class'), field('class', $.identifier)),
@@ -264,7 +486,20 @@ export default grammar({
 
         // Words and values.
 
-        point: ($) => seq(field('x', $.identifier), token.immediate('/'), field('y', $.identifier)),
+        // A crossing of two grids, and how far from it: `A/1 décalé 1200 est 600 nord`.
+        point: ($) =>
+            seq(
+                field('x', $.identifier),
+                token.immediate('/'),
+                field('y', $.identifier),
+                optional(seq(word('décalé', 'offset'), $.offset, optional($.offset))),
+            ),
+
+        offset: ($) =>
+            seq(
+                field('distance', $.length),
+                field('towards', words(['est', 'east'], ['ouest', 'west'], ['nord', 'north'], ['sud', 'south'])),
+            ),
 
         length: ($) => seq($.number, optional(alias(choice('mm', 'cm', 'm'), $.unit))),
 
@@ -272,7 +507,7 @@ export default grammar({
 
         slope: (_) => /\d+(\.\d+)?\/\d+(\.\d+)?/,
 
-        number: (_) => /\d+(\.\d+)?/,
+        number: (_) => /-?\d+(\.\d+)?/,
 
         identifier: (_) => /[\p{L}\p{N}_][\p{L}\p{N}_-]*/u,
 

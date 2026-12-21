@@ -18,13 +18,15 @@ au rdc
 
 > [!NOTE]
 > **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les
-> niveaux, les types de murs, de portes et de fenêtres, les murs avec leurs
-> ouvertures, et les toits à deux versants. Elle remplacera le format YAML
-> décrit dans [Format](../Format/README.fr.md). La grammaire est dans
-> [Grammar](Grammar), et une maison complète, dans les deux langues, dans
-> [Examples](Examples). Ordito lit le texte, le vérifie et l'affiche en 3D à
-> mesure qu'il est écrit (`src/Language`) ; les propriétés, l'export IFC et le
-> formateur viennent ensuite.
+> niveaux, les matériaux, les types, les murs avec leurs ouvertures, les toits à
+> deux versants, les dalles, les vitrages, les escaliers, le mobilier et le site.
+> Elle remplacera le format YAML décrit dans [Format](../Format/README.fr.md). La
+> grammaire est dans [Grammar](Grammar), et deux maisons, dans les deux langues,
+> dans [Examples](Examples) : une petite maison, et la Maison sur la cascade de
+> Frank Lloyd Wright, qui pousse le langage aussi loin qu'il va. Ordito lit le
+> texte, le vérifie et l'affiche en 3D à mesure qu'il est écrit
+> (`src/Language`) ; les propriétés, l'export IFC et le formateur viennent
+> ensuite.
 
 &nbsp;
 
@@ -63,8 +65,9 @@ toujours dans cet ordre :
 1. le projet et son bâtiment ;
 2. les grilles ;
 3. les niveaux ;
-4. les types : murs, portes, fenêtres ;
-5. un bloc par niveau, avec ce qui y est posé.
+4. les matériaux ;
+5. les types ;
+6. un bloc par niveau, avec ce qui y est posé.
 
 La première ligne dit la langue du fichier : `en français` ou `in English`.
 Tous les mots du langage d'un fichier sont dans cette langue.
@@ -104,6 +107,7 @@ mélanger avec celles du langage.*
 - Sans séparateur de milliers, avec un point décimal : `10000`, `0.28`.
 - **Les longueurs sont en millimètres**, sauf si une unité est écrite après le
   nombre : `3.2 m`, `120 cm`.
+- Un nombre peut être négatif : `-2920`, sous le niveau 0.
 - Une pente s'écrit en hauteur sur longueur : `6/12`.
 - Les propriétés gardent leur unité habituelle : `45 min`, `0.28 W/m²K`.
   `W/m²K` s'écrit sans parenthèses, pour ne pas les confondre avec un texte.
@@ -181,6 +185,29 @@ Chaque niveau a un identifiant, un nom entre parenthèses et une élévation.
 
 &nbsp;
 
+## Les matériaux
+
+```text
+matériaux
+    gres (Grès de Pottsville, posé en lits inégaux) aspect pierre, couleur beige
+    beton (Béton peint, ocre clair) aspect béton, couleur ocre clair
+    vitre (Verre clair) aspect verre, couleur A9CFD6
+```
+
+Un matériau a un nom, une description, un aspect et une couleur. Il est écrit
+une fois, puis nommé partout : dans une couche (`en gres`, à la fin de la
+ligne), sur la ligne `matériau:` d'un type, ou directement sur un objet du site.
+
+- **L'aspect** donne la texture et le relief : `uni`, `béton`, `pierre`,
+  `dallage`, `roche`, `bois`, `métal`, `verre`, `tissu`, `gravier`, `herbe` ou
+  `eau`.
+- **La couleur** se dit par son nom, suivi de `clair` ou de `foncé` au besoin :
+  `blanc`, `noir`, `gris`, `beige`, `ocre`, `crème`, `brun`, `noyer`, `rouge`,
+  `cherokee`, `orange`, `jaune`, `vert`, `bleu`. Six chiffres et lettres,
+  `A9CFD6`, donnent une teinte exacte.
+
+&nbsp;
+
 ## Les types
 
 Une définition de type commence toujours par `type`, puis le genre de l'objet,
@@ -216,6 +243,39 @@ type fenêtre F1 (Fenêtre du salon)
 - `géométrie:` donne la largeur puis la hauteur, et pour une fenêtre son
   allège, la hauteur de son appui au-dessus du niveau.
 - Une porte s'écrit de la même façon, sans allège.
+
+### Les autres types
+
+Une dalle, un vitrage, un parapet, un poteau, une poutre, un escalier et un
+meuble ont aussi un type, écrit de la même façon. Une dalle a des couches, lues
+`de haut en bas` ; les autres ont une ligne `géométrie:` et une ligne
+`matériau:`, qui nomme un ou deux matériaux du projet.
+
+```text
+type vitrage VS (Vitrage à bandes horizontales)
+    géométrie: module 1300 x 480, cadre 45
+    matériau: acier et vitre
+
+type meuble TC (Tabouret à trois pieds)
+    géométrie: forme tabouret, 420 x 420 x 440
+    matériau: noyer et laine-rouge
+```
+
+| Type | Ce que dit `géométrie:` | `matériau:` |
+| --- | --- | --- |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
+| `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
+| `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
+| `poteau` | largeur x profondeur, ou `rond` et son diamètre | le poteau |
+| `poutre` | largeur x hauteur | la poutre |
+| `escalier` | `largeur`, `épaisseur` des marches, `suspendu` | les marches, puis les tiges |
+| `meuble` | `forme`, puis largeur x profondeur x hauteur | le meuble, puis ses coussins, son dessus ou son abat-jour |
+
+On dit la forme d'un meuble, et Ordito en dessine les pièces : `table`,
+`bureau`, `chaise`, `tabouret`, `fauteuil`, `banquette`, `lit`, `étagère`,
+`armoire`, `comptoir`, `lampe`, `tapis`, `baignoire`, `toilette`, `lavabo`, ou
+simplement `boîte`, `cylindre` et `sphère`.
 
 ### La géométrie et les propriétés
 
@@ -296,6 +356,70 @@ au toit
 - Un toit n'a pas de type pour l'instant : sa géométrie et ses propriétés
   sont écrites sur lui.
 
+### Un point décalé
+
+Un point est une intersection de grilles, et au besoin la distance qui l'en
+sépare : `A/1 décalé 1200 est 600 nord`. Une liste de points, comme un contour,
+finit par `et`, et peut continuer sur la ligne suivante après une virgule.
+
+### Les autres objets
+
+Tous s'écrivent de la même façon : le genre, l'identifiant, `en` et le type (ou
+le matériau), puis leurs parties, séparées par des virgules.
+
+```text
+au premier
+    dalle D-1 en DE, contour A/1, B/1, B/2 et A/2
+        trémie T-1, contour A/1 décalé 900 est 900 nord,
+                A/1 décalé 1900 est 900 nord et A/1 décalé 1900 est 3900 nord
+    vitrage V-1 en VS, le long de A/1, B/1 et B/2, jusqu'au toit, base 900
+    escalier E-1 en ES, de A/1 à A/2, jusqu'au toit, 15 marches
+    meuble T-1 en TC, à A/1 décalé 1200 est 600 nord, tourné 90
+```
+
+| Genre | `en` | Ses parties |
+| --- | --- | --- |
+| `dalle` | type | `contour`, `dessus à` ; une `trémie` indentée dessous la perce |
+| `vitrage` | type | `le long de`, position sur le tracé, haut, `base` |
+| `parapet` | type | `le long de`, position sur le tracé, `base` |
+| `poteau` | type | `à`, haut, `base`, `tourné` |
+| `poutre` | type | `de … à …`, `dessus à` |
+| `escalier` | type | `de … à …` en montant, haut, `15 marches`, `base` |
+| `meuble` | type | `à`, `tourné`, `base` |
+| `massif` | matériau | `contour`, haut, `base` : une cheminée, une pile, un muret |
+
+- `haut` s'écrit comme pour un mur : `jusqu'au toit` ou `hauteur 2400`.
+- `base` est la hauteur du bas de l'objet au-dessus de son niveau, 0 quand elle
+  n'est pas écrite ; un mur l'accepte aussi, après son haut.
+- `dessus à` est la hauteur du dessus de l'objet, mesurée depuis son niveau.
+- `tourné` est un angle en degrés, dans le sens inverse des aiguilles d'une
+  montre. Un meuble qui n'est pas tourné regarde le sud.
+
+### Le site
+
+```text
+au rdc
+    terrain T1 en sol, contour A/1, D/1, D/5 et A/5
+        courbe à -3000, par A/2, B/2 et D/3
+        courbe à 0, par A/4 et D/4
+    plan d'eau E1 en eau, contour A/1, D/1, D/3 et A/3, dessus à -2900
+    chute d'eau CH1 en eau, le long de B/3, B/2 et B/1, hauteur 6 m, dessus à -2900
+    rocher R1 en roc, à C/2, 2500 x 1800 x 1200, tourné 20
+    arbre A1, conifère, à C/4, hauteur 18 m
+    boisé B1, feuillu, contour A/4, D/4, D/5 et A/5, hauteur 15 m, 40 arbres
+```
+
+- **Un terrain** se décrit par ses courbes de niveau, comme sur un plan de
+  site ; Ordito calcule la surface entre elles. Deux courbes proches font une
+  falaise.
+- **Un plan d'eau** est une surface à niveau : le terrain qui la dépasse en
+  dessine les rives.
+- **Une chute d'eau** tombe à droite de son tracé.
+- **Un rocher, un arbre et un boisé** se posent d'eux-mêmes sur le terrain. Un
+  boisé plante ses arbres au hasard dans son contour, toujours aux mêmes
+  places, loin des dalles, des massifs et de l'eau. Un arbre est `feuillu`,
+  `conifère` ou `arbuste` ; `en` et un matériau donnent la couleur des feuilles.
+
 &nbsp;
 
 ## La classe IFC
@@ -317,6 +441,17 @@ autre, on l'ajoute à la fin de la ligne, avant le guid :
 | `porte` | `IfcDoor` dans un `IfcOpeningElement` | `IfcDoorType` |
 | `fenêtre` | `IfcWindow` dans un `IfcOpeningElement` | `IfcWindowType` |
 | `toit` | `IfcRoof`, une `IfcSlab` par versant | |
+| `dalle` | `IfcSlab` | `IfcSlabType` |
+| `vitrage` | `IfcCurtainWall` | `IfcCurtainWallType` |
+| `parapet` | `IfcRailing` | `IfcRailingType` |
+| `poteau` | `IfcColumn` | `IfcColumnType` |
+| `poutre` | `IfcBeam` | `IfcBeamType` |
+| `escalier` | `IfcStair` | `IfcStairType` |
+| `meuble` | `IfcFurniture` | `IfcFurnitureType` |
+| `massif` | `IfcBuildingElementProxy` | |
+| `terrain` | `IfcGeographicElement` | |
+| `plan d'eau`, `chute d'eau` | `IfcGeographicElement` | |
+| `rocher`, `arbre`, `boisé` | `IfcGeographicElement` | |
 
 &nbsp;
 
@@ -352,6 +487,23 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `faîte de A à B` | `ridge from A to B` |
 | `pente`, `débord`, `épaisseur` | `pitch`, `overhang`, `thickness` |
 | `et` | `and` |
+| `matériaux`, `aspect`, `couleur` | `materials`, `look`, `colour` |
+| `matériau:`, `clair`, `foncé` | `material:`, `light`, `dark` |
+| `couches, de haut en bas` | `layers, from the top down` |
+| `décalé 1200 est 600 nord` | `offset 1200 east 600 north` |
+| `ouest`, `sud` | `west`, `south` |
+| `dalle`, `trémie`, `vitrage` | `slab`, `void`, `glazing` |
+| `parapet`, `poteau`, `poutre` | `parapet`, `column`, `beam` |
+| `escalier`, `meuble`, `massif` | `stair`, `furniture`, `mass` |
+| `terrain`, `courbe à`, `par` | `terrain`, `contour at`, `through` |
+| `plan d'eau`, `chute d'eau`, `rocher` | `water`, `waterfall`, `rock` |
+| `arbre`, `boisé`, `arbres` | `tree`, `woods`, `trees` |
+| `feuillu`, `conifère`, `arbuste` | `broadleaf`, `conifer`, `shrub` |
+| `contour`, `le long de`, `à` | `outline`, `along`, `at` |
+| `base`, `dessus à`, `tourné`, `marches` | `base`, `top at`, `turned`, `steps` |
+| `bord arrondi`, `rond`, `largeur` | `rounded edge`, `round`, `width` |
+| `divisée en`, `module`, `cadre` | `divided in`, `module`, `frame` |
+| `suspendu`, `forme` | `hanging`, `shape` |
 | `classe IFC` | `IFC class` |
 
 Ordito traduit les mots du langage tout seul. Les textes entre parenthèses se
@@ -391,7 +543,10 @@ Ces points seront fixés avec la grammaire, avant la version 1 :
 - **Les unités impériales** (`3'-6"`, `36"`), que le format YAML accepte.
 - **Un projet en plusieurs fichiers**, un par niveau par exemple, quand il
   devient long.
-- **Les points décalés** d'une intersection de grilles, et les coordonnées
-  sans grille.
-- La suite des objets : dalles, pièces, escaliers, poteaux et poutres, murs
-  joints entre eux, cotes, et les détails 2D.
+- **Les courbes** : un mur, un parapet ou un vitrage arrondi, un escalier
+  tournant.
+- **La forme des objets faits sur mesure** : un meuble, un rocher ou un plafond
+  à gradins que les formes du langage ne rendent pas.
+- **La répétition** : huit poutres au même écart, écrites en une ligne.
+- La suite des objets : pièces, plafonds, murs joints entre eux, cotes, et les
+  détails 2D.

@@ -98,32 +98,35 @@ export class Walk {
     }
 
     /**
-     * Starts a visit: from where the camera is when it is inside the model, or else outside, in
+     * Starts a visit: from where the camera is when it is inside the house, or else outside, in
      * front of the side the camera sees.
      *
      * @param bounds - The box of the model.
+     * @param house - The box of its walls, smaller than the model when it has a site.
      * @param zero - The height of the zero of the project, where the ground around it is.
      * @param camera - The place of the camera.
      * @param look - The direction it looks in.
      */
-    start(bounds: THREE.Box3, zero: number, camera: THREE.Vector3, look: THREE.Vector3): void {
+    start(bounds: THREE.Box3, house: THREE.Box3, zero: number, camera: THREE.Vector3, look: THREE.Vector3): void {
         this.bounds.copy(bounds)
         this.zero = zero
         const heading = look.clone()
-        if (bounds.containsPoint(camera)) {
+        if (house.containsPoint(camera)) {
             this.feet.copy(camera).setY(Math.max(bounds.min.y, camera.y - eyeHeight))
         } else {
             // From the centre towards the camera, two metres and a half past the box.
-            const centre = bounds.getCenter(new THREE.Vector3())
+            const centre = house.getCenter(new THREE.Vector3())
             const away = camera.clone().sub(centre).setY(0)
             if (away.lengthSq() < 1e-6) {
                 away.set(0, 0, 1)
             }
             away.normalize()
-            const half = bounds.getSize(new THREE.Vector3()).multiplyScalar(0.5)
+            const half = house.getSize(new THREE.Vector3()).multiplyScalar(0.5)
             const reach = Math.min(half.x / Math.abs(away.x || 1e-9), half.z / Math.abs(away.z || 1e-9))
             this.feet.copy(centre).addScaledVector(away, reach + 2.5)
-            this.feet.y = this.ground()
+            // On the ground of the site, found from the top of the house down.
+            this.feet.y = house.max.y
+            this.feet.y = this.floor()
             heading.copy(away).negate()
         }
         this.yaw = Math.atan2(-heading.x, -heading.z)

@@ -58,12 +58,14 @@ npm run dev
 Ouvrez ensuite l'adresse affichée. La gauche contient le texte d'un projet en
 [Voice Building Modeling](Language/README.fr.md), la petite maison d'exemple la
 première fois : chaque changement s'affiche en 3D à droite, et les problèmes
-trouvés sont listés sous le texte. *Ouvrir* prend un projet `.vbm` ou un modèle
-IFC, *Enregistrer* télécharge le texte. Sur la vue 3D, *Coupe* ouvre autour de
-la caméra une bulle, de la portée voulue, qui montre l'intérieur des murs
-qu'elle traverse, couche par couche ; *Visite* parcourt le modèle à pied, avec
-la manette et un doigt ou avec le clavier et la souris ; toucher un élément
-montre ses données. Pour une tablette ou un téléphone sur le même réseau,
+trouvés sont listés sous le texte. *Exemples* contient aussi la Maison sur la
+cascade de Frank Lloyd Wright, avec son site et son mobilier ; la liste à côté
+coupe la maison à un étage. *Ouvrir* prend un projet `.vbm` ou un modèle IFC,
+*Enregistrer* télécharge le texte. Sur la vue 3D, *Coupe* ouvre autour de la
+caméra une bulle, de la portée voulue, qui montre l'intérieur des murs qu'elle
+traverse, couche par couche ; *Visite* parcourt le modèle à pied, avec la
+manette et un doigt ou avec le clavier et la souris ; toucher un élément montre
+ses données. Pour une tablette ou un téléphone sur le même réseau,
 `npm run dev -- --host` donne une adresse à ouvrir sur l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en

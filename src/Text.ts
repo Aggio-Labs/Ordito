@@ -1,7 +1,7 @@
 // Text.ts - the words Ordito shows, in French and in English
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
-import type { ProblemCode, Wall } from './Language/Model'
+import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
 
 /** The words of the panel that shows the data of an element. */
 interface DetailWords {
@@ -10,6 +10,8 @@ interface DetailWords {
     door: string
     window: string
     roof: string
+    /** The kinds of the other objects. */
+    kinds: Record<ObjectKind, string>
     type: string
     level: string
     length: string
@@ -29,6 +31,11 @@ interface DetailWords {
     material: string
     description: string
     mark: string
+    place: string
+    size: string
+    top: string
+    steps: string
+    trees: string
     identifier: string
     showInText: string
     yes: string
@@ -53,11 +60,16 @@ interface Words {
     textHint: string
     example: string
     exampleHint: string
+    smallHouse: string
+    fallingwater: string
+    levels: string
+    levelsAll: string
+    levelsHint: string
     save: string
     saveHint: string
     notProject: string
     projectOpen: (name: string) => string
-    projectFine: (walls: number, openings: number) => string
+    projectFine: (walls: number, openings: number, objects: number) => string
     projectProblems: (count: number) => string
     grammarFailed: (reason: string) => string
     cut: string
@@ -74,6 +86,30 @@ interface Words {
     problem: (code: ProblemCode, words: string[], line: number) => string
 }
 
+/** The parts an object may miss, in French. */
+const partsFrench: Record<string, string> = {
+    outline: 'son contour',
+    along: 'son tracé (le long de)',
+    path: 'son départ et son arrivée (de, à)',
+    place: 'sa place (à)',
+    top: "sa hauteur, ou jusqu'où il monte",
+    steps: 'son nombre de marches',
+    size: 'ses dimensions',
+    type: 'son type ou son matériau (en)',
+}
+
+/** The parts an object may miss, in English. */
+const partsEnglish: Record<string, string> = {
+    outline: 'its outline',
+    along: 'its path (along)',
+    path: 'its start and end (from, to)',
+    place: 'its place (at)',
+    top: 'its height, or how far up it goes',
+    steps: 'its number of steps',
+    size: 'its size',
+    type: 'its type or material (of)',
+}
+
 const french: Words = {
     open: 'Ouvrir',
     openHint: 'Ouvrir un projet .vbm ou un modèle IFC de cet appareil',
@@ -87,14 +123,20 @@ const french: Words = {
     fit: 'Voir tout',
     text: 'Texte',
     textHint: 'Montrer ou cacher le texte du projet',
-    example: 'Exemple',
-    exampleHint: "Remplacer le texte par la petite maison d'exemple",
+    example: 'Exemples',
+    exampleHint: "Remplacer le texte par un projet d'exemple",
+    smallHouse: 'Petite maison',
+    fallingwater: 'Maison sur la cascade',
+    levels: 'Étages',
+    levelsAll: 'Tous les étages',
+    levelsHint: "Couper la maison à un étage, pour voir les pièces d'en haut",
     save: 'Enregistrer',
     saveHint: 'Enregistrer le texte du projet dans un fichier .vbm',
     notProject: "Ce fichier n'est ni un projet .vbm ni un IFC.",
     projectOpen: (name) => `${name} ouvert`,
-    projectFine: (walls, openings) =>
-        `${walls} mur${walls > 1 ? 's' : ''}, ${openings} ouverture${openings > 1 ? 's' : ''}, aucun problème`,
+    projectFine: (walls, openings, objects) =>
+        `${walls} mur${walls > 1 ? 's' : ''}, ${openings} ouverture${openings > 1 ? 's' : ''}, ` +
+        `${objects} autre${objects > 1 ? 's' : ''} objet${objects > 1 ? 's' : ''}, aucun problème`,
     projectProblems: (count) => `${count} problème${count > 1 ? 's' : ''} dans le texte`,
     cut: 'Coupe',
     cutHint: 'Couper le modèle autour de la caméra, pour voir dans les murs',
@@ -111,6 +153,22 @@ const french: Words = {
         door: 'Porte',
         window: 'Fenêtre',
         roof: 'Toit',
+        kinds: {
+            glazing: 'Vitrage',
+            slab: 'Dalle',
+            parapet: 'Parapet',
+            column: 'Poteau',
+            beam: 'Poutre',
+            stair: 'Escalier',
+            furniture: 'Meuble',
+            mass: 'Massif',
+            terrain: 'Terrain',
+            water: "Plan d'eau",
+            waterfall: "Chute d'eau",
+            rock: 'Rocher',
+            tree: 'Arbre',
+            woods: 'Boisé',
+        },
         type: 'Type',
         level: 'Niveau',
         length: 'Longueur',
@@ -130,6 +188,11 @@ const french: Words = {
         material: 'Matériau',
         description: 'Description',
         mark: 'Repère',
+        place: 'Place',
+        size: 'Dimensions',
+        top: "Jusqu'à",
+        steps: 'Marches',
+        trees: 'Arbres',
         identifier: 'Identifiant IFC',
         showInText: 'Voir dans le texte',
         yes: 'oui',
@@ -174,6 +237,10 @@ const french: Words = {
             openingOutside: `${first} dépasse du mur ${second}`,
             openingTooHigh: `${first} est plus haute que le mur ${second}`,
             noSize: `le type ${first} n'a pas de géométrie`,
+            unknownMaterial: `le matériau ${first} n'existe pas`,
+            unknownColour: `je ne connais pas la couleur ${first}`,
+            missingPart: `il manque à ${first} ${partsFrench[second] ?? second}`,
+            noContours: `le terrain ${first} n'a aucune courbe de niveau`,
         }
         return `Ligne ${line} : ${sentences[code]}`
     },
@@ -192,14 +259,20 @@ const english: Words = {
     fit: 'Show all',
     text: 'Text',
     textHint: 'Show or hide the text of the project',
-    example: 'Example',
-    exampleHint: 'Replace the text with the small example house',
+    example: 'Examples',
+    exampleHint: 'Replace the text with an example project',
+    smallHouse: 'Small house',
+    fallingwater: 'Fallingwater',
+    levels: 'Levels',
+    levelsAll: 'All levels',
+    levelsHint: 'Cut the house at a level, to see its rooms from above',
     save: 'Save',
     saveHint: 'Save the text of the project in a .vbm file',
     notProject: 'This file is neither a .vbm project nor an IFC.',
     projectOpen: (name) => `${name} open`,
-    projectFine: (walls, openings) =>
-        `${walls} wall${walls === 1 ? '' : 's'}, ${openings} opening${openings === 1 ? '' : 's'}, no problem`,
+    projectFine: (walls, openings, objects) =>
+        `${walls} wall${walls === 1 ? '' : 's'}, ${openings} opening${openings === 1 ? '' : 's'}, ` +
+        `${objects} other object${objects === 1 ? '' : 's'}, no problem`,
     projectProblems: (count) => `${count} problem${count === 1 ? '' : 's'} in the text`,
     cut: 'Cut',
     cutHint: 'Cut the model around the camera, to see into the walls',
@@ -216,6 +289,22 @@ const english: Words = {
         door: 'Door',
         window: 'Window',
         roof: 'Roof',
+        kinds: {
+            glazing: 'Glazing',
+            slab: 'Slab',
+            parapet: 'Parapet',
+            column: 'Column',
+            beam: 'Beam',
+            stair: 'Stair',
+            furniture: 'Furniture',
+            mass: 'Mass',
+            terrain: 'Terrain',
+            water: 'Water',
+            waterfall: 'Waterfall',
+            rock: 'Rock',
+            tree: 'Tree',
+            woods: 'Woods',
+        },
         type: 'Type',
         level: 'Level',
         length: 'Length',
@@ -235,6 +324,11 @@ const english: Words = {
         material: 'Material',
         description: 'Description',
         mark: 'Mark',
+        place: 'Place',
+        size: 'Size',
+        top: 'Up to',
+        steps: 'Steps',
+        trees: 'Trees',
         identifier: 'IFC identifier',
         showInText: 'Show in the text',
         yes: 'yes',
@@ -279,6 +373,10 @@ const english: Words = {
             openingOutside: `${first} goes past the wall ${second}`,
             openingTooHigh: `${first} is higher than the wall ${second}`,
             noSize: `the type ${first} has no geometry`,
+            unknownMaterial: `there is no material ${first}`,
+            unknownColour: `I do not know the colour ${first}`,
+            missingPart: `${first} is missing ${partsEnglish[second] ?? second}`,
+            noContours: `the terrain ${first} has no contour line`,
         }
         return `Line ${line}: ${sentences[code]}`
     },
