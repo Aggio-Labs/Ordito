@@ -78,6 +78,7 @@ The first start downloads the tools that build the grammar in WebAssembly
 | `src` | The code of the application, in TypeScript |
 | `public` | The files served as they are (the icons) |
 | `Language` | Voice Building Modeling: its description, grammar and examples |
+| `Connector` | The connector that lets Claude change a project open in Ordito |
 | `Format` | The YAML format of a project, which the language replaces |
 | `Conventions` | The rules of this repository |
 | `.github` | The workflows and the settings of the linters |
@@ -97,6 +98,9 @@ The first start downloads the tools that build the grammar in WebAssembly
 | [Vite](https://vite.dev) | Evan You and the Vite team, MIT | Builds the application |
 | [CodeMirror](https://codemirror.net) | Marijn Haverbeke and the CodeMirror authors, MIT | The editor of the text of a project |
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld and the Tree-sitter authors, MIT | Makes the parser of Voice Building Modeling from its grammar, tries it, and reads the text in the browser (web-tree-sitter) |
+| [Model Context Protocol](https://modelcontextprotocol.io) and [Zod](https://zod.dev) | Anthropic and the MCP contributors, MIT; Colin McDonnell, MIT | Give Claude the tools of the connector, and check what it sends |
+| [Cloudflare Workers](https://workers.cloudflare.com), with Wrangler | Cloudflare, MIT or Apache 2.0 for Wrangler | Runs the connector; Wrangler publishes and tries it |
+| [undici](https://undici.nodejs.org) | The Node.js team, MIT | Opens the project as a page does, in the tests of the connector |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | The language of the application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) and [WebAssembly](https://webassembly.org) | The browser | Draw the 3D view and run web-ifc |
 
