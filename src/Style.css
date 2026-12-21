@@ -225,6 +225,171 @@ body {
     color: var(--ink);
 }
 
+/* What floats over the view: the cut and the visit, the range of the cut, the stick, the data */
+.tools,
+.cut-range,
+.details {
+    position: absolute;
+    right: max(0.75rem, env(safe-area-inset-right));
+    z-index: 1;
+}
+
+.tools {
+    top: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tools .button {
+    background: var(--surface);
+}
+
+.tools .button[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent);
+}
+
+.cut-range {
+    top: 3.75rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    max-width: calc(100% - 1.5rem);
+    padding: 0 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    background: var(--surface);
+}
+
+.cut-range input {
+    flex: 1;
+    min-width: 0;
+    width: 11rem;
+    height: 2.5rem;
+    accent-color: var(--accent);
+}
+
+.cut-range output {
+    min-width: 3.5rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.cut-range[hidden],
+.stick[hidden],
+.details[hidden] {
+    display: none;
+}
+
+/* The stick is for the fingers: a computer with only a mouse has its keyboard */
+.stick {
+    position: absolute;
+    bottom: 4rem;
+    left: max(1.5rem, env(safe-area-inset-left));
+    z-index: 1;
+    display: none;
+    place-items: center;
+    width: 7.5rem;
+    height: 7.5rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+    touch-action: none;
+    user-select: none;
+}
+
+@media (any-pointer: coarse) {
+    .stick {
+        display: grid;
+    }
+}
+
+.knob {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.details {
+    bottom: 0.75rem;
+    box-sizing: border-box;
+    width: min(20rem, calc(100% - 1.5rem));
+    max-height: calc(100% - 8.25rem);
+    padding: 0.75rem 1rem;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    background: var(--surface);
+    touch-action: pan-y;
+}
+
+.details-close {
+    float: right;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.4rem -0.6rem 0 0.5rem;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    background: transparent;
+}
+
+.details h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.details h3 {
+    margin: 0.9rem 0 0.25rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+}
+
+.details p {
+    margin: 0.1rem 0 0;
+    color: var(--ink-soft);
+}
+
+.details dl {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, auto) 1fr;
+    gap: 0.25rem 0.75rem;
+    margin: 0.5rem 0 0;
+}
+
+.details dt {
+    color: var(--ink-soft);
+}
+
+.details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.details .touched {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.details .identifier {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.details .button {
+    margin-top: 0.75rem;
+}
+
 /* The status bar */
 .status-bar {
     padding: 0.25rem 0.75rem max(0.25rem, env(safe-area-inset-bottom));
@@ -265,6 +430,13 @@ body {
 
     .brand {
         flex-basis: 100%;
+    }
+
+    /* The data under the range of the cut, above the stick */
+    .details {
+        top: 7rem;
+        bottom: auto;
+        max-height: max(9rem, calc(100% - 19rem));
     }
 }
 

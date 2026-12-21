@@ -35,6 +35,12 @@ export interface Layer {
     text: string
 }
 
+/** A property of an object, in the words of its text; one with no value is a plain word (*porteur*). */
+export interface Property {
+    name: string
+    value?: string
+}
+
 /** The kinds of objects that have a type. */
 export type TypeKind = 'wall' | 'door' | 'window'
 
@@ -47,6 +53,7 @@ export interface ObjectType {
     width?: Millimetres
     height?: Millimetres
     sill?: Millimetres
+    properties: Property[]
     line: number
 }
 
@@ -58,6 +65,8 @@ export interface Opening {
     /** The distance from the start of the wall to its centre, along the wall. */
     at: Millimetres
     sill?: Millimetres
+    properties: Property[]
+    guid?: string
     line: number
 }
 
@@ -72,6 +81,8 @@ export interface Wall {
     topLevel?: string
     height?: Millimetres
     openings: Opening[]
+    properties: Property[]
+    guid?: string
     line: number
 }
 
@@ -86,6 +97,8 @@ export interface Roof {
     pitch: number
     overhang: Millimetres
     thickness: Millimetres
+    properties: Property[]
+    guid?: string
     line: number
 }
 
@@ -146,7 +159,7 @@ const kinds: Record<string, TypeKind> = {
 interface Parent {
     column: number
     node: Node
-    object?: ObjectType | Wall | Roof | { level: string }
+    object?: ObjectType | Wall | Opening | Roof | { level: string }
 }
 
 /**
@@ -236,6 +249,7 @@ function readStatement(
                 name: field('name')?.text ?? '',
                 text: textOf(field('text')),
                 layers: [],
+                properties: [],
                 line: node.startPosition.row,
             }
             project.types.push(type)
@@ -290,9 +304,11 @@ function readStatement(
             return undefined
         }
         case 'properties':
-            // The properties go to IFC only, which this version does not write yet.
+            // Kept as written: they are shown with the object, and will go to IFC.
             if (parentType !== 'type' && parentType !== 'roof' && parentType !== 'wall' && parentType !== 'opening') {
                 report('misplaced', node, firstLine(node.text))
+            } else if (parent?.object) {
+                ;(parent.object as ObjectType | Wall | Opening | Roof).properties.push(...propertiesOf(node))
             }
             return undefined
         case 'placement':
@@ -319,6 +335,8 @@ function readStatement(
                 topLevel: top?.childForFieldName('level')?.text,
                 height: top?.childForFieldName('height') ? lengthOf(top.childForFieldName('height')) : undefined,
                 openings: [],
+                properties: [],
+                guid: guidOf(node),
                 line: node.startPosition.row,
             }
             project.walls.push(wall)
@@ -336,10 +354,12 @@ function readStatement(
                 type: field('type')?.text ?? '',
                 at: lengthOf(field('at')),
                 sill: sill ? lengthOf(sill.namedChildren.find((child) => child.type === 'length') ?? null) : undefined,
+                properties: [],
+                guid: guidOf(node),
                 line: node.startPosition.row,
             }
             ;(parent?.object as Wall).openings.push(opening)
-            return undefined
+            return opening
         }
         case 'roof': {
             if (parentType !== 'placement') {
@@ -358,6 +378,8 @@ function readStatement(
                 pitch: 0.5,
                 overhang: 0,
                 thickness: 200,
+                properties: [],
+                guid: guidOf(node),
                 line: node.startPosition.row,
             }
             project.roofs.push(roof)
@@ -511,6 +533,21 @@ export function thicknessOf(type: ObjectType | undefined): Millimetres {
 /** The text between the parentheses of a free text. */
 function textOf(node: Node | null): string {
     return node ? node.text.slice(1, -1) : ''
+}
+
+/** The guid written at the end of a line, after its semicolon. */
+function guidOf(node: Node): string | undefined {
+    return node.namedChildren.find((child) => child.type === 'guid')?.childForFieldName('value')?.text
+}
+
+/** The properties of a line `propriétés:`, in its own words. */
+function propertiesOf(node: Node): Property[] {
+    return node.namedChildren
+        .filter((child) => child.type === 'property')
+        .map((property) => ({
+            name: (property.childForFieldName('flag') ?? property.childForFieldName('name'))?.text ?? property.text,
+            value: property.childForFieldName('value')?.text,
+        }))
 }
 
 /** A length in millimetres, from a node `length` (a number and its unit). */

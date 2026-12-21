@@ -1,22 +1,49 @@
 // Language/Geometry.ts - works out the 3D geometry of a project of Voice Building Modeling: its
-// walls with the holes of their openings, its doors and windows, its roofs and its grid lines
+// walls, layer by layer, with the holes of their openings, its doors and windows, its roofs and its grid lines
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import { pointOf, thicknessOf, wallHeight, type Project, type Roof, type Wall } from './Model'
+import { pointOf, thicknessOf, wallHeight, type Layer, type Opening, type Project, type Roof, type Wall } from './Model'
+
+/** What a 3D object stands for, kept in its `userData.item`. */
+export type Item =
+    { kind: 'wall'; wall: Wall } | { kind: 'opening'; wall: Wall; opening: Opening } | { kind: 'roof'; roof: Roof }
 
 /** The materials of the drawing, made once. */
 const materials = {
-    wall: new THREE.MeshStandardMaterial({ color: 0xe7e2da, roughness: 0.9 }),
+    wall: wallMaterial(0x7a7f87),
     door: new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.7 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x9cc8e8, transparent: true, opacity: 0.45, roughness: 0.1 }),
     frame: new THREE.MeshStandardMaterial({ color: 0xf5f5f4, roughness: 0.6 }),
-    roof: new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8, side: THREE.DoubleSide }),
+    roof: new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8 }),
     grid: new THREE.LineDashedMaterial({ color: 0x0f766e, dashSize: 0.4, gapSize: 0.25 }),
+}
+
+/**
+ * The materials of the layers of a wall, by their role in either language: alike from outside,
+ * each with its own colour where the wall is cut.
+ */
+const layerMaterials: Record<string, THREE.Material> = {
+    ...both('revêtement', 'cladding', wallMaterial(0x9a5b34)),
+    ...both('support', 'sheathing', wallMaterial(0xd0a04f)),
+    ...both('structure', 'structure', wallMaterial(0xf0d58c)),
+    ...both('isolation', 'insulation', wallMaterial(0xf0a3b5)),
+    ...both('membrane', 'membrane', wallMaterial(0x3b6fb5)),
+    ...both('finition', 'finish', wallMaterial(0x8d99a8)),
 }
 
 /** The thickness of a door leaf and of a window pane, in millimetres. */
 const leafThickness = 45
+
+// A material of a wall; its cut colour is the one CutBubble.ts shows where the wall is cut.
+function wallMaterial(cutColor: number): THREE.Material {
+    return new THREE.MeshStandardMaterial({ color: 0xe7e2da, roughness: 0.9, userData: { cutColor } })
+}
+
+// An entry under its French word and its English one.
+function both<T>(french: string, english: string, value: T): Record<string, T> {
+    return { [french]: value, [english]: value }
+}
 
 /**
  * Turns a point of the plan and an elevation, in millimetres, into the 3D space of the view,
@@ -28,7 +55,9 @@ function toScene(x: number, y: number, z: number): THREE.Vector3 {
 
 /**
  * Builds the 3D objects of a project: one object a wall, opening and roof, named after it, and
- * the grid lines; what cannot be worked out (an unknown grid or type) is left out.
+ * the grid lines; what cannot be worked out (an unknown grid or type) is left out. The object of
+ * an element holds what it stands for in `userData.item` (an Item), a part of a wall its layer in
+ * `userData.layer`, and a door that swings on its hinge `userData.door`.
  *
  * @param project - The project read from its text.
  */
@@ -101,6 +130,27 @@ function buildWall(project: Project, wall: Wall): THREE.Object3D | undefined {
 
     const object = new THREE.Group()
     object.name = wall.name
+    object.userData.item = { kind: 'wall', wall } satisfies Item
+
+    // The layers, from the exterior face inwards; a type with none is one solid.
+    const slices: { layer?: Layer; across: [number, number] }[] = []
+    let face = across[1]
+    for (const layer of type?.layers ?? []) {
+        if (layer.thickness > 0) {
+            slices.push({ layer, across: [face - layer.thickness, face] })
+            face -= layer.thickness
+        }
+    }
+    if (slices.length === 0) {
+        slices.push({ across })
+    }
+    const addWall = (along: [number, number], up: [number, number]): void => {
+        for (const { layer, across: slice } of slices) {
+            const mesh = boxInWall(frame, along, slice, up, layerMaterials[layer?.role ?? ''] ?? materials.wall)
+            mesh.userData.layer = layer
+            object.add(mesh)
+        }
+    }
 
     // The holes, along the wall, each with its bottom and top.
     const holes = wall.openings
@@ -130,15 +180,15 @@ function buildWall(project: Project, wall: Wall): THREE.Object3D | undefined {
     let done = 0
     for (const hole of holes) {
         if (hole.start > done) {
-            object.add(boxInWall(frame, [done, hole.start], across, [0, height], materials.wall))
+            addWall([done, hole.start], [0, height])
         }
         const start = Math.max(done, hole.start)
         if (hole.end > start) {
             if (hole.bottom > 0) {
-                object.add(boxInWall(frame, [start, hole.end], across, [0, hole.bottom], materials.wall))
+                addWall([start, hole.end], [0, hole.bottom])
             }
             if (hole.top < height) {
-                object.add(boxInWall(frame, [start, hole.end], across, [hole.top, height], materials.wall))
+                addWall([start, hole.end], [hole.top, height])
             }
             const middle = (across[0] + across[1]) / 2
             const leaf: [number, number] = [middle - leafThickness / 2, middle + leafThickness / 2]
@@ -149,15 +199,27 @@ function buildWall(project: Project, wall: Wall): THREE.Object3D | undefined {
                 [hole.bottom, hole.top],
                 hole.opening.kind === 'door' ? materials.door : materials.glass,
             )
-            filling.name = hole.opening.name
-            object.add(filling)
+            const isDoor = hole.opening.kind === 'door'
+            const opening = isDoor ? hinged(filling, frame, hole.start, middle) : new THREE.Group().add(filling)
+            opening.name = hole.opening.name
+            opening.userData.item = { kind: 'opening', wall, opening: hole.opening } satisfies Item
+            opening.userData.door = isDoor
+            object.add(opening)
         }
         done = Math.max(done, hole.end)
     }
     if (done < length) {
-        object.add(boxInWall(frame, [done, length], across, [0, height], materials.wall))
+        addWall([done, length], [0, height])
     }
     return object
+}
+
+/** A door leaf in a group whose origin is its hinge, at the start of its hole, so that it turns about y. */
+function hinged(leaf: THREE.Mesh, frame: THREE.Matrix4, start: number, middle: number): THREE.Group {
+    const group = new THREE.Group()
+    group.applyMatrix4(frame.clone().multiply(new THREE.Matrix4().makeTranslation(start / 1000, 0, middle / 1000)))
+    leaf.applyMatrix4(group.matrix.clone().invert())
+    return group.add(leaf)
 }
 
 /**
@@ -204,6 +266,7 @@ function buildRoof(project: Project, roof: Roof): THREE.Object3D | undefined {
 
     const object = new THREE.Group()
     object.name = roof.name
+    object.userData.item = { kind: 'roof', roof } satisfies Item
     const depth = roof.thickness / Math.cos(Math.atan(roof.pitch))
     for (const edge of [crossStart, crossEnd]) {
         const top = [
@@ -218,7 +281,7 @@ function buildRoof(project: Project, roof: Roof): THREE.Object3D | undefined {
     return object
 }
 
-/** A closed slab between two outlines of four points, the top and the bottom. */
+/** A closed slab between two outlines of four points, the top and the bottom, its faces turned outwards. */
 function slab(top: THREE.Vector3[], bottom: THREE.Vector3[]): THREE.BufferGeometry {
     const corners = [...top, ...bottom]
     const faces = [
@@ -229,9 +292,14 @@ function slab(top: THREE.Vector3[], bottom: THREE.Vector3[]): THREE.BufferGeomet
         [2, 6, 7, 3],
         [3, 7, 4, 0],
     ]
+    // The top may turn either way, by the slope of the roof it is; the faces follow it, since the
+    // cut tells the inside of a solid by the back of its faces.
+    const [first, second, third] = top
+    const normal = second.clone().sub(first).cross(third.clone().sub(first))
+    const outwards = normal.y > 0
     const positions: number[] = []
     for (const [a, b, c, d] of faces) {
-        for (const index of [a, b, c, a, c, d]) {
+        for (const index of outwards ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) {
             positions.push(corners[index].x, corners[index].y, corners[index].z)
         }
     }
