@@ -13,7 +13,8 @@
         <header class="bar">
             <h1 class="brand">Ordito</h1>
             <button id="toggle-text" class="button" type="button" aria-pressed="true">Texte</button>
-            <button id="example" class="button" type="button">Exemple</button>
+            <select id="example" class="button" aria-label="Exemples"></select>
+            <select id="levels" class="button" aria-label="Étages"></select>
             <label id="open" class="button primary" for="file">
                 <span id="open-text">Ouvrir</span>
             </label>
@@ -27,6 +28,22 @@
                 <ul id="problems" class="problems"></ul>
             </section>
             <div id="view" class="view">
+                <div class="tools">
+                    <button id="cut" class="button" type="button" aria-pressed="false" disabled>Coupe</button>
+                    <button id="walk" class="button" type="button" aria-pressed="false" disabled>Visite</button>
+                </div>
+                <div id="cut-range" class="cut-range" hidden>
+                    <label id="radius-label" for="radius">Portée</label>
+                    <input id="radius" type="range" min="0" max="100" step="1">
+                    <output id="radius-value" for="radius"></output>
+                </div>
+                <div id="stick" class="stick" hidden>
+                    <div class="knob"></div>
+                </div>
+                <aside id="details" class="details" hidden>
+                    <button id="details-close" class="details-close" type="button">×</button>
+                    <div id="details-content"></div>
+                </aside>
                 <div id="empty" class="empty">
                     <p id="empty-title" class="empty-title">Aucun modèle ouvert</p>
                     <p id="empty-hint">Écrivez un projet à gauche, ou ouvrez un fichier .vbm ou IFC.</p>

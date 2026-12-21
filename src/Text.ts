@@ -1,7 +1,48 @@
 // Text.ts - the words Ordito shows, in French and in English
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
-import type { ProblemCode } from './Language/Model'
+import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
+
+/** The words of the panel that shows the data of an element. */
+interface DetailWords {
+    close: string
+    wall: string
+    door: string
+    window: string
+    roof: string
+    /** The kinds of the other objects. */
+    kinds: Record<ObjectKind, string>
+    type: string
+    level: string
+    length: string
+    height: string
+    width: string
+    thickness: string
+    path: string
+    axis: string
+    justify: Record<Wall['justify'], string>
+    inWall: string
+    sill: string
+    pitch: string
+    overhang: string
+    ridge: string
+    layers: string
+    properties: string
+    material: string
+    description: string
+    mark: string
+    place: string
+    size: string
+    top: string
+    steps: string
+    trees: string
+    identifier: string
+    showInText: string
+    yes: string
+    no: string
+    /** The classes of IFC a model holds most, by their name; another one is shown by its name. */
+    classes: Record<string, string>
+}
 
 /** The words of the interface, one entry per thing shown. */
 interface Words {
@@ -19,15 +60,54 @@ interface Words {
     textHint: string
     example: string
     exampleHint: string
+    smallHouse: string
+    fallingwater: string
+    levels: string
+    levelsAll: string
+    levelsHint: string
     save: string
     saveHint: string
     notProject: string
     projectOpen: (name: string) => string
-    projectFine: (walls: number, openings: number) => string
+    projectFine: (walls: number, openings: number, objects: number) => string
     projectProblems: (count: number) => string
     grammarFailed: (reason: string) => string
+    cut: string
+    cutHint: string
+    cutRadius: string
+    cutStarted: string
+    walk: string
+    walkHint: string
+    walkPreparing: string
+    walkStartedTouch: string
+    walkStartedKeys: string
+    details: DetailWords
     /** The sentence of a problem found by the check, with the line it is on (from 1). */
     problem: (code: ProblemCode, words: string[], line: number) => string
+}
+
+/** The parts an object may miss, in French. */
+const partsFrench: Record<string, string> = {
+    outline: 'son contour',
+    along: 'son tracé (le long de)',
+    path: 'son départ et son arrivée (de, à)',
+    place: 'sa place (à)',
+    top: "sa hauteur, ou jusqu'où il monte",
+    steps: 'son nombre de marches',
+    size: 'ses dimensions',
+    type: 'son type ou son matériau (en)',
+}
+
+/** The parts an object may miss, in English. */
+const partsEnglish: Record<string, string> = {
+    outline: 'its outline',
+    along: 'its path (along)',
+    path: 'its start and end (from, to)',
+    place: 'its place (at)',
+    top: 'its height, or how far up it goes',
+    steps: 'its number of steps',
+    size: 'its size',
+    type: 'its type or material (of)',
 }
 
 const french: Words = {
@@ -43,15 +123,103 @@ const french: Words = {
     fit: 'Voir tout',
     text: 'Texte',
     textHint: 'Montrer ou cacher le texte du projet',
-    example: 'Exemple',
-    exampleHint: "Remplacer le texte par la petite maison d'exemple",
+    example: 'Exemples',
+    exampleHint: "Remplacer le texte par un projet d'exemple",
+    smallHouse: 'Petite maison',
+    fallingwater: 'Maison sur la cascade',
+    levels: 'Étages',
+    levelsAll: 'Tous les étages',
+    levelsHint: "Couper la maison à un étage, pour voir les pièces d'en haut",
     save: 'Enregistrer',
     saveHint: 'Enregistrer le texte du projet dans un fichier .vbm',
     notProject: "Ce fichier n'est ni un projet .vbm ni un IFC.",
     projectOpen: (name) => `${name} ouvert`,
-    projectFine: (walls, openings) =>
-        `${walls} mur${walls > 1 ? 's' : ''}, ${openings} ouverture${openings > 1 ? 's' : ''}, aucun problème`,
+    projectFine: (walls, openings, objects) =>
+        `${walls} mur${walls > 1 ? 's' : ''}, ${openings} ouverture${openings > 1 ? 's' : ''}, ` +
+        `${objects} autre${objects > 1 ? 's' : ''} objet${objects > 1 ? 's' : ''}, aucun problème`,
     projectProblems: (count) => `${count} problème${count > 1 ? 's' : ''} dans le texte`,
+    cut: 'Coupe',
+    cutHint: 'Couper le modèle autour de la caméra, pour voir dans les murs',
+    cutRadius: 'Portée',
+    cutStarted: 'Coupe : approchez la caméra du modèle, ou augmentez la portée.',
+    walk: 'Visite',
+    walkHint: 'Visiter le modèle à pied',
+    walkPreparing: 'Préparation de la visite…',
+    walkStartedTouch: 'Visite : la manette pour marcher, un doigt sur la vue pour regarder autour.',
+    walkStartedKeys: 'Visite : WASD (ZQSD) ou les flèches pour marcher, Maj pour courir, glisser pour regarder.',
+    details: {
+        close: 'Fermer',
+        wall: 'Mur',
+        door: 'Porte',
+        window: 'Fenêtre',
+        roof: 'Toit',
+        kinds: {
+            glazing: 'Vitrage',
+            slab: 'Dalle',
+            parapet: 'Parapet',
+            column: 'Poteau',
+            beam: 'Poutre',
+            stair: 'Escalier',
+            furniture: 'Meuble',
+            mass: 'Massif',
+            terrain: 'Terrain',
+            water: "Plan d'eau",
+            waterfall: "Chute d'eau",
+            rock: 'Rocher',
+            tree: 'Arbre',
+            woods: 'Boisé',
+        },
+        type: 'Type',
+        level: 'Niveau',
+        length: 'Longueur',
+        height: 'Hauteur',
+        width: 'Largeur',
+        thickness: 'Épaisseur',
+        path: 'Tracé',
+        axis: "Sur l'axe",
+        justify: { exterior: 'face extérieure', interior: 'face intérieure', centre: 'centre' },
+        inWall: 'Dans le mur',
+        sill: 'Allège',
+        pitch: 'Pente',
+        overhang: 'Débord',
+        ridge: 'Faîte',
+        layers: "Couches, de l'extérieur vers l'intérieur",
+        properties: 'Propriétés',
+        material: 'Matériau',
+        description: 'Description',
+        mark: 'Repère',
+        place: 'Place',
+        size: 'Dimensions',
+        top: "Jusqu'à",
+        steps: 'Marches',
+        trees: 'Arbres',
+        identifier: 'Identifiant IFC',
+        showInText: 'Voir dans le texte',
+        yes: 'oui',
+        no: 'non',
+        classes: {
+            IFCWALL: 'Mur',
+            IFCWALLSTANDARDCASE: 'Mur',
+            IFCDOOR: 'Porte',
+            IFCWINDOW: 'Fenêtre',
+            IFCSLAB: 'Dalle',
+            IFCROOF: 'Toit',
+            IFCSTAIR: 'Escalier',
+            IFCSTAIRFLIGHT: "Volée d'escalier",
+            IFCRAILING: 'Garde-corps',
+            IFCCOLUMN: 'Poteau',
+            IFCBEAM: 'Poutre',
+            IFCMEMBER: 'Élément de structure',
+            IFCPLATE: 'Plaque',
+            IFCCURTAINWALL: 'Mur-rideau',
+            IFCCOVERING: 'Revêtement',
+            IFCFOOTING: 'Semelle',
+            IFCFURNISHINGELEMENT: 'Meuble',
+            IFCFURNITURE: 'Meuble',
+            IFCSPACE: 'Pièce',
+            IFCSITE: 'Terrain',
+        },
+    },
     grammarFailed: (reason) => `La grammaire n'a pas pu être chargée : ${reason}`,
     problem: (code, words, line) => {
         const [first = '', second = ''] = words
@@ -69,6 +237,10 @@ const french: Words = {
             openingOutside: `${first} dépasse du mur ${second}`,
             openingTooHigh: `${first} est plus haute que le mur ${second}`,
             noSize: `le type ${first} n'a pas de géométrie`,
+            unknownMaterial: `le matériau ${first} n'existe pas`,
+            unknownColour: `je ne connais pas la couleur ${first}`,
+            missingPart: `il manque à ${first} ${partsFrench[second] ?? second}`,
+            noContours: `le terrain ${first} n'a aucune courbe de niveau`,
         }
         return `Ligne ${line} : ${sentences[code]}`
     },
@@ -87,15 +259,103 @@ const english: Words = {
     fit: 'Show all',
     text: 'Text',
     textHint: 'Show or hide the text of the project',
-    example: 'Example',
-    exampleHint: 'Replace the text with the small example house',
+    example: 'Examples',
+    exampleHint: 'Replace the text with an example project',
+    smallHouse: 'Small house',
+    fallingwater: 'Fallingwater',
+    levels: 'Levels',
+    levelsAll: 'All levels',
+    levelsHint: 'Cut the house at a level, to see its rooms from above',
     save: 'Save',
     saveHint: 'Save the text of the project in a .vbm file',
     notProject: 'This file is neither a .vbm project nor an IFC.',
     projectOpen: (name) => `${name} open`,
-    projectFine: (walls, openings) =>
-        `${walls} wall${walls === 1 ? '' : 's'}, ${openings} opening${openings === 1 ? '' : 's'}, no problem`,
+    projectFine: (walls, openings, objects) =>
+        `${walls} wall${walls === 1 ? '' : 's'}, ${openings} opening${openings === 1 ? '' : 's'}, ` +
+        `${objects} other object${objects === 1 ? '' : 's'}, no problem`,
     projectProblems: (count) => `${count} problem${count === 1 ? '' : 's'} in the text`,
+    cut: 'Cut',
+    cutHint: 'Cut the model around the camera, to see into the walls',
+    cutRadius: 'Range',
+    cutStarted: 'Cut: bring the camera close to the model, or raise the range.',
+    walk: 'Walk',
+    walkHint: 'Visit the model on foot',
+    walkPreparing: 'Preparing the visit…',
+    walkStartedTouch: 'Walk: the stick to move, a finger on the view to look around.',
+    walkStartedKeys: 'Walk: WASD or the arrows to move, Shift to run, drag to look around.',
+    details: {
+        close: 'Close',
+        wall: 'Wall',
+        door: 'Door',
+        window: 'Window',
+        roof: 'Roof',
+        kinds: {
+            glazing: 'Glazing',
+            slab: 'Slab',
+            parapet: 'Parapet',
+            column: 'Column',
+            beam: 'Beam',
+            stair: 'Stair',
+            furniture: 'Furniture',
+            mass: 'Mass',
+            terrain: 'Terrain',
+            water: 'Water',
+            waterfall: 'Waterfall',
+            rock: 'Rock',
+            tree: 'Tree',
+            woods: 'Woods',
+        },
+        type: 'Type',
+        level: 'Level',
+        length: 'Length',
+        height: 'Height',
+        width: 'Width',
+        thickness: 'Thickness',
+        path: 'Path',
+        axis: 'On the axis',
+        justify: { exterior: 'exterior face', interior: 'interior face', centre: 'centre' },
+        inWall: 'In the wall',
+        sill: 'Sill',
+        pitch: 'Pitch',
+        overhang: 'Overhang',
+        ridge: 'Ridge',
+        layers: 'Layers, from the outside in',
+        properties: 'Properties',
+        material: 'Material',
+        description: 'Description',
+        mark: 'Mark',
+        place: 'Place',
+        size: 'Size',
+        top: 'Up to',
+        steps: 'Steps',
+        trees: 'Trees',
+        identifier: 'IFC identifier',
+        showInText: 'Show in the text',
+        yes: 'yes',
+        no: 'no',
+        classes: {
+            IFCWALL: 'Wall',
+            IFCWALLSTANDARDCASE: 'Wall',
+            IFCDOOR: 'Door',
+            IFCWINDOW: 'Window',
+            IFCSLAB: 'Slab',
+            IFCROOF: 'Roof',
+            IFCSTAIR: 'Stair',
+            IFCSTAIRFLIGHT: 'Stair flight',
+            IFCRAILING: 'Railing',
+            IFCCOLUMN: 'Column',
+            IFCBEAM: 'Beam',
+            IFCMEMBER: 'Member',
+            IFCPLATE: 'Plate',
+            IFCCURTAINWALL: 'Curtain wall',
+            IFCCOVERING: 'Covering',
+            IFCFOOTING: 'Footing',
+            IFCFURNISHINGELEMENT: 'Furniture',
+            IFCFURNITURE: 'Furniture',
+            IFCSPACE: 'Room',
+            IFCSITE: 'Site',
+        },
+    },
     grammarFailed: (reason) => `The grammar could not be loaded: ${reason}`,
     problem: (code, words, line) => {
         const [first = '', second = ''] = words
@@ -113,6 +373,10 @@ const english: Words = {
             openingOutside: `${first} goes past the wall ${second}`,
             openingTooHigh: `${first} is higher than the wall ${second}`,
             noSize: `the type ${first} has no geometry`,
+            unknownMaterial: `there is no material ${first}`,
+            unknownColour: `I do not know the colour ${first}`,
+            missingPart: `${first} is missing ${partsEnglish[second] ?? second}`,
+            noContours: `the terrain ${first} has no contour line`,
         }
         return `Line ${line}: ${sentences[code]}`
     },
