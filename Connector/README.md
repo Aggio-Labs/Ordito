@@ -47,7 +47,8 @@ and Claude gets the problems found, to correct them.
 
 `.github/workflows/connector.yml` publishes it at each change of `main`, with
 the secret `CLOUDFLARE_API_TOKEN`: a token of Cloudflare made from the template
-*Edit Cloudflare Workers*, for the account and the domain `aggiolabs.app`.
+*Edit Cloudflare Workers*, for the account and the domain `aggiolabs.app`. The
+variable `CLOUDFLARE_ACCOUNT_ID` holds the id of the account.
 
 `npm run connector:test` starts it on the computer and tries it, as Ordito and
 as Claude.

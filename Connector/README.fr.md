@@ -51,6 +51,7 @@ lisent le texte, et Claude reçoit les problèmes trouvés, pour les corriger.
 `.github/workflows/connector.yml` le publie à chaque changement de `main`, avec
 le secret `CLOUDFLARE_API_TOKEN` : un jeton de Cloudflare fait à partir du
 modèle *Edit Cloudflare Workers*, pour le compte et le domaine `aggiolabs.app`.
+La variable `CLOUDFLARE_ACCOUNT_ID` contient l'identifiant du compte.
 
 `npm run connector:test` le démarre sur l'ordinateur et l'essaie, comme Ordito
 et comme Claude.

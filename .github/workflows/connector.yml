@@ -1,8 +1,9 @@
 # Connector: publishes the connector of Claude (Connector/README.md) on Cloudflare Workers, at
 # https://ordito-claude.aggiolabs.app; on each push to main that changes what it is made of, or by
 # hand from the Actions tab. It needs the secret CLOUDFLARE_API_TOKEN, a token of Cloudflare made
-# from its template "Edit Cloudflare Workers"; without it, nothing is published. It is tried by
-# build.yml (npm run connector:test).
+# from its template "Edit Cloudflare Workers", and the variable CLOUDFLARE_ACCOUNT_ID, the id of
+# the account; without the token, nothing is published. It is tried by build.yml (npm run
+# connector:test).
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 name: Connector
 
@@ -49,4 +50,5 @@ jobs:
         if: env.HAS_TOKEN == 'true'
         run: npm run connector:publish
         env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
