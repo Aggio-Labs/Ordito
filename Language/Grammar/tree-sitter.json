@@ -1,0 +1,20 @@
+{
+  "grammars": [
+    {
+      "name": "vbm",
+      "camelcase": "Vbm",
+      "title": "Voice Building Modeling",
+      "scope": "source.vbm",
+      "file-types": ["vbm"],
+      "path": ".",
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "GPL-3.0-only",
+    "description": "Voice Building Modeling, the language of Ordito",
+    "authors": [{ "name": "Samuel Martineau" }],
+    "links": { "repository": "https://github.com/Aggio-Labs/Ordito" }
+  }
+}

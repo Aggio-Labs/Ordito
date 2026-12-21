@@ -9,3 +9,6 @@ dev-dist/
 Thumbs.db
 .vscode/
 .idea/
+# The parser that tree-sitter generate makes from Language/Grammar/grammar.js.
+Language/Grammar/src/
+Language/Grammar/*.wasm

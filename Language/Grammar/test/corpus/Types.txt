@@ -1,0 +1,91 @@
+================================================================================
+A wall type with its layers and properties over two lines
+================================================================================
+
+type mur M1 (Mur extérieur 2x6)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de bois, fini teint)
+        140 structure (Montants 2x6 et laine minérale)
+    propriétés: extérieur, porteur, résistance au feu 45 min,
+        transmission thermique 0.28 W/m²K
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text))
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text))
+  (properties
+    (property
+      flag: (flag))
+    (property
+      flag: (flag))
+    (property
+      value: (value
+        (number)
+        (unit)))
+    (property
+      value: (value
+        (number)
+        (unit)))))
+
+================================================================================
+A window type, in English
+================================================================================
+
+type window F1 (Living room window)
+    layers, from the outside in
+    geometry: 1500 x 1200, sill 900
+    properties: exterior, thermal transmittance 1.22 W/m²K
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (geometry
+    (size
+      width: (length
+        (number))
+      height: (length
+        (number)))
+    (sill
+      (length
+        (number))))
+  (properties
+    (property
+      flag: (flag))
+    (property
+      value: (value
+        (number)
+        (unit)))))
+
+================================================================================
+A type with a forced IFC class, and a typographic apostrophe
+================================================================================
+
+type porte P9 (Porte de garage) classe IFC IfcDoorType
+    couches, de l’extérieur vers l’intérieur
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text)
+    (ifc_class
+      class: (identifier)))
+  (layers))

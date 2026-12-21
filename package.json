@@ -12,7 +12,9 @@
     "check": "tsc --noEmit",
     "lint": "eslint --config .github/linters/eslint.config.js . && prettier --config .github/linters/.prettierrc.json --check \"**/*.{ts,js,svelte}\"",
     "format": "prettier --config .github/linters/.prettierrc.json --write \"**/*.{ts,js,svelte}\"",
-    "check:format": "node src/Format/CheckCli.ts"
+    "check:format": "node src/Format/CheckCli.ts",
+    "grammar:generate": "cd Language/Grammar && tree-sitter generate",
+    "grammar:test": "cd Language/Grammar && tree-sitter generate && tree-sitter test && tree-sitter parse --quiet ../Examples/SmallHouse.fr.vbm ../Examples/SmallHouse.en.vbm"
   },
   "dependencies": {
     "@thatopen/components": "^3.6.1",
@@ -34,6 +36,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-svelte": "^4.2.0",
     "svelte-check": "^4.8.1",
+    "tree-sitter-cli": "^0.27.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",

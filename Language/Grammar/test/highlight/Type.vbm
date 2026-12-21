@@ -1,0 +1,16 @@
+# Type.vbm - the colours of a window type, in English.
+type window F1 (Living room window)
+# <- kind
+#    ^ kind
+#           ^ name
+#               ^ text
+    geometry: 1500 x 1200, sill 900
+#   ^ kind
+#             ^ value
+#                  ^ link
+    properties: exterior, thermal transmittance 1.22 W/m²K
+#   ^ kind
+#               ^ value
+#                         ^ link
+#                                               ^ value
+#                                                    ^ value
