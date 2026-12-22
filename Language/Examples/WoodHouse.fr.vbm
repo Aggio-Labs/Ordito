@@ -1,0 +1,1087 @@
+# Maison à ossature de bois, en Voice Building Modeling, version française.
+# WoodHouse.en.vbm est le même projet en anglais : chaque ligne y a sa jumelle.
+# Une maison inventée pour Ordito, bâtie comme au Québec, de la semelle au réseau électrique.
+# Les portées et les semelles suivent les tableaux de « Construction de maison à ossature de
+# bois - Canada » (SCHL, 2014). Ce n'est pas un plan de construction : un architecte, un
+# ingénieur et les entrepreneurs spécialisés doivent vérifier et compléter chaque partie.
+# Les axes A, E, 1 et 3 suivent la face extérieure du béton et de la charpente.
+
+projet (Maison à ossature de bois), en français; 1FZ2Gphe0GI3NRDGptXMH1
+    bâtiment (Maison); 1Hh9AvQqd32YaMiG9f6IZx
+
+grilles
+    A à x 0
+    B à x 4200
+    C à x 5250
+    D à x 6260
+    E à x 9600
+    1 à y 0
+    2 à y 3900
+    3 à y 8100
+
+niveaux
+    sous-sol (Sous-sol) à -2640; 2K2cttYboCa1368ckNJ57L
+    rdc (Rez-de-chaussée) à 0; 3klcPO_Stf6PnkLmMOhCIg
+    etage (Étage) à 2690; 0ic64he7KJx5DPYPpUZz75
+    toit (Dessus des murs) à 5129; 3BnahXJ8vSdEpMHppfTirY
+
+matériaux
+    beton (Béton 25 MPa) aspect béton, couleur gris clair
+    acier (Acier galvanisé) aspect métal, couleur gris
+    clin (Clin de bois peint) aspect clin, couleur 5F7480
+    platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B08457
+    garniture (Bois peint blanc) aspect bois, peint, couleur blanc
+    epinette (Épinette-pin-sapin, no 2 ou mieux) aspect bois, couleur E3C08A
+    lvl (Bois de placage stratifié (LVL)) aspect bois lamellé, couleur C99A5B
+    bardeau (Bardeaux d'asphalte) aspect bardeau d'asphalte, couleur gris foncé
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
+    erable (Lames d'érable) aspect bois, couleur D9B27C
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    rigide (Laine minérale rigide) aspect laine, couleur C9B36A
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
+    urethane (Uréthane giclé, 32 kg/m³) aspect mousse, couleur E9D9A0
+    cellulose (Cellulose soufflée) aspect laine, couleur B9B4A8
+    caillou (Pierre nette 20 mm) aspect gravier, couleur gris
+    gazon (Terre végétale et gazon) aspect herbe, couleur vert
+    remblai (Remblai drainant) aspect gravier, couleur brun clair
+    vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
+    abs (ABS noir) aspect uni, couleur 2B2B2D
+    eau-froide (PEX bleu) aspect uni, couleur 2F6FC4
+    eau-chaude (PEX rouge) aspect uni, couleur C43A2F
+    air-frais (Conduit d'air frais) aspect métal, couleur 7FB2D6
+    air-vicie (Conduit d'air vicié) aspect métal, couleur C9A27A
+    nmd (Câble NMD90) aspect uni, couleur blanc
+    nmd-240 (Câble NMD90 pour 240 V) aspect uni, couleur rouge
+    plastique (Plastique blanc) aspect uni, couleur F4F4F0
+    coffret (Coffret d'acier peint) aspect métal, couleur gris foncé
+    email (Porcelaine émaillée) aspect uni, lustré, couleur blanc
+    etoffe (Tissu gris) aspect tissu, couleur gris
+    parquet-erable (Lames d'érable clouées) aspect parquet, couleur D9B27C
+
+# Les murs. Les couches se suivent d'un mur à la rive du plancher, pour que l'isolant et le pare-air ne s'arrêtent pas.
+
+type mur ME (Mur extérieur 38x140)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de bois, posé à l'horizontale) en clin
+        19 support (Fourrures 19x64 et lame d'air drainée) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries, joints collés)
+        38 isolation (Laine minérale rigide) en rigide
+        11 support (Panneau OSB, joints à 3 mm)
+        140 structure (Montants 38x140) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale en matelas, RSI 3.87) en laine
+        1 membrane (Polyéthylène 0.15 mm, joints scellés)
+        19 support (Fourrures 19x64) en epinette, fourrures 64 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur, transmission thermique 0.19 W/m²K
+
+type mur MR (Parement devant la rive et les pignons)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de bois, posé à l'horizontale) en clin
+        19 support (Fourrures 19x64 et lame d'air drainée) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries, joints collés)
+        38 isolation (Laine minérale rigide) en rigide
+        11 support (Panneau OSB, joints à 3 mm)
+    propriétés: extérieur
+
+type mur MF (Mur de fondation 200 mm)
+    couches, de l'extérieur vers l'intérieur
+        200 structure (Béton coulé) en beton
+    propriétés: extérieur, porteur
+
+type mur MD (Étanchéité de la fondation)
+    couches, de l'extérieur vers l'intérieur
+        2 membrane (Enduit bitumineux et membrane de drainage)
+    propriétés: extérieur
+
+type mur MI (Isolation du sous-sol)
+    couches, de l'extérieur vers l'intérieur
+        51 isolation (Polystyrène extrudé collé au béton, RSI 1.76) en xps
+        89 structure (Montants 38x89) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale, RSI 2.1) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: intérieur
+
+type mur C1 (Cloison 38x89)
+    couches, de l'extérieur vers l'intérieur
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+        89 structure (Montants 38x89) en epinette, montants 38 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: intérieur
+
+type mur C2 (Cloison porteuse 38x89)
+    couches, de l'extérieur vers l'intérieur
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+        89 structure (Montants 38x89) en epinette, montants 38 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: intérieur, porteur
+
+# Les planchers. La charpente, le support et la finition sont des dalles à part : on cache l'une pour voir l'autre.
+
+type dalle PS (Solives 38x235 aux 400)
+    couches, de haut en bas
+        235 structure (Solives 38x235, étriers à la poutre) en epinette, solives 38 aux 400
+
+type dalle PSR (Rive isolée, solives aux 400)
+    couches, de haut en bas
+        235 structure (Bout des solives 38x235) en epinette, solives 38 aux 400
+            entre les solives, isolation (Uréthane giclé 100 mm) en urethane
+
+type dalle PN (Solives 38x235 aux 300)
+    couches, de haut en bas
+        235 structure (Solives 38x235, étriers à la poutre) en epinette, solives 38 aux 300
+
+type dalle PNR (Rive isolée, solives aux 300)
+    couches, de haut en bas
+        235 structure (Bout des solives 38x235) en epinette, solives 38 aux 300
+            entre les solives, isolation (Uréthane giclé 100 mm) en urethane
+
+type dalle SP (Support de plancher)
+    couches, de haut en bas
+        16 support (Contreplaqué embouveté, collé et vissé)
+
+type dalle FE (Plancher d'érable)
+    couches, de haut en bas
+        19 finition (Lames d'érable clouées) en parquet-erable
+
+type dalle FC (Plancher de céramique)
+    couches, de haut en bas
+        10 finition (Carreaux et coulis) en carreau
+        9 support (Panneau de support et mortier-colle)
+
+type dalle PF (Plafond sous les solives)
+    couches, de haut en bas
+        19 support (Fourrures 19x64) en epinette, fourrures 64 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+
+type dalle PT (Plafond sous les fermes)
+    couches, de haut en bas
+        1 membrane (Polyéthylène 0.15 mm, scellé à celui des murs)
+        19 support (Fourrures 19x64) en epinette, fourrures 64 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+
+type dalle LC (Lattes sous les solives du sous-sol)
+    couches, de haut en bas
+        19 support (Lattes continues 19x64) en epinette, fourrures 64 aux 600
+
+type dalle IC (Isolant du comble)
+    couches, de haut en bas
+        400 isolation (Cellulose soufflée, RSI 9) en cellulose
+
+type dalle DB (Dalle du sous-sol)
+    couches, de haut en bas
+        100 structure (Béton 25 MPa) en beton
+        1 membrane (Polyéthylène 0.15 mm)
+        51 isolation (Polystyrène extrudé, RSI 1.76) en xps
+
+type dalle GR (Lit de pierre)
+    couches, de haut en bas
+        140 support (Pierre nette compactée) en caillou
+
+type dalle GD (Pierre autour du drain)
+    couches, de haut en bas
+        300 support (Pierre nette sous géotextile) en caillou
+
+type dalle SO (Sol)
+    couches, de haut en bas
+        150 revêtement (Terre végétale et gazon) en gazon
+        2042 support (Remblai drainant, compacté par couches) en remblai
+
+type dalle SF (Soffite ventilé)
+    couches, de haut en bas
+        10 finition (Aluminium perforé) en garniture
+
+type toit TT (Toit sur fermes à talon relevé)
+    couches, de haut en bas
+        6 revêtement (Bardeaux d'asphalte) en bardeau
+        1 membrane (Sous-couche, protection de débord sur 900 mm)
+        13 support (Contreplaqué, agrafes en H)
+        89 structure (Fermes préfabriquées, à calculer par le fabricant) en epinette, fermes 38 aux 600
+    géométrie: talon 450
+
+# Ce qui fait les jonctions : semelles, lisses, solives de rive, ancrages et solins.
+
+type dalle TE (Terrasse de cèdre)
+    couches, de haut en bas
+        32 revêtement (Planches de cèdre 32x114, joints de 5 mm) en platelage
+        184 structure (Solives 38x184 traitées) en epinette, solives 38 aux 400, solive de rive 76
+
+type semelle SE (Semelle filante)
+    géométrie: 500 x 200
+    matériau: beton
+
+type lisse LA (Lisse d'assise 38x140, sur garniture mousse)
+    géométrie: 140 x 38
+    matériau: epinette
+
+type lisse SR (Solive de rive 38x235)
+    géométrie: 38 x 235
+    matériau: epinette
+
+type lisse UR (Uréthane giclé contre la rive)
+    géométrie: 100 x 235
+    matériau: urethane
+
+type lisse PL (Poutre affleurante, 3 LVL 45x235)
+    géométrie: 134 x 235
+    matériau: lvl
+
+type lisse BF (Bordure de toit 19x150)
+    géométrie: 19 x 150
+    matériau: garniture
+
+type ancrage BA (Boulon d'ancrage 13x300)
+    géométrie: 13 x 300
+    matériau: acier
+
+type solin SL (Solin de tête d'ouverture)
+    géométrie: 65 x 60, épaisseur 1
+    matériau: acier
+
+type solin SB (Solin d'appui, avec larmier)
+    géométrie: 70 x 25, épaisseur 1
+    matériau: acier
+
+type poteau PA (Poteau d'acier réglable)
+    géométrie: rond 89
+    matériau: acier
+
+type poteau PI (Pilier de béton coulé sous le gel, 250)
+    géométrie: rond 250
+    matériau: beton
+
+type poteau PB (Poteau de bois 140x140)
+    géométrie: 140 x 140
+    matériau: epinette
+
+type parapet GC (Garde-corps)
+    géométrie: 60 x 1070
+    matériau: garniture
+
+type escalier EI (Escalier intérieur)
+    géométrie: largeur 915, épaisseur 32, limons crantés 38, garde-corps 920 en erable
+    matériau: erable et epinette
+
+type escalier EX (Perron de béton)
+    géométrie: largeur 1500
+    matériau: beton
+
+# Les portes et les fenêtres.
+
+type porte P1 (Porte d'entrée isolée)
+    géométrie: 974 x 2083, embrasure 30, linteau 235, montants doublés, seuil 25
+    matériau: garniture
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type porte P2 (Porte patio de la cuisine)
+    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés, coulissante, seuil 30
+    matériau: garniture et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type porte P3 (Porte intérieure)
+    géométrie: 762 x 2032, embrasure 19
+    matériau: garniture
+    propriétés: intérieure
+
+type fenêtre F1 (Fenêtre double)
+    géométrie: 1800 x 1400, allège 700, divisée en 2 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
+    matériau: garniture et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F2 (Fenêtre à battants)
+    géométrie: 1200 x 1300, allège 800, divisée en 2 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
+    matériau: garniture et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F3 (Fenêtre de cuisine et de salle de bains)
+    géométrie: 1000 x 1000, allège 1100, divisée en 1 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
+    matériau: garniture et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+# La plomberie.
+
+type tuyau AB1 (Évacuation ABS 75)
+    géométrie: rond 89
+    matériau: abs
+
+type tuyau AB2 (Évacuation ABS 38)
+    géométrie: rond 48
+    matériau: abs
+
+type tuyau AB3 (Égout ABS 100)
+    géométrie: rond 114
+    matériau: abs
+
+type tuyau DF (Drain français 100)
+    géométrie: rond 114
+    matériau: plastique
+
+type tuyau EF (Eau froide PEX 19)
+    géométrie: rond 22
+    matériau: eau-froide
+
+type tuyau EC (Eau chaude PEX 19)
+    géométrie: rond 22
+    matériau: eau-chaude
+
+type tuyau EF2 (Eau froide PEX 13)
+    géométrie: rond 16
+    matériau: eau-froide
+
+type tuyau EC2 (Eau chaude PEX 13)
+    géométrie: rond 16
+    matériau: eau-chaude
+
+# La ventilation.
+
+type conduit AF (Air frais 150)
+    géométrie: rond 150
+    matériau: air-frais
+
+type conduit AF1 (Air frais mural 82x254)
+    géométrie: 82 x 254
+    matériau: air-frais
+
+type conduit AV (Air vicié 150)
+    géométrie: rond 150
+    matériau: air-vicie
+
+type conduit AV1 (Air vicié mural 82x254)
+    géométrie: 82 x 254
+    matériau: air-vicie
+
+type conduit HT (Hotte, vers dehors)
+    géométrie: rond 150
+    matériau: acier
+
+# L'électricité.
+
+type câble N14 (NMD90 14/2, 15 A)
+    géométrie: rond 10
+    matériau: nmd
+
+type câble N12 (NMD90 12/2, 20 A)
+    géométrie: rond 11
+    matériau: nmd
+
+type câble N122 (NMD90 12/2, 20 A, 240 V)
+    géométrie: rond 11
+    matériau: nmd-240
+
+type câble N103 (NMD90 10/3, 30 A, 240 V)
+    géométrie: rond 15
+    matériau: nmd-240
+
+type câble N83 (NMD90 8/3, 40 A, 240 V)
+    géométrie: rond 18
+    matériau: nmd-240
+
+type câble BR (Conduit du branchement, 200 A)
+    géométrie: rond 60
+    matériau: plastique
+
+# Les appareils : ce que la mécanique et l'électricité desservent.
+
+type appareil PD (Prise double)
+    géométrie: forme boîte, 70 x 45 x 115
+    matériau: plastique
+
+type appareil IN (Interrupteur)
+    géométrie: forme boîte, 70 x 45 x 115
+    matériau: plastique
+
+type appareil LU (Plafonnier DEL)
+    géométrie: forme boîte, 300 x 300 x 50
+    matériau: plastique
+
+type appareil AU (Avertisseur de fumée et de CO)
+    géométrie: forme boîte, 140 x 140 x 45
+    matériau: plastique
+
+type appareil PE (Plinthe électrique 1500 W)
+    géométrie: forme boîte, 1200 x 65 x 150
+    matériau: plastique
+
+type appareil PD2 (Plinthe électrique 1000 W)
+    géométrie: forme boîte, 900 x 65 x 150
+    matériau: plastique
+
+type appareil PU (Panneau 200 A, 40 circuits)
+    géométrie: forme boîte, 370 x 95 x 1000
+    matériau: coffret
+
+type appareil CM (Compteur)
+    géométrie: forme boîte, 300 x 150 x 450
+    matériau: coffret
+
+type appareil VR (Ventilateur récupérateur de chaleur)
+    géométrie: forme boîte, 750 x 450 x 600
+    matériau: coffret
+
+type appareil GR1 (Grille d'air)
+    géométrie: forme boîte, 300 x 20 x 150
+    matériau: plastique
+
+type appareil BE (Bouche extérieure)
+    géométrie: forme boîte, 200 x 120 x 200
+    matériau: plastique
+
+type appareil CH (Hotte de cuisinière)
+    géométrie: forme boîte, 762 x 480 x 150
+    matériau: coffret
+
+type appareil CE (Chauffe-eau 270 L)
+    géométrie: forme cylindre, 560 x 560 x 1520
+    matériau: email
+
+type appareil LV (Lavabo)
+    géométrie: forme lavabo, 600 x 480 x 850
+    matériau: email et acier
+
+type appareil TO (Toilette)
+    géométrie: forme toilette, 380 x 700 x 760
+    matériau: email
+
+type appareil BN (Baignoire)
+    géométrie: forme baignoire, 1525 x 760 x 520
+    matériau: email
+
+# Le mobilier.
+
+type meuble CP (Comptoir de cuisine)
+    géométrie: forme comptoir, 2900 x 620 x 900
+    matériau: garniture et erable
+
+type meuble CU (Cuisinière)
+    géométrie: forme boîte, 762 x 650 x 900
+    matériau: coffret
+
+type meuble FR (Réfrigérateur)
+    géométrie: forme boîte, 800 x 750 x 1750
+    matériau: coffret
+
+type meuble TA (Table à manger)
+    géométrie: forme table, 1800 x 900 x 740
+    matériau: erable
+
+type meuble CS (Chaise)
+    géométrie: forme chaise, 450 x 500 x 850
+    matériau: erable
+
+type meuble SA (Canapé)
+    géométrie: forme banquette, 2100 x 850 x 420
+    matériau: erable et etoffe
+
+type meuble FA (Fauteuil)
+    géométrie: forme fauteuil, 800 x 800 x 850
+    matériau: erable et etoffe
+
+type meuble LI (Lit double)
+    géométrie: forme lit, 1500 x 2000 x 550
+    matériau: erable et etoffe
+
+type meuble SE1 (Laveuse ou sécheuse)
+    géométrie: forme boîte, 690 x 700 x 950
+    matériau: email
+
+type meuble TP (Tapis)
+    géométrie: forme tapis, 2400 x 1700 x 10
+    matériau: etoffe
+
+au sous-sol
+    # La fondation : semelle sous le gel, mur de 200 mm, dalle flottante isolée dessous.
+    semelle SE-1 en SE, le long de A/1 décalé 100 est 100 nord, E/1 décalé 100 ouest 100 nord,
+            E/3 décalé 100 ouest 100 sud,
+            A/3 décalé 100 est 100 sud et A/1 décalé 100 est 100 nord, base -352; 2Tgm86dQDbijTx4Hb9xMwh
+    mur MF-S en MF, de A/1 à E/1, structure sur l'axe, hauteur 2503, base -152; 0O7UuBTpKyr3cOATlTYNiG
+    mur MF-E en MF, de E/1 à E/3, structure sur l'axe, hauteur 2503, base -152; 2kpPpPcIPlgTuq4t_87FQb
+    mur MF-N en MF, de E/3 à A/3, structure sur l'axe, hauteur 2503, base -152; 1JrhZ6BAiOQeySmzbeXod5
+    mur MF-O en MF, de A/3 à A/1, structure sur l'axe, hauteur 2503, base -152; 3guXSxfmWYvbICKKedo9Tj
+    # L'enduit et la membrane s'arrêtent au niveau du sol.
+    mur MD-S en MD, de A/1 à E/1, face intérieure sur l'axe, hauteur 2292, base -152; 3T$LxNDuzHULmZjpmYXm8e
+    mur MD-E en MD, de E/1 à E/3, face intérieure sur l'axe, hauteur 2292, base -152; 3YSb46lKXUVTJkm_X1eqOf
+    mur MD-N en MD, de E/3 à A/3, face intérieure sur l'axe, hauteur 2292, base -152; 1kt3ebnmDf88LAi26kF_0T
+    mur MD-O en MD, de A/3 à A/1, face intérieure sur l'axe, hauteur 2292, base -152; 0FAcJgxhflDJlm$Pg$UEEm
+    mur MI-S en MI, de A/1 décalé 200 est 200 nord à E/1 décalé 200 ouest 200 nord, face extérieure sur l'axe, hauteur 2370; 2XvQThtzdUdru__oTZAhTf
+    mur MI-E en MI, de E/1 décalé 200 ouest 200 nord à E/3 décalé 200 ouest 200 sud, face extérieure sur l'axe, hauteur 2370; 2XfNcEI5vEMbyL4r4Pgblo
+    mur MI-N en MI, de E/3 décalé 200 ouest 200 sud à A/3 décalé 200 est 200 sud, face extérieure sur l'axe, hauteur 2370; 25t3ed$$FP9_4f$kKIbxv3
+    mur MI-O en MI, de A/3 décalé 200 est 200 sud à A/1 décalé 200 est 200 nord, face extérieure sur l'axe, hauteur 2370; 3skT9edrBx5kSVHblWgVhj
+    dalle DB-1 en DB, contour A/1 décalé 200 est 200 nord, E/1 décalé 200 ouest 200 nord,
+            E/3 décalé 200 ouest 200 sud et A/3 décalé 200 est 200 sud, dessus à 0; 08SS0AaNiyQ5Yut7VQYgR1
+    dalle GR-1 en GR, contour A/1 décalé 350 est 350 nord, E/1 décalé 350 ouest 350 nord,
+            E/3 décalé 350 ouest 350 sud et A/3 décalé 350 est 350 sud, dessus à -152; 3zBuizuqcoZw_7yEd2GgwR
+        trémie GT-1, contour A/2 décalé 1650 est 450 sud, B/2 décalé 1650 ouest 450 sud,
+                B/2 décalé 1650 ouest 450 nord et A/2 décalé 1650 est 450 nord; 26wQSw$e$8uabTCckmrL0t
+        trémie GT-2, contour B/2 décalé 350 ouest 450 sud, C/2 décalé 360 est 450 sud,
+                C/2 décalé 360 est 450 nord et B/2 décalé 350 ouest 450 nord; 2ybK017M9WyNN0cINWH3po
+        trémie GT-3, contour D/2 décalé 690 est 450 sud, D/2 décalé 1590 est 450 sud,
+                D/2 décalé 1590 est 450 nord et D/2 décalé 690 est 450 nord; 32QBLNHxbMkDMqaG0935Ew
+    massif SI-1 en beton, contour A/2 décalé 1650 est 450 sud, B/2 décalé 1650 ouest 450 sud,
+            B/2 décalé 1650 ouest 450 nord et A/2 décalé 1650 est 450 nord, hauteur 300, base -452; 1yDkykwBTUOaDfYJqxmzK9
+    massif SI-2 en beton, contour B/2 décalé 350 ouest 450 sud, C/2 décalé 360 est 450 sud,
+            C/2 décalé 360 est 450 nord et B/2 décalé 350 ouest 450 nord, hauteur 300, base -452; 1yVogz8rh7OR$U2RnKbs3g
+    massif SI-3 en beton, contour D/2 décalé 690 est 450 sud, D/2 décalé 1590 est 450 sud,
+            D/2 décalé 1590 est 450 nord et D/2 décalé 690 est 450 nord, hauteur 300, base -452; 2P5YHO27D9ONrt3bhg8ytp
+    poteau PA-1 en PA, à A/2 décalé 2100 est, hauteur 2389; 1yYyE8uFXBw96m9I_0zdSs
+    poteau PA-2 en PA, à B/2 décalé 50 ouest, hauteur 2389; 0X321Kqq6P6SQogzy2Uspa
+    poteau PA-3 en PA, à C/2 décalé 60 est, hauteur 2389; 2pw1SgLITP5r11UBNCOWR7
+    poteau PA-4 en PA, à D/2 décalé 1140 est, hauteur 2389; 3JmFLnoMf3jswbkFCqoo9o
+    # Le drain français, dans sa pierre, puis le remblai jusqu'à 211 mm sous le dessus du béton.
+    dalle GD-1 en GD, contour A/1 décalé 600 ouest 600 sud, E/1 décalé 600 est 600 sud,
+            E/3 décalé 600 est 600 nord et A/3 décalé 600 ouest 600 nord, dessus à -52; 3wFcvbUT3c$5c8DV7d$Han
+        trémie GT-4, contour A/1 décalé 150 ouest 150 sud, E/1 décalé 150 est 150 sud,
+                E/3 décalé 150 est 150 nord et A/3 décalé 150 ouest 150 nord; 1dMnFIb0tfffTYKzDMStJs
+    tuyau DF-1 en DF, le long de A/1 décalé 300 ouest 300 sud, E/1 décalé 300 est 300 sud,
+            E/3 décalé 300 est 300 nord,
+            A/3 décalé 300 ouest 300 nord et A/1 décalé 300 ouest 300 sud, base -270; 2Nl4fozwv2Nh$6gmlBge6K
+    # La lisse d'assise, boulonnée au béton, porte la solive de rive.
+    lisse LA-1 en LA, le long de A/1, E/1, E/3,
+            A/3 et A/1, face extérieure sur l'axe, base 2351; 3gZ_64KWoCh2a$P37i2sF$
+    ancrage BA-1 en BA, le long de A/1 décalé 70 est 70 nord, E/1 décalé 70 ouest 70 nord,
+            E/3 décalé 70 ouest 70 sud,
+            A/3 décalé 70 est 70 sud et A/1 décalé 70 est 70 nord, base 2140, aux 1700; 1QjVGmwIlb1MqIqKLYWdyD
+    escalier ES-1 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'au rdc, 14 marches, garde-corps des deux côtés; 1Kw6dmiMo1Sq8YNV2YtiRQ
+    # La plomberie : l'égout sous la dalle, puis l'eau sous les solives.
+    tuyau EG-1 en AB3, le long de D/3 décalé 528 est 478 sud -300 haut et D/1 décalé 528 est 2500 sud -500 haut; 3o$rQ$R1F02NeV4yDLWjbW
+    tuyau EG-2 en AB1, le long de B/3 décalé 1312 ouest 478 sud 2640 haut,
+            B/3 décalé 1312 ouest 478 sud -240 haut et D/3 décalé 528 est 478 sud -300 haut; 2GN4r76$V4BGeRKVwQ32yW
+    tuyau CO-1 en AB1, le long de D/3 décalé 528 est 478 sud -300 haut et D/3 décalé 528 est 478 sud 2640 haut; 3Y_DZjQXlLl5KZNHBn6O5y
+    tuyau EV-1 en AB2, le long de E/2 décalé 500 ouest 1700 nord 2640 haut,
+            E/2 décalé 500 ouest 1700 nord 2310 haut,
+            D/2 décalé 528 est 1700 nord 2260 haut et D/3 décalé 528 est 478 sud 2220 haut; 1htQ9XELbC8cjMYsPyBatn
+    tuyau EV-2 en AB2, le long de B/3 décalé 1312 ouest 1700 sud 2640 haut,
+            B/3 décalé 1312 ouest 1700 sud 2310 haut et B/3 décalé 1312 ouest 478 sud 2280 haut; 0_62qKJo_H0D$XkS6XVPNg
+    appareil CE-1 en CE, à E/1 décalé 700 ouest 800 nord; 2Rpagp7DOH2zbgfzhSrfx6
+    tuyau EF-1 en EF, le long de E/1 décalé 1600 ouest 2500 sud -500 haut,
+            E/1 décalé 1600 ouest 300 nord -500 haut, E/1 décalé 1600 ouest 420 nord -500 haut,
+            E/1 décalé 1600 ouest 420 nord 2330 haut et E/3 décalé 1600 ouest 800 sud 2330 haut; 2OWCY4k61cGtsGtQFA7q5g
+    tuyau EF-2 en EF2, le long de E/1 décalé 1600 ouest 800 nord 2330 haut,
+            E/1 décalé 800 ouest 800 nord 2330 haut et E/1 décalé 800 ouest 800 nord 1500 haut; 28iU1gcRm_b4O$84Wm0ExS
+    tuyau EC-1 en EC, le long de E/1 décalé 600 ouest 800 nord 1500 haut,
+            E/1 décalé 600 ouest 800 nord 2270 haut,
+            E/1 décalé 1500 ouest 800 nord 2270 haut et E/3 décalé 1500 ouest 800 sud 2270 haut; 0PPBuIp6rLPdxvHihHJqWG
+    tuyau EF-3 en EF2, le long de E/2 décalé 1600 ouest 1800 nord 2330 haut,
+            E/2 décalé 450 ouest 1800 nord 2330 haut et E/2 décalé 450 ouest 1800 nord 3190 haut; 3h_4f_FohiULfYeIGuFYI3
+    tuyau EF-4 en EF2, le long de E/3 décalé 1600 ouest 800 sud 2330 haut,
+            E/3 décalé 1600 ouest 620 sud 2330 haut,
+            D/3 décalé 470 est 620 sud 2330 haut et D/3 décalé 470 est 620 sud 5250 haut; 1ulklcXSicIA9UXx6x$wvK
+    tuyau EF-5 en EF2, le long de D/3 décalé 470 est 620 sud 2330 haut, B/3 décalé 1000 ouest 620 sud 2330 haut,
+            B/3 décalé 1000 ouest 1700 sud 2330 haut et B/3 décalé 1000 ouest 1700 sud 3190 haut; 0geWy5nKFqL9JT0rlZkWQi
+    tuyau EC-3 en EC2, le long de E/2 décalé 1500 ouest 1860 nord 2270 haut,
+            E/2 décalé 510 ouest 1860 nord 2270 haut et E/2 décalé 510 ouest 1860 nord 3190 haut; 2kTxprHQTdxN1Q5FB_6Sus
+    tuyau EC-4 en EC2, le long de E/3 décalé 1500 ouest 800 sud 2270 haut,
+            E/3 décalé 1500 ouest 560 sud 2270 haut,
+            D/3 décalé 440 est 560 sud 2270 haut et D/3 décalé 440 est 560 sud 5250 haut; 0bjoJfEQfbsfFcabCN90Q3
+    tuyau EC-5 en EC2, le long de D/3 décalé 440 est 560 sud 2270 haut, B/3 décalé 940 ouest 560 sud 2270 haut,
+            B/3 décalé 940 ouest 1700 sud 2270 haut et B/3 décalé 940 ouest 1700 sud 3190 haut; 19tg3OAqcn7C_5NbBSYI8_
+    # La ventilation : l'appareil est près du mur nord, ses deux bouches dehors à plus de 1.8 m.
+    appareil VR-1 en VR, à A/3 décalé 1300 est 800 sud, base 1500; 3nhhRPlU5obDdDiQRLJU77
+    conduit AF-1 en AF, le long de A/3 décalé 1088 est 800 sud 2100 haut,
+            A/3 décalé 1088 est 800 sud 2505 haut et A/3 décalé 1088 est 100 nord 2505 haut; 3WPoV0nrAtNtXmRrA_Ccyx
+    conduit AV-1 en AV, le long de A/3 décalé 1500 est 800 sud 2100 haut, A/3 décalé 1500 est 800 sud 2200 haut,
+            B/3 décalé 712 ouest 800 sud 2200 haut,
+            B/3 décalé 712 ouest 800 sud 2505 haut et B/3 décalé 712 ouest 100 nord 2505 haut; 0EZxZogYKYcX1CpynPROrC
+    appareil BE-1 en BE, à A/3 décalé 1088 est 150 nord, base 2405, tourné 180; 33klbAyQKe_BaRCfvY474y
+    appareil BE-2 en BE, à B/3 décalé 712 ouest 150 nord, base 2405, tourné 180; 3Lyt6sjuKsjcegkUdJ6asG
+    conduit AF-2 en AF, le long de A/3 décalé 1088 est 800 sud 1500 haut, A/3 décalé 1088 est 800 sud 1950 haut,
+            A/3 décalé 700 est 800 sud 1950 haut, A/2 décalé 700 est 400 nord 1950 haut,
+            B/2 décalé 1670 ouest 400 nord 1950 haut,
+            B/1 décalé 1670 ouest 773 nord 1950 haut et D/1 décalé 410 ouest 773 nord 1950 haut; 2tPpG2gG1bsItUl6bYhtF0
+    conduit AV-2 en AV, le long de A/3 décalé 1500 est 800 sud 1500 haut, A/3 décalé 1500 est 800 sud 1350 haut,
+            A/3 décalé 1500 est 1458 sud 1350 haut,
+            B/3 décalé 1670 ouest 1458 sud 1350 haut et B/3 décalé 1670 ouest 1458 sud 2300 haut; 2lqSkuYTWNmBM$HU3BZr$5
+    # L'électricité : le compteur dehors, le panneau au sous-sol, les circuits sous les solives.
+    appareil PU-1 en PU, à A/1 décalé 405 est 1500 nord, base 900, tourné 90; 0wyWqzWZj68gRr7nxcrZ_T
+
+au rdc
+    # La charpente du plancher : rive, poutre affleurante, solives, puis le support collé et vissé.
+    lisse SR-R en SR, le long de A/1, E/1, E/3,
+            A/3 et A/1, face extérieure sur l'axe, base -251; 0AqCm$UFvsehWlPPFrO63d
+    lisse PL-R en PL, le long de A/2 décalé 38 est et E/2 décalé 38 ouest, base -251; 1m5VpniAX2OsaQt$SPTBHw
+    dalle PS-R en PS, contour A/1 décalé 38 est 138 nord, E/1 décalé 38 ouest 138 nord,
+            E/2 décalé 38 ouest 67 sud et A/2 décalé 38 est 67 sud, solives de 1 à 3, dessus à -16; 2hRoDEf7BrUaLwOBejxLLC
+    dalle PN-R en PN, contour A/2 décalé 38 est 67 nord, E/2 décalé 38 ouest 67 nord,
+            E/3 décalé 38 ouest 138 sud et A/3 décalé 38 est 138 sud, solives de 1 à 3, dessus à -16; 1ckwBEmUAlJ61B6twicTqW
+        trémie TR-R, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 3b_BcejsfmuqVW9X3oko8J
+    dalle RS-R en PSR, contour A/1 décalé 38 est 38 nord, E/1 décalé 38 ouest 38 nord,
+            E/1 décalé 38 ouest 138 nord et A/1 décalé 38 est 138 nord, solives de 1 à 3, dessus à -16; 0wpE8fODmp$57lbcqUKT7S
+    dalle RN-R en PNR, contour A/3 décalé 38 est 138 sud, E/3 décalé 38 ouest 138 sud,
+            E/3 décalé 38 ouest 38 sud et A/3 décalé 38 est 38 sud, solives de 1 à 3, dessus à -16; 3IAT8lpeeDv33fzRgN0yrb
+    lisse UR-R1 en UR, le long de A/1 décalé 126 est 138 nord et A/2 décalé 126 est 67 sud, base -251; 0QrZNlqvMEeOXF4J$KQY1S
+    lisse UR-R2 en UR, le long de A/2 décalé 126 est 67 nord et A/3 décalé 126 est 138 sud, base -251; 0XxKJnWw0tZZ5JYRjkgR0g
+    lisse UR-R3 en UR, le long de E/1 décalé 126 ouest 138 nord et E/2 décalé 126 ouest 67 sud, base -251; 2XHPQVevRZnn0UeFeW_qaX
+    lisse UR-R4 en UR, le long de E/2 décalé 126 ouest 67 nord et E/3 décalé 126 ouest 138 sud, base -251; 0ihPrR2E2HoRdmUjZZmpsY
+    dalle SP-R en SP, contour A/1, E/1, E/3 et A/3, dessus à 0; 1qy1X2ID6isq4T5WeafA92
+        trémie TS-R, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 35BPX2CIgShvnmSFXFjGK9
+    # Les lattes sous les solives du sous-sol, puis le parement qui descend devant la rive.
+    dalle LC-1 en LC, contour A/1 décalé 200 est 200 nord, E/1 décalé 200 ouest 200 nord,
+            E/3 décalé 200 ouest 200 sud et A/3 décalé 200 est 200 sud, fourrures de A à E, dessus à -251; 2DIs2yYqmplrcdOlztv_lg
+        trémie LT-1, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 0M9ClS17ZvKsN0bUNSvins
+    mur MR-RS en MR, de A/1 à E/1, face intérieure sur l'axe, hauteur 300, base -300; 26VN_cRYiNvpKkryi60uii
+    mur MR-RE en MR, de E/1 à E/3, face intérieure sur l'axe, hauteur 300, base -300; 1ws0nACKR5w6TJhkHdjE9d
+    mur MR-RN en MR, de E/3 à A/3, face intérieure sur l'axe, hauteur 300, base -300; 0FpuaTscrOjg39qG2AEJiN
+    mur MR-RO en MR, de A/3 à A/1, face intérieure sur l'axe, hauteur 300, base -300; 15ypAcOFehEcQrhYEGMh_E
+    # Les murs du rez-de-chaussée.
+    mur ME-R-S en ME, de A/1 à E/1, structure sur l'axe, hauteur 2439; 0ZHjtgrJPzh4INkiq0y8xY
+        fenêtre F-101 en F1, centrée à 2100; 3m9sE8hHBscPgiw2cJoVsB
+        porte P-101 en P1, centrée à 4725; 1JmC1fPsgcsLXZ6dxiiuHZ
+        fenêtre F-102 en F1, centrée à 7600; 0yaLbTsx00BNjWdbI$GE2T
+    mur ME-R-E en ME, de E/1 à E/3, structure sur l'axe, hauteur 2439; 3fwc3M5WGPzH1_YtnO2q0r
+        fenêtre F-103 en F2, centrée à 2200; 2$WdySewj0bdza_8I7KiEr
+        fenêtre F-104 en F3, centrée à 5600; 2zYlFXbrvUwWYv_XABDUGJ
+    mur ME-R-N en ME, de E/3 à A/3, structure sur l'axe, hauteur 2439; 1u2PzQvgQ77kbUrfsE3wCO
+        porte P-102 en P2, centrée à 1750; 3kPabdX_AyvR_Qwyz4lGqa
+        fenêtre F-105 en F2, centrée à 8250; 2mVu0SxW2uWf$psBs5CEtP
+    mur ME-R-O en ME, de A/3 à A/1, structure sur l'axe, hauteur 2439; 2epQdQexZ4qxhkhBEHMToi
+        fenêtre F-106 en F2, centrée à 2100; 1NQlzuoX1Y6wUkV_S9zYbz
+        fenêtre F-107 en F1, centrée à 6000; 3iA4D_lN9r2NANYsPY4_xZ
+    # Les solins au-dessus et au-dessous de chaque ouverture, sortis devant le clin.
+    solin ST-F-101 en SL, le long de A/1 décalé 1150 est 50 sud et B/1 décalé 1150 ouest 50 sud, base 2100; 2YHnnlg1kOJzRbsPy13kN0
+    solin SA-F-101 en SB, le long de A/1 décalé 1200 est 50 sud et B/1 décalé 1200 ouest 50 sud, base 675; 2KPK_lPXZYTDKKgMnFPSnP
+    solin ST-P-101 en SL, le long de B/1 décalé 12 ouest 50 sud et C/1 décalé 12 est 50 sud, base 2083; 1auhoXlGVyTsMqyCD5QUYy
+    solin ST-F-102 en SL, le long de D/1 décalé 390 est 50 sud et E/1 décalé 1050 ouest 50 sud, base 2100; 1KYSRL19I9w0mYAlsPqFVV
+    solin SA-F-102 en SB, le long de D/1 décalé 440 est 50 sud et E/1 décalé 1100 ouest 50 sud, base 675; 1ccccVPXqD4hwq8Kn8zNYZ
+    solin ST-F-103 en SL, le long de E/1 décalé 50 est 1550 nord et E/2 décalé 50 est 1050 sud, base 2100; 0SOzF0tNcNkhDSqr4ZQ9RB
+    solin SA-F-103 en SB, le long de E/1 décalé 50 est 1600 nord et E/2 décalé 50 est 1100 sud, base 775; 0$tglr65UqDO0f58X2Sw1Z
+    solin ST-F-104 en SL, le long de E/2 décalé 50 est 1150 nord et E/3 décalé 50 est 1950 sud, base 2100; 019kDYBrUGcEs42UywGDiK
+    solin SA-F-104 en SB, le long de E/2 décalé 50 est 1200 nord et E/3 décalé 50 est 2000 sud, base 1075; 3VwrTmAX2hWMQx717AtwRY
+    solin ST-P-102 en SL, le long de E/3 décalé 938 ouest 50 nord et D/3 décalé 778 est 50 nord, base 2083; 0_gBXDLjTEO9Okq2iFWWTL
+    solin ST-F-105 en SL, le long de A/3 décalé 2000 est 50 nord et A/3 décalé 700 est 50 nord, base 2100; 07MUHWgIaQQwnGJWvKyrma
+    solin SA-F-105 en SB, le long de A/3 décalé 1950 est 50 nord et A/3 décalé 750 est 50 nord, base 775; 29iamkrzHNl14cbl2Ii2E8
+    solin ST-F-106 en SL, le long de A/3 décalé 50 ouest 1450 sud et A/2 décalé 50 ouest 1450 nord, base 2100; 2bb0gkP6oG1mlGPcyFsKXu
+    solin SA-F-106 en SB, le long de A/3 décalé 50 ouest 1500 sud et A/2 décalé 50 ouest 1500 nord, base 775; 0ETmnEmq9LAKuV8VAEfENi
+    solin ST-F-107 en SL, le long de A/2 décalé 50 ouest 850 sud et A/1 décalé 50 ouest 1150 nord, base 2100; 04X0LPldvwHb40UUlYAdze
+    solin SA-F-107 en SB, le long de A/2 décalé 50 ouest 900 sud et A/1 décalé 50 ouest 1200 nord, base 675; 3gD4xR9nM8xJypgPbc_bjz
+    mur CR-1 en C2, de A/2 décalé 2100 est à B/2 décalé 58 ouest, centré sur l'axe, hauteur 2439; 2tmv9JL6B$ZskDOQdtDtkJ
+    mur CR-2 en C2, de B/2 décalé 58 sud à B/3 décalé 173 sud, centré sur l'axe, hauteur 2439; 1QZVd0nMLe3TDThFaZoVmj
+        porte P-111 en P3, centrée à 3700, linteau 184, montants doublés; 1LsfZ91cuNPb1sxwuizfZi
+    mur CR-3 en C2, de C/2 décalé 58 sud à C/3 décalé 1024 sud, centré sur l'axe, hauteur 2439; 0MvSZEflvPYT5T0h0V9G72
+    mur CR-4 en C1, de B/3 décalé 58 est 1024 sud à C/3 décalé 58 ouest 1024 sud, centré sur l'axe, hauteur 2439; 3QFpHhrJwCJzc$xFpho7Bt
+        porte P-112 en P3, centrée à 467; 2Y2rsZLm7DJksz_zH9tZwV
+    mur CR-5 en C1, de B/2 décalé 1670 ouest 1342 nord à B/3 décalé 1670 ouest 173 sud, centré sur l'axe, hauteur 2439; 2yedp4tPfOSIn6h3nzd3fN
+    mur CR-6 en C1, de B/2 décalé 1612 ouest 1400 nord à B/2 décalé 58 ouest 1400 nord, centré sur l'axe, hauteur 2439; 11BocegDfua7lr9FzQ9mIk
+    mur CR-7 en C1, de B/1 décalé 400 ouest 173 nord à B/2 décalé 400 ouest 1800 sud, centré sur l'axe, hauteur 2439; 1AE9VSKuQ62t8a$uu9PQUS
+    mur CR-8 en C1, de D/1 décalé 410 ouest 173 nord à D/2 décalé 410 ouest 1800 sud, centré sur l'axe, hauteur 2439; 0Thonry8noMEFLDf8b_1_i
+    mur CR-9 en C1, de D/3 décalé 340 est 800 sud à D/3 décalé 340 est 173 sud, centré sur l'axe, hauteur 2439; 1U4uOE5070HRya0gzbF0to
+    mur CR-10 en C1, de D/3 décalé 398 est 742 sud à D/3 décalé 652 est 742 sud, centré sur l'axe, hauteur 2439; 2tTElVrWdyTSSFB7CaTnzw
+    mur CR-11 en C1, de D/3 décalé 710 est 800 sud à D/3 décalé 710 est 173 sud, centré sur l'axe, hauteur 2439; 3femAzZtHmQ2hxMK8O5UDk
+    poteau PB-1 en PB, à D/2 décalé 1140 est, hauteur 2439; 0AYp$QLaGAXubVkt0czbaB
+    # Les planchers finis et les plafonds, pièce par pièce, arrêtés contre les cloisons.
+    dalle FR-salon en FE, contour A/1 décalé 173 est 173 nord, B/1 décalé 458 ouest 173 nord,
+            B/2 décalé 458 ouest 1800 sud, B/2 décalé 342 ouest 1800 sud, B/2 décalé 342 ouest 58 sud,
+            A/2 décalé 2100 est 58 sud, A/2 décalé 2100 est 58 nord, B/2 décalé 58 ouest 58 nord,
+            B/2 décalé 58 ouest 1342 nord, B/2 décalé 1728 ouest 1342 nord,
+            B/3 décalé 1728 ouest 173 sud et A/3 décalé 173 est 173 sud, dessus à 19; 1wHbUll7v2ZlbznSnlVrC$
+    dalle PR-salon en PF, contour A/1 décalé 173 est 173 nord, B/1 décalé 458 ouest 173 nord,
+            B/2 décalé 458 ouest 1800 sud, B/2 décalé 342 ouest 1800 sud, B/2 décalé 342 ouest 58 sud,
+            A/2 décalé 2100 est 58 sud, A/2 décalé 2100 est 58 nord, B/2 décalé 58 ouest 58 nord,
+            B/2 décalé 58 ouest 1342 nord, B/2 décalé 1728 ouest 1342 nord,
+            B/3 décalé 1728 ouest 173 sud et A/3 décalé 173 est 173 sud, fourrures de A à E, dessus à 2439; 0hA$cIpFgYiTjviL929pxw
+    dalle FR-entree en FC, contour B/1 décalé 342 ouest 173 nord, D/1 décalé 468 ouest 173 nord,
+            D/2 décalé 468 ouest 1800 sud,
+            D/2 décalé 468 ouest 58 sud et B/2 décalé 342 ouest 58 sud, dessus à 19; 3tTc0yy3TkBqwsQ7UcajLJ
+    dalle PR-entree en PF, contour B/1 décalé 342 ouest 173 nord, D/1 décalé 468 ouest 173 nord,
+            D/2 décalé 468 ouest 1800 sud,
+            D/2 décalé 468 ouest 58 sud et B/2 décalé 342 ouest 58 sud, fourrures de A à E, dessus à 2439; 3RVJSnBEGGifkIHcpnt0Ra
+    dalle FR-repas en FE, contour D/1 décalé 352 ouest 173 nord, E/1 décalé 173 ouest 173 nord,
+            E/2 décalé 173 ouest 58 nord, C/2 décalé 58 est 58 nord, C/2 décalé 58 est 58 sud,
+            D/2 décalé 468 ouest 58 sud,
+            D/2 décalé 468 ouest 1800 sud et D/2 décalé 352 ouest 1800 sud, dessus à 19; 0SjvgLkO1ep55fyFKWLNxx
+    dalle PR-repas en PF, contour D/1 décalé 352 ouest 173 nord, E/1 décalé 173 ouest 173 nord,
+            E/2 décalé 173 ouest 58 nord, C/2 décalé 58 est 58 nord, C/2 décalé 58 est 58 sud,
+            D/2 décalé 468 ouest 58 sud,
+            D/2 décalé 468 ouest 1800 sud et D/2 décalé 352 ouest 1800 sud, fourrures de A à E, dessus à 2439; 3kqYKRjNDGhS1Zfa2kuEuM
+    dalle FR-cuisine en FC, contour C/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
+            E/3 décalé 173 ouest 173 sud, D/3 décalé 768 est 173 sud, D/3 décalé 768 est 800 sud,
+            D/3 décalé 282 est 800 sud, D/3 décalé 282 est 173 sud, B/3 décalé 58 est 173 sud,
+            B/3 décalé 58 est 966 sud et C/3 décalé 58 est 966 sud, dessus à 19; 0pbaRkD4KdackgsePtBNJE
+    dalle PR-cuisine en PF, contour C/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
+            E/3 décalé 173 ouest 173 sud, D/3 décalé 768 est 173 sud, D/3 décalé 768 est 800 sud,
+            D/3 décalé 282 est 800 sud, D/3 décalé 282 est 173 sud, B/3 décalé 58 est 173 sud,
+            B/3 décalé 58 est 966 sud et C/3 décalé 58 est 966 sud, fourrures de A à E, dessus à 2439; 3fE61chtWQP8G5qBT7q4yk
+    dalle FR-eau en FC, contour B/2 décalé 1612 ouest 1458 nord, B/2 décalé 58 ouest 1458 nord,
+            B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, dessus à 19; 2JpAAbJ432Hm$nZewzCoGp
+    dalle PR-eau en PF, contour B/2 décalé 1612 ouest 1458 nord, B/2 décalé 58 ouest 1458 nord,
+            B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, fourrures de A à E, dessus à 2439; 0q9VR6r69t13m9YR9MxAYr
+    escalier ES-2 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'à etage, 14 marches, main courante à droite; 2ko7tF62eAjVljGDV6$orS
+    escalier ES-3 en EX, de B/1 décalé 525 est 1300 sud à B/1 décalé 525 est 100 sud, hauteur 500, 3 marches, base -500; 1nhNONzVBjcK$h1w27dnPn
+    dalle TE-1 en TE, contour E/3 décalé 3150 ouest 95 nord, E/3 décalé 350 ouest 95 nord, E/3 décalé 350 ouest 2500 nord et E/3 décalé 3150 ouest 2500 nord, dessus à -20, solives de 1 à 3; 22_nGd52GOxKLscm1SXs86
+    poteau PI-1 en PI, à E/3 décalé 3000 ouest 2460 nord, hauteur 1764, base -2000; 3rbrkDpp5c7sVHbDtRVYXZ
+    poteau PI-2 en PI, à E/3 décalé 2400 ouest 2460 nord, hauteur 1764, base -2000; 199Z9miD3PM3MfwtjVOlwy
+    poteau PI-3 en PI, à E/3 décalé 500 ouest 2460 nord, hauteur 1764, base -2000; 2PGj8BwGGZmfs9qgCLB$b$
+    escalier ES-4 en EX, de E/3 décalé 1450 ouest 3340 nord à E/3 décalé 1450 ouest 2500 nord, hauteur 480, 3 marches, base -500; 0_ytgBuJb2Wad1SFthIwxx
+    # Les appareils sanitaires et la cuisine.
+    appareil TO-1 en TO, à B/3 décalé 1312 ouest 540 sud, base 19; 2hLXHnbsncSaSrXUIFAVeP
+    appareil LV-1 en LV, à B/3 décalé 1350 ouest 1700 sud, base 19, tourné 90; 0n5Xpms4uMRnD4oGGuxuSh
+    meuble LS-1 en SE1, à B/2 décalé 420 ouest 1860 nord, tourné 270, base 19; 1u4yKFL8915g__O0v5pOKu
+    meuble LS-2 en SE1, à B/2 décalé 420 ouest 1860 nord, tourné 270, base 975; 3rh4oAm8ouUZr5Nrcvl2hR
+    meuble CP-1 en CP, à E/3 décalé 490 ouest 1650 sud, tourné 270, base 19; 02bjULTdViilvRk9BoCkvk
+    meuble CU-1 en CU, à E/2 décalé 500 ouest 700 nord, tourné 270, base 19; 29zvzJ_vzoiApOjr5yRUSL
+    meuble FR-1 en FR, à C/2 décalé 450 est 1100 nord, tourné 90, base 19; 1k$vdUPQm_wjYp4a9HiGca
+    appareil CH-1 en CH, à E/2 décalé 420 ouest 700 nord, base 1650, tourné 270; 14uZIB5qzMLtcqi3lMs76c
+    conduit HT-1 en HT, le long de E/2 décalé 400 ouest 700 nord 1800 haut,
+            E/2 décalé 400 ouest 700 nord 2100 haut et E/2 décalé 150 est 700 nord 2100 haut; 09vCsUEVgz7MFx_SS$UEsZ
+    appareil BE-3 en BE, à E/2 décalé 160 est 700 nord, base 2000, tourné 270; 0RxFKtRewvMFOrNTwsmm4p
+    meuble SA-1 en SA, à A/2 décalé 2100 est 1000 sud, base 19; 3zuEdHYT_9b7eAtStTmzKJ
+    meuble FA-1 en FA, à A/1 décalé 700 est 1400 nord, tourné 90, base 19; 30Lxh6zPV0jsL1yHzVBUcG
+    meuble TP-1 en TP, à A/1 décalé 2100 est 1700 nord, base 19; 1QElevGftAFly35yzjco3W
+    meuble TA-1 en TA, à D/2 décalé 1340 est 1900 sud, base 19; 1YRfc1_dJzRjgl3PU4a8Vh
+    meuble CS-1 en CS, à D/2 décalé 840 est 1250 sud, base 19; 1G50FxEDG6ZU9F3ImP0h4W
+    meuble CS-2 en CS, à E/2 décalé 1500 ouest 1250 sud, base 19; 0CjKUAFVfQ2ZDoJOOk7P$q
+    meuble CS-3 en CS, à D/1 décalé 840 est 1350 nord, tourné 180, base 19; 2KYX_$2IVU1_uf_FMwZ98k
+    meuble CS-4 en CS, à E/1 décalé 1500 ouest 1350 nord, tourné 180, base 19; 1XSwiMlt5K_npHvSjeR84Q
+    # La plomberie dans les cloisons : la colonne monte dans sa gaine, jusqu'au toit.
+    tuyau CO-2 en AB1, le long de D/3 décalé 528 est 478 sud et D/3 décalé 528 est 478 sud 2690 haut; 0$DF0P62wyZ9rZaJWQM$iL
+    tuyau EF-6 en EF2, le long de D/3 décalé 470 est 620 sud 2560 haut, D/3 décalé 1110 est 620 sud 2560 haut,
+            D/3 décalé 1110 est 220 sud 2560 haut et D/3 décalé 1110 est 220 sud 3240 haut; 3xcRWXFnoTKSEqsEafOMnW
+    tuyau EC-6 en EC2, le long de D/3 décalé 440 est 560 sud 2560 haut, D/3 décalé 1170 est 560 sud 2560 haut,
+            D/3 décalé 1170 est 220 sud 2560 haut et D/3 décalé 1170 est 220 sud 3240 haut; 0qZCYvENueyuzJf6k$vSwF
+    # L'air frais monte aux chambres dans les cloisons ; l'air vicié vient des pièces d'eau.
+    conduit AF-3 en AF, le long de B/2 décalé 1670 ouest 400 nord -690 haut et B/2 décalé 1670 ouest 1942 nord -690 haut; 03PPUBnIDM9aL5k7pTNWm_
+    conduit AM-1 en AF1, le long de B/2 décalé 1670 ouest 1942 nord -690 haut,
+            B/2 décalé 1670 ouest 1942 nord 2560 haut,
+            B/2 décalé 1670 ouest 800 nord 2560 haut et B/2 décalé 1670 ouest 800 nord 2700 haut; 3yK0f$QY0r6TENRQwV2Pr7
+    conduit AM-2 en AF1, le long de B/1 décalé 400 ouest 773 nord -690 haut,
+            B/1 décalé 400 ouest 773 nord 2560 haut,
+            B/2 décalé 400 ouest 1300 sud 2560 haut et B/2 décalé 400 ouest 1300 sud 2700 haut; 1QD6VQZhPbB1vt7vdclTZk
+    conduit AM-3 en AF1, le long de D/1 décalé 410 ouest 773 nord -690 haut,
+            D/1 décalé 410 ouest 773 nord 2560 haut,
+            D/1 décalé 410 ouest 1600 nord 2560 haut et D/1 décalé 410 ouest 1600 nord 2700 haut; 2WEoikz5i77My9LThpcq45
+    conduit AV-3 en AV1, le long de B/3 décalé 1670 ouest 1458 sud -340 haut,
+            B/3 décalé 1670 ouest 1458 sud 2250 haut et B/3 décalé 1600 ouest 1458 sud 2250 haut; 2NAzK7XlQbjNzYTx7A2GFD
+    appareil GR-R1 en GR1, à B/3 décalé 1600 ouest 1458 sud, base 2175, tourné 90; 0PkQJuJk$YbgqZlqqlwySA
+    # Les circuits : chacun part du panneau, passe sous les solives et monte dans le mur qu'il dessert.
+    appareil CM-1 en CM, à A/1 décalé 170 ouest 700 nord, base 900, tourné 270; 1eioEbFeyQ8nVIfZEUIZLI
+    câble BR-1 en BR, le long de A/1 décalé 170 ouest 700 nord 900 haut,
+            A/1 décalé 170 ouest 700 nord -700 haut,
+            A/1 décalé 420 est 700 nord -700 haut et A/1 décalé 420 est 1500 nord -700 haut; 0zaY9YI7lOscAYE77n5oI1
+    câble E-1 en N14, le long de A/1 décalé 420 est 1500 nord -740 haut, A/1 décalé 420 est 1500 nord -330 haut,
+            A/2 décalé 420 est 300 sud -330 haut, B/2 décalé 900 ouest 300 sud -330 haut,
+            B/1 décalé 900 ouest 70 nord -330 haut, B/1 décalé 900 ouest 70 nord 358 haut,
+            A/1 décalé 650 est 70 nord 358 haut, A/1 décalé 70 est 70 nord 358 haut,
+            A/1 décalé 70 est 650 nord 358 haut et A/2 décalé 70 est 600 sud 358 haut; 0GeTE25EsMi3prWj7TFKAs
+    appareil PD-101 en PD, à B/1 décalé 900 ouest 196 nord, base 300, tourné 180; 1P_$$rk1l7RPo$JqZvC6Ui
+    appareil PD-102 en PD, à A/1 décalé 650 est 196 nord, base 300, tourné 180; 20o_FXuMv82UtIRRmxTrPe
+    appareil PD-103 en PD, à A/1 décalé 196 est 650 nord, base 300, tourné 90; 1asrx0CNzAfrWRaWIHZV8K
+    appareil PD-104 en PD, à A/2 décalé 196 est 600 sud, base 300, tourné 90; 09ROuXe3Blw6FUQ2qM1158
+    câble E-2 en N14, le long de A/1 décalé 420 est 1500 nord -752 haut, A/1 décalé 420 est 1500 nord -342 haut,
+            A/2 décalé 420 est 300 sud -342 haut, D/2 décalé 40 est 300 sud -342 haut,
+            D/1 décalé 40 est 70 nord -342 haut, D/1 décalé 40 est 70 nord 358 haut,
+            E/1 décalé 700 ouest 70 nord 358 haut, E/1 décalé 70 ouest 70 nord 358 haut,
+            E/1 décalé 70 ouest 900 nord 358 haut et E/2 décalé 70 ouest 600 sud 358 haut; 0nz2YXDWPtsYHFPDV6L7h5
+    appareil PD-105 en PD, à D/1 décalé 40 est 196 nord, base 300, tourné 180; 1zc2hNN_3oNKd7GodkLt2y
+    appareil PD-106 en PD, à E/1 décalé 700 ouest 196 nord, base 300, tourné 180; 0rYPNPlxXZG0JykWCFfpf2
+    appareil PD-107 en PD, à E/1 décalé 196 ouest 900 nord, base 300, tourné 270; 078$q3ZO9SFrzTb6Kjmwpg
+    appareil PD-108 en PD, à E/2 décalé 196 ouest 600 sud, base 300, tourné 270; 1le7PZmPZchRbjflYxgBax
+    câble E-3 en N12, le long de A/1 décalé 420 est 1500 nord -764 haut, A/1 décalé 420 est 1500 nord -354 haut,
+            A/2 décalé 420 est 300 sud -354 haut, E/2 décalé 70 ouest 300 sud -354 haut,
+            E/3 décalé 70 ouest 1200 sud -354 haut,
+            E/3 décalé 70 ouest 1200 sud 1058 haut et E/3 décalé 70 ouest 1800 sud 1058 haut; 0ydMHiANW3rXDMS5EIjtlZ
+    appareil PD-109 en PD, à E/3 décalé 196 ouest 1200 sud, base 1000, tourné 270; 1dV_Qwb$bBzPh3hAiO$Tbm
+    appareil PD-110 en PD, à E/3 décalé 196 ouest 1800 sud, base 1000, tourné 270; 3mOV_cb4G3zX313olpSNDq
+    câble E-4 en N12, le long de A/1 décalé 420 est 1500 nord -776 haut, A/1 décalé 420 est 1500 nord -366 haut,
+            A/2 décalé 420 est 300 sud -366 haut, E/2 décalé 70 ouest 300 sud -366 haut,
+            E/2 décalé 70 ouest 1140 nord -366 haut et E/2 décalé 70 ouest 1140 nord 1058 haut; 0RDSyFokJ3SoM6ymqlza9Z
+    appareil PD-111 en PD, à E/2 décalé 196 ouest 1140 nord, base 1000, tourné 270; 21KZTG4kzQG0VlfplpN9cf
+    câble E-5 en N14, le long de A/1 décalé 420 est 1500 nord -788 haut, A/1 décalé 420 est 1500 nord -378 haut,
+            A/2 décalé 420 est 300 sud -378 haut, A/2 décalé 70 est 300 sud -378 haut,
+            A/2 décalé 70 est 500 nord -378 haut,
+            A/2 décalé 70 est 500 nord 358 haut et A/3 décalé 70 est 600 sud 358 haut; 2iy9h2YfTbbnP8wjliPmMw
+    appareil PD-112 en PD, à A/2 décalé 196 est 500 nord, base 300, tourné 90; 2g4pB7pS373Zaz3L4M30lO
+    appareil PD-113 en PD, à A/3 décalé 196 est 600 sud, base 300, tourné 90; 1Qx74qCO_iiuUvh_OeVxIH
+    câble E-6 en N83, le long de A/1 décalé 420 est 1500 nord -800 haut, A/1 décalé 420 est 1500 nord -390 haut,
+            A/2 décalé 420 est 300 sud -390 haut, E/2 décalé 70 ouest 300 sud -390 haut,
+            E/2 décalé 70 ouest 600 nord -390 haut et E/2 décalé 70 ouest 600 nord 358 haut; 3a_6p37un53Mh_5qMHsTKp
+    câble E-7 en N103, le long de A/1 décalé 420 est 1500 nord -815 haut,
+            A/1 décalé 420 est 1500 nord -405 haut, A/2 décalé 420 est 300 sud -405 haut,
+            B/2 décalé 300 sud -405 haut,
+            B/2 décalé 1860 nord -405 haut et B/2 décalé 1860 nord 958 haut; 2TVklyeixDlVMJLOT2hU0U
+    appareil PE-101 en PE, à A/1 décalé 2100 est 210 nord, base 20, tourné 180; 33GhyZW3vewTGFhd8C85uK
+    câble E-11 en N122, le long de A/1 décalé 420 est 1500 nord -830 haut,
+            A/1 décalé 420 est 1500 nord -420 haut, A/2 décalé 420 est 300 sud -420 haut,
+            B/2 décalé 1050 ouest 300 sud -420 haut, B/1 décalé 1050 ouest 70 nord -420 haut,
+            B/1 décalé 1050 ouest 70 nord 95 haut et A/1 décalé 2100 est 70 nord 95 haut; 1mCDQgnL6ikxzF$BFkm3Tp
+    appareil PE-102 en PE, à A/2 décalé 210 est 1800 sud, base 20, tourné 90; 1gkAhnbpJyEBIFHfj4hzb5
+    câble E-12 en N122, le long de A/1 décalé 420 est 1500 nord -842 haut,
+            A/1 décalé 420 est 1500 nord -432 haut, A/2 décalé 420 est 300 sud -432 haut,
+            A/2 décalé 70 est 300 sud -432 haut, A/2 décalé 70 est 750 sud -432 haut,
+            A/2 décalé 70 est 750 sud 95 haut et A/2 décalé 70 est 1800 sud 95 haut; 2LAkNFIGCOFCEcxaB3Z2DZ
+    appareil PE-103 en PE, à D/1 décalé 1340 est 210 nord, base 20, tourné 180; 07cJ9r8H$gnS_2Kk0ZgbmR
+    câble E-13 en N122, le long de A/1 décalé 420 est 1500 nord -854 haut,
+            A/1 décalé 420 est 1500 nord -444 haut, A/2 décalé 420 est 300 sud -444 haut,
+            E/2 décalé 950 ouest 300 sud -444 haut, E/1 décalé 950 ouest 70 nord -444 haut,
+            E/1 décalé 950 ouest 70 nord 95 haut et D/1 décalé 1340 est 70 nord 95 haut; 3ytxY$xG_oOsxUW_RDkndU
+    appareil PE-104 en PE, à E/2 décalé 210 ouest 1700 sud, base 20, tourné 270; 168GK13vXODWuza4elmVNv
+    câble E-14 en N122, le long de A/1 décalé 420 est 1500 nord -866 haut,
+            A/1 décalé 420 est 1500 nord -456 haut, A/2 décalé 420 est 300 sud -456 haut,
+            E/2 décalé 70 ouest 300 sud -456 haut, E/2 décalé 70 ouest 850 sud -456 haut,
+            E/2 décalé 70 ouest 850 sud 95 haut et E/2 décalé 70 ouest 1700 sud 95 haut; 0oBhEDG4BznBPH6ozsQKoc
+    appareil PE-105 en PE, à A/2 décalé 210 est 2100 nord, base 20, tourné 90; 3Fz8ujSyis3hP09OPAt2Z6
+    câble E-15 en N122, le long de A/1 décalé 420 est 1500 nord -878 haut,
+            A/1 décalé 420 est 1500 nord -468 haut, A/2 décalé 420 est 300 sud -468 haut,
+            A/2 décalé 70 est 300 sud -468 haut, A/3 décalé 70 est 1050 sud -468 haut,
+            A/3 décalé 70 est 1050 sud 95 haut et A/2 décalé 70 est 2100 nord 95 haut; 1slWa5Nj$wWCGCzwPABjCG
+    appareil PE-106 en PE, à C/3 décalé 95 est 1900 sud, base 20, tourné 90; 2X1A6KH6OdVQZ0jaYdIUwQ
+    câble E-16 en N122, le long de A/1 décalé 420 est 1500 nord -890 haut,
+            A/1 décalé 420 est 1500 nord -480 haut, A/2 décalé 420 est 300 sud -480 haut,
+            C/2 décalé 300 sud -480 haut, C/3 décalé 1900 sud -480 haut,
+            C/3 décalé 1900 sud 95 haut et C/3 décalé 1900 sud 95 haut; 1bq5nFZbzxt0F1MGx192vp
+    # L'éclairage : l'interrupteur, puis le plafonnier de la pièce, entre les solives.
+    câble E-20 en N14, le long de A/1 décalé 420 est 1500 nord -910 haut,
+            A/1 décalé 420 est 1500 nord -500 haut,
+            A/2 décalé 420 est 300 sud -500 haut et B/2 décalé 200 ouest 300 sud -500 haut; 1WTtbw8F9WlPKdAiosb$et
+    appareil IN-101 en IN, à B/2 décalé 80 ouest 400 nord, base 1100, tourné 270; 1SV8SfLUZBK3$vHZLHRpLW
+    appareil LU-101 en LU, à A/2 décalé 2100 est 1700 sud, base 2357; 0gb_WLO6F3sHVLPRbjPOx4
+    câble E-21 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut, B/2 décalé 32 ouest 300 sud -500 haut,
+            B/2 décalé 32 ouest 400 nord -500 haut, B/2 décalé 32 ouest 400 nord 2560 haut,
+            A/2 décalé 2100 est 400 nord 2560 haut,
+            A/2 décalé 2100 est 1700 sud 2560 haut et A/2 décalé 2100 est 1700 sud 2400 haut; 2C3yYmnZagBzzUI8T1RSPP
+    appareil IN-102 en IN, à D/1 décalé 490 ouest 1500 nord, base 1100, tourné 270; 0Qs8qAxcZ8Wuko6nrxbWLc
+    appareil LU-102 en LU, à C/1 décalé 450 ouest 1500 nord, base 2357; 2GwkyfIBate$oUe3F0q7LH
+    câble E-22 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut,
+            D/2 décalé 410 ouest 300 sud -500 haut, D/1 décalé 410 ouest 1500 nord -500 haut,
+            D/1 décalé 410 ouest 1500 nord 2560 haut,
+            C/1 décalé 450 ouest 1500 nord 2560 haut et C/1 décalé 450 ouest 1500 nord 2400 haut; 0t4Rjb8B1cv_Gae3P2lf1r
+    appareil IN-103 en IN, à D/1 décalé 330 ouest 1900 nord, base 1100, tourné 90; 23MgiLkzwv5g3x1JTMafEU
+    appareil LU-103 en LU, à D/2 décalé 1340 est 1900 sud, base 2357; 13zDSkayEgXTHatPTGBGf4
+    câble E-23 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut,
+            D/2 décalé 410 ouest 300 sud -500 haut, D/1 décalé 410 ouest 1900 nord -500 haut,
+            D/1 décalé 410 ouest 1900 nord 2560 haut, D/1 décalé 1340 est 1900 nord 2560 haut,
+            D/2 décalé 1340 est 1900 sud 2560 haut et D/2 décalé 1340 est 1900 sud 2400 haut; 2cTHLu2XUd_QIuTePEzr1d
+    appareil IN-104 en IN, à C/2 décalé 81 est 400 nord, base 1100, tourné 90; 2811UrFbLy_O9_w$auTcRc
+    appareil LU-104 en LU, à D/2 décalé 1240 est 2000 nord, base 2357; 3fhUxJYNNdG$78eYxRXWE0
+    câble E-24 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut, C/2 décalé 31 est 300 sud -500 haut,
+            C/2 décalé 31 est 400 nord -500 haut, C/2 décalé 31 est 400 nord 2560 haut,
+            D/2 décalé 1240 est 400 nord 2560 haut,
+            D/2 décalé 1240 est 2000 nord 2560 haut et D/2 décalé 1240 est 2000 nord 2400 haut; 3zgHGuvwc5DBcHXqV9kAeO
+    appareil IN-105 en IN, à B/3 décalé 80 ouest 1200 sud, base 1100, tourné 270; 1rfhu2IpcEwsyLzWxnotBi
+    appareil LU-105 en LU, à B/3 décalé 800 ouest 1400 sud, base 2357; 2bVy4XuMOfCUOqwk35xYIV
+    câble E-25 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut, B/2 décalé 32 ouest 300 sud -500 haut,
+            B/3 décalé 32 ouest 1200 sud -500 haut, B/3 décalé 32 ouest 1200 sud 2560 haut,
+            B/3 décalé 800 ouest 1200 sud 2560 haut,
+            B/3 décalé 800 ouest 1400 sud 2560 haut et B/3 décalé 800 ouest 1400 sud 2400 haut; 0jllRf$BZzQfmNkMo$wdJx
+    appareil AU-101 en AU, à C/2 décalé 350 ouest 1300 sud, base 2362; 3HiszSC0Xp3Hu7p2cJjS7C
+
+à etage
+    # La charpente du plancher : rive, poutre affleurante, solives, puis le support collé et vissé.
+    lisse SR-E en SR, le long de A/1, E/1, E/3,
+            A/3 et A/1, face extérieure sur l'axe, base -251; 01vBCnG6DDXSSyLF9K2RSx
+    lisse PL-E en PL, le long de A/2 décalé 38 est et E/2 décalé 38 ouest, base -251; 3PjS0gvD0Kw9e4Y$0AsRlO
+    dalle PS-E en PS, contour A/1 décalé 38 est 138 nord, E/1 décalé 38 ouest 138 nord,
+            E/2 décalé 38 ouest 67 sud et A/2 décalé 38 est 67 sud, solives de 1 à 3, dessus à -16; 3JBMegTyuxaimq02NTRtag
+    dalle PN-E en PN, contour A/2 décalé 38 est 67 nord, E/2 décalé 38 ouest 67 nord,
+            E/3 décalé 38 ouest 138 sud et A/3 décalé 38 est 138 sud, solives de 1 à 3, dessus à -16; 1oRZw_sbofgBKdHNCFkYtR
+        trémie TR-E, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 1fYj5r9tkE_ZhKpkXN0n29
+    dalle RS-E en PSR, contour A/1 décalé 38 est 38 nord, E/1 décalé 38 ouest 38 nord,
+            E/1 décalé 38 ouest 138 nord et A/1 décalé 38 est 138 nord, solives de 1 à 3, dessus à -16; 00_rFiVesCgwz1HnPEhc86
+    dalle RN-E en PNR, contour A/3 décalé 38 est 138 sud, E/3 décalé 38 ouest 138 sud,
+            E/3 décalé 38 ouest 38 sud et A/3 décalé 38 est 38 sud, solives de 1 à 3, dessus à -16; 3Mph47rI0ETcfKVBXlG4LM
+    lisse UR-E1 en UR, le long de A/1 décalé 126 est 138 nord et A/2 décalé 126 est 67 sud, base -251; 0Ws$8J8706AIt9v5sV9rVA
+    lisse UR-E2 en UR, le long de A/2 décalé 126 est 67 nord et A/3 décalé 126 est 138 sud, base -251; 3P6j7mY$PLGe$cidPqsd7B
+    lisse UR-E3 en UR, le long de E/1 décalé 126 ouest 138 nord et E/2 décalé 126 ouest 67 sud, base -251; 2h_51krGjjCtrVd5CPDWBg
+    lisse UR-E4 en UR, le long de E/2 décalé 126 ouest 67 nord et E/3 décalé 126 ouest 138 sud, base -251; 38rXhy6fyVJMj9a3h1sd$S
+    dalle SP-E en SP, contour A/1, E/1, E/3 et A/3, dessus à 0; 1u7dfZ4GRQetX4H3bdpvCR
+        trémie TS-E, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 2e9MkLRb_N2MuNYkMKXoQx
+    mur MR-ES en MR, de A/1 à E/1, face intérieure sur l'axe, hauteur 251, base -251; 1oNqdIwgp8B9Lk$UoMrsfP
+    mur MR-EE en MR, de E/1 à E/3, face intérieure sur l'axe, hauteur 251, base -251; 1PsuotECFZd7vm2sCjc1WY
+    mur MR-EN en MR, de E/3 à A/3, face intérieure sur l'axe, hauteur 251, base -251; 1rW7JGzLMiv3$bsHeLEmPN
+    mur MR-EO en MR, de A/3 à A/1, face intérieure sur l'axe, hauteur 251, base -251; 38TpQwZFcGuzhEAPJrdieK
+    # Les murs de l'étage.
+    mur ME-E-S en ME, de A/1 à E/1, structure sur l'axe, hauteur 2439; 1tM7kZliBapm$YhXgtqLI0
+        fenêtre F-201 en F1, centrée à 2100; 0tW0i2EMBpObF0TvgnkzLi
+        fenêtre F-202 en F1, centrée à 7600; 0q0vpxDu5NgIlNd0em9UQK
+    mur ME-E-E en ME, de E/1 à E/3, structure sur l'axe, hauteur 2439; 3QhIFIluQzdhGNIXSezHtu
+        fenêtre F-203 en F2, centrée à 2200; 2lpS_keC5AKtrXpDsA$Amq
+        fenêtre F-204 en F3, centrée à 5400; 3YoPyIMS5efVf3_C9gz4Es
+    mur ME-E-N en ME, de E/3 à A/3, structure sur l'axe, hauteur 2439; 233sDCIx0dZ1vhL24yCGKu
+        fenêtre F-205 en F2, centrée à 4875; 3HGwx$w5nQNH$shpf0eGmR
+        fenêtre F-206 en F1, centrée à 7500; 1Tq5i7ryw1y2T5zNLdDlXo
+    mur ME-E-O en ME, de A/3 à A/1, structure sur l'axe, hauteur 2439; 2zrJJi$bv2qg1u0n0NHRPS
+        fenêtre F-207 en F2, centrée à 2100; 28t4Cyj6obrayesyVj6uiG
+        fenêtre F-208 en F2, centrée à 6000; 1J1pfyWMjGqaR90c2O57BD
+    # Les solins au-dessus et au-dessous de chaque ouverture, sortis devant le clin.
+    solin ST-F-201 en SL, le long de A/1 décalé 1150 est 50 sud et B/1 décalé 1150 ouest 50 sud, base 2100; 3vUHjGT$4zI5VeH_PfVGSn
+    solin SA-F-201 en SB, le long de A/1 décalé 1200 est 50 sud et B/1 décalé 1200 ouest 50 sud, base 675; 1U9QgsdxTizwORnwtU9XZ7
+    solin ST-F-202 en SL, le long de D/1 décalé 390 est 50 sud et E/1 décalé 1050 ouest 50 sud, base 2100; 1qk0TbISUZil5O_NkKbJ8c
+    solin SA-F-202 en SB, le long de D/1 décalé 440 est 50 sud et E/1 décalé 1100 ouest 50 sud, base 675; 1WXQejORtjjT7qrIeYVOUm
+    solin ST-F-203 en SL, le long de E/1 décalé 50 est 1550 nord et E/2 décalé 50 est 1050 sud, base 2100; 3w8o3lH2wx537KknBtHW6Z
+    solin SA-F-203 en SB, le long de E/1 décalé 50 est 1600 nord et E/2 décalé 50 est 1100 sud, base 775; 1jgfGT9nTLKbxlj0BbpuiK
+    solin ST-F-204 en SL, le long de E/2 décalé 50 est 950 nord et E/2 décalé 50 est 2050 nord, base 2100; 1QD_etfnV_8lSHA0IC_ncH
+    solin SA-F-204 en SB, le long de E/2 décalé 50 est 1000 nord et E/2 décalé 50 est 2000 nord, base 1075; 3L1eC$PVLogs8$dVqGyJ9T
+    solin ST-F-205 en SL, le long de C/3 décalé 125 est 50 nord et B/3 décalé 125 ouest 50 nord, base 2100; 2$StKbSqTr3e$LAWB1P3hx
+    solin SA-F-205 en SB, le long de C/3 décalé 75 est 50 nord et B/3 décalé 75 ouest 50 nord, base 775; 38HYX8ac0Tadge3JBOVbMY
+    solin ST-F-206 en SL, le long de B/3 décalé 1150 ouest 50 nord et A/3 décalé 1150 est 50 nord, base 2100; 3ASJJq8FDOA_7e6FK6$597
+    solin SA-F-206 en SB, le long de B/3 décalé 1200 ouest 50 nord et A/3 décalé 1200 est 50 nord, base 675; 0Ojw2h2RLSYBb1mvlr$lz4
+    solin ST-F-207 en SL, le long de A/3 décalé 50 ouest 1450 sud et A/2 décalé 50 ouest 1450 nord, base 2100; 1VCa4SmJ9CmlN3TaCWMds2
+    solin SA-F-207 en SB, le long de A/3 décalé 50 ouest 1500 sud et A/2 décalé 50 ouest 1500 nord, base 775; 3XZLsS1HL3oDogg_H2WX7e
+    solin ST-F-208 en SL, le long de A/2 décalé 50 ouest 1150 sud et A/1 décalé 50 ouest 1450 nord, base 2100; 0Rz2hurdGk97_EQWvNDGbw
+    solin SA-F-208 en SB, le long de A/2 décalé 50 ouest 1200 sud et A/1 décalé 50 ouest 1500 nord, base 775; 11WQ_xx6mA6CaJpKq2kGV_
+    mur CT-1 en C1, de A/2 décalé 173 est à C/2 décalé 58 ouest, centré sur l'axe, hauteur 2439; 1MVTlIhWg8YGQEIDkY0JTy
+    mur CT-2 en C1, de B/2 décalé 58 nord à B/3 décalé 173 sud, centré sur l'axe, hauteur 2439; 3Q$URUJ1_HXD4zR7eqOQer
+        porte P-203 en P3, centrée à 3500; 3KcumWehKx5rqrajJd0CH6
+    mur CT-3 en C1, de C/2 décalé 1058 sud à C/2 décalé 58 nord, centré sur l'axe, hauteur 2439; 2ipy3Ng$D0FS9CVQdOw7xB
+        porte P-201 en P3, centrée à 500; 3QE6rTA$q4GYyYtWTe3teI
+    mur CT-4 en C1, de C/2 décalé 58 est 1000 sud à D/2 décalé 1000 sud, centré sur l'axe, hauteur 2439; 1P6Aea5Z1FqCiONiGIL7rX
+        porte P-202 en P3, centrée à 440; 25YeVoSjdEinkCrrnuOfk$
+    mur CT-5 en C1, de D/2 décalé 942 sud à D/3 décalé 173 sud, centré sur l'axe, hauteur 2439; 2XECkE6rTERfP$6Vz6QmEx
+        porte P-204 en P3, centrée à 2300; 2w96ppj6$CIBYnTuG0v7cN
+    mur CT-6 en C1, de D/2 décalé 58 est à E/2 décalé 173 ouest, centré sur l'axe, hauteur 2439; 22qFKDiz$uU_qRtgvifoRL
+    mur CT-7 en C1, de C/1 décalé 173 nord à C/2 décalé 1058 sud, centré sur l'axe, hauteur 2439; 34GP_y33IRgTfxQbtmdyzM
+    parapet GC-1 en GC, le long de C/2 décalé 28 ouest 58 nord et C/3 décalé 28 ouest 1082 sud, base 0; 0VEopfEuCeI3VCwMae5gWP
+    # Les planchers finis et les plafonds de l'étage.
+    dalle FE-chambre-1 en FE, contour A/1 décalé 173 est 173 nord, C/1 décalé 58 ouest 173 nord,
+            C/2 décalé 58 ouest 58 sud et A/2 décalé 173 est 58 sud, dessus à 19; 1s5RvaKZupXZZvf4YMTjUD
+    dalle PE-chambre-1 en PT, contour A/1 décalé 173 est 173 nord, C/1 décalé 58 ouest 173 nord,
+            C/2 décalé 58 ouest 58 sud et A/2 décalé 173 est 58 sud, fourrures de A à E, dessus à 2439; 0O$$Sgy4xKnxBhp$gUC8Ou
+    dalle FE-chambre-2 en FE, contour C/1 décalé 58 est 173 nord, E/1 décalé 173 ouest 173 nord,
+            E/2 décalé 173 ouest 58 sud, D/2 décalé 58 est 58 sud,
+            D/2 décalé 58 est 1058 sud et C/2 décalé 58 est 1058 sud, dessus à 19; 2xK_Iuyn9bctQox8Jl24q5
+    dalle PE-chambre-2 en PT, contour C/1 décalé 58 est 173 nord, E/1 décalé 173 ouest 173 nord,
+            E/2 décalé 173 ouest 58 sud, D/2 décalé 58 est 58 sud,
+            D/2 décalé 58 est 1058 sud et C/2 décalé 58 est 1058 sud, fourrures de A à E, dessus à 2439; 2QlmJf36mvgK1Izkb7LB3o
+    dalle FE-chambre-3 en FE, contour A/2 décalé 173 est 58 nord, B/2 décalé 58 ouest 58 nord,
+            B/3 décalé 58 ouest 173 sud et A/3 décalé 173 est 173 sud, dessus à 19; 1MZtqhX9S3f7w9t29vplY3
+    dalle PE-chambre-3 en PT, contour A/2 décalé 173 est 58 nord, B/2 décalé 58 ouest 58 nord,
+            B/3 décalé 58 ouest 173 sud et A/3 décalé 173 est 173 sud, fourrures de A à E, dessus à 2439; 0RVeAR0wvN6kysbV4k4lij
+    dalle FE-bain en FC, contour D/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
+            E/3 décalé 173 ouest 173 sud et D/3 décalé 58 est 173 sud, dessus à 19; 2TjpdyGCuj_JtWHcLwAD5J
+    dalle PE-bain en PT, contour D/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
+            E/3 décalé 173 ouest 173 sud et D/3 décalé 58 est 173 sud, fourrures de A à E, dessus à 2439; 1zeYH1AyWUgZdFM3ogYKhN
+    dalle FE-palier en FE, contour C/2 décalé 58 est 942 sud, D/2 décalé 58 ouest 942 sud,
+            D/3 décalé 58 ouest 173 sud, B/3 décalé 58 est 173 sud, B/3 décalé 58 est 1082 sud,
+            C/3 décalé 58 ouest 1082 sud,
+            C/2 décalé 58 ouest 67 nord et C/2 décalé 58 est 67 nord, dessus à 19; 0AEBiamczrz1$zT8_XPSWt
+    dalle PE-palier en PT, contour C/2 décalé 58 est 942 sud, D/2 décalé 58 ouest 942 sud,
+            D/3 décalé 58 ouest 173 sud, B/3 décalé 58 est 173 sud,
+            B/2 décalé 58 est 58 nord et C/2 décalé 58 est 58 nord, fourrures de A à E, dessus à 2439; 36FGS6NgVPNiJrhh5bFh5S
+    # La salle de bains, au-dessus de la gaine de la cuisine.
+    appareil TO-2 en TO, à D/3 décalé 528 est 540 sud, base 19; 0QMVBw5Ec4NJ35JJiqYqvF
+    appareil LV-2 en LV, à D/3 décalé 1140 est 420 sud, base 19; 1FAdeKVdrJPla8J84jXdWJ
+    appareil BN-1 en BN, à E/3 décalé 560 ouest 950 sud, base 19, tourné 90; 149xstCr6oLHSSulNexezn
+    tuyau EV-3 en AB2, le long de D/3 décalé 1140 est 250 sud 560 haut, D/3 décalé 1140 est 250 sud -120 haut,
+            D/3 décalé 528 est 250 sud -140 haut et D/3 décalé 528 est 478 sud -150 haut; 1KIW5H46LnHq8Wijjja4$m
+    tuyau EV-4 en AB2, le long de E/3 décalé 560 ouest 360 sud 40 haut,
+            E/3 décalé 560 ouest 360 sud -90 haut et D/3 décalé 528 est 360 sud -145 haut; 2Oh52DbmvLkAqD4WWWJLYE
+    tuyau CO-3 en AB1, le long de D/3 décalé 528 est 478 sud et D/3 décalé 528 est 478 sud 60 haut; 1_v5B09Db_UjjEhwoyMHzU
+    tuyau EF-7 en EF2, le long de D/3 décalé 890 est 250 sud -130 haut,
+            E/3 décalé 560 ouest 250 sud -130 haut et E/3 décalé 560 ouest 250 sud 650 haut; 0oCje9E9Cd78$A1VmLGeVz
+    tuyau EC-7 en EC2, le long de D/3 décalé 1010 est 250 sud -130 haut,
+            E/3 décalé 500 ouest 250 sud -130 haut et E/3 décalé 500 ouest 250 sud 650 haut; 0UhLEw8cU$iKKlQ8bSgy7M
+    tuyau EVT-1 en AB2, le long de D/3 décalé 1140 est 80 sud 560 haut,
+            D/3 décalé 1140 est 80 sud 2700 haut et D/3 décalé 220 est 1100 sud 2750 haut; 0vjn7lTqs$dNhNE_mUicZF
+    tuyau EVT-2 en AB1, le long de D/3 décalé 220 est 1100 sud 2750 haut et D/3 décalé 220 est 1100 sud 4400 haut; 0YjDquvZF89iglck5vA8kH
+    appareil GR-E1 en GR1, à B/2 décalé 1670 ouest 800 nord, base 19; 3mJo7PKKjjWSZfZK30ZZn_
+    appareil GR-E2 en GR1, à B/2 décalé 400 ouest 1300 sud, base 19; 0p1meod4b$TtlNRLc_8sG0
+    appareil GR-E3 en GR1, à D/1 décalé 410 ouest 1600 nord, base 19; 1WqG30kQM720j$BOXYACNQ
+    meuble LI-1 en LI, à A/2 décalé 2100 est 1200 sud, base 19; 071izjK5S2x9BzPO8j6qIu
+    meuble LI-2 en LI, à E/2 décalé 1300 ouest 1200 sud, base 19; 3C1cWY$YS7w3Z6bGEwaSnL
+    meuble LI-3 en LI, à A/2 décalé 1300 est 2100 nord, tourné 90, base 19; 36DzgIpvbIZPBD7K$9VbQ7
+    # L'électricité de l'étage monte dans les murs extérieurs, à côté des fenêtres.
+    câble E-31 en N14, le long de A/1 décalé 420 est 1500 nord -3620 haut,
+            A/1 décalé 420 est 1500 nord -3210 haut, A/2 décalé 420 est 300 sud -3210 haut,
+            B/2 décalé 700 ouest 300 sud -3210 haut, B/1 décalé 700 ouest 70 nord -3210 haut,
+            B/1 décalé 700 ouest 70 nord 358 haut, A/1 décalé 600 est 70 nord 358 haut,
+            A/1 décalé 70 est 70 nord 358 haut,
+            A/1 décalé 70 est 600 nord 358 haut et A/2 décalé 70 est 500 sud 358 haut; 3VTAbO0OcDr_tVXq2m1bcj
+    appareil PD-114 en PD, à B/1 décalé 700 ouest 196 nord, base 300, tourné 180; 2DAx1IOpRRP_licPRXdctm
+    appareil PD-115 en PD, à A/1 décalé 600 est 196 nord, base 300, tourné 180; 3rt576MFN5Yxp8kG8iYSZn
+    appareil PD-116 en PD, à A/1 décalé 196 est 600 nord, base 300, tourné 90; 00wlS8qzq2vw4KmphHp9bj
+    appareil PD-117 en PD, à A/2 décalé 196 est 500 sud, base 300, tourné 90; 0T65Ih31BN6IGgv7AsrNG_
+    câble E-32 en N14, le long de A/1 décalé 420 est 1500 nord -3632 haut,
+            A/1 décalé 420 est 1500 nord -3222 haut, A/2 décalé 420 est 300 sud -3222 haut,
+            D/2 décalé 60 ouest 300 sud -3222 haut, D/1 décalé 60 ouest 70 nord -3222 haut,
+            D/1 décalé 60 ouest 70 nord 358 haut, E/1 décalé 600 ouest 70 nord 358 haut,
+            E/1 décalé 70 ouest 70 nord 358 haut,
+            E/1 décalé 70 ouest 1000 nord 358 haut et E/2 décalé 70 ouest 500 sud 358 haut; 1jiWOLqJIf9UhKrCBBBvBC
+    appareil PD-118 en PD, à D/1 décalé 60 ouest 196 nord, base 300, tourné 180; 1ZX2XgPOX5i7jBo3QajAwQ
+    appareil PD-119 en PD, à E/1 décalé 600 ouest 196 nord, base 300, tourné 180; 3Dy7RCZ46KCmR13S796s6Q
+    appareil PD-120 en PD, à E/1 décalé 196 ouest 1000 nord, base 300, tourné 270; 2XfjrOceYmTEaNPwgZaUQm
+    appareil PD-121 en PD, à E/2 décalé 196 ouest 500 sud, base 300, tourné 270; 2H54UkDVyiIFVcinnuKVGp
+    câble E-33 en N14, le long de A/1 décalé 420 est 1500 nord -3644 haut,
+            A/1 décalé 420 est 1500 nord -3234 haut, A/2 décalé 420 est 300 sud -3234 haut,
+            A/2 décalé 70 est 300 sud -3234 haut, A/2 décalé 70 est 800 nord -3234 haut,
+            A/2 décalé 70 est 800 nord 358 haut et A/3 décalé 70 est 800 sud 358 haut; 0Hpq6EFuLDbUgIdTWRLfAu
+    appareil PD-122 en PD, à A/2 décalé 196 est 800 nord, base 300, tourné 90; 0UH6V8BHTwLxb$gzI5C3zh
+    appareil PD-123 en PD, à A/3 décalé 196 est 800 sud, base 300, tourné 90; 3suN3oaPJEzoGaUtqQ63tr
+    appareil PE-107 en PE, à A/1 décalé 2100 est 210 nord, base 20, tourné 180; 23EgfApmojVoG7P6XQpdzj
+    câble E-34 en N122, le long de A/1 décalé 420 est 1500 nord -3656 haut,
+            A/1 décalé 420 est 1500 nord -3246 haut, A/2 décalé 420 est 300 sud -3246 haut,
+            B/2 décalé 950 ouest 300 sud -3246 haut, B/1 décalé 950 ouest 70 nord -3246 haut,
+            B/1 décalé 950 ouest 70 nord 95 haut et A/1 décalé 2100 est 70 nord 95 haut; 2FvPSlJD5AZ9yA1PN0veSd
+    appareil PE-108 en PE, à D/1 décalé 1340 est 210 nord, base 20, tourné 180; 0qHMmJYn12RJV$mwXLksoD
+    câble E-35 en N122, le long de A/1 décalé 420 est 1500 nord -3668 haut,
+            A/1 décalé 420 est 1500 nord -3258 haut, A/2 décalé 420 est 300 sud -3258 haut,
+            D/2 décalé 90 est 300 sud -3258 haut, D/1 décalé 90 est 70 nord -3258 haut,
+            D/1 décalé 90 est 70 nord 95 haut et D/1 décalé 1340 est 70 nord 95 haut; 0DeYlm35KZ0MmmN8WAjUX7
+    appareil PE-109 en PE, à A/2 décalé 210 est 2100 nord, base 20, tourné 90; 1YdEfMIGGM4fyrBNZ_QTXq
+    câble E-36 en N122, le long de A/1 décalé 420 est 1500 nord -3680 haut,
+            A/1 décalé 420 est 1500 nord -3270 haut, A/2 décalé 420 est 300 sud -3270 haut,
+            A/2 décalé 70 est 300 sud -3270 haut, A/3 décalé 70 est 1100 sud -3270 haut,
+            A/3 décalé 70 est 1100 sud 95 haut et A/2 décalé 70 est 2100 nord 95 haut; 2puD4dEpFnk5AYfHiLAJBB
+    appareil PE-110 en PE, à E/2 décalé 210 ouest 1500 nord, base 20, tourné 270; 0Zl9H3gFjtz5jMgMbgmUBo
+    câble E-37 en N122, le long de A/1 décalé 420 est 1500 nord -3692 haut,
+            A/1 décalé 420 est 1500 nord -3282 haut, A/2 décalé 420 est 300 sud -3282 haut,
+            E/2 décalé 70 ouest 300 sud -3282 haut, E/3 décalé 70 ouest 1900 sud -3282 haut,
+            E/3 décalé 70 ouest 1900 sud 95 haut et E/2 décalé 70 ouest 1500 nord 95 haut; 03YqXeVMHXYXkWQMwtXhlz
+    appareil IN-106 en IN, à C/2 décalé 80 ouest 950 sud, base 1100, tourné 270; 3vqc4u2oCu9NvSwAAgkd_D
+    appareil LU-106 en LU, à B/2 décalé 1500 ouest 1900 sud, base 2356; 0kBHktQs0bpebdqfwnukjC
+    câble E-41 en N14, le long de C/2 décalé 950 sud 1158 haut, C/2 décalé 950 sud 2860 haut,
+            B/2 décalé 1500 ouest 1900 sud 2860 haut et B/2 décalé 1500 ouest 1900 sud 2400 haut; 32eUAwvbeGKiyyzqesZVu0
+    appareil IN-107 en IN, à D/2 décalé 60 ouest 1080 sud, base 1100; 15fnBokkx4cVO2_I4$RJvH
+    appareil LU-107 en LU, à D/1 décalé 1140 est 1700 nord, base 2356; 1B1W83WcX1oiGfaokkiREu
+    câble E-42 en N14, le long de D/2 décalé 60 ouest 1000 sud 1158 haut,
+            D/2 décalé 60 ouest 1000 sud 2860 haut,
+            D/1 décalé 1140 est 1700 nord 2860 haut et D/1 décalé 1140 est 1700 nord 2400 haut; 1PIPpivLYoIh5jWIsThSzc
+    appareil IN-108 en IN, à B/3 décalé 80 ouest 1150 sud, base 1100, tourné 270; 3rPqwf9W9HF02J5qTs8jZS
+    appareil LU-108 en LU, à A/2 décalé 2100 est 2000 nord, base 2356; 3zogq5CcqMd2xGDldwS9Eg
+    câble E-43 en N14, le long de B/3 décalé 1150 sud 1158 haut, B/3 décalé 1150 sud 2860 haut,
+            A/2 décalé 2100 est 2000 nord 2860 haut et A/2 décalé 2100 est 2000 nord 2400 haut; 1HpADOuB0YOqsYfoKiyA16
+    appareil IN-109 en IN, à D/2 décalé 80 est 1800 nord, base 1100, tourné 90; 3kQNl8Vydo3liq32Oyt2LB
+    appareil LU-109 en LU, à D/2 décalé 1540 est 2000 nord, base 2356; 1lH3Zm5pmzObbQaYcW5Oi1
+    câble E-44 en N14, le long de D/2 décalé 1800 nord 1158 haut, D/2 décalé 1800 nord 2860 haut,
+            D/2 décalé 1540 est 2000 nord 2860 haut et D/2 décalé 1540 est 2000 nord 2400 haut; 3reGNSF6BQ6IURrowdJvjv
+    appareil IN-110 en IN, à D/2 décalé 80 ouest 300 sud, base 1100, tourné 270; 25V5PrRjzYQ19Lh1lYaFWR
+    appareil LU-110 en LU, à C/2 décalé 450 est 1500 nord, base 2356; 00GtyURrMWIyjmqg6E8Bfu
+    câble E-45 en N14, le long de D/2 décalé 300 sud 1158 haut, D/2 décalé 300 sud 2860 haut,
+            C/2 décalé 450 est 1500 nord 2860 haut et C/2 décalé 450 est 1500 nord 2400 haut; 1QBMX5mduhCJfKATJzhxXx
+    câble E-40 en N14, le long de A/1 décalé 420 est 1500 nord -3710 haut,
+            A/1 décalé 420 est 1500 nord -3300 haut, A/2 décalé 420 est 300 sud -3300 haut,
+            D/2 décalé 410 ouest 300 sud -3300 haut, D/2 décalé 410 ouest 1900 sud -3300 haut,
+            D/2 décalé 410 ouest 1900 sud -130 haut, D/2 décalé 410 ouest 1000 sud -130 haut,
+            D/2 décalé 35 ouest 1000 sud -130 haut, D/2 décalé 35 ouest 1000 sud 2860 haut,
+            C/2 décalé 950 sud 2860 haut et B/3 décalé 1150 sud 2860 haut; 0V2P0VCbGwQE1bCN34uamJ
+    câble E-46 en N14, le long de D/2 décalé 35 ouest 1000 sud 2860 haut,
+            D/2 décalé 300 sud 2860 haut et D/2 décalé 1800 nord 2860 haut; 26Ro7Jeeaj4rJkDLg3SNMn
+    appareil AU-102 en AU, à B/2 décalé 1500 ouest 700 sud, base 2361; 0AMWcTx0hQ$1jmbIr1O5HH
+    appareil AU-103 en AU, à D/2 décalé 1140 est 900 sud, base 2361; 1vjikMrvYFkYTsAUfVqS5q
+    appareil AU-104 en AU, à A/3 décalé 2100 est 1100 sud, base 2361; 22m8D0Jg2$k3MnWrlporRs
+    appareil AU-105 en AU, à C/3 décalé 500 est 1700 sud, base 2361; 284OQ_EdNQIp63p4Z1Ymsl
+
+au toit
+    # Le toit : des fermes à talon relevé, pour garder tout l'isolant au-dessus des murs.
+    toit T1 en TT à deux versants sur ME-E-S, ME-E-E, ME-E-N et ME-E-O, faîte de A à E, pignons en MR; 15miKX4jVCalUtEePZc2QW
+        géométrie: pente 6/12, débord 450
+        propriétés: extérieur, transmission thermique 0.11 W/m²K
+    dalle IC-1 en IC, contour A/1, E/1, E/3 et A/3, dessus à 400; 0xXbX6PlEGqC$SAdWMkscy
+    # Le parement continue jusqu'aux fermes ; la bordure et le soffite ferment le débord.
+    mur MR-TS en MR, de A/1 à E/1, face intérieure sur l'axe, hauteur 445; 18j_VPmDwVcWote8qCtXI6
+    mur MR-TN en MR, de E/3 à A/3, face intérieure sur l'axe, hauteur 445; 022snIBE6vuww2ClZw5DM7
+    lisse BF-S en BF, le long de A/1 décalé 538 ouest 538 sud et E/1 décalé 538 est 538 sud, face intérieure sur l'axe, base 100; 2IzAnUwPcCdQm2msd0X3cF
+    lisse BF-N en BF, le long de E/3 décalé 538 est 538 nord et A/3 décalé 538 ouest 538 nord, face intérieure sur l'axe, base 100; 0lw0uNNgtuFRHXlAc5YF_j
+    dalle SF-S en SF, contour A/1 décalé 538 ouest 538 sud, E/1 décalé 538 est 538 sud,
+            E/1 décalé 538 est 88 sud et A/1 décalé 538 ouest 88 sud, dessus à 110; 0z_EMtQ$KsAU6AbSkER0Y3
+    dalle SF-N en SF, contour A/3 décalé 538 ouest 88 nord, E/3 décalé 538 est 88 nord,
+            E/3 décalé 538 est 538 nord et A/3 décalé 538 ouest 538 nord, dessus à 110; 0nzhoz45vKArEWTwq3J8Ti
+
+au rdc
+    # Le sol autour : cacher « SO-1 » pour voir la fondation et le drain.
+    dalle SO-1 en SO, contour A/1 décalé 3500 ouest 3500 sud, E/1 décalé 3500 est 3500 sud,
+            E/3 décalé 3500 est 3500 nord et A/3 décalé 3500 ouest 3500 nord, dessus à -500; 0gi1X3hhm3YgLjaq2Gu6wg
+        trémie SO-T, contour A/1 décalé 2 ouest 2 sud, E/1 décalé 2 est 2 sud,
+                E/3 décalé 2 est 2 nord et A/3 décalé 2 ouest 2 nord; 2Kk6lpmPMXr6QA0Wif_4ma

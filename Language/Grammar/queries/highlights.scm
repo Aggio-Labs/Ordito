@@ -18,6 +18,7 @@
 (materials) @kind
 (made_of kind: _ @kind)
 (object kind: _ @kind)
+(note kind: _ @kind)
 (void kind: _ @kind)
 (contour kind: _ @kind)
 (type kind: _ @kind)
@@ -36,6 +37,7 @@
 (type name: (identifier) @name)
 (material name: (identifier) @name)
 (object name: (identifier) @name)
+(note name: (identifier) @name)
 (void name: (identifier) @name)
 (wall name: (identifier) @name)
 (opening name: (identifier) @name)
@@ -46,7 +48,13 @@
 (wall type: (identifier) @reference)
 (opening type: (identifier) @reference)
 (top level: (identifier) @reference)
+(top under: (identifier) @reference)
+(standing on: (identifier) @reference)
 (roof walls: (identifier) @reference)
+(roof type: (identifier) @reference)
+(roof gables: (identifier) @reference)
+(joists from: (identifier) @reference)
+(joists to: (identifier) @reference)
 (roof from: (identifier) @reference)
 (roof to: (identifier) @reference)
 (point x: (identifier) @reference)
@@ -56,6 +64,7 @@
 (between material: (identifier) @reference)
 (made_of material: (identifier) @reference)
 (made_of second: (identifier) @reference)
+(guard material: (identifier) @reference)
 
 ; The values.
 (number) @value
@@ -64,11 +73,18 @@
 (role) @value
 (flag) @value
 (look) @value
+(laying) @value
+(finish) @value
+(direction) @value
 (shade) @value
 (material colour: (identifier) @value)
+(joint colour: (identifier) @value)
+(checks colour: (identifier) @value)
 (shape_name) @value
 (species) @value
 (offset towards: _ @value)
+(descent towards: _ @value)
+(railing side: _ @value)
 
 ; The rest of each line, in grey, so it reads as a sentence: the linking words.
 [
@@ -86,8 +102,11 @@
   (opening)
   (roof)
   (material)
+  (joint)
+  (checks)
   (made_of)
   (object)
+  (note)
   (void)
   (contour)
 ] @link

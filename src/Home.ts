@@ -25,8 +25,8 @@ export interface HomeActions {
     open(source: string, name: string, place?: Place): Promise<boolean>
     /** Opens an example. */
     openExample(name: string): Promise<void>
-    /** Gives the text a new project starts from. */
-    startOf(name: string): string
+    /** Gives the text a new project starts from, with guids of its own. */
+    startOf(name: string): Promise<string>
 }
 
 /** Above this number of repositories, a field finds one by its name. */
@@ -257,13 +257,13 @@ export class Home {
             return
         }
         const path = `${slug}.vbm`
-        const source = this.actions.startOf(name)
         const message = text.home.firstCommit(name)
         const owner = this.chosenOwner()
         const repository = this.reach.repositories.find((one) => nameOf(one) === this.placeSelect.value)
         this.makeButton.disabled = true
         this.sayNew(owner || repository ? text.home.making : '')
         try {
+            const source = await this.actions.startOf(name)
             let place: Place | undefined
             if (owner) {
                 const made = await this.github.makeRepository(owner, slug, name, this.privateInput.checked)

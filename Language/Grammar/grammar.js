@@ -49,6 +49,9 @@ const points = ($) =>
 export default grammar({
     name: 'vbm',
 
+    // After `sous V-1`, a comma goes on with the list of the slopes or with the rest of the line.
+    conflicts: ($) => [[$.top], [$.standing]],
+
     // Spaces part the words; the line ends are part of the grammar. A comment runs from # to the
     // end of its line.
     extras: ($) => [/[ \t]+/, $.comment],
@@ -82,6 +85,7 @@ export default grammar({
                 $.opening,
                 $.roof,
                 $.object,
+                $.note,
                 $.void,
                 $.contour,
             ),
@@ -135,32 +139,62 @@ export default grammar({
                 field('text', $.text),
                 word('aspect', 'look'),
                 field('look', $.look),
-                ',',
-                word('couleur', 'colour'),
-                choice(
-                    seq(
-                        field('colour', $.identifier),
-                        optional(field('shade', alias(choice('clair', 'foncé'), $.shade))),
-                    ),
-                    seq(field('shade', alias(choice('light', 'dark'), $.shade)), field('colour', $.identifier)),
-                ),
+                optional($.piece),
+                repeat(seq(',', choice($.finish, $.joint, $.laying, $.checks, $.direction))),
+                optional(seq(',', word('couleur', 'colour'), $._colour)),
             ),
 
-        look: (_) =>
-            words(
-                ['uni', 'plain'],
-                ['béton', 'concrete'],
-                ['pierre', 'stone'],
-                ['dallage', 'paving'],
-                ['roche', 'rock'],
-                ['bois', 'wood'],
-                ['métal', 'metal'],
-                ['verre', 'glass'],
-                ['tissu', 'fabric'],
-                ['gravier', 'gravel'],
-                ['herbe', 'grass'],
-                ['eau', 'water'],
+        // A colour by its name, light or dark, or by its six digits.
+        _colour: ($) =>
+            choice(
+                seq(field('colour', $.identifier), optional(field('shade', alias(choice('clair', 'foncé'), $.shade)))),
+                seq(field('shade', alias(choice('light', 'dark'), $.shade)), field('colour', $.identifier)),
             ),
+
+        // How its pieces are laid: `600 x 300, joint 3 gris, joints décalés`. One number is the height
+        // of a course.
+        piece: ($) => seq(field('size', $.length), optional(seq('x', field('height', $.length)))),
+
+        joint: ($) => seq('joint', field('width', $.length), optional($._colour)),
+
+        laying: (_) =>
+            words(
+                ['joints alignés', 'aligned joints'],
+                ['joints décalés', 'staggered joints'],
+                ['joints au tiers', 'joints at a third'],
+                ['joints au hasard', 'random joints'],
+                ['en bâtons rompus', 'in herringbone'],
+                ['en chevrons', 'in chevrons'],
+                ['en panier', 'in basket weave'],
+                ['en hexagones', 'in hexagons'],
+                ['en pastilles', 'in rounds'],
+                ['en écailles', 'in scales'],
+            ),
+
+        direction: (_) => choice('vertical', 'horizontal'),
+
+        // Every other piece takes a second colour.
+        checks: ($) => seq(word('damier', 'chequered'), $._colour),
+
+        // What is done to the surface, as in src/Language/Catalogue.ts.
+        finish: (_) =>
+            words(
+                ['brut', 'raw'],
+                ['mat', 'matte'],
+                ['satiné', 'satin'],
+                ['lustré', 'glossy'],
+                ['poli', 'polished'],
+                ['huilé', 'oiled'],
+                ['teint', 'stained'],
+                ['verni', 'varnished'],
+                ['peint', 'painted'],
+                ['laqué', 'lacquered'],
+                ['vieilli', 'weathered'],
+            ),
+
+        // A standard material, by one word or more: src/Language/Library.ts has their names, and the
+        // check says when there is none of that name.
+        look: (_) => /[\p{L}][\p{L}'’-]*( +[\p{L}][\p{L}'’-]*)*/u,
 
         // Types.
 
@@ -181,6 +215,15 @@ export default grammar({
                             ['poutre', 'beam'],
                             ['escalier', 'stair'],
                             ['meuble', 'furniture'],
+                            ['toit', 'roof'],
+                            ['semelle', 'footing'],
+                            ['lisse', 'plate'],
+                            ['solin', 'flashing'],
+                            ['ancrage', 'anchor'],
+                            ['tuyau', 'pipe'],
+                            ['conduit', 'duct'],
+                            ['câble', 'cable'],
+                            ['appareil', 'device'],
                         ),
                     ),
                 ),
@@ -206,14 +249,37 @@ export default grammar({
                 optional(seq(',', $.studs)),
             ),
 
-        // A framed layer: the thickness of its studs and the step between them.
+        // A framed layer: the thickness of the studs of a wall, the joists of a slab, the trusses or
+        // the rafters of a roof, or the furring of a wall or a slab, and the step between them.
         studs: ($) =>
-            seq(word('montants', 'studs'), field('width', $.length), word('aux', 'every'), field('spacing', $.length)),
+            seq(
+                words(
+                    ['montants', 'studs'],
+                    ['solives', 'joists'],
+                    ['fermes', 'trusses'],
+                    ['chevrons', 'rafters'],
+                    ['fourrures', 'furring'],
+                ),
+                field('width', $.length),
+                word('aux', 'every'),
+                field('spacing', $.length),
+                optional(seq(',', $.rim)),
+            ),
 
-        // What fills the room between the studs of the layer above it.
+        // The joist that closes a slab, across the ends of its joists.
+        rim: ($) => seq(word('solive de rive', 'rim joist'), $.length),
+
+        // What fills the room between the studs, the joists or the rafters of the layer above it.
         between: ($) =>
             seq(
-                field('kind', word('entre les montants', 'between the studs')),
+                field(
+                    'kind',
+                    words(
+                        ['entre les montants', 'between the studs'],
+                        ['entre les solives', 'between the joists'],
+                        ['entre les chevrons', 'between the rafters'],
+                    ),
+                ),
                 ',',
                 field('role', $.role),
                 field('text', $.text),
@@ -251,6 +317,13 @@ export default grammar({
                 $.frame,
                 $.shape,
                 $.hanging,
+                $.lining,
+                $.sliding,
+                $.threshold,
+                $.stringers,
+                $.cut_stringers,
+                $.guard,
+                $.heel,
             ),
 
         size: ($) =>
@@ -267,6 +340,32 @@ export default grammar({
         module: ($) => seq('module', field('width', $.length), 'x', field('height', $.length)),
 
         frame: ($) => seq(word('cadre', 'frame'), $.length),
+
+        // How high the trusses of a roof are at the face of the walls.
+        heel: ($) => seq(word('talon', 'heel'), $.length),
+
+        // A stair held by a board on each side, open under it.
+        stringers: ($) => seq(word('limons', 'stringers'), $.length),
+
+        // Boards cut in steps, under the treads.
+        cut_stringers: ($) => seq(word('limons crantés', 'cut stringers'), $.length),
+
+        // How high the guards of a stair are above the noses of its steps, and what they are made of.
+        guard: ($) =>
+            seq(
+                word('garde-corps', 'guard'),
+                $.length,
+                optional(seq(word('en', 'of'), field('material', $.identifier))),
+            ),
+
+        // The boards that line the hole of an opening, through the whole wall.
+        lining: ($) => seq(word('embrasure', 'lining'), $.length),
+
+        // The panels of a door slide one before the other, in place of turning on hinges.
+        sliding: (_) => word('coulissante', 'sliding'),
+
+        // The aluminium threshold of a door, across the whole wall, and its height.
+        threshold: ($) => seq(word('seuil', 'threshold'), $.length),
 
         hanging: (_) => word('suspendu', 'hanging'),
 
@@ -361,7 +460,7 @@ export default grammar({
                 ',',
                 optional(seq(field('justify', $.justify), ',')),
                 field('top', $.top),
-                optional(seq(',', $.base)),
+                optional(seq(',', choice($.base, $.standing))),
                 optional(seq(',', $.ifc_class)),
                 optional($.guid),
             ),
@@ -376,6 +475,8 @@ export default grammar({
             choice(
                 seq('face', choice('extérieure', 'intérieure'), 'sur', apostrophes("l'axe")),
                 seq(choice('centré', 'centrée'), 'sur', apostrophes("l'axe")),
+                seq('structure', 'sur', apostrophes("l'axe")),
+                seq('structure', 'on', 'the', 'axis'),
                 seq(choice('exterior', 'interior'), 'face', 'on', 'the', 'axis'),
                 seq(choice('centred', 'centered'), 'on', 'the', 'axis'),
             ),
@@ -387,6 +488,8 @@ export default grammar({
                     field('level', $.identifier),
                 ),
                 seq(word('hauteur', 'height'), field('height', $.length)),
+                // Up to the underside of the slopes of the roof it goes under.
+                seq(word('sous', 'under'), field('under', list($.identifier))),
             ),
 
         opening: ($) =>
@@ -409,6 +512,7 @@ export default grammar({
             seq(
                 field('kind', word('toit', 'roof')),
                 field('name', $.identifier),
+                optional(seq(word('en', 'of'), field('type', $.identifier))),
                 choice(seq('à', 'deux', 'versants'), seq('with', 'two', 'slopes')),
                 word('sur', 'over'),
                 field('walls', list($.identifier)),
@@ -418,6 +522,7 @@ export default grammar({
                 field('from', $.identifier),
                 choice('à', 'to'),
                 field('to', $.identifier),
+                optional(seq(',', word('pignons en', 'gables of'), field('gables', $.identifier))),
                 optional($.guid),
             ),
 
@@ -437,6 +542,7 @@ export default grammar({
             words(
                 ['vitrage', 'glazing'],
                 ['dalle', 'slab'],
+                ['versant', 'slope'],
                 ['parapet', 'parapet'],
                 ['poteau', 'column'],
                 ['poutre', 'beam'],
@@ -449,6 +555,14 @@ export default grammar({
                 ['rocher', 'rock'],
                 ['arbre', 'tree'],
                 ['boisé', 'woods'],
+                ['semelle', 'footing'],
+                ['lisse', 'plate'],
+                ['solin', 'flashing'],
+                ['ancrage', 'anchor'],
+                ['tuyau', 'pipe'],
+                ['conduit', 'duct'],
+                ['câble', 'cable'],
+                ['appareil', 'device'],
             ),
 
         _part: ($) =>
@@ -463,11 +577,43 @@ export default grammar({
                 $.raised,
                 $.turned,
                 $.steps,
+                $.railing,
                 $.trees,
                 $.species,
                 $.size,
+                $.joists,
+                $.descent,
+                $.foot,
+                $.every,
                 $.ifc_class,
             ),
+
+        // Which way the joists or the furring of a slab run, from one grid towards another.
+        joists: ($) =>
+            seq(
+                words(['solives de', 'joists from'], ['fourrures de', 'furring from']),
+                field('from', $._grid_name),
+                word('à', 'to'),
+                field('to', $._grid_name),
+            ),
+
+        _grid_name: ($) => choice($.identifier, alias($.number, $.identifier)),
+
+        // How steep a slope of a roof is, and towards which side it goes down.
+        descent: ($) =>
+            seq(
+                word('pente', 'pitch'),
+                field('pitch', $.slope),
+                // `vers le nord`, but `vers l'est`.
+                choice(word('vers le', 'down to the'), "vers l'"),
+                field('towards', words(['nord', 'north'], ['sud', 'south'], ['est', 'east'], ['ouest', 'west'])),
+            ),
+
+        // The elevation of the underside of a slope at its lowest edge.
+        foot: ($) => seq(word('pied à', 'foot at'), $.length),
+
+        // The step between the pieces laid along a path.
+        every: ($) => seq(word('aux', 'every'), $.length),
 
         outline: ($) => seq(word('contour', 'outline'), points($)),
 
@@ -477,15 +623,44 @@ export default grammar({
 
         base: ($) => seq('base', $.length),
 
+        // The slopes of a roof a wall stands on.
+        standing: ($) => seq(word('base sur', 'base on'), field('on', list($.identifier))),
+
         raised: ($) => seq(word('dessus à', 'top at'), $.length),
 
         turned: ($) => seq(word('tourné', 'turned'), $.number),
 
         steps: ($) => seq($.number, word('marches', 'steps')),
 
+        // A guard on an open side of a stair, or a handrail along a wall; the sides are those of a
+        // person going up.
+        railing: (_) =>
+            seq(
+                field('kind', words(['garde-corps', 'guard'], ['main courante', 'handrail'])),
+                field(
+                    'side',
+                    words(
+                        ['des deux côtés', 'on both sides'],
+                        ['à gauche', 'on the left'],
+                        ['à droite', 'on the right'],
+                    ),
+                ),
+            ),
+
         trees: ($) => seq($.number, word('arbres', 'trees')),
 
         species: (_) => words(['feuillu', 'broadleaf'], ['conifère', 'conifer'], ['arbuste', 'shrub']),
+
+        // A remark left at a place of the building, to be read by the others; it is not built.
+        note: ($) =>
+            seq(
+                field('kind', 'note'),
+                field('name', $.identifier),
+                field('text', $.text),
+                ',',
+                $.place,
+                optional($.guid),
+            ),
 
         // A hole through a slab, under it.
         void: ($) =>
@@ -518,13 +693,16 @@ export default grammar({
                 field('x', $.identifier),
                 token.immediate('/'),
                 field('y', $.identifier),
-                optional(seq(word('décalé', 'offset'), $.offset, optional($.offset))),
+                optional(seq(word('décalé', 'offset'), $.offset, optional($.offset), optional($.offset))),
             ),
 
         offset: ($) =>
             seq(
                 field('distance', $.length),
-                field('towards', words(['est', 'east'], ['ouest', 'west'], ['nord', 'north'], ['sud', 'south'])),
+                field(
+                    'towards',
+                    words(['est', 'east'], ['ouest', 'west'], ['nord', 'north'], ['sud', 'south'], ['haut', 'up']),
+                ),
             ),
 
         length: ($) => seq($.number, optional(alias(choice('mm', 'cm', 'm'), $.unit))),

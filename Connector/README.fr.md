@@ -54,7 +54,7 @@ pas le garder :
 
 | Adresse | Quoi |
 | --- | --- |
-| `/github/connect` | Envoie la personne à GitHub, qui la ramène à `/github/callback` |
+| `/github/connect` | Envoie la personne à GitHub, qui la ramène à `/github/callback`, puis à la page d'Ordito donnée par `from` |
 | `/github/install` | Mène à la page de GitHub où les dépôts se choisissent |
 | `/github/token` | Donne le jeton à la page d'Ordito, renouvelé quand il est fini |
 | `/github/leave` | Met fin au jeton et l'oublie |

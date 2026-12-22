@@ -11,7 +11,7 @@ Ordito est une application de dessin et de BIM gratuite et open source pour
 les architectes et les constructeurs, d'Aggio Labs. Elle fonctionne dans un
 navigateur web sur n'importe quel appareil (ordinateur, tablette, téléphone),
 et plus tard comme application pour Mac et Windows. Un projet est gardé en
-[texte simple](Format/README.fr.md), qu'une personne peut lire et modifier de
+[texte simple](Language/README.fr.md), qu'une personne peut lire et modifier de
 vive voix, ses versions gardées avec Git ; l'IFC, le format ouvert du BIM, est
 lu et écrit pour le partager.
 
@@ -47,6 +47,13 @@ changement de `main` : ouvrez-le sur n'importe quel appareil, et ajoutez-le à
 l'écran d'accueil d'une tablette ou d'un téléphone pour l'utiliser comme une
 application.
 
+Chaque *pull request* ouverte s'essaie avant sa fusion à
+<https://ordito-dev.aggiolabs.app>, qui en donne la liste ; un menu
+dans le coin de chacune mène aux autres. Le site est publié de
+nouveau quelques minutes après chaque changement ; les projets qui y sont
+gardés sur l'appareil sont séparés de ceux du site principal. Le connecteur de
+Claude n'a pas de version d'essai : les deux sites utilisent celui de `main`.
+
 Pour le lancer sur un ordinateur, Ordito demande
 [Node.js](https://nodejs.org) 22 ou plus récent.
 
@@ -66,27 +73,47 @@ Dans un projet, la gauche contient son navigateur : ses étages, les genres
 d'éléments de chacun, les éléments et les types. Un clic sur l'un d'eux le
 marque dans la vue 3D, même derrière un mur, et montre ses données ; un double
 clic, là ou dans la vue, en approche la caméra. L'onglet *Texte*, à côté,
-contient le texte du projet en [Voice Building Modeling](Language/README.fr.md)
-: chaque changement s'affiche en 3D, et les problèmes trouvés sont listés
-dessous. *Exemples* contient aussi la Maison sur la cascade de Frank Lloyd
-Wright, avec son site et son mobilier ; la liste à côté coupe la maison à un
-étage. *Ouvrir* prend un projet `.vbm` ou un modèle IFC, *Enregistrer*
-télécharge le texte de celui gardé sur l'appareil, et *Claude* laisse [Claude
-modifier le projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la
-vue 3D, un doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le
-bouton droit la font glisser, un pincement ou la molette l'approche, et le
-clavier la fait voler à travers tout. Les réglages sur la vue allument deux
-manettes : un doigt sur la moitié gauche déplace alors la caméra et un doigt sur
-la moitié droite la tourne, chacun à partir de l'endroit touché, de la
-sensibilité voulue, et le pincement est coupé. *Coupe* ouvre autour de la caméra
-une bulle, de la portée voulue, qui montre l'intérieur des murs qu'elle
-traverse, couche par couche ; *Visite* parcourt le modèle à pied, avec les
-manettes ou avec le clavier et la souris, et *Traverser* laisse passer à travers
-les murs là où il n'y a pas de porte ; toucher un élément montre ses données et
-ses couches, que l'on peut cacher une à une ; *Visibilité* coche ce qui est
-montré, par genre, étage, couche ou type. Pour une tablette ou un téléphone sur
-le même réseau, `npm run dev -- --host` donne une adresse à ouvrir sur
-l'appareil.
+contient le texte du projet en
+[Voice Building Modeling](Language/README.fr.md) : chaque changement s'affiche
+en 3D, et les problèmes trouvés sont listés dessous. *Mettre en forme*, que
+*Enregistrer* fait aussi, écrit chaque ligne d'une seule façon et donne un guid
+IFC à chaque nouvel objet, et *Traduire* écrit le projet dans l'autre langue.
+*Exemples* contient aussi une maison à ossature de bois, détaillée de ses
+semelles à ses circuits électriques, la Maison sur la cascade de Frank Lloyd
+Wright, avec son site, son mobilier, sa structure de béton, ses tuyaux et ses
+câbles, en partie supposés, puis sept bâtiments inventés : une maison de
+plain-pied, un triplex, des maisons en rangée, une école, une tour à condos, une
+tour à bureaux en gros bois et un bâtiment industriel ; la liste à côté coupe la
+maison à un étage, ou de haut en bas pour montrer ses jonctions. *Ouvrir* prend
+un projet `.vbm` ou un modèle IFC, *Enregistrer* télécharge le texte de celui
+gardé sur l'appareil, *Exporter* donne le projet en modèle IFC pour un autre
+logiciel BIM, et *Claude* laisse [Claude modifier le
+projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la vue 3D, un
+doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le bouton
+droit la font glisser, un pincement ou la molette l'approche, et le clavier la
+fait voler à travers tout. Les réglages sur la vue allument deux manettes : un
+doigt sur la moitié gauche déplace alors la caméra et un doigt sur la moitié
+droite la tourne, chacun à partir de l'endroit touché, de la sensibilité voulue,
+et le pincement est coupé. *Coupe* ouvre autour de la caméra une bulle, de la
+portée voulue, qui montre l'intérieur des murs qu'elle traverse, couche par
+couche. Elle place aussi des plans de coupe et une boîte là où l'on touche le
+modèle, déplacés par les poignées posées sur la vue : un plan suit d'abord la
+surface touchée, puis se tourne en travers ou à plat. *Mesure* donne la distance
+entre deux endroits touchés : un bout se pose sur le coin ou l'arête à côté du
+doigt, se glisse pour être corrigé, et deux faces parallèles se mesurent
+d'équerre. *Notes* laisse une remarque sur le modèle, une épingle à l'endroit
+touché : c'est une ligne du texte du projet, gardée avec lui, ou elle reste sur
+l'appareil pour un modèle IFC. *Visite* parcourt le modèle à pied, à la hauteur
+des yeux voulue, avec les manettes ou avec le clavier et la souris, et
+*Traverser* laisse passer à travers les murs là où il n'y a pas de porte ;
+toucher un élément montre ses données et ses couches, que l'on peut cacher une à
+une. *Visibilité* coche ce qui est montré, par genre, étage, couche ou type, et
+le bouton rond de chaque ligne la rend transparente ou la teinte. Elle montre
+aussi les grilles et les niveaux, avec les noms que le texte leur donne, et
+choisit comment les modèles sont dessinés : avec leurs matériaux, en simples
+couleurs, en lignes cachées, ou en filaire, à travers les surfaces. Pour une
+tablette ou un téléphone sur le même réseau, `npm run dev -- --host` donne une
+adresse à ouvrir sur l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en
 WebAssembly (environ 110 Mo, une seule fois).
@@ -101,7 +128,6 @@ WebAssembly (environ 110 Mo, une seule fois).
 | `public` | Les fichiers servis tels quels (les icônes) |
 | `Language` | Voice Building Modeling : sa description, sa grammaire et ses exemples |
 | `Connector` | Le connecteur qui laisse Claude modifier un projet ouvert dans Ordito, et la connexion à GitHub |
-| `Format` | Le format YAML d'un projet, que le langage remplace |
 | `Conventions` | Les règles de ce dépôt |
 | `.github` | Les workflows et les réglages des linters |
 
@@ -121,7 +147,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | [CodeMirror](https://codemirror.net) | Marijn Haverbeke et les auteurs de CodeMirror, MIT | L'éditeur du texte d'un projet |
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, l'essaie, et lit le texte dans le navigateur (web-tree-sitter) |
 | [Model Context Protocol](https://modelcontextprotocol.io) et [Zod](https://zod.dev) | Anthropic et les contributeurs de MCP, MIT; Colin McDonnell, MIT | Donnent à Claude les outils du connecteur, et vérifient ce qu'il envoie |
-| [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur ; Wrangler le publie et l'essaie |
+| [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur et le site d'essai ; Wrangler le publie et l'essaie |
 | [GitHub](https://docs.github.com/fr/rest) | GitHub | Connecte la personne, et garde les projets et leurs versions dans les dépôts choisis |
 | [undici](https://undici.nodejs.org) | L'équipe de Node.js, MIT | Ouvre le projet comme une page, dans les essais du connecteur |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |

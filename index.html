@@ -76,6 +76,7 @@
             </label>
             <input id="file" class="hidden-input" type="file" accept=".ifc,.vbm">
             <button id="save" class="button" type="button">Enregistrer</button>
+            <button id="export" class="button" type="button">Exporter</button>
             <button id="claude" class="button" type="button" aria-pressed="false">Claude</button>
             <button id="fit" class="button" type="button" disabled>Voir tout</button>
         </header>
@@ -86,6 +87,10 @@
                     <button id="text-tab" type="button" aria-pressed="false">Texte</button>
                 </div>
                 <div id="navigator" class="navigator"></div>
+                <div id="text-tools" class="text-tools" hidden>
+                    <button id="format" class="button" type="button">Mettre en forme</button>
+                    <button id="translate" class="button" type="button">Traduire en anglais</button>
+                </div>
                 <div id="editor" class="editor" hidden></div>
                 <ul id="problems" class="problems"></ul>
             </section>
@@ -94,6 +99,8 @@
                     <div class="tools">
                         <button id="ghost" class="button" type="button" aria-pressed="false" hidden>Traverser</button>
                         <button id="cut" class="button" type="button" aria-pressed="false" disabled>Coupe</button>
+                        <button id="measure" class="button" type="button" aria-pressed="false" disabled>Mesure</button>
+                        <button id="notes-button" class="button" type="button" aria-pressed="false" disabled>Notes</button>
                         <button id="walk" class="button" type="button" aria-pressed="false" disabled>Visite</button>
                         <button id="visibility-button" class="button" type="button" aria-pressed="false" disabled>Visibilité</button>
                         <button id="sensitivity" class="button icon-button" type="button" aria-pressed="false">
@@ -103,10 +110,52 @@
                         </button>
                     </div>
                     <div class="ranges">
-                        <div id="cut-range" class="range" hidden>
-                            <label id="radius-label" for="radius">Portée</label>
-                            <input id="radius" type="range" min="0" max="100" step="1">
-                            <output id="radius-value" for="radius"></output>
+                        <div id="eye-range" class="range" hidden>
+                            <label id="eye-height-label" for="eye-height">Hauteur des yeux</label>
+                            <input id="eye-height" type="range" min="0.5" max="2.2" step="0.05" value="1.65">
+                            <output id="eye-height-value" for="eye-height"></output>
+                        </div>
+                        <div id="cuts" class="range cuts" hidden>
+                            <label class="switch">
+                                <input id="has-bubble" type="checkbox">
+                                <span id="has-bubble-label">Bulle autour de la caméra</span>
+                            </label>
+                            <div id="cut-range" class="cut-range" hidden>
+                                <label id="radius-label" for="radius">Portée</label>
+                                <input id="radius" type="range" min="0" max="100" step="1">
+                                <output id="radius-value" for="radius"></output>
+                            </div>
+                            <ul id="cut-list" class="cut-list"></ul>
+                            <div class="cut-buttons">
+                                <button id="add-plane" class="button" type="button" aria-pressed="false">Ajouter un plan</button>
+                                <button id="add-box" class="button" type="button" aria-pressed="false">Ajouter une boîte</button>
+                            </div>
+                        </div>
+                        <div id="measures" class="range cuts" hidden>
+                            <p id="measure-hint" class="hint" role="status"></p>
+                            <ul id="measure-list" class="cut-list"></ul>
+                            <button id="measure-clear" class="button" type="button" hidden>Tout effacer</button>
+                        </div>
+                        <div id="notes" class="range cuts" hidden>
+                            <label class="switch">
+                                <input id="show-notes" type="checkbox">
+                                <span id="show-notes-label">Montrer les notes sur le modèle</span>
+                            </label>
+                            <ul id="note-list" class="cut-list note-list"></ul>
+                            <button id="note-add" class="button" type="button" aria-pressed="false">Ajouter une note</button>
+                            <form id="note-form" class="note-form" hidden>
+                                <textarea id="note-text" class="field" rows="3" maxlength="1000" aria-label="Texte de la note" required></textarea>
+                                <div class="note-buttons">
+                                    <button id="note-save" class="button primary" type="submit">Garder</button>
+                                    <button id="note-remove" class="button" type="button">Supprimer</button>
+                                    <button id="note-cancel" class="button" type="button">Annuler</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="section-range" class="range" hidden>
+                            <label id="section-label" for="section">Position</label>
+                            <input id="section" type="range" min="0" max="100" step="0.5">
+                            <output id="section-value" for="section"></output>
                         </div>
                         <div id="sensitivity-range" class="range" hidden>
                             <label class="switch">
@@ -127,7 +176,13 @@
                 <aside id="visibility" class="details" aria-labelledby="visibility-title" hidden>
                     <button id="visibility-close" class="details-close" type="button">×</button>
                     <h2 id="visibility-title">Visibilité</h2>
+                    <div id="display-modes" class="modes" role="radiogroup" aria-label="Mode d'affichage"></div>
+                    <div class="references">
+                        <label class="tick"><input id="show-grids" type="checkbox"><span id="show-grids-label">Grilles</span></label>
+                        <label class="tick"><input id="show-levels" type="checkbox"><span id="show-levels-label">Niveaux</span></label>
+                    </div>
                     <button id="show-all" class="button" type="button" hidden>Tout montrer</button>
+                    <button id="clear-looks" class="button" type="button" hidden>Apparence d'origine</button>
                     <div id="visibility-content"></div>
                 </aside>
                 <aside id="details" class="details" aria-label="Données" hidden>

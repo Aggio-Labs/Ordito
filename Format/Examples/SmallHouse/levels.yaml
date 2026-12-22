@@ -1,4 +1,0 @@
-levels:
-  - { id: rdc, name: Rez-de-chaussée, elevation: 0mm }
-  - { id: etage, name: Étage, elevation: 2900mm }
-  - { id: toit, name: Toit, elevation: 5800mm }

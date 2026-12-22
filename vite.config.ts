@@ -7,7 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
     // The address the application is served under: / by default and on ordito.aggiolabs.app; another
-    // one, such as /Ordito/ on aggio-labs.github.io, through ORDITO_BASE.
+    // one, such as /pr-12/ on ordito-dev.aggiolabs.app, through ORDITO_BASE.
     base: process.env.ORDITO_BASE ?? '/',
     build: {
         target: 'es2023',
@@ -26,6 +26,8 @@ export default defineConfig({
             ],
         }),
         VitePWA({
+            // A preview (preview.yml) is never kept on the device: it would show the change before the last.
+            disable: process.env.ORDITO_PREVIEW === 'true',
             registerType: 'autoUpdate',
             includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png'],
             manifest: {

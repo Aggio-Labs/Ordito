@@ -124,3 +124,423 @@ type mur M2 (Mur à montants)
   (between
     role: (role)
     text: (text)))
+
+================================================================================
+A roof type with its trusses, in French
+================================================================================
+
+type toit TR (Toit à fermes)
+    couches, de haut en bas
+        11 support (Panneau OSB)
+        400 structure (Fermes préfabriquées), fermes 38 aux 600
+    géométrie: talon 350
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text))
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (geometry
+    (heel
+      (length
+        (number)))))
+
+================================================================================
+A slab type with its joists, in English
+================================================================================
+
+type slab PB (Joisted floor)
+    layers, from the top down
+        16 sheathing (Plywood)
+        235 structure (2x10 joists), joists 38 every 400
+            between the joists, insulation (Mineral wool)
+        19 structure (1x3 furring), furring 64 every 600
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text))
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (between
+    (role)
+    (text))
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number)))))
+
+================================================================================
+A framed wall, and a lined window with its lintel
+================================================================================
+
+type mur ME (Mur extérieur)
+    couches, de l'extérieur vers l'intérieur
+        140 structure (Montants 2x6), montants 38 aux 400
+type fenêtre F1 (Fenêtre)
+    géométrie: 1200 x 1200, allège 900, embrasure 19, linteau 235
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number)))
+    (sill
+      (length
+        (number)))
+    (lining
+      (length
+        (number)))
+    (lintel
+      (length
+        (number)))))
+
+================================================================================
+The types of what is laid along a path and of the devices
+================================================================================
+
+type footing SF (Strip footing)
+    geometry: 500 x 200
+    material: beton
+type pipe EF (Cold water)
+    geometry: round 19
+    material: pex
+type device PR (Outlet)
+    geometry: shape box, 70 x 30 x 115
+    material: plastique
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number))))
+  (made_of
+    (identifier))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (round
+      (length
+        (number))))
+  (made_of
+    (identifier))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (shape
+      (shape_name))
+    (size
+      (length
+        (number))
+      (length
+        (number))
+      (length
+        (number))))
+  (made_of
+    (identifier)))
+
+================================================================================
+A roof type with its rafters and what is between them, in French and in English
+================================================================================
+
+type toit TC (Versant à chevrons)
+    couches, de haut en bas
+        286 structure (Chevrons), chevrons 38 aux 600
+            entre les chevrons, isolation (Cellulose)
+
+type roof TD (Slope on rafters)
+    layers, from the top down
+        286 structure (Rafters), rafters 38 every 600
+            between the rafters, insulation (Cellulose)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (between
+    (role)
+    (text))
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (between
+    (role)
+    (text)))
+
+================================================================================
+A sliding door on its threshold, and the looks of a balcony
+================================================================================
+
+matériaux
+    brique (Brique d'argile) aspect brique, couleur rouge
+    fibre (Fibre de verre) aspect fibre de verre, couleur gris
+type porte P2 (Porte patio)
+    géométrie: 1524 x 2083, coulissante, seuil 30
+type door P3 (Patio door)
+    geometry: 1524 x 2083, sliding, threshold 30
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    colour: (identifier))
+  (type
+    name: (identifier)
+    text: (text))
+  (geometry
+    (size
+      width: (length
+        (number))
+      height: (length
+        (number)))
+    (sliding)
+    (threshold
+      (length
+        (number))))
+  (type
+    name: (identifier)
+    text: (text))
+  (geometry
+    (size
+      width: (length
+        (number))
+      height: (length
+        (number)))
+    (sliding)
+    (threshold
+      (length
+        (number)))))
+
+================================================================================
+A deck closed by a rim joist, in French and in English
+================================================================================
+
+type dalle TE (Terrasse)
+    couches, de haut en bas
+        184 structure (Solives), solives 38 aux 400, solive de rive 76
+type slab TF (Deck)
+    layers, from the top down
+        184 structure (Joists), joists 38 every 400, rim joist 76
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text)
+    (studs
+      width: (length
+        (number))
+      spacing: (length
+        (number))
+      (rim
+        (length
+          (number)))))
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text)
+    (studs
+      width: (length
+        (number))
+      spacing: (length
+        (number))
+      (rim
+        (length
+          (number))))))
+
+================================================================================
+A material has a finish, and two colours laid as a chessboard
+================================================================================
+
+matériaux
+    p (Porte) aspect chêne blanc, verni
+    t (Tiles) look small tile 100, matte, in hexagons, chequered dark grey, colour white
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (finish))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number)))
+    (finish)
+    (laying)
+    (checks
+      shade: (shade)
+      colour: (identifier))
+    colour: (identifier)))
+
+================================================================================
+A material laid in a way of its own, and one of a look alone
+================================================================================
+
+matériaux
+    c (Carreaux) aspect céramique 600 x 300, joint 3 gris foncé, joints au tiers, vertical, couleur blanc
+    t (Tiles) look tile 600 x 300, joint 3 dark grey, joints at a third, vertical, colour white
+    b (Bardeaux) aspect bardeau d'asphalte
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number))
+      height: (length
+        (number)))
+    (joint
+      width: (length
+        (number))
+      colour: (identifier)
+      shade: (shade))
+    (laying)
+    (direction)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number))
+      height: (length
+        (number)))
+    (joint
+      width: (length
+        (number))
+      shade: (shade)
+      colour: (identifier))
+    (laying)
+    (direction)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)))

@@ -3,24 +3,34 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import './Style.css'
-import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
-import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
 import newFrench from '../Language/Examples/New.fr.vbm?raw'
 import newEnglish from '../Language/Examples/New.en.vbm?raw'
+import { Vector3 } from 'three'
 import { ask } from './Ask'
 import { ClaudeLink, type LinkState } from './Claude'
 import { recall, remember, type Current } from './Current'
+import { CutPanel } from './CutPanel'
 import { Details } from './Details'
+import { displayModes, type DisplayMode } from './Display'
 import { Editor } from './Editor'
 import { element } from './Element'
 import { GitHub, GitHubError, type Place } from './GitHub'
 import { Home, sayProblem } from './Home'
+import { exportIfc } from './Ifc/Export'
+import { addIfcNote, changeIfcNote, notesOf } from './IfcNotes'
+import { format, languageOf } from './Language/Format'
 import { build, type Item } from './Language/Geometry'
-import { read, type Level, type Project } from './Language/Model'
+import { pointOf, read, type Level, type Project } from './Language/Model'
+import { addNote, changeNote, removeNote } from './Language/Notes'
+import { groundOf } from './Language/References'
 import { VbmParser } from './Language/Parser'
+import { toScene } from './Language/Shapes'
+import { MeasurePanel } from './MeasurePanel'
 import { Navigator } from './Navigator'
+import { NotePanel } from './NotePanel'
+import type { ShownNote } from './NotePins'
 import { language, text } from './Text'
 import { Viewer, type Area } from './Viewer'
 import { VisibilityPanel } from './VisibilityPanel'
@@ -35,17 +45,35 @@ const textTab = element<HTMLButtonElement>('text-tab')
 const exampleSelect = element<HTMLSelectElement>('example')
 const levelSelect = element<HTMLSelectElement>('levels')
 const saveButton = element<HTMLButtonElement>('save')
+const exportButton = element<HTMLButtonElement>('export')
 const pane = element<HTMLElement>('pane')
+const formatButton = element<HTMLButtonElement>('format')
+const translateButton = element<HTMLButtonElement>('translate')
 const problemList = element<HTMLUListElement>('problems')
 const emptyBox = element<HTMLDivElement>('empty')
 const status = element<HTMLParagraphElement>('status')
 const cutButton = element<HTMLButtonElement>('cut')
+const cutsBox = element<HTMLDivElement>('cuts')
+const bubbleInput = element<HTMLInputElement>('has-bubble')
 const cutRange = element<HTMLDivElement>('cut-range')
 const radiusInput = element<HTMLInputElement>('radius')
 const radiusValue = element<HTMLOutputElement>('radius-value')
+const sectionRange = element<HTMLDivElement>('section-range')
+const sectionInput = element<HTMLInputElement>('section')
+const sectionValue = element<HTMLOutputElement>('section-value')
+const measureButton = element<HTMLButtonElement>('measure')
+const measuresBox = element<HTMLDivElement>('measures')
+const notesButton = element<HTMLButtonElement>('notes-button')
+const notesBox = element<HTMLDivElement>('notes')
+const showNotesInput = element<HTMLInputElement>('show-notes')
 const ghostButton = element<HTMLButtonElement>('ghost')
 const walkButton = element<HTMLButtonElement>('walk')
+const eyeRange = element<HTMLDivElement>('eye-range')
+const eyeInput = element<HTMLInputElement>('eye-height')
+const eyeValue = element<HTMLOutputElement>('eye-height-value')
 const showAllButton = element<HTMLButtonElement>('show-all')
+const clearLooksButton = element<HTMLButtonElement>('clear-looks')
+const modeGroup = element<HTMLDivElement>('display-modes')
 const visibilityButton = element<HTMLButtonElement>('visibility-button')
 const visibilityBox = element<HTMLElement>('visibility')
 const sensitivityButton = element<HTMLButtonElement>('sensitivity')
@@ -71,20 +99,44 @@ paneButton.title = text.navigator.hint
 navigatorTab.textContent = text.navigator.title
 textTab.textContent = text.text
 textTab.title = text.textHint
+formatButton.textContent = text.format
+formatButton.title = text.formatHint
+translateButton.title = text.translateHint
 exampleSelect.title = text.exampleHint
 exampleSelect.ariaLabel = text.example
 levelSelect.title = text.levelsHint
 levelSelect.ariaLabel = text.levels
 saveButton.textContent = text.save
+exportButton.textContent = text.export
+exportButton.title = text.exportHint
 cutButton.textContent = text.cut
 cutButton.title = text.cutHint
+element('has-bubble-label').textContent = text.bubble
+element('add-plane').textContent = text.cuts.addPlane
+element('add-box').textContent = text.cuts.addBox
 element('radius-label').textContent = text.cutRadius
+element('section-label').textContent = text.section
+measureButton.textContent = text.measures.title
+measureButton.title = text.measures.hint
+element('measure-clear').textContent = text.measures.clear
+notesButton.textContent = text.notes.title
+notesButton.title = text.notes.hint
+element('show-notes-label').textContent = text.notes.show
+element('note-add').textContent = text.notes.add
+element('note-text').ariaLabel = text.notes.field
+element('note-save').textContent = text.notes.save
+element('note-remove').textContent = text.notes.remove
+element('note-cancel').textContent = text.notes.cancel
 ghostButton.textContent = text.ghost
 ghostButton.title = text.ghostHint
 walkButton.textContent = text.walk
 walkButton.title = text.walkHint
+element('eye-height-label').textContent = text.eyeHeight
 showAllButton.textContent = text.visibility.showAll
 showAllButton.title = text.visibility.showAllHint
+clearLooksButton.textContent = text.visibility.clearAppearances
+clearLooksButton.title = text.visibility.clearAppearancesHint
+modeGroup.ariaLabel = text.visibility.display
 visibilityButton.textContent = text.visibility.title
 visibilityButton.title = text.visibility.hint
 element('visibility-title').textContent = text.visibility.title
@@ -122,30 +174,53 @@ element('claude-steps').replaceChildren(
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
 
-/** The projects given as examples: the name of their file, and their text. */
-const examples = {
-    SmallHouse: { label: text.smallHouse, source: language === 'fr' ? smallHouseFrench : smallHouseEnglish },
-    Fallingwater: { label: text.fallingwater, source: language === 'fr' ? fallingwaterFrench : fallingwaterEnglish },
+/** The project shown the first time, which is there with the page. */
+const firstExample = language === 'fr' ? smallHouseFrench : smallHouseEnglish
+
+/** The texts of the other examples, each loaded only when it is opened: they are long. */
+const exampleFiles = import.meta.glob<string>(['../Language/Examples/*.vbm', '!**/SmallHouse.*.vbm', '!**/New.*.vbm'], {
+    query: '?raw',
+    import: 'default',
+})
+
+// Opens an example, by the name of its file.
+async function openExample(name: string): Promise<void> {
+    const file = `${name}.${language}.vbm`
+    try {
+        const source = name === 'SmallHouse' ? firstExample : await exampleFiles[`../Language/Examples/${file}`]()
+        await openProject(source, file)
+    } catch (error) {
+        show(text.failed(error instanceof Error ? error.message : String(error)), true)
+    }
 }
 
 // The list says what it is for, then goes back to it once an example is chosen.
 exampleSelect.add(new Option(text.example, ''))
-for (const [name, example] of Object.entries(examples)) {
-    exampleSelect.add(new Option(example.label, name))
+for (const [name, label] of Object.entries(text.examples)) {
+    exampleSelect.add(new Option(label, name))
 }
 
 /** The project last read from the text. */
 let project: Project | undefined
 
-const viewer = new Viewer(view, element('move-stick'), element('look-stick'), (picked) => {
-    details.show(picked, project)
-    contents.follow(picked?.source === 'text' ? picked.item : undefined)
-    if (picked) {
-        letTouchesThrough()
-        showVisibility(false)
-        showSensitivity(false)
-    }
-})
+const viewer = new Viewer(
+    view,
+    element('move-stick'),
+    element('look-stick'),
+    (picked) => {
+        details.show(picked, project)
+        contents.follow(picked?.source === 'text' ? picked.item : undefined)
+        if (picked) {
+            letTouchesThrough()
+            showPanel(undefined)
+        }
+    },
+    (note) => {
+        viewer.unpick()
+        showPanel('notes')
+        notePanel.open(note)
+    },
+)
 const details = new Details(
     element('details'),
     element('details-content'),
@@ -154,6 +229,13 @@ const details = new Details(
     },
     viewer.visibility,
     renewVisibility,
+    renewAppearance,
+)
+const visibilityPanel = new VisibilityPanel(
+    element('visibility-content'),
+    viewer.visibility,
+    renewVisibility,
+    renewAppearance,
 )
 const contents = new Navigator(
     element('navigator'),
@@ -161,8 +243,53 @@ const contents = new Navigator(
     choose,
     (items, isGroup) => void zoomTo(items, isGroup),
 )
+const cutPanel = new CutPanel(
+    element('cut-list'),
+    { plane: element('add-plane'), box: element('add-box') },
+    viewer.sections,
+    show,
+)
+viewer.sections.onChange = () => {
+    viewer.renewCuts()
+    cutPanel.renew()
+    showCutState()
+}
+const measurePanel = new MeasurePanel(
+    element('measure-list'),
+    element('measure-hint'),
+    element('measure-clear'),
+    viewer.measures,
+)
+viewer.measures.onChange = () => {
+    measurePanel.renew()
+    measureButton.classList.toggle('has-hidden', viewer.measures.all.length > 0)
+}
+const notePanel = new NotePanel(
+    {
+        list: element('note-list'),
+        add: element('note-add'),
+        form: element('note-form'),
+        field: element('note-text'),
+        remove: element('note-remove'),
+        cancel: element('note-cancel'),
+    },
+    viewer.notes,
+    {
+        wait: (isWaiting) => {
+            show(isWaiting ? text.notes.touch : '')
+            viewer.takeTouch = isWaiting
+                ? ({ place, model }) => {
+                      void ifcProjectOf(model).then((ifc) => notePanel.open({ place, ifc }))
+                  }
+                : undefined
+        },
+        add: ({ place, ifc }, words) => void keepNote(place, ifc, words),
+        change: (note, words) => void reviseNote(note, words),
+        goTo: (note) => void setWalk(false).then(() => viewer.zoomToPlace(note.place, freeArea())),
+    },
+)
+viewer.sections.onPlace = (kind) => cutPanel.sayPlaced(kind)
 viewer.onDoublePick = () => void viewer.zoomTo(undefined, freeArea())
-const visibilityPanel = new VisibilityPanel(element('visibility-content'), viewer.visibility, renewVisibility)
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
 const cutHeight = 1800
@@ -201,17 +328,20 @@ const home = new Home(
     {
         resume: () => showEditor(),
         open: openProject,
-        openExample: async (name) => {
-            const { source } = examples[name as keyof typeof examples]
-            await openProject(source, `${name}.${language}.vbm`)
-        },
-        startOf: (name) =>
-            (language === 'fr' ? newFrench : newEnglish).replaceAll(
+        openExample,
+        startOf: async (name) => {
+            const source = (language === 'fr' ? newFrench : newEnglish).replaceAll(
                 /\((Nouveau projet|New project)\)/g,
                 () => `(${name})`,
-            ),
+            )
+            // Each project has guids of its own, from its first version on.
+            const tree = (await parser).parse(source)
+            const tidied = format(tree, source)
+            tree.delete()
+            return tidied
+        },
     },
-    Object.fromEntries(Object.entries(examples).map(([name, { label }]) => [name, label])),
+    text.examples,
 )
 
 const claude = new ClaudeLink({
@@ -252,6 +382,7 @@ async function update(source: string): Promise<void> {
         message: text.problem(problem.code, problem.words, problem.line + 1),
     }))
     editor.show(vbm.runs(tree, source.length), messages)
+    offerTranslation(languageOf(tree))
     tree.delete()
 
     problemList.replaceChildren(
@@ -276,6 +407,7 @@ async function update(source: string): Promise<void> {
     )
     framed ||= drawn
     contents.fill(found)
+    await showNotes()
     renewVisibility()
     fillVisibility()
     emptyBox.hidden = source.trim() !== ''
@@ -292,16 +424,70 @@ async function update(source: string): Promise<void> {
     }
 }
 
+/** The language the button of the translation writes the project in. */
+let otherLanguage: 'fr' | 'en' = 'en'
+
+// Offers to write the project in the language it is not in.
+function offerTranslation(own: 'fr' | 'en'): void {
+    otherLanguage = own === 'fr' ? 'en' : 'fr'
+    translateButton.textContent = text.translate[otherLanguage]
+}
+
+// Writes the text in its one form, in its language or in another one; gives whether it changed.
+async function tidy(to?: 'fr' | 'en'): Promise<boolean> {
+    const vbm = await parser
+    const source = editor.text
+    if (source.trim() === '') {
+        return false
+    }
+    const tree = vbm.parse(source)
+    const tidied = format(tree, source, to)
+    tree.delete()
+    if (tidied === source) {
+        return false
+    }
+    editor.revise(tidied)
+    return true
+}
+
+// Formats or translates the text for a button, and says what came of it.
+async function tidyFor(done: string, unchanged: string, to?: 'fr' | 'en'): Promise<void> {
+    try {
+        const isTidied = await tidy(to)
+        // The reading that follows a change says it, with the problems found if any.
+        if (isTidied) {
+            news = done
+        } else {
+            show(unchanged)
+        }
+    } catch (error) {
+        show(text.grammarFailed(error instanceof Error ? error.message : String(error)), true)
+    }
+}
+
 // Shows the model as what is ticked now says, and the button that shows everything again; what is
 // hidden is kept on the device for the next visit.
 function renewVisibility(): void {
     localStorage.setItem(hiddenKey, viewer.visibility.kept)
     void viewer.renewVisibility()
     contents.renewHidden()
-    showAllButton.hidden = !viewer.visibility.any
-    visibilityButton.classList.toggle('has-hidden', viewer.visibility.any)
+    showVisibilityState()
     // An element that has just been hidden is no longer the one touched.
     details.closeIfHidden(() => viewer.unpick())
+}
+
+// Shows the model as see-through and as tinted as what is set now says.
+function renewAppearance(): void {
+    viewer.renewAppearance()
+    showVisibilityState()
+}
+
+// Shows the buttons that undo what is hidden and what is tinted, and the dot that says there is some.
+function showVisibilityState(): void {
+    const { any, hasAppearances } = viewer.visibility
+    showAllButton.hidden = !any
+    clearLooksButton.hidden = !hasAppearances
+    visibilityButton.classList.toggle('has-hidden', any || hasAppearances)
 }
 
 // Fills the window of what is visible, when it is open.
@@ -318,17 +504,225 @@ function showVisibility(isShown: boolean): void {
     fillVisibility()
 }
 
-// Offers a cut at each level of the project, and keeps the one chosen while its level exists.
+// Opens or closes the cuts; those placed stay when they are closed, without their handles.
+function showCuts(isShown: boolean): void {
+    cutsBox.hidden = !isShown
+    cutButton.setAttribute('aria-pressed', String(isShown))
+    if (viewer.sections.placing) {
+        viewer.sections.placing = undefined
+        cutPanel.renew()
+    }
+    if (viewer.sections.shown && !isShown) {
+        // What was said of the handles goes with them.
+        show('')
+    }
+    viewer.sections.shown = isShown
+}
+
+// Shows the dot that says something cuts the model.
+function showCutState(): void {
+    cutButton.classList.toggle('has-hidden', viewer.bubbleEnabled || viewer.sections.cuts.length > 0)
+}
+
+// Opens or closes the measures: while they are open, a touch of the model places an end of one.
+function showMeasures(isShown: boolean): void {
+    if (isShown === !measuresBox.hidden) {
+        return
+    }
+    measuresBox.hidden = !isShown
+    measureButton.setAttribute('aria-pressed', String(isShown))
+    viewer.measures.active = isShown
+    viewer.takeTouch = isShown ? (touched) => viewer.measures.place(touched) : undefined
+}
+
+// Opens or closes the window of the notes.
+function showNoteList(isShown: boolean): void {
+    if (isShown === !notesBox.hidden) {
+        return
+    }
+    notesBox.hidden = !isShown
+    notesButton.setAttribute('aria-pressed', String(isShown))
+    notePanel.close()
+}
+
+/** The windows of the view, by what each opens or closes; one is open at most. */
+const panels = {
+    cuts: showCuts,
+    measures: showMeasures,
+    notes: showNoteList,
+    sensitivity: showSensitivity,
+    visibility: showVisibility,
+}
+
+// Opens a window of the view and closes the others, or closes all of them.
+function showPanel(name: keyof typeof panels | undefined): void {
+    for (const [each, open] of Object.entries(panels)) {
+        if (each !== name) {
+            open(false)
+        }
+    }
+    if (name) {
+        panels[name](true)
+    }
+}
+
+// Opens a window for its button, or closes it when it is open; the element touched is left.
+function togglePanel(name: keyof typeof panels, box: HTMLElement): void {
+    viewer.unpick()
+    showPanel(box.hidden ? name : undefined)
+}
+
+// The guid of the project of an IFC model, by which its notes are kept, or else the name of its file.
+async function ifcProjectOf(model: Viewer['ifcModels'][number] | undefined): Promise<string | undefined> {
+    if (!model) {
+        return undefined
+    }
+    const [id] = Object.values(await model.getItemsOfCategories([/^IFCPROJECT$/])).flat()
+    const [guid] = id === undefined ? [] : await model.getGuidsByLocalIds([id])
+    return guid ?? model.modelId
+}
+
+// Shows the notes of the text and those of the IFC models open.
+async function showNotes(): Promise<void> {
+    const notes: ShownNote[] = (project?.notes ?? []).flatMap(({ name, text: words, level, place }) => {
+        const point = project && pointOf(project, place)
+        const floor = project?.levels.find((each) => each.name === level)?.elevation
+        return point && floor !== undefined
+            ? [{ name, text: words, place: toScene(point.x, point.y, floor + place.up) }]
+            : []
+    })
+    for (const model of viewer.ifcModels) {
+        const ifc = await ifcProjectOf(model)
+        if (ifc === undefined) {
+            continue
+        }
+        const own = (await model.getCoordinationMatrix()).clone().invert().premultiply(model.object.matrixWorld)
+        notes.push(
+            ...notesOf(ifc).map(({ name, text: words, place }) => ({
+                name,
+                text: words,
+                place: new Vector3(...place).applyMatrix4(own),
+                ifc,
+            })),
+        )
+    }
+    viewer.notes.show(notes)
+    notePanel.renew()
+}
+
+// Keeps a new note: in the text of the project, or on the device for an IFC model.
+async function keepNote(place: Vector3, ifc: string | undefined, words: string): Promise<void> {
+    if (ifc === undefined) {
+        const spot = { x: place.x * 1000, y: -place.z * 1000, z: place.y * 1000 }
+        await reviseText((tree, source, found) => addNote(tree, source, found, words, spot)?.source, text.notes.added)
+        return
+    }
+    for (const model of viewer.ifcModels) {
+        if ((await ifcProjectOf(model)) === ifc) {
+            const own = (await model.getCoordinationMatrix())
+                .clone()
+                .multiply(model.object.matrixWorld.clone().invert())
+            await keepOnDevice(
+                () => addIfcNote(ifc, words, place.clone().applyMatrix4(own).toArray()),
+                text.notes.addedOnIfc,
+            )
+            return
+        }
+    }
+}
+
+// Changes what a note says, or takes it away when it says nothing.
+async function reviseNote(note: ShownNote, words: string | undefined): Promise<void> {
+    const { name, ifc } = note
+    const done = words === undefined ? text.notes.removed : text.notes.changed
+    if (ifc !== undefined) {
+        await keepOnDevice(() => changeIfcNote(ifc, name, words), done)
+        return
+    }
+    await reviseText(
+        (tree, source) =>
+            words === undefined ? removeNote(tree, source, name) : changeNote(tree, source, name, words),
+        done,
+    )
+}
+
+// Changes the notes kept on the device, and shows them; the browser may have no room left.
+async function keepOnDevice(change: () => void, done: string): Promise<void> {
+    try {
+        change()
+        show(done)
+    } catch (error) {
+        if (!(error instanceof DOMException)) {
+            throw error
+        }
+        show(text.notes.notKept, true)
+    }
+    await showNotes()
+}
+
+// Changes the text by its tree and its project as it is now, and says so once it is read again.
+async function reviseText(
+    change: (tree: ReturnType<VbmParser['parse']>, source: string, project: Project) => string | undefined,
+    done: string,
+): Promise<void> {
+    const source = editor.text
+    const tree = (await parser).parse(source)
+    const revised = change(tree, source, read(tree).project)
+    tree.delete()
+    if (revised === undefined) {
+        show(text.notes.noGrids, true)
+    } else if (revised !== source) {
+        editor.revise(revised)
+        news = done
+    }
+}
+
+/** The two sections of the list of levels, by a value no level can have. */
+const sections = { '>north': 'north', '>east': 'east' } as const
+
+// Offers a cut at each level of the project and two sections, and keeps the one chosen while it exists.
 function offerLevels(levels: Level[]): void {
     const chosen = levelSelect.value
     const sorted = [...levels].sort((a, b) => b.elevation - a.elevation)
     levelSelect.replaceChildren(
         new Option(text.levelsAll, ''),
         ...sorted.map((level) => new Option(level.text, level.name)),
+        new Option(text.sectionNorth, '>north'),
+        new Option(text.sectionEast, '>east'),
     )
-    levelSelect.value = sorted.some((level) => level.name === chosen) ? chosen : ''
+    levelSelect.value = chosen in sections || sorted.some((level) => level.name === chosen) ? chosen : ''
+    sectionRange.hidden = !(levelSelect.value in sections)
+    if (!sectionRange.hidden) {
+        cutSection()
+        return
+    }
     const level = levels.find((candidate) => candidate.name === levelSelect.value)
-    viewer.cutAt(level ? level.elevation + cutHeight : undefined)
+    viewer.cutAt(level && level.elevation + cutHeight, level?.elevation ?? groundOf(levels))
+}
+
+// The middle of the grids along an axis, and how far they go, a little past the walls.
+function reachOf(axis: 'x' | 'y'): { from: number; to: number } {
+    const all = (project?.grids ?? []).filter((grid) => grid.axis === axis).map((grid) => grid.at)
+    return all.length > 0 ? { from: Math.min(...all) - 1000, to: Math.max(...all) + 1000 } : { from: 0, to: 1 }
+}
+
+// Cuts the model at the section chosen, where its slider is.
+function cutSection(): void {
+    const towards = sections[levelSelect.value as keyof typeof sections]
+    const { from, to } = reachOf(towards === 'north' ? 'y' : 'x')
+    const at = from + ((to - from) * sectionInput.valueAsNumber) / 100
+    sectionValue.textContent = `${(at / 1000).toFixed(2)} m`
+    viewer.cutAcross(towards, at, groundOf(project?.levels ?? []))
+}
+
+// Brings the camera before the section chosen.
+function faceSection(): void {
+    const [x, y] = [reachOf('x'), reachOf('y')]
+    const heights = (project?.levels ?? []).map((level) => level.elevation)
+    const middle = (Math.min(...heights) + Math.max(...heights)) / 2
+    const towards = sections[levelSelect.value as keyof typeof sections]
+    const across = towards === 'north' ? x : y
+    void viewer.faceCut(towards, [(x.from + x.to) / 2, (y.from + y.to) / 2, middle], (across.to - across.from) * 1.4)
 }
 
 // Puts a new text in the editor, as when a file or the example is opened, and frames it.
@@ -438,6 +832,7 @@ async function openFile(file: File): Promise<void> {
         show(text.loading)
         const bytes = new Uint8Array(await file.arrayBuffer())
         await viewer.open(bytes, file.name, (share) => show(text.converting(Math.round(share * 100))))
+        await showNotes()
         emptyBox.hidden = true
         setViewButtons(true)
         show(text.loaded(file.name))
@@ -448,7 +843,7 @@ async function openFile(file: File): Promise<void> {
 
 // Lets the buttons of the view be used when there is something to see.
 function setViewButtons(isShown: boolean): void {
-    for (const button of [fitButton, cutButton, walkButton, visibilityButton]) {
+    for (const button of [fitButton, cutButton, measureButton, notesButton, walkButton, visibilityButton]) {
         button.disabled = !isShown
     }
 }
@@ -464,14 +859,15 @@ function choose(items: Item[]): void {
     }
     // On a narrow view the data would hide the element: a touch of it in the view shows them.
     if (items.length === 1 && view.clientWidth >= 512) {
-        showVisibility(false)
-        showSensitivity(false)
+        showPanel(undefined)
         details.show({ source: 'text', item }, project)
     }
     if (!isDrawn) {
         show(text.navigator.notDrawn, true)
     } else if (items.every((each) => viewer.visibility.hides(each))) {
         show(text.navigator.hidden)
+    } else if (viewer.isCutAway(items)) {
+        show(text.cutAway)
     } else {
         show('')
     }
@@ -525,6 +921,7 @@ function showText(line: number): void {
 function showTab(tab: 'navigator' | 'text'): void {
     element('navigator').hidden = tab !== 'navigator'
     element('editor').hidden = tab !== 'text'
+    element('text-tools').hidden = tab !== 'text'
     navigatorTab.setAttribute('aria-pressed', String(tab === 'navigator'))
     textTab.setAttribute('aria-pressed', String(tab === 'text'))
     window.dispatchEvent(new Event('resize'))
@@ -544,6 +941,21 @@ function showSensitivity(isShown: boolean): void {
     sensitivityButton.setAttribute('aria-pressed', String(isShown))
 }
 
+// Draws the models in another mode, and says so while the lines of a large one are worked out.
+async function setDisplayMode(mode: DisplayMode): Promise<void> {
+    const wait = window.setTimeout(() => show(text.visibility.drawing), 300)
+    try {
+        await viewer.setDisplayMode(mode)
+    } catch (error) {
+        show(text.failed(error instanceof Error ? error.message : String(error)), true)
+    } finally {
+        window.clearTimeout(wait)
+    }
+    if (status.textContent === text.visibility.drawing) {
+        show('')
+    }
+}
+
 /** The shortest and the longest range of the cut, in metres. */
 const cutRadii = { shortest: 0.3, longest: 30 }
 
@@ -553,6 +965,12 @@ function updateRadius(): void {
     const { shortest, longest } = cutRadii
     viewer.bubbleRadius = shortest * (longest / shortest) ** (radiusInput.valueAsNumber / 100)
     radiusValue.textContent = `${viewer.bubbleRadius.toFixed(viewer.bubbleRadius < 10 ? 1 : 0)} m`
+}
+
+// Follows the slider of the height of the eyes.
+function updateEyeHeight(): void {
+    viewer.eyeHeight = eyeInput.valueAsNumber
+    eyeValue.textContent = `${viewer.eyeHeight.toFixed(2)} m`
 }
 
 // Starts or ends the visit on foot.
@@ -575,13 +993,18 @@ async function setWalk(isWalking: boolean): Promise<void> {
     walkButton.setAttribute('aria-pressed', String(viewer.walking))
     // Each visit starts with walls that stop.
     ghostButton.hidden = !viewer.walking
+    eyeRange.hidden = !viewer.walking
     ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
 }
 
 // Saves the project where it comes from: on GitHub, or in a file. Gives whether it is saved.
 async function save(): Promise<boolean> {
+    if (!current.place || isChanged()) {
+        // Without the grammar, the text is saved as it is.
+        await tidy().catch(() => false)
+    }
     if (!current.place) {
-        download()
+        download(editor.text, current.name, 'text/plain;charset=utf-8')
         setSaved(editor.text, current.name)
         return true
     }
@@ -633,12 +1056,33 @@ async function saveOnGitHub(place: Place): Promise<boolean> {
     return true
 }
 
-// Gives the text in a .vbm file, downloaded by the browser.
-function download(): void {
-    const blob = new Blob([editor.text], { type: 'text/plain;charset=utf-8' })
+// Exports the project as it is written now to an IFC file, downloaded by the browser.
+async function exportProject(): Promise<void> {
+    try {
+        // The guids given to the new objects stay in the text, so the next export has the same.
+        await tidy()
+        const tree = (await parser).parse(editor.text)
+        const { project: found } = read(tree)
+        tree.delete()
+        const name = `${current.name.replace(/\.vbm$/i, '')}.ifc`
+        const model = exportIfc(found, name)
+        if (model.count === 0) {
+            show(text.exportEmpty, true)
+            return
+        }
+        download(model.text, name, 'application/x-step')
+        show(text.exported(name, model.count, model.missing), model.missing.length > 0)
+    } catch (error) {
+        show(text.exportFailed(error instanceof Error ? error.message : String(error)), true)
+    }
+}
+
+// Gives a text in a file, downloaded by the browser.
+function download(content: string, name: string, type: string): void {
+    const blob = new Blob([content], { type })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = current.name
+    link.download = name
     link.click()
     URL.revokeObjectURL(link.href)
 }
@@ -652,10 +1096,13 @@ fileInput.addEventListener('change', () => {
 })
 
 fitButton.addEventListener('click', () => void setWalk(false).then(() => viewer.fitAll()))
-cutButton.addEventListener('click', () => {
-    viewer.bubbleEnabled = !viewer.bubbleEnabled
-    cutButton.setAttribute('aria-pressed', String(viewer.bubbleEnabled))
+cutButton.addEventListener('click', () => togglePanel('cuts', cutsBox))
+measureButton.addEventListener('click', () => togglePanel('measures', measuresBox))
+notesButton.addEventListener('click', () => togglePanel('notes', notesBox))
+bubbleInput.addEventListener('change', () => {
+    viewer.bubbleEnabled = bubbleInput.checked
     cutRange.hidden = !viewer.bubbleEnabled
+    showCutState()
     if (viewer.bubbleEnabled && !viewer.walking) {
         show(text.cutStarted)
     }
@@ -665,6 +1112,14 @@ ghostButton.addEventListener('click', () => {
     viewer.ghost = !viewer.ghost
     ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
     show(viewer.ghost ? text.ghostOn : text.ghostOff)
+})
+// The height of the eyes is kept on the device.
+const eyeKey = 'ordito.eye-height'
+eyeInput.value = localStorage.getItem(eyeKey) ?? eyeInput.value
+updateEyeHeight()
+eyeInput.addEventListener('input', () => {
+    updateEyeHeight()
+    localStorage.setItem(eyeKey, eyeInput.value)
 })
 walkButton.addEventListener('click', () => {
     setWalk(!viewer.walking).catch((error: unknown) => {
@@ -676,19 +1131,54 @@ showAllButton.addEventListener('click', () => {
     renewVisibility()
     fillVisibility()
 })
-visibilityButton.addEventListener('click', () => {
-    viewer.unpick()
-    showSensitivity(false)
-    showVisibility(visibilityBox.hidden !== false)
+clearLooksButton.addEventListener('click', () => {
+    viewer.visibility.clearAppearances()
+    renewAppearance()
+    fillVisibility()
 })
+// The notes are shown until the person unticks them; the choice is kept on the device.
+const showNotesKey = 'ordito.show.notes'
+showNotesInput.checked = localStorage.getItem(showNotesKey) !== 'false'
+viewer.notes.isShown = showNotesInput.checked
+showNotesInput.addEventListener('change', () => {
+    viewer.notes.isShown = showNotesInput.checked
+    localStorage.setItem(showNotesKey, String(showNotesInput.checked))
+})
+// The mode is kept on the device.
+const modeKey = 'ordito.display'
+for (const mode of displayModes) {
+    const choice = document.createElement('input')
+    choice.type = 'radio'
+    choice.name = 'display-mode'
+    choice.checked = mode === (localStorage.getItem(modeKey) ?? 'materials')
+    choice.addEventListener('change', () => {
+        localStorage.setItem(modeKey, mode)
+        void setDisplayMode(mode)
+    })
+    const label = document.createElement('label')
+    label.append(choice, text.visibility.modes[mode])
+    modeGroup.append(label)
+    if (choice.checked) {
+        void setDisplayMode(mode)
+    }
+}
+// The grid lines and the levels are drawn until the person unticks them; the choice is kept too.
+for (const reference of ['grids', 'levels'] as const) {
+    const input = element<HTMLInputElement>(`show-${reference}`)
+    const key = `ordito.show.${reference}`
+    element(`show-${reference}-label`).textContent = text.visibility.references[reference]
+    input.checked = localStorage.getItem(key) !== 'false'
+    viewer.references[reference] = input.checked
+    input.addEventListener('change', () => {
+        viewer.references[reference] = input.checked
+        localStorage.setItem(key, String(input.checked))
+        renewAppearance()
+    })
+}
+visibilityButton.addEventListener('click', () => togglePanel('visibility', visibilityBox))
 element('visibility-close').addEventListener('click', () => showVisibility(false))
 
-sensitivityButton.addEventListener('click', () => {
-    // The sliders come where the data and the window of what is visible are.
-    viewer.unpick()
-    showVisibility(false)
-    showSensitivity(sensitivityRange.hidden !== false)
-})
+sensitivityButton.addEventListener('click', () => togglePanel('sensitivity', sensitivityRange))
 // The sticks are off until the person turns them on; the choice is kept on the device.
 const sticksKey = 'ordito.sticks.on'
 sticksInput.checked = localStorage.getItem(sticksKey) === 'true'
@@ -736,13 +1226,24 @@ claudeCopy.addEventListener('click', () => {
         () => undefined,
     )
 })
+formatButton.addEventListener('click', () => void tidyFor(text.formatted, text.formattedAlready))
+translateButton.addEventListener(
+    'click',
+    () => void tidyFor(text.translated[otherLanguage], text.formattedAlready, otherLanguage),
+)
+exportButton.addEventListener('click', () => void exportProject())
 saveButton.addEventListener('click', () => void save())
 exampleSelect.addEventListener('change', () => {
-    const name = exampleSelect.value as keyof typeof examples
-    void openProject(examples[name].source, `${name}.${language}.vbm`)
+    void openExample(exampleSelect.value)
     exampleSelect.value = ''
 })
-levelSelect.addEventListener('change', () => offerLevels(project?.levels ?? []))
+levelSelect.addEventListener('change', () => {
+    offerLevels(project?.levels ?? [])
+    if (levelSelect.value in sections && !viewer.walking) {
+        faceSection()
+    }
+})
+sectionInput.addEventListener('input', cutSection)
 element('home-open').addEventListener('click', () => fileInput.click())
 window.addEventListener('hashchange', showPage)
 paneButton.addEventListener('click', () => showPane(pane.hidden !== false))
@@ -768,7 +1269,7 @@ updateRadius()
 // The text of the last visit, or the example the first time.
 const lastText = localStorage.getItem(storageKey)
 viewer.visibility.restore(localStorage.getItem(hiddenKey) ?? '{}')
-load(lastText ?? examples.SmallHouse.source)
+load(lastText ?? firstExample)
 if (lastText === null) {
     setSaved(editor.text, `SmallHouse.${language}.vbm`)
 }

@@ -1,0 +1,1536 @@
+# École primaire, en Voice Building Modeling, version française.
+# School.en.vbm est le même projet en anglais : chaque ligne y a sa jumelle.
+# Une école primaire inventée : deux étages de classes, un hall vitré et un gymnase double.
+# Charpente d'acier. Les axes suivent le centre des poteaux. L'entrée est au sud, la cour au nord.
+# Ce n'est pas un plan de construction : un architecte et un ingénieur doivent tout vérifier.
+
+projet (École primaire), en français; 3myMu1hs01jLd5T1MaLID_
+    bâtiment (École); 0ZMjbNdhTWBdT9OBK8EyYe
+
+grilles
+    1 à x 0
+    2 à x 8000
+    3 à x 16000
+    4 à x 24000
+    5 à x 32000
+    6 à x 40000
+    7 à x 48000
+    8 à x 54500
+    9 à x 61000
+    10 à x 67500
+    11 à x 74000
+    A à y 0
+    B à y 8500
+    C à y 11500
+    D à y 18000
+    E à y 20000
+    F à y 23300
+
+niveaux
+    rdc (Rez-de-chaussée) à 0; 0TKtxLY3tE4e0_vGhwOG5C
+    etage (Étage) à 4000; 33rs8DX73sOqmNzj5PNGGa
+    toiture (Toit des classes) à 8000; 3urdPauZfSBcwhA3f0aqXU
+    gymnase (Toit du gymnase) à 9000; 0sIUTeXR49Ltkt1WiDpV$D
+
+matériaux
+    beton (Béton) aspect béton, couleur gris clair
+    acier (Acier peint) aspect métal, couleur 4A4F55
+    inox (Acier inoxydable) aspect métal brossé, couleur C4C8CB
+    garniture (Bois peint blanc) aspect bois, peint, couleur F4F3EF
+    epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
+    chene (Chêne) aspect bois, couleur C79A63
+    noyer-fonce (Noyer) aspect bois, couleur 6E4A33
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
+    caillou (Pierre nette compactée) aspect gravier, couleur gris
+    gazon (Terre végétale et gazon) aspect herbe, couleur vert
+    asphalte (Asphalte) aspect asphalte, couleur 45474A
+    pave (Pavé de béton) aspect pavé, couleur B7B2A8
+    vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
+    email (Porcelaine émaillée) aspect uni, lustré, couleur FAFAF8
+    etoffe (Tissu gris) aspect tissu, couleur 8C8F94
+    comptoir-pierre (Quartz) aspect terrazzo, couleur E8E6E0
+    galva (Acier galvanisé) aspect métal, couleur B4BABD
+    tablier (Tablier d'acier) aspect tôle nervurée, couleur A9B0B4
+    membrane-toit (Membrane blanche) aspect membrane de toit, couleur E4E4E0
+    peinture (Peinture de sol) aspect peinture au sol, couleur F2F2EE
+    noir-air (Lame d'air) aspect uni, couleur 55524E
+    bloc (Bloc de béton peint) aspect bloc de béton, couleur DAD6CB
+    brique (Brique d'argile ocre) aspect brique, couleur C08E62
+    panneau (Panneau métallique) aspect panneau métallique, couleur 5E7F8C
+    lino (Linoléum) aspect linoléum, couleur B9C2B4
+    lino-couloir (Linoléum du corridor) aspect linoléum, couleur D2A85C
+    erable (Érable verni) aspect bois, couleur DDB477
+    tuile (Tuiles acoustiques) aspect tuile acoustique, couleur F0EFEA
+    tableau (Tableau blanc) aspect tableau blanc, couleur FBFBFB
+    plastique (Plastique bleu) aspect uni, couleur 3F78A8
+    casier (Casiers) aspect métal, couleur 6FA08B
+    parquet-erable (Érable verni du gymnase) aspect parquet 57, couleur DDB477
+
+# Les murs, les dalles et la charpente.
+
+type dalle BP (Bordure de pierre nette)
+    géométrie: épaisseur 200
+    matériau: caillou
+
+type dalle AS (Asphalte)
+    géométrie: épaisseur 160
+    matériau: asphalte
+
+type dalle PV (Pavés)
+    géométrie: épaisseur 160
+    matériau: pave
+
+type dalle LI (Lignes peintes)
+    géométrie: épaisseur 3
+    matériau: peinture
+
+type dalle PJ (Poutrelles d'acier ajourées)
+    couches, de haut en bas
+        350 structure (Poutrelles ajourées 350 mm) en acier, solives 60 aux 1600
+
+type dalle TA (Toit plat sur tablier)
+    couches, de haut en bas
+        6 membrane (Membrane élastomère blanche) en membrane-toit
+        150 isolation (Polyisocyanurate en pente) en laine
+        38 support (Tablier d'acier) en tablier
+
+type semelle SE (Semelle filante)
+    géométrie: 600 x 300
+    matériau: beton
+
+type lisse CO (Couronnement du parapet)
+    géométrie: 330 x 40
+    matériau: acier
+
+type mur MB (Mur de brique)
+    couches, de l'extérieur vers l'intérieur
+        90 revêtement (Brique d'argile) en brique
+        40 support (Lame d'air drainée) en noir-air
+        75 isolation (Laine minérale rigide) en laine
+        1 membrane (Pare-air et pare-vapeur)
+        13 support (Panneau de gypse extérieur)
+        152 structure (Montants d'acier 152 mm) en galva, montants 41 aux 400
+        16 finition (Plaque de plâtre 15.9 mm, type X) en gypse
+    propriétés: extérieur, transmission thermique 0.24 W/m²K
+
+type mur MG (Mur du gymnase)
+    couches, de l'extérieur vers l'intérieur
+        40 revêtement (Panneau métallique) en panneau
+        25 support (Lame d'air) en noir-air
+        100 isolation (Laine minérale rigide) en laine
+        1 membrane (Pare-air et pare-vapeur)
+        190 structure (Bloc de béton) en bloc
+    propriétés: extérieur, porteur, transmission thermique 0.25 W/m²K
+
+type mur MGR (Parement au-dessus des toits bas)
+    couches, de l'extérieur vers l'intérieur
+        40 revêtement (Panneau métallique) en panneau
+        25 support (Lame d'air) en noir-air
+        100 isolation (Laine minérale rigide) en laine
+        1 membrane (Pare-air et pare-vapeur)
+    propriétés: extérieur
+
+type mur BL (Mur de blocs)
+    couches, de l'extérieur vers l'intérieur
+        190 structure (Bloc de béton) en bloc
+    propriétés: intérieur, porteur, résistance au feu 90 min
+
+type mur C1 (Cloison d'acier)
+    couches, de l'extérieur vers l'intérieur
+        16 finition (Plaque de plâtre 15.9 mm, type X) en gypse
+        92 structure (Montants d'acier 92 mm) en galva, montants 32 aux 400
+            entre les montants, isolation (Laine acoustique) en laine
+        16 finition (Plaque de plâtre 15.9 mm, type X) en gypse
+    propriétés: intérieur, résistance au feu 45 min
+
+type mur MF (Mur de fondation)
+    couches, de l'extérieur vers l'intérieur
+        250 structure (Béton 25 MPa) en beton
+        75 isolation (Polystyrène extrudé) en xps
+    propriétés: extérieur, porteur
+
+type dalle DS (Dalle sur sol)
+    couches, de haut en bas
+        125 structure (Béton armé) en beton
+        1 membrane (Polyéthylène 0.25 mm)
+        50 isolation (Polystyrène extrudé) en xps
+        150 support (Pierre nette) en caillou
+
+type dalle DM (Dalle mixte)
+    couches, de haut en bas
+        140 structure (Béton sur tablier d'acier) en beton
+
+type dalle SL (Sol de linoléum)
+    géométrie: épaisseur 5
+    matériau: lino
+
+type dalle SC (Sol du corridor)
+    géométrie: épaisseur 5
+    matériau: lino-couloir
+
+type dalle FC (Sol de céramique)
+    géométrie: épaisseur 10
+    matériau: carreau
+
+type dalle SG (Plancher du gymnase)
+    couches, de haut en bas
+        22 finition (Érable verni) en parquet-erable
+        40 support (Lambourdes et coussins) en epinette
+
+type dalle PA (Plafond suspendu)
+    couches, de haut en bas
+        20 finition (Tuiles acoustiques) en tuile
+
+type poteau P20 (Poteau d'acier 203x203)
+    géométrie: 203 x 203
+    matériau: acier
+
+type poteau P30 (Poteau d'acier 305x305)
+    géométrie: 305 x 305
+    matériau: acier
+
+type poutre W4 (Poutre d'acier W410)
+    géométrie: 180 x 410
+    matériau: acier
+
+type poutre W9 (Ferme d'acier du gymnase)
+    géométrie: 300 x 900
+    matériau: acier
+
+type escalier ES (Escalier d'acier et de béton)
+    géométrie: largeur 1500, épaisseur 60, limons 50, garde-corps 920
+    matériau: beton et acier
+
+type escalier EH (Escalier du hall)
+    géométrie: largeur 2000, épaisseur 60, limons 60, garde-corps 920
+    matériau: chene et acier
+
+type vitrage VH (Mur-rideau du hall)
+    géométrie: module 1500 x 2000, cadre 70
+    matériau: acier et vitre
+
+type vitrage GC (Garde-corps de verre)
+    géométrie: module 1500 x 1070, cadre 30
+    matériau: acier et vitre
+
+type porte P1 (Portes doubles du hall)
+    géométrie: 1830 x 2300, divisée en 2 x 1, cadre 80, seuil 25
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.6 W/m²K
+
+type porte P2 (Sortie de secours)
+    géométrie: 965 x 2134, embrasure 40, seuil 25
+    matériau: acier
+    propriétés: extérieure
+
+type porte P3 (Porte de classe)
+    géométrie: 965 x 2134, embrasure 30
+    matériau: chene
+    propriétés: intérieure, résistance au feu 20 min
+
+type porte P4 (Portes doubles intérieures)
+    géométrie: 1830 x 2134, divisée en 2 x 1, cadre 120
+    matériau: chene et vitre
+    propriétés: intérieure, résistance au feu 45 min
+
+type fenêtre F1 (Fenêtre de classe)
+    géométrie: 2600 x 2000, allège 850, divisée en 3 x 1, cadre 60, embrasure 20
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.6 W/m²K
+
+type fenêtre F2 (Fenêtre haute du gymnase)
+    géométrie: 4000 x 1400, allège 6000, divisée en 4 x 1, cadre 60
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.6 W/m²K
+
+type fenêtre F3 (Petite fenêtre)
+    géométrie: 1200 x 700, allège 1900, divisée en 2 x 1, cadre 50, embrasure 20
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.6 W/m²K
+
+# Les meubles.
+
+type meuble CA (Canapé)
+    géométrie: forme banquette, 2200 x 900 x 750
+    matériau: chene et etoffe
+
+type meuble TB (Table basse)
+    géométrie: forme table, 1100 x 600 x 380
+    matériau: noyer-fonce
+
+type meuble BU (Bureau)
+    géométrie: forme bureau, 1400 x 650 x 740
+    matériau: chene
+
+type meuble CH (Chaise)
+    géométrie: forme chaise, 450 x 480 x 850
+    matériau: noyer-fonce et etoffe
+
+type meuble ET (Bibliothèque)
+    géométrie: forme étagère, 1200 x 300 x 1900
+    matériau: chene
+
+type meuble WC (Toilette)
+    géométrie: forme toilette, 380 x 680 x 760
+    matériau: email
+
+type meuble LV (Lavabo)
+    géométrie: forme lavabo, 600 x 470 x 860
+    matériau: email
+
+type meuble TM (Table à manger)
+    géométrie: forme table, 1800 x 900 x 740
+    matériau: noyer-fonce
+
+type meuble FA (Fauteuil)
+    géométrie: forme fauteuil, 800 x 820 x 780
+    matériau: chene et etoffe
+
+type meuble TE (Table de deux élèves)
+    géométrie: forme table, 1300 x 550 x 700
+    matériau: erable
+
+type meuble CE (Chaise d'élève)
+    géométrie: forme chaise, 400 x 420 x 720
+    matériau: galva et plastique
+
+type meuble TA1 (Tableau blanc)
+    géométrie: forme boîte, 3600 x 40 x 1200
+    matériau: tableau
+
+type meuble CS (Casiers)
+    géométrie: forme armoire, 3000 x 380 x 1500
+    matériau: casier
+
+type meuble ET2 (Rayonnage de la bibliothèque)
+    géométrie: forme étagère, 3000 x 600 x 1500
+    matériau: erable
+
+type meuble AC1 (Comptoir d'accueil)
+    géométrie: forme comptoir, 3000 x 700 x 1050
+    matériau: chene et comptoir-pierre
+
+type meuble PB1 (Panneau de basketball)
+    géométrie: forme boîte, 1800 x 50 x 1100
+    matériau: tableau
+
+type meuble BN (Banc)
+    géométrie: forme table, 1800 x 400 x 450
+    matériau: erable
+
+type meuble LV2 (Lavabos)
+    géométrie: forme comptoir, 2000 x 550 x 850
+    matériau: email et comptoir-pierre
+
+type meuble CB (Cabinet de toilette)
+    géométrie: forme boîte, 20 x 1500 x 1800
+    matériau: casier
+
+au rdc
+    # Les fondations.
+    mur MF-S en MF, de 1/A décalé 300 ouest 300 sud à 11/A décalé 300 est 300 sud, face extérieure sur l'axe, hauteur 1490, base -1500; 0uyOYKjDzWdCFA_g9xoSlq
+    mur MF-E en MF, de 11/A décalé 300 est 300 sud à 11/F décalé 300 est 300 nord, face extérieure sur l'axe, hauteur 1490, base -1500; 0Qlzdpk3f5gu2v36jFV1dq
+    mur MF-N1 en MF, de 11/F décalé 300 est 300 nord à 7/F décalé 300 ouest 300 nord, face extérieure sur l'axe, hauteur 1490, base -1500; 3kLz7QqzqayT6c7ewYm$UU
+    mur MF-O1 en MF, de 7/F décalé 300 ouest 300 nord à 7/E décalé 300 ouest 300 nord, face extérieure sur l'axe, hauteur 1490, base -1500; 1dGa_yVUK9IzNbvdlJNRy3
+    mur MF-N2 en MF, de 7/E décalé 300 ouest 300 nord à 1/E décalé 300 ouest 300 nord, face extérieure sur l'axe, hauteur 1490, base -1500; 2Vyxkn3ar9jeZ47gbIb3EC
+    mur MF-O2 en MF, de 1/E décalé 300 ouest 300 nord à 1/A décalé 300 ouest 300 sud, face extérieure sur l'axe, hauteur 1490, base -1500; 13MiiKlD2wNrlfKygmuxFe
+    semelle SE-1 en SE, le long de 1/A décalé 175 ouest 175 sud, 11/A décalé 175 est 175 sud,
+            11/F décalé 175 est 175 nord, 7/F décalé 175 ouest 175 nord,
+            7/E décalé 175 ouest 175 nord,
+            1/E décalé 175 ouest 175 nord et 1/A décalé 175 ouest 175 sud, centrée sur l'axe,
+            base -1800; 3SLE280n0qabE7MT5tWCXA
+    massif SI-1 en beton, contour 1/B décalé 700 ouest 700 sud, 1/B décalé 700 est 700 sud,
+            1/B décalé 700 est 700 nord et 1/B décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 1wEyw9$UT0vbrmXPFwQeG7
+    massif SI-2 en beton, contour 1/C décalé 700 ouest 700 sud, 1/C décalé 700 est 700 sud,
+            1/C décalé 700 est 700 nord et 1/C décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 3NeTt8_mwF_cf2DIo5JGE6
+    massif SI-3 en beton, contour 2/B décalé 700 ouest 700 sud, 2/B décalé 700 est 700 sud,
+            2/B décalé 700 est 700 nord et 2/B décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 2R$1kvvyLMKeXRuVv$tDPK
+    massif SI-4 en beton, contour 2/C décalé 700 ouest 700 sud, 2/C décalé 700 est 700 sud,
+            2/C décalé 700 est 700 nord et 2/C décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 1L76yWC2yzXWfMqef_p7rx
+    massif SI-5 en beton, contour 3/B décalé 700 ouest 700 sud, 3/B décalé 700 est 700 sud,
+            3/B décalé 700 est 700 nord et 3/B décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 072hP$SCbzqGALVvOWEVSX
+    massif SI-6 en beton, contour 3/C décalé 700 ouest 700 sud, 3/C décalé 700 est 700 sud,
+            3/C décalé 700 est 700 nord et 3/C décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 3tedhNADeAQMjdavuL6$99
+    massif SI-7 en beton, contour 4/B décalé 700 ouest 700 sud, 4/B décalé 700 est 700 sud,
+            4/B décalé 700 est 700 nord et 4/B décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 29RFwq6kSQUk9QOOJXD9lX
+    massif SI-8 en beton, contour 4/C décalé 700 ouest 700 sud, 4/C décalé 700 est 700 sud,
+            4/C décalé 700 est 700 nord et 4/C décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 2NBj8uXFxhlyCdvJx6Waqf
+    massif SI-9 en beton, contour 5/B décalé 700 ouest 700 sud, 5/B décalé 700 est 700 sud,
+            5/B décalé 700 est 700 nord et 5/B décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 0g2GE9uCgGrxMjV1ceE370
+    massif SI-10 en beton, contour 5/C décalé 700 ouest 700 sud, 5/C décalé 700 est 700 sud,
+            5/C décalé 700 est 700 nord et 5/C décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 0cujCqH6FrOs_vSzkc$_12
+    massif SI-11 en beton, contour 6/B décalé 700 ouest 700 sud, 6/B décalé 700 est 700 sud,
+            6/B décalé 700 est 700 nord et 6/B décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 3OryW5pyVmWPFr_pXKfXR3
+    massif SI-12 en beton, contour 6/C décalé 700 ouest 700 sud, 6/C décalé 700 est 700 sud,
+            6/C décalé 700 est 700 nord et 6/C décalé 700 ouest 700 nord, hauteur 400,
+            base -750; 13SIWVhWA_HHv8$SZEHRZs
+    dalle DS-1 en DS, contour 1/A décalé 40 ouest 40 sud, 11/A décalé 10 ouest 40 sud,
+            11/F décalé 10 ouest 40 nord, 7/F décalé 40 est 40 nord,
+            7/E décalé 40 est 40 nord et 1/E décalé 40 ouest 40 nord,
+            dessus à 0; 2aybPA5aXvWwrpiZtJUOhK
+    # La charpente : poteaux, poutres, poutrelles et dalle au-dessus.
+    poteau PO1-A1 en P20, à 1/A, hauteur 3450; 1e_7mZzvlpcIrBDeUblAdw
+    poteau PO1-B1 en P20, à 1/B, hauteur 3450; 2a5JWM2yaWWhCt854XiDqQ
+    poteau PO1-C1 en P20, à 1/C, hauteur 3450; 20kjIdyYIC79fEY5an1upT
+    poteau PO1-E1 en P20, à 1/E, hauteur 3450; 3XHRnkhbkSbkP3iS93GKaq
+    poteau PO1-A2 en P20, à 2/A, hauteur 3450; 3rUqRe_VvSVWBRsT3pSkAe
+    poteau PO1-B2 en P20, à 2/B, hauteur 3450; 33WtaXXKnZX20re0ByOw$0
+    poteau PO1-C2 en P20, à 2/C, hauteur 3450; 0NhD51CNQNLvT$iIf6jBNn
+    poteau PO1-E2 en P20, à 2/E, hauteur 3450; 3s3fYWALus$ZrC7$byYhlj
+    poteau PO1-A3 en P20, à 3/A, hauteur 3450; 0XApQJU$x1x70WXf5A3X4O
+    poteau PO1-B3 en P20, à 3/B, hauteur 3450; 008VZylziD9s68YOgFMCOH
+    poteau PO1-C3 en P20, à 3/C, hauteur 3450; 24tT3iKmZWTAKCLOhvzl$O
+    poteau PO1-E3 en P20, à 3/E, hauteur 3450; 1euLmlG$7b0Sdxj7xF8sFM
+    poteau PO1-A4 en P20, à 4/A, hauteur 3450; 198Pfq4xAjqLNWZqbZ0RwX
+    poteau PO1-B4 en P20, à 4/B, hauteur 3450; 2sFadt_ardTlMxD0SOjkZR
+    poteau PO1-C4 en P20, à 4/C, hauteur 3450; 2LHW23JZoEM_AeHxiayrbX
+    poteau PO1-E4 en P20, à 4/E, hauteur 3450; 0wzgwNFnHj1UOrqpPoBtlc
+    poteau PO1-A5 en P20, à 5/A, hauteur 3450; 0z4msLCr0O6lp_pFOTy33h
+    poteau PO1-B5 en P20, à 5/B, hauteur 3450; 25YIsR2meUCdlMugyykITs
+    poteau PO1-C5 en P20, à 5/C, hauteur 3450; 3p_5kMaEJSGsvJsvmSOTZh
+    poteau PO1-E5 en P20, à 5/E, hauteur 3450; 1lgyaLc5r4efzS7HvTcYrE
+    poteau PO1-A6 en P20, à 6/A, hauteur 3450; 0w5CKXpQWBSsGXT51NLMW6
+    poteau PO1-B6 en P20, à 6/B, hauteur 3450; 2BZZwdojBCgHUB0cyelbE9
+    poteau PO1-C6 en P20, à 6/C, hauteur 3450; 1_GW4sWAJJxf0CIHoaWyA1
+    poteau PO1-E6 en P20, à 6/E, hauteur 3450; 2PhnFw$4w9hYg1PwM_$JDZ
+    poteau PO1-A7 en P20, à 7/A décalé 500 ouest, hauteur 3450; 2LLc7UF7aJAp08RhQ_rToz
+    poteau PO1-E7 en P20, à 7/E décalé 500 ouest, hauteur 3450; 2ASkd4D2hUipy2pvCwU5Ef
+    poutre PR1-A1 en W4, de 1/A à 2/A, dessus à 3860; 083XVzKCXE6QJmi2_3Gmku
+    poutre PR1-A2 en W4, de 2/A à 3/A, dessus à 3860; 20vzvC1iFO8sBFD7nK61$1
+    poutre PR1-A3 en W4, de 3/A à 4/A, dessus à 3860; 37qNo_gZfQfi_rwYdqDu_x
+    poutre PR1-A4 en W4, de 4/A à 5/A, dessus à 3860; 2fmdjNE4Hh14_2d$NvQW0G
+    poutre PR1-A5 en W4, de 5/A à 6/A, dessus à 3860; 2ONn_ZpruZgT1LcRkbPWff
+    poutre PR1-A6 en W4, de 6/A à 7/A décalé 300 ouest, dessus à 3860; 1Lz1ljuXApgMOYQtUZcXGI
+    poutre PR1-B1 en W4, de 1/B à 2/B, dessus à 3860; 2w3YOTsOqlHy1GWZsQuqYJ
+    poutre PR1-B2 en W4, de 2/B à 3/B, dessus à 3860; 0gmEkUXEtdX3PKycTDX1hj
+    poutre PR1-B3 en W4, de 3/B à 4/B, dessus à 3860; 0biTpRVruq5mQepXS35Odw
+    poutre PR1-B4 en W4, de 4/B à 5/B, dessus à 3860; 0UiKzi6hrsfZAhWJgDX8uL
+    poutre PR1-B5 en W4, de 5/B à 6/B, dessus à 3860; 3A8s3mD_a5RhOPK22Iulc8
+    poutre PR1-B6 en W4, de 6/B à 7/B décalé 300 ouest, dessus à 3860; 2xsCMhkM9caOCwzTm1$KwG
+    poutre PR1-C1 en W4, de 1/C à 2/C, dessus à 3860; 1MLPiPws_oZKdiF10F$QZ$
+    poutre PR1-C2 en W4, de 2/C à 3/C, dessus à 3860; 3J2jeFEZBC8JUpyxFDY5IC
+    poutre PR1-C3 en W4, de 3/C à 4/C, dessus à 3860; 32nGxeeaNybA0$u4AXjNRz
+    poutre PR1-C4 en W4, de 4/C à 5/C, dessus à 3860; 1jFQqSrosvKrv68R6C7W96
+    poutre PR1-C5 en W4, de 5/C à 6/C, dessus à 3860; 1jUd1k7AdsfScio0rNCHFS
+    poutre PR1-C6 en W4, de 6/C à 7/C décalé 300 ouest, dessus à 3860; 2oib83f7BVOSRKVe5I9FNw
+    poutre PR1-E1 en W4, de 1/E à 2/E, dessus à 3860; 2ZKjKqiU0qUBiXIAZk0s0T
+    poutre PR1-E2 en W4, de 2/E à 3/E, dessus à 3860; 2JPn5bK1AhvZE0VKHFz5kK
+    poutre PR1-E3 en W4, de 3/E à 4/E, dessus à 3860; 1RsTs9uXCM9Et47CNuFAT3
+    poutre PR1-E4 en W4, de 4/E à 5/E, dessus à 3860; 1_TBorZcQ8jzSRCPf7QnK8
+    poutre PR1-E5 en W4, de 5/E à 6/E, dessus à 3860; 2w7Ftbd_W$pyVBnmuOzYK8
+    poutre PR1-E6 en W4, de 6/E à 7/E décalé 300 ouest, dessus à 3860; 3sySzaajnBkS2pPVx5NNNE
+    dalle PJ1-1 en PJ, contour 1/A décalé 90 nord, 6/A décalé 100 ouest 90 nord,
+            6/B décalé 100 ouest 90 sud et 1/B décalé 90 sud, dessus à 3860,
+            solives de A à B; 1hN9oyJ72uuQhGJM1yoMPx
+    dalle PJ1-2 en PJ, contour 1/B décalé 90 nord, 7/B décalé 300 ouest 90 nord,
+            7/C décalé 300 ouest 90 sud et 1/C décalé 90 sud, dessus à 3860,
+            solives de A à B; 3K2lLZcHy2YgONJOPV476c
+    dalle PJ1-3 en PJ, contour 1/C décalé 1800 est 90 nord, 7/C décalé 300 ouest 90 nord,
+            7/E décalé 300 ouest 90 sud et 1/E décalé 1800 est 90 sud, dessus à 3860,
+            solives de A à B; 2iRUnU5eiO_MOh3yHPdG2w
+    dalle DM-1 en DM, contour 1/A décalé 300 ouest 300 sud, 6/A décalé 300 sud,
+            6/B décalé 100 sud, 7/B décalé 300 ouest 100 sud,
+            7/E décalé 300 ouest 300 nord et 1/E décalé 300 ouest 300 nord,
+            dessus à 4000; 3RgBB0TK9fQEfh8g9dJhgc
+        trémie DM-1-T1, contour 1/C décalé 110 est 700 nord, 1/C décalé 1750 est 700 nord,
+                1/D décalé 1750 est 700 nord et 1/D décalé 110 est 700 nord; 11I7ojJ_paKMUItLZukxIF
+    # La façade.
+    mur M1-S en MB, de 1/A décalé 300 ouest 300 sud à 6/A décalé 300 sud, face intérieure sur l'axe, hauteur 4000; 00cEhROzpiso46ZdSh4syL
+        fenêtre F-1 en F1, centrée à 2600; 2Z3mLLVWZTRVd9PAm0nHPy
+        fenêtre F-2 en F1, centrée à 6200; 0HkGV1hFomnQ2I4IE9IcU0
+        fenêtre F-3 en F1, centrée à 10600; 07p0v4PsPF5fxuIqII6o8d
+        fenêtre F-4 en F1, centrée à 14200; 2UlXX8VRT8t36D5UlJwLLZ
+        fenêtre F-5 en F1, centrée à 18600; 3oQ8gl0p05utZnS7jia17W
+        fenêtre F-6 en F1, centrée à 22200; 18ONj5A0EUJh$XAz3Ef8ME
+        fenêtre F-7 en F1, centrée à 26600; 1TtCh8Icyelx5wffrpIrgf
+        fenêtre F-8 en F1, centrée à 30200; 0wwf$BwNm1XPNBpRknJ77$
+        fenêtre F-9 en F1, centrée à 34600; 0rchfHSZN75HWm6kxl5KPF
+        fenêtre F-10 en F1, centrée à 38200; 1PR3WzvcCTBPPdxr2qHH_N
+    mur M1-O en MB, de 1/E décalé 300 ouest 300 nord à 1/A décalé 300 ouest 300 sud, face intérieure sur l'axe, hauteur 4000; 2BXVOUqEvTxnyXsSSKTPtI
+        porte P-1 en P2, centrée à 10300; 09hXV54MvuHPfxUSasSJTL
+    mur M1-N en MB, de 7/E décalé 300 ouest 300 nord à 1/E décalé 300 ouest 300 nord, face intérieure sur l'axe, hauteur 4000; 0LiZarv2RyOm4lzCTYUfjr
+        fenêtre F-11 en F1, centrée à 1800; 2bcOloMlu3H8luEOPMAAw6
+        fenêtre F-12 en F1, centrée à 5400; 0P8Xq$gPhRJajdlsbJxZ3u
+        fenêtre F-13 en F1, centrée à 9800; 0RTBuaBsN1KCyJDsMUny0Q
+        fenêtre F-14 en F1, centrée à 13400; 2VIqNSPjeOPGyIG3AgfAv1
+        fenêtre F-15 en F1, centrée à 17800; 1NZvSOMC2dJ4KH53kFx8uu
+        fenêtre F-16 en F1, centrée à 21400; 0QpadN2$AhbrW_XJl7mdnd
+        fenêtre F-17 en F1, centrée à 25800; 3XqfORHOXxsPp7a1qDRbQu
+        fenêtre F-18 en F1, centrée à 29400; 0xwbfamwuKgKhKZMXkqyAF
+        fenêtre F-19 en F1, centrée à 33800; 2lclcMYTc9AN8V3CYwKcOk
+        fenêtre F-20 en F1, centrée à 37400; 318FNXU2B8OdcIkGHL3YjP
+        fenêtre F-21 en F3, centrée à 40900; 3zJmuVEBff0_umDeBPvCUy
+        fenêtre F-22 en F3, centrée à 43300; 2AeRBSi11qM2mZbcPv2Ybk
+        porte P-2 en P2, centrée à 45300; 10nnpXjaTYvBtoGoYkDajS
+    # Les corridors et les cloisons.
+    mur C1-B en C1, de 1/B décalé 300 ouest à 6/B, centré sur l'axe, hauteur 3450; 0EpGvtDjty5y1M2WtW3hoy
+        porte P-3 en P3, centrée à 7300; 3WIGcqEkvLjy2$o4kFOTPI
+        porte P-4 en P3, centrée à 15300; 2UFQoJcDysLRoHviDvbYNY
+        porte P-5 en P3, centrée à 23300; 3IEJdjnSk6KRTk1dxR2TeS
+        porte P-6 en P3, centrée à 31300; 1PNMjQnfM2DYyqqYU0Pl0C
+        porte P-7 en P3, centrée à 39300; 1STOp3wHFaKJ5WW$OFjbBb
+    mur C1-C en C1, de 1/C décalé 300 ouest à 6/C, centré sur l'axe, hauteur 3450; 0U$Yslm8Z2fPDwLGNU4x6V
+        porte P-8 en P4, centrée à 2600; 1nt24x1d1d9UprRyeKpd6j
+        porte P-9 en P3, centrée à 4700; 1Fqsn0jNjp7NmIAFiql1Uj
+        porte P-10 en P3, centrée à 7100; 1R$Iw9cvAbyUQcOGfEWhaf
+        porte P-11 en P3, centrée à 15300; 10_1B8c4DG1_52po1vBFSH
+        porte P-12 en P3, centrée à 23300; 3btfre69KizhRwqTav1Ag1
+        porte P-13 en P3, centrée à 31300; 2RKF3xE3SCMuDVGWAKCwGL
+    mur C1-S1 en C1, de 2/A décalé 300 sud à 2/B décalé 70 sud, centré sur l'axe, hauteur 3450; 3geJ4ZAQ8H78omXK98ENtM
+    mur C1-S2 en C1, de 3/A décalé 300 sud à 3/B décalé 70 sud, centré sur l'axe, hauteur 3450; 1VlYO8aW5MKFizcM4gR$ed
+    mur C1-S3 en C1, de 4/A décalé 300 sud à 4/B décalé 70 sud, centré sur l'axe, hauteur 3450; 2M$3Cwl3_Jcu6DClLyhAdr
+    mur C1-S4 en C1, de 5/A décalé 300 sud à 5/B décalé 70 sud, centré sur l'axe, hauteur 3450; 3bkfJoqyynSCAPJ0GFDvmo
+    mur C1-N1 en C1, de 2/C décalé 70 nord à 2/E décalé 300 nord, centré sur l'axe, hauteur 3450; 3GUnwlhsBlE7vizu6chjni
+    mur C1-N2 en C1, de 3/C décalé 70 nord à 3/E décalé 300 nord, centré sur l'axe, hauteur 3450; 3fYWup5w3fxLXE6Hv2bU6Z
+    mur C1-N3 en C1, de 4/C décalé 70 nord à 4/E décalé 300 nord, centré sur l'axe, hauteur 3450; 1vko31wb08RV3KuL6bAAX5
+    mur C1-H1 en BL, de 6/A décalé 300 sud à 6/B, centré sur l'axe, hauteur 3860; 086umLg46VcD6uyct4F2RQ
+    mur C1-H2 en BL, de 6/C à 6/E décalé 300 nord, centré sur l'axe, hauteur 3860; 3oSEsOE807Ls8p9vgMFasB
+    mur C1-E1 en BL, de 1/C décalé 3200 est 70 nord à 1/E décalé 3200 est 300 nord, centré sur l'axe, hauteur 3860; 2nxO0vLrS_rbuE3_wV4GBx
+    mur C1-E2 en C1, de 2/C décalé 2400 ouest 70 nord à 2/E décalé 2400 ouest 300 nord, centré sur l'axe, hauteur 3450; 2UPaedMnqQQ5H6ohmR$Lpa
+    # Les sols et les plafonds.
+    dalle SC1-1 en SC, contour 1/B décalé 300 ouest 70 nord, 6/B décalé 70 nord,
+            6/C décalé 70 sud et 1/C décalé 300 ouest 70 sud, dessus à 5; 3JEFfHtaTNCHOZPCHOrXQt
+    dalle FC-H en FC, contour 6/A décalé 100 est 260 sud, 7/A décalé 410 ouest 260 sud,
+            7/E décalé 410 ouest 200 nord et 6/E décalé 100 est 200 nord,
+            dessus à 10; 3ULOjyHW$2RGmrMoERAI6a
+    dalle PAC-1 en PA, contour 1/B décalé 300 ouest 70 nord, 6/B décalé 70 nord,
+            6/C décalé 70 sud et 1/C décalé 300 ouest 70 sud,
+            dessus à 2700; 1EwJYkp2wuEioXK02Bk$oY
+    dalle SL1-S1 en SL, contour 1/A décalé 70 est 300 sud, 2/A décalé 70 ouest 300 sud,
+            2/B décalé 70 ouest 70 sud et 1/B décalé 70 est 70 sud,
+            dessus à 5; 1k6aMnvf0IeGqgtyyWjZLx
+    dalle PA1-S1 en PA, contour 1/A décalé 70 est 300 sud, 2/A décalé 70 ouest 300 sud,
+            2/B décalé 70 ouest 70 sud et 1/B décalé 70 est 70 sud,
+            dessus à 3000; 1RUdj2rRYhnUYOXh9gikxG
+    dalle SL1-S2 en SL, contour 2/A décalé 70 est 300 sud, 3/A décalé 70 ouest 300 sud,
+            3/B décalé 70 ouest 70 sud et 2/B décalé 70 est 70 sud,
+            dessus à 5; 0npgCwoAHbCaz2RVIGBJ45
+    dalle PA1-S2 en PA, contour 2/A décalé 70 est 300 sud, 3/A décalé 70 ouest 300 sud,
+            3/B décalé 70 ouest 70 sud et 2/B décalé 70 est 70 sud,
+            dessus à 3000; 18zjyoVS$FFch3Fjxsw8Ai
+    dalle SL1-S3 en SL, contour 3/A décalé 70 est 300 sud, 4/A décalé 70 ouest 300 sud,
+            4/B décalé 70 ouest 70 sud et 3/B décalé 70 est 70 sud,
+            dessus à 5; 03Rs6TV$vqDGRYhN_MQ9cV
+    dalle PA1-S3 en PA, contour 3/A décalé 70 est 300 sud, 4/A décalé 70 ouest 300 sud,
+            4/B décalé 70 ouest 70 sud et 3/B décalé 70 est 70 sud,
+            dessus à 3000; 3HdlQCKWDDPTf8YCDzMvJd
+    dalle SL1-S4 en SL, contour 4/A décalé 70 est 300 sud, 5/A décalé 70 ouest 300 sud,
+            5/B décalé 70 ouest 70 sud et 4/B décalé 70 est 70 sud,
+            dessus à 5; 2ngXl3Sd6SgReDS2CXJQhS
+    dalle PA1-S4 en PA, contour 4/A décalé 70 est 300 sud, 5/A décalé 70 ouest 300 sud,
+            5/B décalé 70 ouest 70 sud et 4/B décalé 70 est 70 sud,
+            dessus à 3000; 1IZydINXG3Q5f9Wz2vHogd
+    dalle SL1-S5 en SL, contour 5/A décalé 70 est 300 sud, 6/A décalé 70 ouest 300 sud,
+            6/B décalé 70 ouest 70 sud et 5/B décalé 70 est 70 sud,
+            dessus à 5; 1FDXW4pA$u8SnVgj4a6R4u
+    dalle PA1-S5 en PA, contour 5/A décalé 70 est 300 sud, 6/A décalé 70 ouest 300 sud,
+            6/B décalé 70 ouest 70 sud et 5/B décalé 70 est 70 sud,
+            dessus à 3000; 0vNHWgj$Bq7X0qeT218Whp
+    dalle SL1-N2 en SL, contour 2/C décalé 70 est 70 nord, 3/C décalé 70 ouest 70 nord,
+            3/E décalé 70 ouest 300 nord et 2/E décalé 70 est 300 nord,
+            dessus à 5; 3kWKA5WsFLfHI4v2nfxHLi
+    dalle PA1-N2 en PA, contour 2/C décalé 70 est 70 nord, 3/C décalé 70 ouest 70 nord,
+            3/E décalé 70 ouest 300 nord et 2/E décalé 70 est 300 nord,
+            dessus à 3000; 3HF6w2o_WApHdCft9FvpVy
+    dalle SL1-N3 en SL, contour 3/C décalé 70 est 70 nord, 4/C décalé 70 ouest 70 nord,
+            4/E décalé 70 ouest 300 nord et 3/E décalé 70 est 300 nord,
+            dessus à 5; 3zxtUPbYG5SH3aQqBSMiQD
+    dalle PA1-N3 en PA, contour 3/C décalé 70 est 70 nord, 4/C décalé 70 ouest 70 nord,
+            4/E décalé 70 ouest 300 nord et 3/E décalé 70 est 300 nord,
+            dessus à 3000; 2wfXwoO2jPmtebToOGwHtr
+    dalle SL1-N4 en SL, contour 4/C décalé 70 est 70 nord, 6/C décalé 100 ouest 70 nord,
+            6/E décalé 100 ouest 300 nord et 4/E décalé 70 est 300 nord,
+            dessus à 5; 09Gq$w0iKmS1aVVwHfLV2_
+    dalle PA1-N4 en PA, contour 4/C décalé 70 est 70 nord, 6/C décalé 100 ouest 70 nord,
+            6/E décalé 100 ouest 300 nord et 4/E décalé 70 est 300 nord,
+            dessus à 3000; 1cOV44g6XRNTENcUxkfNB4
+    dalle FC1-1 en FC, contour 1/C décalé 3300 est 70 nord, 2/C décalé 70 ouest 70 nord,
+            2/E décalé 70 ouest 300 nord et 1/E décalé 3300 est 300 nord,
+            dessus à 10; 2CxbV_b1rZOZl2pp9myZ8l
+    dalle PA1-T en PA, contour 1/C décalé 3300 est 70 nord, 2/C décalé 70 ouest 70 nord,
+            2/E décalé 70 ouest 300 nord et 1/E décalé 3300 est 300 nord,
+            dessus à 2700; 1LLnvxbiEP8pafH81SGE0b
+    # L'escalier ouest et les toilettes.
+    escalier ES-1 en ES, de 1/C décalé 930 est 700 nord à 1/D décalé 930 est 700 nord,
+            hauteur 4000, 24 marches, garde-corps à droite, main courante à gauche; 3IXwmd8hTma2vYZdcmcLlX
+    meuble WC-1 en WC, à 1/D décalé 3700 est 3000 sud, tourné 90; 0rq02DUPP3Bad800EWvvSO
+    meuble WC-2 en WC, à 1/D décalé 3700 est 2000 sud, tourné 90; 1fbjOiMwIWwlnnrD6FJbCw
+    meuble WC-3 en WC, à 1/D décalé 3700 est 1000 sud, tourné 90; 3HXLldfVv9yz3Z8Jb0EmnV
+    meuble WC-4 en WC, à 1/D décalé 3700 est, tourné 90; 0kePEW4_Zumrek__VJfr8f
+    meuble CB-1 en CB, à 2/D décalé 3930 ouest 2500 sud, tourné 90; 30rqGUVMamYAGnrIYz0$XJ
+    meuble CB-2 en CB, à 2/D décalé 3930 ouest 1500 sud, tourné 90; 3x30CT09EuS0XgFf1Ixts_
+    meuble CB-3 en CB, à 2/D décalé 3930 ouest 500 sud, tourné 90; 3hFcVv31JLWM7hLrWXIwTE
+    meuble CB-4 en CB, à 2/D décalé 3930 ouest 500 nord, tourné 90; 0Z4WAPDB7TtCA6s4n1oaUj
+    meuble LV2-1 en LV2, à 1/C décalé 3630 est 1250 nord, tourné 90; 3dYLY0HbUWzvJ2wpT1v14G
+    meuble WC-5 en WC, à 2/D décalé 1930 ouest 3000 sud, tourné 90; 2P3H0a_XdbIgahv_xkNoEj
+    meuble WC-6 en WC, à 2/D décalé 1930 ouest 2000 sud, tourné 90; 2KkdjESd9CxXgNssNzQ1NJ
+    meuble WC-7 en WC, à 2/D décalé 1930 ouest 1000 sud, tourné 90; 1jAhJg4krNeCnABU$HwZTC
+    meuble WC-8 en WC, à 2/D décalé 1930 ouest, tourné 90; 3TxDxWMkRTgE5AZ3vlUvq3
+    meuble CB-5 en CB, à 2/D décalé 1560 ouest 2500 sud, tourné 90; 3hsYayqbj_d1w4AmGV3fVl
+    meuble CB-6 en CB, à 2/D décalé 1560 ouest 1500 sud, tourné 90; 2wCZnsiCQSOo0kjNiehuMu
+    meuble CB-7 en CB, à 2/D décalé 1560 ouest 500 sud, tourné 90; 3hCll84rXl5GYGULI_5ZiM
+    meuble CB-8 en CB, à 2/D décalé 1560 ouest 500 nord, tourné 90; 2QzzhD_nzao62D4MuyNBPy
+    meuble LV2-2 en LV2, à 2/C décalé 2000 ouest 1250 nord, tourné 90; 28pgZPAcy2Am9NWEv7eZOG
+    # Les classes.
+    meuble TA1-1 en TA1, à 1/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 15nWMXmug4hqMT3g3RuzSs
+    meuble BU-1 en BU, à 1/A décalé 1250 est 2300 nord, tourné 270; 2BkXf5dFclTBlnPEjUicEB
+    meuble CH-1 en CH, à 1/A décalé 750 est 2300 nord, tourné 90; 3AvhzTOOOhLHY2o82kkS8B
+    meuble TE-1 en TE, à 1/A décalé 2700 est 2700 nord, tourné 90; 3ZPSDTcQvh02rZicA2S6Qv
+    meuble CE-1 en CE, à 1/A décalé 3170 est 2370 nord, tourné 270; 0NPpvH3nbVdXa20CORrwJq
+    meuble CE-2 en CE, à 1/A décalé 3170 est 3030 nord, tourné 270; 2zSRIwkSfQSiZqQjfHMgTw
+    meuble TE-2 en TE, à 1/B décalé 2700 est 2800 sud, tourné 90; 1yOko9OK1hVYfPHMKGmYSr
+    meuble CE-3 en CE, à 1/B décalé 3170 est 3130 sud, tourné 270; 3gbMtbso5lhLVeKumJrGnV
+    meuble CE-4 en CE, à 1/B décalé 3170 est 2470 sud, tourné 270; 3okqK0LLjvMeSKuuoHOqVX
+    meuble TE-3 en TE, à 2/A décalé 3950 ouest 2700 nord, tourné 90; 3g7TVRDMPKcguCAgQRErSt
+    meuble CE-5 en CE, à 2/A décalé 3480 ouest 2370 nord, tourné 270; 38Ym043qj$d7XjcH_lVm0t
+    meuble CE-6 en CE, à 2/A décalé 3480 ouest 3030 nord, tourné 270; 2YqdiU7b7rXrBvFFz3AFTu
+    meuble TE-4 en TE, à 2/B décalé 3950 ouest 2800 sud, tourné 90; 1WTgmjgKeMJkqDN7VFPCUT
+    meuble CE-7 en CE, à 2/B décalé 3480 ouest 3130 sud, tourné 270; 1MZksB3zRYAIYlM0p9Q2um
+    meuble CE-8 en CE, à 2/B décalé 3480 ouest 2470 sud, tourné 270; 10_rq_f5OUT2IQsOn3fayB
+    meuble TE-5 en TE, à 2/A décalé 2600 ouest 2700 nord, tourné 90; 1ApoMlIr6tUUb5w36TbH$v
+    meuble CE-9 en CE, à 2/A décalé 2130 ouest 2370 nord, tourné 270; 1kJWiDxXzh8J67anggBam8
+    meuble CE-10 en CE, à 2/A décalé 2130 ouest 3030 nord, tourné 270; 1kc7gC84WH0NO0tpwA4DUk
+    meuble TE-6 en TE, à 2/B décalé 2600 ouest 2800 sud, tourné 90; 1htfM09IDRapksjjqK8e7s
+    meuble CE-11 en CE, à 2/B décalé 2130 ouest 3130 sud, tourné 270; 3f9k7JZ1$eOUc_5gUdFJ94
+    meuble CE-12 en CE, à 2/B décalé 2130 ouest 2470 sud, tourné 270; 3WtSY3Ensrmkzh6mfG$sxi
+    meuble TE-7 en TE, à 2/A décalé 1250 ouest 2700 nord, tourné 90; 35aE4Kv2tw_qBV7QRj1xTB
+    meuble CE-13 en CE, à 2/A décalé 780 ouest 2370 nord, tourné 270; 0fkiyCtRGDGtGNpyMz1Ph$
+    meuble CE-14 en CE, à 2/A décalé 780 ouest 3030 nord, tourné 270; 0vWvOWwGoKbuu18O87ICmk
+    meuble TE-8 en TE, à 2/B décalé 1250 ouest 2800 sud, tourné 90; 3Pa_sb$u6g1muwx7pRQUlM
+    meuble CE-15 en CE, à 2/B décalé 780 ouest 3130 sud, tourné 270; 0$1b4k7NZsue8xIovptu_O
+    meuble CE-16 en CE, à 2/B décalé 780 ouest 2470 sud, tourné 270; 1LrHNOKyK$gWK$Jp5C6SMl
+    meuble ET-1 en ET, à 2/A décalé 220 ouest 4250 nord, tourné 270; 1vJYOtgmYO5AysDMGo0zat
+    meuble TA1-2 en TA1, à 2/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 0jUMZvEEdQQK9rCKZv_Ada
+    meuble BU-2 en BU, à 2/A décalé 1250 est 2300 nord, tourné 270; 1GCSTpM1PtjnI5FrMaGVP6
+    meuble CH-2 en CH, à 2/A décalé 750 est 2300 nord, tourné 90; 3Pgo9$vN$$IuJZfE0XR9$o
+    meuble TE-9 en TE, à 2/A décalé 2700 est 2700 nord, tourné 90; 2ipK$wMZpP8Hitw$Oc9OUe
+    meuble CE-17 en CE, à 2/A décalé 3170 est 2370 nord, tourné 270; 22zhbJqxQf41DVEZtSbkTQ
+    meuble CE-18 en CE, à 2/A décalé 3170 est 3030 nord, tourné 270; 0HTVEAwNaLMo6AppnQDviG
+    meuble TE-10 en TE, à 2/B décalé 2700 est 2800 sud, tourné 90; 3kMtiR6bxbJ1339y5UgkAB
+    meuble CE-19 en CE, à 2/B décalé 3170 est 3130 sud, tourné 270; 3oJa5kptWU5P6udHfoiuVQ
+    meuble CE-20 en CE, à 2/B décalé 3170 est 2470 sud, tourné 270; 2EA4GUXvWxLbN3SsG5wV59
+    meuble TE-11 en TE, à 3/A décalé 3950 ouest 2700 nord, tourné 90; 1NDc1AT0FzU$q_SyT5Cyiy
+    meuble CE-21 en CE, à 3/A décalé 3480 ouest 2370 nord, tourné 270; 0idSyM6$4G2QIv4DMIe9aT
+    meuble CE-22 en CE, à 3/A décalé 3480 ouest 3030 nord, tourné 270; 15PeraEuEjpmAZsJga4B5V
+    meuble TE-12 en TE, à 3/B décalé 3950 ouest 2800 sud, tourné 90; 2LwsUQY87RWbt$4hRbldex
+    meuble CE-23 en CE, à 3/B décalé 3480 ouest 3130 sud, tourné 270; 3nW4HwcFeP1OnQaoNsnKML
+    meuble CE-24 en CE, à 3/B décalé 3480 ouest 2470 sud, tourné 270; 2AN5fXdnxPVjSCVA6U$CGs
+    meuble TE-13 en TE, à 3/A décalé 2600 ouest 2700 nord, tourné 90; 1l1lq$C3Ti8BBgsa_Tn8Ao
+    meuble CE-25 en CE, à 3/A décalé 2130 ouest 2370 nord, tourné 270; 3GoOUcXMIa4865UWkLsSka
+    meuble CE-26 en CE, à 3/A décalé 2130 ouest 3030 nord, tourné 270; 1lmRgUsnbzgWddJaCaKEzW
+    meuble TE-14 en TE, à 3/B décalé 2600 ouest 2800 sud, tourné 90; 0cG$ciX2PgyIVGaFgPpsUk
+    meuble CE-27 en CE, à 3/B décalé 2130 ouest 3130 sud, tourné 270; 0fkqS5lrpY$W_JwBDTF_Lk
+    meuble CE-28 en CE, à 3/B décalé 2130 ouest 2470 sud, tourné 270; 2p1tiZsjZXFlFmnYOUcq31
+    meuble TE-15 en TE, à 3/A décalé 1250 ouest 2700 nord, tourné 90; 2_uMptfFp$31X5RujwPV6y
+    meuble CE-29 en CE, à 3/A décalé 780 ouest 2370 nord, tourné 270; 0IejlW1ZBnrP6NJaY51m$e
+    meuble CE-30 en CE, à 3/A décalé 780 ouest 3030 nord, tourné 270; 24E16AzQdJ0c1sn9k78_UY
+    meuble TE-16 en TE, à 3/B décalé 1250 ouest 2800 sud, tourné 90; 2teZnncNoxyfdEdf$58y2v
+    meuble CE-31 en CE, à 3/B décalé 780 ouest 3130 sud, tourné 270; 0r8S3hKBBdyJhfuOnr57fd
+    meuble CE-32 en CE, à 3/B décalé 780 ouest 2470 sud, tourné 270; 3wI7Mnhw5tYHOUv3mNoxKB
+    meuble ET-2 en ET, à 3/A décalé 220 ouest 4250 nord, tourné 270; 3q2HQQSE8NRmzYhP_4Su$n
+    meuble TA1-3 en TA1, à 3/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 1TJT9RiYxIUcbkAIRYRd2j
+    meuble BU-3 en BU, à 3/A décalé 1250 est 2300 nord, tourné 270; 3ptcsZ4dxtkASrLOzVwqKI
+    meuble CH-3 en CH, à 3/A décalé 750 est 2300 nord, tourné 90; 29nPkaDBy$WKydJxiBLOsw
+    meuble TE-17 en TE, à 3/A décalé 2700 est 2700 nord, tourné 90; 3WMZHg8GoyQjFScJsLreIw
+    meuble CE-33 en CE, à 3/A décalé 3170 est 2370 nord, tourné 270; 2qUfjy_4hLszCvO$9Ouihr
+    meuble CE-34 en CE, à 3/A décalé 3170 est 3030 nord, tourné 270; 059qww1CQ0pQKUhaSiM1k3
+    meuble TE-18 en TE, à 3/B décalé 2700 est 2800 sud, tourné 90; 39bCU23DWmBl5_TQaS3uGw
+    meuble CE-35 en CE, à 3/B décalé 3170 est 3130 sud, tourné 270; 0JYOix6rB_Z9qkXrnLkmy4
+    meuble CE-36 en CE, à 3/B décalé 3170 est 2470 sud, tourné 270; 1Hhgqmw5b_2GLmsGwXlCKb
+    meuble TE-19 en TE, à 4/A décalé 3950 ouest 2700 nord, tourné 90; 2_a7Dorzu$fQBloAimsEKc
+    meuble CE-37 en CE, à 4/A décalé 3480 ouest 2370 nord, tourné 270; 3TNgNTXgePuTcUm1kacLRc
+    meuble CE-38 en CE, à 4/A décalé 3480 ouest 3030 nord, tourné 270; 3OABtn8fjYUC6fRANcQwnO
+    meuble TE-20 en TE, à 4/B décalé 3950 ouest 2800 sud, tourné 90; 01tMN2Bu1CO53ICtnH5C7Q
+    meuble CE-39 en CE, à 4/B décalé 3480 ouest 3130 sud, tourné 270; 3mWa_76mXEUOddqDOdErA6
+    meuble CE-40 en CE, à 4/B décalé 3480 ouest 2470 sud, tourné 270; 19k4_OiZSfLEc$oCj4Pyd4
+    meuble TE-21 en TE, à 4/A décalé 2600 ouest 2700 nord, tourné 90; 1Klpkd8Zey3m3prfi9SXpt
+    meuble CE-41 en CE, à 4/A décalé 2130 ouest 2370 nord, tourné 270; 2VXzt5FkTOaoJ0aPReXzui
+    meuble CE-42 en CE, à 4/A décalé 2130 ouest 3030 nord, tourné 270; 3U1fvAYwEA2Tv_DIQfJ27t
+    meuble TE-22 en TE, à 4/B décalé 2600 ouest 2800 sud, tourné 90; 2xzE1G6_aI$WswzyL$qZAM
+    meuble CE-43 en CE, à 4/B décalé 2130 ouest 3130 sud, tourné 270; 1TP5iid9Yz0gMzkY616iua
+    meuble CE-44 en CE, à 4/B décalé 2130 ouest 2470 sud, tourné 270; 3q4Tun6JJw0bB9RKYwwPOO
+    meuble TE-23 en TE, à 4/A décalé 1250 ouest 2700 nord, tourné 90; 3BwhqO1pBM$uFG1EOfFCYO
+    meuble CE-45 en CE, à 4/A décalé 780 ouest 2370 nord, tourné 270; 1nVNTw8SK8kX4wtVX8RU78
+    meuble CE-46 en CE, à 4/A décalé 780 ouest 3030 nord, tourné 270; 3hYtHM8nD_y1d1PuovkSvM
+    meuble TE-24 en TE, à 4/B décalé 1250 ouest 2800 sud, tourné 90; 2ve_8QuBvygGg8nxyvvrK6
+    meuble CE-47 en CE, à 4/B décalé 780 ouest 3130 sud, tourné 270; 1Y3hB4nwzKXb1l4z67sCpL
+    meuble CE-48 en CE, à 4/B décalé 780 ouest 2470 sud, tourné 270; 1QscKOtHdM0ZjygwjkrnK0
+    meuble ET-3 en ET, à 4/A décalé 220 ouest 4250 nord, tourné 270; 2ipFZdZ1O_NNCRgllZa_ei
+    meuble TA1-4 en TA1, à 4/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 0yAfJZSRG1_aG8Ni22WTKv
+    meuble BU-4 en BU, à 4/A décalé 1250 est 2300 nord, tourné 270; 2EGOKzlXIY$vSVQV7gg9vD
+    meuble CH-4 en CH, à 4/A décalé 750 est 2300 nord, tourné 90; 07jTscNs1ULrrQ7n1yFDZ8
+    meuble TE-25 en TE, à 4/A décalé 2700 est 2700 nord, tourné 90; 0AAP_scdRqRN$f$dd_6ok0
+    meuble CE-49 en CE, à 4/A décalé 3170 est 2370 nord, tourné 270; 1VU16u$6enR4d2x$XwpYH$
+    meuble CE-50 en CE, à 4/A décalé 3170 est 3030 nord, tourné 270; 1J7DAH2mw_m8ZBryHpL_1R
+    meuble TE-26 en TE, à 4/B décalé 2700 est 2800 sud, tourné 90; 36RpBKlaIv1AjZjr814SF7
+    meuble CE-51 en CE, à 4/B décalé 3170 est 3130 sud, tourné 270; 3DdsWyquE$l003GxwCwQM7
+    meuble CE-52 en CE, à 4/B décalé 3170 est 2470 sud, tourné 270; 30Cc9LfPCdS6VP2y5ACHxy
+    meuble TE-27 en TE, à 5/A décalé 3950 ouest 2700 nord, tourné 90; 1Z223qOCtWHNJMXAjJusCv
+    meuble CE-53 en CE, à 5/A décalé 3480 ouest 2370 nord, tourné 270; 0CidDMPKpVqk$IM0RzYwJN
+    meuble CE-54 en CE, à 5/A décalé 3480 ouest 3030 nord, tourné 270; 1RAaN81X_lmnJL$_P_w84x
+    meuble TE-28 en TE, à 5/B décalé 3950 ouest 2800 sud, tourné 90; 0NLmyr0VJ5vhb8bYxUcxYg
+    meuble CE-55 en CE, à 5/B décalé 3480 ouest 3130 sud, tourné 270; 2CuovDIrIWISEtEbtF9hgl
+    meuble CE-56 en CE, à 5/B décalé 3480 ouest 2470 sud, tourné 270; 1PV6ZgJGBfoyzj_A2bN_9V
+    meuble TE-29 en TE, à 5/A décalé 2600 ouest 2700 nord, tourné 90; 3NqFReNpXt20AQoRx6eBn2
+    meuble CE-57 en CE, à 5/A décalé 2130 ouest 2370 nord, tourné 270; 0X_0PPerd85xdw0ZhvM5Z_
+    meuble CE-58 en CE, à 5/A décalé 2130 ouest 3030 nord, tourné 270; 3BnKmvQEtqn2t9fmPPYenV
+    meuble TE-30 en TE, à 5/B décalé 2600 ouest 2800 sud, tourné 90; 10mYqPQY2udrhSippHEkdo
+    meuble CE-59 en CE, à 5/B décalé 2130 ouest 3130 sud, tourné 270; 2xIusdoGOXfBnLZnMpl$WL
+    meuble CE-60 en CE, à 5/B décalé 2130 ouest 2470 sud, tourné 270; 2IVSLeMMQrWd9yZfYqUdP7
+    meuble TE-31 en TE, à 5/A décalé 1250 ouest 2700 nord, tourné 90; 1ltGCdaFRpPi1NwP6WrOp8
+    meuble CE-61 en CE, à 5/A décalé 780 ouest 2370 nord, tourné 270; 234_iY122XzZUfzKlyisHv
+    meuble CE-62 en CE, à 5/A décalé 780 ouest 3030 nord, tourné 270; 2nQxbi_gN5MQkyB71vx5Vz
+    meuble TE-32 en TE, à 5/B décalé 1250 ouest 2800 sud, tourné 90; 1o0IOjSqXiHU5Bsp$OWoTA
+    meuble CE-63 en CE, à 5/B décalé 780 ouest 3130 sud, tourné 270; 0zehpcfzqy5RVsYmT5RvuM
+    meuble CE-64 en CE, à 5/B décalé 780 ouest 2470 sud, tourné 270; 0yzIp4Wte_4XdrJ8bJEtoz
+    meuble ET-4 en ET, à 5/A décalé 220 ouest 4250 nord, tourné 270; 3ph25hd0CZkLVQS24vborF
+    meuble TA1-5 en TA1, à 5/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 04QVbdonrI_f8VJuXNdb3q
+    meuble BU-5 en BU, à 5/A décalé 1250 est 2300 nord, tourné 270; 1wJiFAyGJXYjDqQAsbxnMC
+    meuble CH-5 en CH, à 5/A décalé 750 est 2300 nord, tourné 90; 1RD_IQ4BiCO1JReycOJcRf
+    meuble TE-33 en TE, à 5/A décalé 2700 est 2700 nord, tourné 90; 226R1DoiHW8Nof3lUjAcal
+    meuble CE-65 en CE, à 5/A décalé 3170 est 2370 nord, tourné 270; 3OyZYxr0k$ihoelAsIjc7p
+    meuble CE-66 en CE, à 5/A décalé 3170 est 3030 nord, tourné 270; 23DKZ1wlvQO0MOhgSR9eXO
+    meuble TE-34 en TE, à 5/B décalé 2700 est 2800 sud, tourné 90; 0EKqZmICEriF7s9A4vF8B2
+    meuble CE-67 en CE, à 5/B décalé 3170 est 3130 sud, tourné 270; 1bvnEylKrvWxsulOqQuy1J
+    meuble CE-68 en CE, à 5/B décalé 3170 est 2470 sud, tourné 270; 3mVu$YQM3ekO5x$_DoPhY0
+    meuble TE-35 en TE, à 6/A décalé 3950 ouest 2700 nord, tourné 90; 3het3ZBthqLNy6L4T9pD_2
+    meuble CE-69 en CE, à 6/A décalé 3480 ouest 2370 nord, tourné 270; 0NarLRbWs7j9hRlw71_DmF
+    meuble CE-70 en CE, à 6/A décalé 3480 ouest 3030 nord, tourné 270; 00zaKekUnSvmK8oZTotAqb
+    meuble TE-36 en TE, à 6/B décalé 3950 ouest 2800 sud, tourné 90; 2uvb6cyPGruUfkhIjxUDFA
+    meuble CE-71 en CE, à 6/B décalé 3480 ouest 3130 sud, tourné 270; 26p4ly8Y$cBoRhiDN_FBVg
+    meuble CE-72 en CE, à 6/B décalé 3480 ouest 2470 sud, tourné 270; 1ZXKnVQrLKn_s4tMw3vNgR
+    meuble TE-37 en TE, à 6/A décalé 2600 ouest 2700 nord, tourné 90; 0beU$5X2KuOlHNmj_qkwCV
+    meuble CE-73 en CE, à 6/A décalé 2130 ouest 2370 nord, tourné 270; 0YRzMr1cCEB962eCR8$x1V
+    meuble CE-74 en CE, à 6/A décalé 2130 ouest 3030 nord, tourné 270; 1lpdJbLE2xdSoZN$gAw2Gq
+    meuble TE-38 en TE, à 6/B décalé 2600 ouest 2800 sud, tourné 90; 33pffYHWGY_UW30nurIZiF
+    meuble CE-75 en CE, à 6/B décalé 2130 ouest 3130 sud, tourné 270; 0__dKyXJBsezIU4Wf$Hp7F
+    meuble CE-76 en CE, à 6/B décalé 2130 ouest 2470 sud, tourné 270; 3uVtVer1WnWmxWJJIfT7_w
+    meuble TE-39 en TE, à 6/A décalé 1250 ouest 2700 nord, tourné 90; 1IVxPRSvL4rTI2x$kN7g9i
+    meuble CE-77 en CE, à 6/A décalé 780 ouest 2370 nord, tourné 270; 03ILAg7IMu_FUSWvRT5KTv
+    meuble CE-78 en CE, à 6/A décalé 780 ouest 3030 nord, tourné 270; 1IR4JRXqMfkx0FTK7u0tr1
+    meuble TE-40 en TE, à 6/B décalé 1250 ouest 2800 sud, tourné 90; 0wlpu2XGYGP9jz0L2Ovg53
+    meuble CE-79 en CE, à 6/B décalé 780 ouest 3130 sud, tourné 270; 13XzF7M_65DpPETdJuvYNc
+    meuble CE-80 en CE, à 6/B décalé 780 ouest 2470 sud, tourné 270; 3EKakCCY2E3Dc9iOkP2e9y
+    meuble ET-5 en ET, à 6/A décalé 220 ouest 4250 nord, tourné 270; 0y5ACqq6LyRS9atx4DGHea
+    meuble TA1-6 en TA1, à 2/D décalé 85 est 2250 sud, base 850,
+            tourné 90; 3qgfjYvkTwbGIOu76Pw2Ot
+    meuble BU-6 en BU, à 2/C décalé 1250 est 2300 nord, tourné 270; 1ZDCqj2bBjxLxdPAhAmzyj
+    meuble CH-6 en CH, à 2/C décalé 750 est 2300 nord, tourné 90; 3A36j_3TY7LhOqBiHZu9ov
+    meuble TE-41 en TE, à 2/C décalé 2700 est 2700 nord, tourné 90; 10za36HWCZDnhQjRDeBtSu
+    meuble CE-81 en CE, à 2/C décalé 3170 est 2370 nord, tourné 270; 1hz9X0aYxsFR$8J_a$ocis
+    meuble CE-82 en CE, à 2/C décalé 3170 est 3030 nord, tourné 270; 3TV4$l_BO1eOcfidlt1Ro2
+    meuble TE-42 en TE, à 2/D décalé 2700 est 800 sud, tourné 90; 3Lip2sx_PG7ZHEnRfDfwaH
+    meuble CE-83 en CE, à 2/D décalé 3170 est 1130 sud, tourné 270; 1UQ4b1tVDyoEZ33KI_LFc6
+    meuble CE-84 en CE, à 2/D décalé 3170 est 470 sud, tourné 270; 1qBtsQwHNFhLi5pWuGAEXv
+    meuble TE-43 en TE, à 3/C décalé 3950 ouest 2700 nord, tourné 90; 03i0H4FxHcTtgW1NHoU4ar
+    meuble CE-85 en CE, à 3/C décalé 3480 ouest 2370 nord, tourné 270; 1y8HY_fvSx0STMGxrMnzH6
+    meuble CE-86 en CE, à 3/C décalé 3480 ouest 3030 nord, tourné 270; 1OB8xVOtZgpbj50VkjmSfQ
+    meuble TE-44 en TE, à 3/D décalé 3950 ouest 800 sud, tourné 90; 1hZSiYZetmxQrz$wOFgf5v
+    meuble CE-87 en CE, à 3/D décalé 3480 ouest 1130 sud, tourné 270; 3BvMdo$q_RUW8sPwVCrnZe
+    meuble CE-88 en CE, à 3/D décalé 3480 ouest 470 sud, tourné 270; 1QWEIpSGtADAH2WETKyUCU
+    meuble TE-45 en TE, à 3/C décalé 2600 ouest 2700 nord, tourné 90; 0JssUDUp_hFhOM0s4N9y6a
+    meuble CE-89 en CE, à 3/C décalé 2130 ouest 2370 nord, tourné 270; 3_W8R5b0PalgJvZ4tRF_Of
+    meuble CE-90 en CE, à 3/C décalé 2130 ouest 3030 nord, tourné 270; 1EPTo9I6OfQHItGWKJGdj2
+    meuble TE-46 en TE, à 3/D décalé 2600 ouest 800 sud, tourné 90; 02IOOhbzR6Eb9ucDS2786P
+    meuble CE-91 en CE, à 3/D décalé 2130 ouest 1130 sud, tourné 270; 2ZhxlqaMJOjhtlwZIm6e1g
+    meuble CE-92 en CE, à 3/D décalé 2130 ouest 470 sud, tourné 270; 0BVJ4nqb0GAiRGROlNPL7E
+    meuble TE-47 en TE, à 3/C décalé 1250 ouest 2700 nord, tourné 90; 0QkNm6Cm9ebjerow1ARX7U
+    meuble CE-93 en CE, à 3/C décalé 780 ouest 2370 nord, tourné 270; 1IAghYzya7HCC2C4keTwfc
+    meuble CE-94 en CE, à 3/C décalé 780 ouest 3030 nord, tourné 270; 02bXpo_k8vdG2uM8eRmY2n
+    meuble TE-48 en TE, à 3/D décalé 1250 ouest 800 sud, tourné 90; 1Z9XNqDV5iNLKONmGzdwUI
+    meuble CE-95 en CE, à 3/D décalé 780 ouest 1130 sud, tourné 270; 342_UuHk3DTuku9pMy2oBx
+    meuble CE-96 en CE, à 3/D décalé 780 ouest 470 sud, tourné 270; 2aRktlTrQwNF6FosMw2IPy
+    meuble ET-6 en ET, à 3/D décalé 220 ouest 2250 sud, tourné 270; 1hxUwFlMwVI51hI0WHgJme
+    meuble TA1-7 en TA1, à 3/D décalé 85 est 2250 sud, base 850,
+            tourné 90; 07eeiQWpd5qTosXicwSkHQ
+    meuble BU-7 en BU, à 3/C décalé 1250 est 2300 nord, tourné 270; 0P1o8GJdtn_W9i2fjwM45n
+    meuble CH-7 en CH, à 3/C décalé 750 est 2300 nord, tourné 90; 24Nuh7gOELbmUYC16uuAtq
+    meuble TE-49 en TE, à 3/C décalé 2700 est 2700 nord, tourné 90; 2tCCe74Ai0VXpg7d_dtea3
+    meuble CE-97 en CE, à 3/C décalé 3170 est 2370 nord, tourné 270; 1AfesBc3Q8JnUE3aXk0TD$
+    meuble CE-98 en CE, à 3/C décalé 3170 est 3030 nord, tourné 270; 2j$0iJcXAV5TTn2UqWXhj0
+    meuble TE-50 en TE, à 3/D décalé 2700 est 800 sud, tourné 90; 2Fr1Cp$WJN2ZZQhpmdC2hU
+    meuble CE-99 en CE, à 3/D décalé 3170 est 1130 sud, tourné 270; 1vsMqzo7Xro3NA_n49gZyl
+    meuble CE-100 en CE, à 3/D décalé 3170 est 470 sud, tourné 270; 3pqi5CnORFzSj1UVFbPaV0
+    meuble TE-51 en TE, à 4/C décalé 3950 ouest 2700 nord, tourné 90; 1d$QrMmGHX6o00SjZvl5_R
+    meuble CE-101 en CE, à 4/C décalé 3480 ouest 2370 nord, tourné 270; 37ZxueDv37mVDMczmVLI3p
+    meuble CE-102 en CE, à 4/C décalé 3480 ouest 3030 nord, tourné 270; 0Uj8BuIlSDaL8$oKipcZxG
+    meuble TE-52 en TE, à 4/D décalé 3950 ouest 800 sud, tourné 90; 0sH6pEEod3fEV8aw2IlTr$
+    meuble CE-103 en CE, à 4/D décalé 3480 ouest 1130 sud, tourné 270; 3OoilFuT8iov7gqJXrejgY
+    meuble CE-104 en CE, à 4/D décalé 3480 ouest 470 sud, tourné 270; 1gM_fD3u0eAV23DDmyR$YW
+    meuble TE-53 en TE, à 4/C décalé 2600 ouest 2700 nord, tourné 90; 1A7SZOkpk9DeUyebY1TI71
+    meuble CE-105 en CE, à 4/C décalé 2130 ouest 2370 nord, tourné 270; 0M0tyJsXCe8fopjy7zRXI1
+    meuble CE-106 en CE, à 4/C décalé 2130 ouest 3030 nord, tourné 270; 1q7r33m21RXYOni77AR3kO
+    meuble TE-54 en TE, à 4/D décalé 2600 ouest 800 sud, tourné 90; 3UwmkhgRzNDotmTmysgCRG
+    meuble CE-107 en CE, à 4/D décalé 2130 ouest 1130 sud, tourné 270; 11FrOvPHbgz$S0r1BJSb29
+    meuble CE-108 en CE, à 4/D décalé 2130 ouest 470 sud, tourné 270; 0hHiX9dlqhkl6W$CLdQFVz
+    meuble TE-55 en TE, à 4/C décalé 1250 ouest 2700 nord, tourné 90; 1zMYuYtQUPdj4cIc_ZuIs7
+    meuble CE-109 en CE, à 4/C décalé 780 ouest 2370 nord, tourné 270; 2Q3POAkAQ42kQoM7C9bxv1
+    meuble CE-110 en CE, à 4/C décalé 780 ouest 3030 nord, tourné 270; 0pk$8OGNeBQbzpQp8HPscg
+    meuble TE-56 en TE, à 4/D décalé 1250 ouest 800 sud, tourné 90; 3jqpO3K3bu2SvLardLpxeD
+    meuble CE-111 en CE, à 4/D décalé 780 ouest 1130 sud, tourné 270; 24DIyywjF1QQ5B2nLsE5Cn
+    meuble CE-112 en CE, à 4/D décalé 780 ouest 470 sud, tourné 270; 3LhT6UwAeI2RWg_Hp$oLrL
+    meuble ET-7 en ET, à 4/D décalé 220 ouest 2250 sud, tourné 270; 252SoGeqBLuVaJUzfhhAxf
+    meuble CS-1 en CS, à 1/B décalé 3600 est 270 nord, tourné 180; 3ZFBuh5PwXkv_KdP96TLv1
+    meuble CS-2 en CS, à 2/B décalé 3600 est 270 nord, tourné 180; 1gLkqiW8ZWQUI3CG8Ed9DL
+    meuble CS-3 en CS, à 3/B décalé 3600 est 270 nord, tourné 180; 0R1BEJegaCmDjZZXCdLL0V
+    meuble CS-4 en CS, à 4/B décalé 3600 est 270 nord, tourné 180; 3PFOIRpHZb3LOwaSdUWpn8
+    meuble CS-5 en CS, à 5/B décalé 3600 est 270 nord, tourné 180; 2TThRQqGa2JY$9vwj2pdJ5
+    # La bibliothèque.
+    meuble ET2-1 en ET2, à 4/D décalé 2500 est 200 sud, tourné 90; 23PbgPaLkFbgfuMa1DV_Ni
+    meuble ET2-2 en ET2, à 5/D décalé 3600 ouest 200 sud, tourné 90; 0CrTxzDvkLzeg073x9pCFE
+    meuble ET2-3 en ET2, à 5/D décalé 1700 ouest 200 sud, tourné 90; 0TsqWfcMwC5klZzYJZy0Mr
+    meuble ET2-4 en ET2, à 5/D décalé 200 est 200 sud, tourné 90; 1ECV9_aqrb4Q8fyJInPsDo
+    meuble TM-1 en TM, à 4/C décalé 2500 est 1800 nord; 0E2OiNiAWAUTQiggqkJvjn
+    meuble CH-8 en CH, à 4/C décalé 1892 est 1180 nord, tourné 180; 2gIh8xjX_jB8JviQVFNFYX
+    meuble CH-9 en CH, à 4/C décalé 1892 est 2420 nord; 3epq12FjxdZXIBfQW436HA
+    meuble CH-10 en CH, à 4/C décalé 2500 est 1180 nord, tourné 180; 2Tcta9a7guGp6E$ZVlfhPh
+    meuble CH-11 en CH, à 4/C décalé 2500 est 2420 nord; 2H7qHohxPEeI5tHy97FtQv
+    meuble CH-12 en CH, à 4/C décalé 3108 est 1180 nord, tourné 180; 2x7_4o8UVpXP4i9QiR8_A2
+    meuble CH-13 en CH, à 4/C décalé 3108 est 2420 nord; 3y_dkxantD37lhQCIqh8S7
+    meuble TM-2 en TM, à 5/C décalé 2000 ouest 1800 nord; 3cnqPHUd_kXOAnuYvzeMZg
+    meuble CH-14 en CH, à 5/C décalé 2608 ouest 1180 nord, tourné 180; 2VIzEoHtX8Ro5FLFr3SJW2
+    meuble CH-15 en CH, à 5/C décalé 2608 ouest 2420 nord; 1S5FqIIFIrUQLRaE29sCQE
+    meuble CH-16 en CH, à 5/C décalé 2000 ouest 1180 nord, tourné 180; 0LMPA2Z_q1LGUQslUqxQea
+    meuble CH-17 en CH, à 5/C décalé 2000 ouest 2420 nord; 2ZGGlejbSrwdGqVWSNDmM4
+    meuble CH-18 en CH, à 5/C décalé 1392 ouest 1180 nord, tourné 180; 0Gfh8bb_0gL_NSVDRfQDOR
+    meuble CH-19 en CH, à 5/C décalé 1392 ouest 2420 nord; 0w5AbYPGRCnOLX$NUbRQNw
+    meuble TM-3 en TM, à 6/C décalé 3500 ouest 1800 nord; 1ApswwAVYIK7U1U_sYSXWE
+    meuble CH-20 en CH, à 5/C décalé 3892 est 1180 nord, tourné 180; 085jrWb51$DIpQZ6zr3i3d
+    meuble CH-21 en CH, à 5/C décalé 3892 est 2420 nord; 38$n0SUqyS0RmTBqurQbYI
+    meuble CH-22 en CH, à 6/C décalé 3500 ouest 1180 nord, tourné 180; 09ZtBW3Mvp1ewoVrDygahy
+    meuble CH-23 en CH, à 6/C décalé 3500 ouest 2420 nord; 1ceq_dbbuPyj6o9nqPOSSx
+    meuble CH-24 en CH, à 6/C décalé 2892 ouest 1180 nord, tourné 180; 1F1GwcTTEJOzUFlYjjtuiv
+    meuble CH-25 en CH, à 6/C décalé 2892 ouest 2420 nord; 1v0f0GEi8oznpss1M$NfuO
+    meuble CA-1 en CA, à 6/E décalé 3000 ouest 700 sud; 3NKJpcUyNVzv72ig_lUrxD
+    meuble CA-2 en CA, à 6/D décalé 700 ouest 500 sud, tourné 270; 1D3RjrvmEo5yOnIAum7r7R
+    meuble TB-1 en TB, à 6/D décalé 2800 ouest 400 sud; 2xov1q0mPxwDSUNugGUABI
+    meuble BU-8 en BU, à 5/C décalé 2000 est 1100 nord, tourné 180; 18DMqxwsd_mssMU_7KmFGG
+    meuble CH-26 en CH, à 5/C décalé 2000 est 600 nord, tourné 180; 0THcnodhDpVmc0GLTZ$0Lc
+    # Le hall : l'entrée vitrée, l'escalier, l'accueil et l'administration.
+    mur M-H en MB, de 6/A décalé 2600 est 300 sud à 7/A décalé 1600 ouest 300 sud, face intérieure sur l'axe, hauteur 2550; 2VxC4J33_P6LY37hdbRwQo
+        porte P-14 en P1, centrée à 950; 1c4yOOXNpYGc6fejXUqEtf
+        porte P-15 en P1, centrée à 2850; 1bQxaj45YyVH931nKn_dlD
+    vitrage VH-1 en VH, le long de 6/A décalé 200 est 400 sud et 6/A décalé 2600 est 400 sud,
+            centré sur l'axe, hauteur 2550; 2orbSVXXmQuBxXj8l83JRL
+    vitrage VH-2 en VH, le long de 7/A décalé 1600 ouest 400 sud et 7/A décalé 300 ouest 400 sud,
+            centré sur l'axe, hauteur 2550; 3K_I2tH8prk0LkvAFgJm9k
+    vitrage VH-3 en VH, le long de 6/A décalé 200 est 400 sud et 7/A décalé 300 ouest 400 sud,
+            centré sur l'axe, hauteur 6000, base 2550; 2DR0e8r5rVHAc3_U8fpUNS
+    escalier ES-2 en EH, de 6/A décalé 3000 est 1500 nord à 6/B décalé 3000 est 100 sud,
+            hauteur 4000, 24 marches, garde-corps des deux côtés; 0Ge$$vbSRN2nq3UUD_6jGc
+    mur C1-A en C1, de 6/C décalé 100 est à 7/C décalé 410 ouest, centré sur l'axe, hauteur 3450; 2tsn1B0Lfj9rCdMs$P$YI5
+        porte P-16 en P3, centrée à 1400; 2eSHT3WT1p2CfVISU4H7a_
+        porte P-17 en P3, centrée à 5900; 2yxi22iOJ3z7GUKMn8Ei3L
+    mur C1-A2 en C1, de 6/C décalé 3800 est 70 nord à 6/E décalé 3800 est 300 nord, centré sur l'axe, hauteur 3450; 2EttIiHbjfyO$VTIlrLT7a
+    meuble AC1-1 en AC1, à 7/B décalé 1100 ouest 1500 sud, tourné 270; 1Pmt8F$0Mh7O7FCVDRfPRu
+    meuble BU-9 en BU, à 6/D décalé 1900 est 500 sud; 1mdw5TjpPGj$Y3MpQ_T$9S
+    meuble CH-27 en CH, à 6/D décalé 1900 est 100 nord; 0Jvfw5TvEHdsb5FANReiLd
+    meuble ET-8 en ET, à 6/E décalé 1900 est 50 nord; 05sqfg2D1pTRUcr6Qax9so
+    meuble BU-10 en BU, à 7/D décalé 2300 ouest 500 sud; 1BIZk_bCM2ESMGIY0Lfomq
+    meuble CH-28 en CH, à 7/D décalé 2300 ouest 100 nord; 25TLpabSpn8YJUjRoEdya4
+    meuble ET-9 en ET, à 7/E décalé 2300 ouest 50 nord; 0m7DF_GMPIASgDRQF_M1_d
+    meuble BN-1 en BN, à 7/A décalé 1500 ouest 3500 nord, tourné 90; 2aweGrhaS36ivpgxGaonGj
+    # Le gymnase : murs porteurs, fermes et toit. Il monte à 9 m.
+    mur G-O en BL, de 7/D décalé 110 ouest 95 nord à 7/A décalé 110 ouest 300 sud, face intérieure sur l'axe, hauteur 9500, base 0; 1Fq0Cz$3XZZjAZDbHSVivF
+        porte P-18 en P4, centrée à 8095; 36m$lZnA_6cMr9Ni8puXif
+    mur G-S en MG, de 7/A décalé 110 ouest 300 sud à 11/A décalé 300 est 300 sud, face intérieure sur l'axe, hauteur 9500, base 0; 2IpTjo0vfIbpCYTD8sNvdD
+        fenêtre F-23 en F2, centrée à 3360; 1D2HQWZmANhrO9l_QVUN1j
+        fenêtre F-24 en F2, centrée à 9860; 1DiuA0DzFmig_QQWAwtp3J
+        fenêtre F-25 en F2, centrée à 16360; 2dihos5HVqjF$GDMU7F3pW
+        fenêtre F-26 en F2, centrée à 22860; 1lPqCn6sabgcdfuuxN3AlU
+    mur G-E en MG, de 11/A décalé 300 est 300 sud à 11/D décalé 300 est 190 nord, face intérieure sur l'axe, hauteur 9500, base 0; 1KzzbDSabt5ka91$ZDaoA_
+        porte P-19 en P2, centrée à 16500; 1sFL81kvNNG984kgMTCXKh
+    mur G-N en BL, de 11/D décalé 300 est à 7/D décalé 110 ouest, face extérieure sur l'axe, hauteur 9500, base 0; 0KR164EwJB_Sz8_Y2MqTaD
+        porte P-20 en P4, centrée à 9300; 2ZbImPA$O50$oesprCIMqF
+        porte P-21 en P3, centrée à 16300; 21bweUv8ivLNMf1z_uvTi5
+        porte P-22 en P3, centrée à 23300; 2d2qqzesR$Kqvd7CHhqeOk
+    mur G-NR en MGR, de 11/D décalé 300 est 190 nord à 7/D décalé 300 ouest 190 nord, face intérieure sur l'axe, hauteur 5300, base 4200; 0rKyGQ$KVHGYfNbBWy2ndM
+    mur G-OR en MGR, de 7/D décalé 300 ouest 190 nord à 7/A décalé 300 ouest 300 sud, face intérieure sur l'axe, hauteur 1440, base 8060; 3T9iVuwvFAxuKKGYa854bP
+    poteau PG-A1 en P30, à 8/A, hauteur 7900, base 22; 08tlc7H6CsLF_IZCJlVtT3
+    poteau PG-D1 en P30, à 8/D décalé 200 sud, hauteur 7900, base 22; 1n4TJQ6brNMmQ9LLFEwm79
+    poutre FG-1 en W9, de 8/A décalé 150 sud à 8/D décalé 50 sud,
+            dessus à 8800; 3ipLe_6UHY8dikgD54a6k5
+    poteau PG-A2 en P30, à 9/A, hauteur 7900, base 22; 0xneoWqKln_FbFzqvXcWs7
+    poteau PG-D2 en P30, à 9/D décalé 200 sud, hauteur 7900, base 22; 0nSz2M96eoCJLzGzV9Q$oJ
+    poutre FG-2 en W9, de 9/A décalé 150 sud à 9/D décalé 50 sud,
+            dessus à 8800; 1OAwMootUf$sjzcFI3Q$Lt
+    poteau PG-A3 en P30, à 10/A, hauteur 7900, base 22; 1iDfdzY$$MTxgbs2F1bOco
+    poteau PG-D3 en P30, à 10/D décalé 200 sud, hauteur 7900, base 22; 286lcNQhE_ixS9V63rKabS
+    poutre FG-3 en W9, de 10/A décalé 150 sud à 10/D décalé 50 sud,
+            dessus à 8800; 3LK2uAPiXQ3k9dL$Ncpi7A
+    dalle SG-1 en SG, contour 7/A décalé 100 ouest 300 sud, 11/A décalé 290 est 300 sud,
+            11/D décalé 290 est 10 sud et 7/D décalé 100 ouest 10 sud,
+            dessus à 22; 2LGfYHSheP1HJ8$F5v8xMX
+    # Les lignes du terrain, les paniers et les gradins.
+    dalle LI-1 en LI, contour 7/A décalé 2000 est 3800 nord, 11/A décalé 2000 ouest 3800 nord,
+            11/D décalé 2000 ouest 1000 sud et 7/D décalé 2000 est 1000 sud,
+            dessus à 24; 0mcE8S7BJ4klP4gKabTaV0
+        trémie LI-1-T1, contour 7/A décalé 2050 est 3850 nord, 11/A décalé 2050 ouest 3850 nord,
+                11/D décalé 2050 ouest 1050 sud et 7/D décalé 2050 est 1050 sud; 2pvKxiUaTRrlp0odouHTNw
+    dalle LI-2 en LI, contour 7/B décalé 2000 est 550 sud, 8/B décalé 1300 est 550 sud,
+            8/C décalé 1300 est 1350 nord et 7/C décalé 2000 est 1350 nord,
+            dessus à 24; 0pc1g64Tb$L6Kf40HkKFmo
+        trémie LI-2-T1, contour 7/B décalé 2050 est 500 sud, 8/B décalé 1250 est 500 sud,
+                8/C décalé 1250 est 1300 nord et 7/C décalé 2050 est 1300 nord; 0sNe8WifFicbAhEnPZMNp4
+    dalle LI-3 en LI, contour 10/B décalé 1300 ouest 550 sud, 11/B décalé 2000 ouest 550 sud,
+            11/C décalé 2000 ouest 1350 nord et 10/C décalé 1300 ouest 1350 nord,
+            dessus à 24; 0xTzw5bGK_YLd_5em81ePk
+        trémie LI-3-T1, contour 10/B décalé 1250 ouest 500 sud, 11/B décalé 2050 ouest 500 sud,
+                11/C décalé 2050 ouest 1300 nord et 10/C décalé 1250 ouest 1300 nord; 32C_s4$8MuR_ivDphO5mhQ
+    dalle LI-4 en LI, contour 9/A décalé 25 ouest 3850 nord, 9/A décalé 25 est 3850 nord,
+            9/D décalé 25 est 1050 sud et 9/D décalé 25 ouest 1050 sud,
+            dessus à 24; 2zNZtZJShFPLd4jlcW1qbA
+    meuble PB1-1 en PB1, à 7/C décalé 1400 est 1100 sud, base 2900,
+            tourné 90; 3J8vjZZ6RVEBG0ek2kNL0a
+    poteau PBK-1 en P20, à 7/C décalé 1100 est 1100 sud, hauteur 3500,
+            base 22; 2sJTp5NcRT0imVNPC_w_mB
+    meuble PB1-2 en PB1, à 11/C décalé 1400 ouest 1100 sud, base 2900,
+            tourné 270; 27dAooQJ55S3BHawR3MLoG
+    poteau PBK-2 en P20, à 11/C décalé 1100 ouest 1100 sud, hauteur 3500,
+            base 22; 1NQDKnmqVvJ1YmcqFLbZmo
+    massif GR-1 en erable, contour 7/A décalé 2500 est 250 sud, 11/A décalé 2500 ouest 250 sud,
+            11/A décalé 2500 ouest 2600 nord et 7/A décalé 2500 est 2600 nord, hauteur 400,
+            base 22; 0cx9sf4IG3Jjg4J8XPOunw
+    massif GR-2 en erable, contour 7/A décalé 2500 est 250 sud, 11/A décalé 2500 ouest 250 sud,
+            11/A décalé 2500 ouest 1800 nord et 7/A décalé 2500 est 1800 nord, hauteur 400,
+            base 422; 1_Szt8c70WeUeauLLy85oe
+    massif GR-3 en erable, contour 7/A décalé 2500 est 250 sud, 11/A décalé 2500 ouest 250 sud,
+            11/A décalé 2500 ouest 1000 nord et 7/A décalé 2500 est 1000 nord, hauteur 400,
+            base 822; 0onV69d4LQNBBE914rj$1l
+    # Les vestiaires et le rangement, sous un toit plus bas.
+    mur V-E en MB, de 11/D décalé 300 est 190 nord à 11/F décalé 300 est 300 nord, face intérieure sur l'axe, hauteur 4400, base 0; 2gub9CM_bftx1o5xNZ23ex
+    mur V-N en MB, de 11/F décalé 300 est 300 nord à 7/F décalé 300 ouest 300 nord, face intérieure sur l'axe, hauteur 4400, base 0; 0WKsN$RjQoMtb1I6g5nGyx
+        porte P-23 en P2, centrée à 2300; 2ED46pmgQpL83faxS7ZtAW
+        fenêtre F-27 en F3, centrée à 16000; 1inq4sKQKUjnJNmpy5rFb8
+        fenêtre F-28 en F3, centrée à 23000; 2xbFlMIi1T998QFJchTPKB
+    mur V-O en MB, de 7/F décalé 300 ouest 300 nord à 7/E décalé 300 ouest 300 nord, face intérieure sur l'axe, hauteur 4400, base 0; 2IGNpzKrJTDyV3PKOIYZEA
+    mur V-O2 en BL, de 7/E décalé 300 ouest 300 nord à 7/D décalé 300 ouest 190 nord, face intérieure sur l'axe, hauteur 3700, base 0; 2oBzJrAWLakKsx1Jb8chzY
+    mur V-C1 en BL, de 8/D décalé 190 nord à 8/F décalé 300 nord, centré sur l'axe, hauteur 3700, base 0; 3Tfr_8CqyWSKoP$bDzwcFI
+    mur V-C2 en BL, de 9/D décalé 500 est 190 nord à 9/F décalé 500 est 300 nord, centré sur l'axe, hauteur 3700, base 0; 29d99ppursAuPl2SgaOWSW
+    dalle FC-V en FC, contour 7/D décalé 100 ouest 190 nord, 9/D décalé 400 est 190 nord,
+            9/F décalé 400 est 300 nord et 7/F décalé 100 ouest 300 nord,
+            dessus à 10; 1BfiQGAsCpqTsqKZ6OTfGU
+    dalle PJV-1 en PJ, contour 7/D décalé 100 ouest 190 nord, 11/D décalé 290 est 190 nord,
+            11/F décalé 290 est 290 nord et 7/F décalé 100 ouest 290 nord, dessus à 4000,
+            solives de A à B; 1nQhTcVCidShGbh1ASsoxV
+    dalle TAV-1 en TA, contour 7/D décalé 300 ouest 190 nord, 11/D décalé 300 est 190 nord,
+            11/F décalé 300 est 300 nord et 7/F décalé 300 ouest 300 nord,
+            dessus à 4194; 2t5TvTW2U6751aJDJPj5at
+    lisse CO-4 en CO, le long de 11/D décalé 710 est 190 nord, 11/F décalé 710 est 710 nord,
+            7/F décalé 710 ouest 710 nord et 7/E décalé 710 ouest 700 nord,
+            face intérieure sur l'axe, base 4400; 1NajLlv9MhzW$penn9mv2F
+    meuble BN-2 en BN, à 7/E décalé 2200 est; 3zaxoRWBlUs2IecXI43uUX
+    meuble BN-3 en BN, à 8/E décalé 2200 ouest; 0MBVw5hK2HYEOB0$5RKGfk
+    meuble BN-4 en BN, à 7/F décalé 2200 est 1500 sud; 2YqrDOTDQrmPaE_bIBVnkt
+    meuble BN-5 en BN, à 8/F décalé 2200 ouest 1500 sud; 1DprUaC5IOlmmZCOPpH1TF
+    meuble CS-6 en CS, à 8/E décalé 300 ouest 1000 nord, tourné 270; 1yAiHgs8twkagwI41VSREz
+    meuble CS-7 en CS, à 7/E décalé 210 est 1000 nord, tourné 90; 0rJ$9mfgWUHGDP6m4yJI25
+    meuble BN-6 en BN, à 8/E décalé 2500 est; 2XuOwyGQhzPrUFmQRG5H_Z
+    meuble BN-7 en BN, à 9/E décalé 1900 ouest; 0ZKtgtN2gvC4oNpKKKjsWo
+    meuble BN-8 en BN, à 8/F décalé 2500 est 1500 sud; 2MljGqWbLTxSDU9172iWa_
+    meuble BN-9 en BN, à 9/F décalé 1900 ouest 1500 sud; 30b6sjNUczXapZv$wKsfwZ
+    meuble CS-8 en CS, à 9/E décalé 1000 nord, tourné 270; 2ZIX7a597$5w77As5jYSMC
+    meuble CS-9 en CS, à 8/E décalé 510 est 1000 nord, tourné 90; 22GiBu0z7KgEknr6OkskTJ
+    # Le terrain : la place d'entrée, le débarcadère des autobus et la cour.
+    terrain TER en gazon, contour 1/A décalé 12000 ouest 24000 sud,
+            11/A décalé 12000 est 24000 sud, 11/F décalé 12000 est 22700 nord,
+            1/F décalé 12000 ouest 22700 nord, 1/A décalé 12000 ouest 24000 sud,
+            1/A décalé 170 ouest 170 sud, 1/E décalé 170 ouest 170 nord,
+            7/E décalé 170 ouest 170 nord, 7/F décalé 170 ouest 170 nord,
+            11/F décalé 170 est 170 nord,
+            11/A décalé 170 est 170 sud et 1/A décalé 170 ouest 170 sud; 2ih10R1ngjV6HI6JC24FuL
+        courbe à -210, par 1/A décalé 12000 ouest 24000 sud,
+                11/A décalé 12000 est 24000 sud, 11/F décalé 12000 est 22700 nord,
+                1/F décalé 12000 ouest 22700 nord et 1/A décalé 12000 ouest 24000 sud
+    dalle BP-1 en BP, contour 1/A décalé 1020 ouest 1020 sud, 11/A décalé 1020 est 1020 sud,
+            11/F décalé 1020 est 1020 nord, 7/F décalé 1020 ouest 1020 nord,
+            7/E décalé 1020 ouest 1020 nord et 1/E décalé 1020 ouest 1020 nord,
+            dessus à -130; 3Qc$aL2K64DsxRLkQuIzO9
+        trémie BP-1-T1, contour 1/A décalé 525 ouest 525 sud, 11/A décalé 525 est 525 sud,
+                11/F décalé 525 est 525 nord, 7/F décalé 525 ouest 525 nord,
+                7/E décalé 525 ouest 525 nord et 1/E décalé 525 ouest 525 nord; 0bsmGXgaUQVmGO6Ez8l8FV
+    dalle PV-1 en PV, contour 6/A décalé 3000 ouest 11500 sud, 7/A décalé 2500 est 11500 sud,
+            7/A décalé 2500 est 560 sud et 6/A décalé 3000 ouest 560 sud,
+            dessus à -60; 2dtpH6kLz_Vu9Jrundrg$c
+    dalle AS-1 en AS, contour 1/A décalé 12000 ouest 19500 sud, 11/A décalé 12000 est 19500 sud,
+            11/A décalé 12000 est 11500 sud et 1/A décalé 12000 ouest 11500 sud,
+            dessus à -90; 0U7VEP_KjU$RB2coCU0FS9
+    dalle AS-2 en AS, contour 1/E décalé 1500 est 1100 nord, 7/E décalé 1500 ouest 1100 nord,
+            7/F décalé 1500 ouest 18700 nord et 1/F décalé 1500 est 18700 nord,
+            dessus à -90; 1L5tWsvfvpUCKGy8N_h5rZ
+    dalle PV-2 en PV, contour 1/E décalé 1400 est 560 nord, 1/E décalé 3400 est 560 nord,
+            1/E décalé 3400 est 1100 nord et 1/E décalé 1400 est 1100 nord,
+            dessus à -60; 23H9GPuHsJ3f6N6aJ0w3_I
+    dalle LC-1 en LI, contour 2/F décalé 3000 ouest 1700 nord, 3/F décalé 3000 est 1700 nord,
+            3/F décalé 3000 est 15700 nord et 2/F décalé 3000 ouest 15700 nord,
+            dessus à -87; 1y2GZoW9x538zBLsKkyp9u
+        trémie LC-1-T1, contour 2/F décalé 2920 ouest 1780 nord, 3/F décalé 2920 est 1780 nord,
+                3/F décalé 2920 est 15620 nord et 2/F décalé 2920 ouest 15620 nord; 3I7kBuLvblsV0aqMZZ3eVM
+    dalle LC-2 en LI, contour 4/F décalé 3700 nord, 6/F décalé 2000 est 3700 nord,
+            6/F décalé 2000 est 13700 nord et 4/F décalé 13700 nord,
+            dessus à -87; 3sDzW709vgmSJvczS53OdK
+        trémie LC-2-T1, contour 4/F décalé 80 est 3780 nord, 6/F décalé 1920 est 3780 nord,
+                6/F décalé 1920 est 13620 nord et 4/F décalé 80 est 13620 nord; 3V5B1FxMWmp3p24cul_0uG
+    meuble BN-10 en BN, à 2/F décalé 2000 ouest 1000 sud, base -90; 1LZIYQ6Q_4irJkvN_7aLAo
+    meuble BN-11 en BN, à 3/F décalé 2000 ouest 1000 sud, base -90; 2fhabBYs$BKlnK0AeHdiE6
+    meuble BN-12 en BN, à 4/F décalé 3000 est 1000 sud, base -90; 34I5I2115SEY34jN5_y5Gg
+    meuble BN-13 en BN, à 6/F décalé 2000 ouest 1000 sud, base -90; 2aeRSAIWsBHySDxrnCnLLV
+    arbre AR-1, feuillu, à 1/A décalé 6000 ouest 7000 sud, hauteur 7 m; 3T1IqwtbiWqRCIm6dPi1$G
+    arbre AR-2, feuillu, à 2/A décalé 2000 ouest 7000 sud, hauteur 7 m; 3IoX7gXEuRHCMTCNGQwh6E
+    arbre AR-3, feuillu, à 3/A décalé 2000 ouest 7000 sud, hauteur 7 m; 34B2CDc$PdcjvUE8UgKcXH
+    arbre AR-4, feuillu, à 4/A décalé 2000 ouest 7000 sud, hauteur 7 m; 2H9BVxLF4YVrPMQR2OhviS
+    arbre AR-5, feuillu, à 5/A décalé 2000 ouest 7000 sud, hauteur 7 m; 2vJAzFai6OmkQOnxkH_hi3
+    arbre AR-6, feuillu, à 8/A décalé 1500 est 7000 sud, hauteur 7 m; 2pZT1_BDUEG6AcGfPZyThX
+    arbre AR-7, feuillu, à 10/A décalé 1500 ouest 7000 sud, hauteur 7 m; 0Jsq$Yk$G58Mu6CyzouBdo
+    arbre AR-8, feuillu, à 11/A décalé 2000 est 7000 sud, hauteur 7 m; 1upA5Byuipb6NoA0X8PnUy
+    arbre AR-9, feuillu, à 1/B décalé 7000 ouest 500 sud, hauteur 9 m; 0vgMkTmsttJoPha$kdKOKR
+    arbre AR-10, feuillu, à 1/F décalé 7000 ouest 2700 nord, hauteur 9 m; 22EvSNfiJW2W0GsN3N5ZUH
+    arbre AR-11, feuillu, à 8/F décalé 2500 ouest 18700 nord, hauteur 9 m; 1$EFU2w6WeNisf2nTz7MQu
+    arbre AR-12, feuillu, à 9/F décalé 2000 est 15700 nord, hauteur 9 m; 2lhubGh4Bjio8GBEEvlytD
+    arbre AR-13, feuillu, à 11/F décalé 2000 ouest 10700 nord, hauteur 9 m; 3hIS4yUOL4AKqadvH9N3G7
+    arbre AR-14, feuillu, à 11/E décalé 6000 est, hauteur 9 m; 3RQMZbiFRd7mpQ5m0c8ggd
+    arbre AR-15, feuillu, à 11/B décalé 7000 est 2500 sud, hauteur 9 m; 0yFQAduLa527nWMpJOqLc3
+
+à etage
+    # La charpente : poteaux, poutres, poutrelles et dalle au-dessus.
+    poteau PO2-A1 en P20, à 1/A, hauteur 3450; 0LgvBZPaKm7xcrkUF51Cyz
+    poteau PO2-B1 en P20, à 1/B, hauteur 3450; 0KwxEMacUdpmEimj2zcGo6
+    poteau PO2-C1 en P20, à 1/C, hauteur 3450; 0MF$VFzFSS3tY1aA0PjNrs
+    poteau PO2-E1 en P20, à 1/E, hauteur 3450; 2g9E7PPrtjFxvGX8VrSR8K
+    poteau PO2-A2 en P20, à 2/A, hauteur 3450; 30NXeJfRl7eK_8ZI5Dquvq
+    poteau PO2-B2 en P20, à 2/B, hauteur 3450; 16WLIqii7BEWymUG7DBJEL
+    poteau PO2-C2 en P20, à 2/C, hauteur 3450; 0iXGYT1rVhvkvU0tVsmwou
+    poteau PO2-E2 en P20, à 2/E, hauteur 3450; 1idbKFOSU7U_NRz7FxwApQ
+    poteau PO2-A3 en P20, à 3/A, hauteur 3450; 1K78_gcCrkDAywt8Dd8N6_
+    poteau PO2-B3 en P20, à 3/B, hauteur 3450; 38tKrznrgQG63cWbk5LxPh
+    poteau PO2-C3 en P20, à 3/C, hauteur 3450; 2weNllRDSxcrYi1xh$SwoY
+    poteau PO2-E3 en P20, à 3/E, hauteur 3450; 0PXcrF1NhjXC3E0srK7jrf
+    poteau PO2-A4 en P20, à 4/A, hauteur 3450; 0D4dh5S5mNBzS3opGO071d
+    poteau PO2-B4 en P20, à 4/B, hauteur 3450; 1ooPUYQcaelC_u4VB$ZvFC
+    poteau PO2-C4 en P20, à 4/C, hauteur 3450; 1BAcVjZDrnQ7B1Qa8zC4k3
+    poteau PO2-E4 en P20, à 4/E, hauteur 3450; 1jxcYvFIb$vKT3MKRrMju5
+    poteau PO2-A5 en P20, à 5/A, hauteur 3450; 17qlzAMZSqb9aDjTnhtz2C
+    poteau PO2-B5 en P20, à 5/B, hauteur 3450; 2rSM43J9M6hBYO5qwqiXzG
+    poteau PO2-C5 en P20, à 5/C, hauteur 3450; 2DtuyhnNhPeO64qmFC1E8z
+    poteau PO2-E5 en P20, à 5/E, hauteur 3450; 02J6_Aa$M4ncKlJqk9KMsQ
+    poteau PO2-A6 en P20, à 6/A, hauteur 3450; 0hmwlW37Jk5L9whOOcfkxL
+    poteau PO2-B6 en P20, à 6/B, hauteur 3450; 1gS7jEgKkkJBb0xL0JqYut
+    poteau PO2-C6 en P20, à 6/C, hauteur 3450; 2UiP$sMM$Hu$Qd1u4XsfWn
+    poteau PO2-E6 en P20, à 6/E, hauteur 3450; 1qTP4u1BCq$tVyLcOhS0vx
+    poteau PO2-A7 en P20, à 7/A décalé 500 ouest, hauteur 3450; 3jWm8RbkN_0tb3V5M_b_Pe
+    poteau PO2-E7 en P20, à 7/E décalé 500 ouest, hauteur 3450; 3_8YMlsJj193t5uS0R9V6y
+    poutre PR2-A1 en W4, de 1/A à 2/A, dessus à 3860; 2I9cunBVzls_r6Uu2v0IO1
+    poutre PR2-A2 en W4, de 2/A à 3/A, dessus à 3860; 1$iMJBgsS4YWt0Jkh$B3KW
+    poutre PR2-A3 en W4, de 3/A à 4/A, dessus à 3860; 0u9qL1sM6lOs83YoLEyVss
+    poutre PR2-A4 en W4, de 4/A à 5/A, dessus à 3860; 1UryPMRNjGHF1ZlFTuAlhF
+    poutre PR2-A5 en W4, de 5/A à 6/A, dessus à 3860; 2ZQ7aTJ_qwAofRlQj9UJs7
+    poutre PR2-A6 en W4, de 6/A à 7/A décalé 300 ouest, dessus à 3860; 1qhko6JSjYOryA_sIbOTyO
+    poutre PR2-B1 en W4, de 1/B à 2/B, dessus à 3860; 0e9pascQvLqw4KIuwckPZL
+    poutre PR2-B2 en W4, de 2/B à 3/B, dessus à 3860; 05MEO6y1ovB2qbW_$Bvtuu
+    poutre PR2-B3 en W4, de 3/B à 4/B, dessus à 3860; 1SU9dXo3e_5AfaFOO5l9pC
+    poutre PR2-B4 en W4, de 4/B à 5/B, dessus à 3860; 3jo4IjuxFhR3SMXit58WXQ
+    poutre PR2-B5 en W4, de 5/B à 6/B, dessus à 3860; 1RA3aVbmeOm$o2fpBHE75F
+    poutre PR2-B6 en W4, de 6/B à 7/B décalé 300 ouest, dessus à 3860; 299lVVLGbaOogZL0nueaam
+    poutre PR2-C1 en W4, de 1/C à 2/C, dessus à 3860; 1WAQ0iEs2Ii$LYl9m79kBr
+    poutre PR2-C2 en W4, de 2/C à 3/C, dessus à 3860; 07P5jpm6f6YL8OV10qYogW
+    poutre PR2-C3 en W4, de 3/C à 4/C, dessus à 3860; 0ixTce4vm235VxM0gefuDd
+    poutre PR2-C4 en W4, de 4/C à 5/C, dessus à 3860; 07NFS3b8G5QoipePSxHKx1
+    poutre PR2-C5 en W4, de 5/C à 6/C, dessus à 3860; 3mOrOnJMmuRVpHyiujeafV
+    poutre PR2-C6 en W4, de 6/C à 7/C décalé 300 ouest, dessus à 3860; 24dO16nBAG9iWvGnZF53YA
+    poutre PR2-E1 en W4, de 1/E à 2/E, dessus à 3860; 2uPmSn0o1OQ36G4zXQrPwM
+    poutre PR2-E2 en W4, de 2/E à 3/E, dessus à 3860; 32cgYc8k7WQNHSZqhSCAxc
+    poutre PR2-E3 en W4, de 3/E à 4/E, dessus à 3860; 3lvgv48y_uUGhT6QLeVND0
+    poutre PR2-E4 en W4, de 4/E à 5/E, dessus à 3860; 3Rc$hOgNnLaONi3Co58yDQ
+    poutre PR2-E5 en W4, de 5/E à 6/E, dessus à 3860; 3xSHQSlr77PPRDAnSzJCIV
+    poutre PR2-E6 en W4, de 6/E à 7/E décalé 300 ouest, dessus à 3860; 0xHz2P3N5pA1YlXZPfWGFO
+    dalle PJ2-1 en PJ, contour 1/A décalé 90 nord, 7/A décalé 300 ouest 90 nord,
+            7/B décalé 300 ouest 90 sud et 1/B décalé 90 sud, dessus à 3860,
+            solives de A à B; 0a3pAViO4JKw4S73Y7KZ1K
+    dalle PJ2-2 en PJ, contour 1/B décalé 90 nord, 7/B décalé 300 ouest 90 nord,
+            7/C décalé 300 ouest 90 sud et 1/C décalé 90 sud, dessus à 3860,
+            solives de A à B; 3itEzybtKsP7rXu$RsaBCp
+    dalle PJ2-3 en PJ, contour 1/C décalé 90 nord, 7/C décalé 300 ouest 90 nord,
+            7/E décalé 300 ouest 90 sud et 1/E décalé 90 sud, dessus à 3860,
+            solives de A à B; 2eM0pNdd0BtxWakjBQEDtC
+    dalle TA-1 en TA, contour 1/A décalé 300 ouest 300 sud, 7/A décalé 300 ouest 300 sud,
+            7/E décalé 300 ouest 300 nord et 1/E décalé 300 ouest 300 nord,
+            dessus à 4054; 2KH2mbjuPOHL_ucdYw7GBd
+    # La façade.
+    mur M2-S en MB, de 1/A décalé 300 ouest 300 sud à 6/A décalé 300 sud, face intérieure sur l'axe, hauteur 4600; 2oQe9t9wAHam28w4DT410q
+        fenêtre F-29 en F1, centrée à 2600; 3GC0Sifj8KgS8CZj7$cok3
+        fenêtre F-30 en F1, centrée à 6200; 35P_W5yW_kwbLJNzgk8QH3
+        fenêtre F-31 en F1, centrée à 10600; 0njn0WH2dZGOt2hOTT5Hlm
+        fenêtre F-32 en F1, centrée à 14200; 2ochQIgRypgNEaAGA8gim3
+        fenêtre F-33 en F1, centrée à 18600; 0lPF3Rte31BuXPBL5Bi_Gw
+        fenêtre F-34 en F1, centrée à 22200; 1j4fFp5HAeygc1KJNhsbm4
+        fenêtre F-35 en F1, centrée à 26600; 1cvsO4Tq36_nXBUQtV9VOz
+        fenêtre F-36 en F1, centrée à 30200; 350pC4QpXu86UkvEhjj2gg
+        fenêtre F-37 en F1, centrée à 34600; 1_pVUDcxfUVg_HlJbgboUb
+        fenêtre F-38 en F1, centrée à 38200; 1h1c_z1cX0du1cyGYM_lBQ
+    mur M2-O en MB, de 1/E décalé 300 ouest 300 nord à 1/A décalé 300 ouest 300 sud, face intérieure sur l'axe, hauteur 4600; 2Rj8qL$O6wwre$cCu25r88
+        fenêtre F-39 en F3, centrée à 10300, allège 1200; 1zEcCu10vqQ7h3QrEEmPRc
+    mur M2-N en MB, de 7/E décalé 300 ouest 300 nord à 1/E décalé 300 ouest 300 nord, face intérieure sur l'axe, hauteur 4600; 1z0dBOJVmVqdJoCf6b8Jb1
+        fenêtre F-40 en F1, centrée à 1800; 12U586GLjTod8lNT0bZM7k
+        fenêtre F-41 en F1, centrée à 5400; 2Q6ejCmv3R6qW7KTfcjymQ
+        fenêtre F-42 en F1, centrée à 9800; 2NaL96CEvZfji_3uHSUXQ4
+        fenêtre F-43 en F1, centrée à 13400; 1ol0BamZKX4ZetuhjulrAW
+        fenêtre F-44 en F1, centrée à 17800; 0WH$TUWx7lPBU6INZkIj4b
+        fenêtre F-45 en F1, centrée à 21400; 3BaRCbINBci3f1nvGt9LEw
+        fenêtre F-46 en F1, centrée à 25800; 3pmMuYJPaTEHXJ$TdVe5so
+        fenêtre F-47 en F1, centrée à 29400; 0sScu397pziuuc6WqW$xy9
+        fenêtre F-48 en F1, centrée à 33800; 0F_fLxokuHraCy_r0ZPdeL
+        fenêtre F-49 en F1, centrée à 37400; 0nh$nYeff3Pccz9EXQ4pZH
+        fenêtre F-50 en F3, centrée à 40900; 1gaGeRQ2CQGwozAx_00ujO
+        fenêtre F-51 en F3, centrée à 43300; 2CilSVTmBaXhMxQODC5LdA
+        fenêtre F-52 en F3, centrée à 46000; 3ay$R9X651S5vg6QgCk$U9
+    # Les corridors et les cloisons.
+    mur C2-B en C1, de 1/B décalé 300 ouest à 6/B, centré sur l'axe, hauteur 3450; 2ewlc2qMpGUAqo1aZ83Sky
+        porte P-24 en P3, centrée à 7300; 0O0dDC8NP7_PLM5ad8N4vx
+        porte P-25 en P3, centrée à 15300; 2Knrvqv7TqMus$NtA43sWy
+        porte P-26 en P3, centrée à 23300; 0spwEGWrfTJyOE$ek14ikJ
+        porte P-27 en P3, centrée à 31300; 27BSAkjRmgX6Smvt40$ME9
+        porte P-28 en P3, centrée à 39300; 2qHlYTdTsc2vDMknYLIbUZ
+    mur C2-C en C1, de 1/C décalé 300 ouest à 6/C, centré sur l'axe, hauteur 3450; 0jNv0tkAVwh1$E$u0L58Jz
+        porte P-29 en P4, centrée à 2600; 0bKoN6R0I9tt1o5pFvnugi
+        porte P-30 en P3, centrée à 4700; 3eXOLxsacALchJj5nPMLuV
+        porte P-31 en P3, centrée à 7100; 1Ocs7LAylC2MpYShozhAk3
+        porte P-32 en P3, centrée à 15300; 07q$RUztyq4wpv$vs58$d$
+        porte P-33 en P3, centrée à 23300; 2GyEi9iNTnVMTLs$9Y0aJr
+        porte P-34 en P3, centrée à 31300; 3q1orTd3NH$LyEs1QOCwVx
+        porte P-35 en P3, centrée à 39300; 2bnv4$S$Hf2CgEPcunTjmi
+    mur C2-S1 en C1, de 2/A décalé 300 sud à 2/B décalé 70 sud, centré sur l'axe, hauteur 3450; 1HmX7$JitX_ZgL6VNL7CmK
+    mur C2-S2 en C1, de 3/A décalé 300 sud à 3/B décalé 70 sud, centré sur l'axe, hauteur 3450; 2IWSg1uvzwtZcOM1ciIx4t
+    mur C2-S3 en C1, de 4/A décalé 300 sud à 4/B décalé 70 sud, centré sur l'axe, hauteur 3450; 2DddUfeu0m8Nk6b1xtC_62
+    mur C2-S4 en C1, de 5/A décalé 300 sud à 5/B décalé 70 sud, centré sur l'axe, hauteur 3450; 37dAb2qNCH$FwRcz005F0$
+    mur C2-N1 en C1, de 2/C décalé 70 nord à 2/E décalé 300 nord, centré sur l'axe, hauteur 3450; 1Bj8DConYG3N_6luhPRSjy
+    mur C2-N2 en C1, de 3/C décalé 70 nord à 3/E décalé 300 nord, centré sur l'axe, hauteur 3450; 39td38IWLQmHR0gXZXIrsz
+    mur C2-N3 en C1, de 4/C décalé 70 nord à 4/E décalé 300 nord, centré sur l'axe, hauteur 3450; 31KmPRIZ33pMNCoC27kwaq
+    mur C2-N4 en C1, de 5/C décalé 70 nord à 5/E décalé 300 nord, centré sur l'axe, hauteur 3450; 1E3H9No7D5milrLrRwtsxI
+    mur C2-H1 en BL, de 6/A décalé 300 sud à 6/B, centré sur l'axe, hauteur 3860; 0Qc5Hglh2B3jlgxW0L5tKo
+    mur C2-H2 en BL, de 6/C à 6/E décalé 300 nord, centré sur l'axe, hauteur 3860; 0aZ5Z5edKlzNnBjuA$D3DQ
+    mur C2-E1 en BL, de 1/C décalé 3200 est 70 nord à 1/E décalé 3200 est 300 nord, centré sur l'axe, hauteur 3860; 1aA9J$PfLOtNlZw9rhp$LG
+    mur C2-E2 en C1, de 2/C décalé 2400 ouest 70 nord à 2/E décalé 2400 ouest 300 nord, centré sur l'axe, hauteur 3450; 3AQDAWj6TJypOE49B0NMbc
+    # Les sols et les plafonds.
+    dalle SC2-1 en SC, contour 1/B décalé 300 ouest 70 nord, 7/B décalé 310 ouest 70 nord,
+            7/C décalé 310 ouest 70 sud et 1/C décalé 300 ouest 70 sud,
+            dessus à 5; 3mAWfsMZx4adY3P56hIOT8
+    dalle PAC-2 en PA, contour 1/B décalé 300 ouest 70 nord, 6/B décalé 70 nord,
+            6/C décalé 70 sud et 1/C décalé 300 ouest 70 sud,
+            dessus à 2700; 2PLab2WZkqyvupvaQslT7M
+    dalle SL2-S1 en SL, contour 1/A décalé 70 est 300 sud, 2/A décalé 70 ouest 300 sud,
+            2/B décalé 70 ouest 70 sud et 1/B décalé 70 est 70 sud,
+            dessus à 5; 3fH5oujUJrUN6Oli_Cb02R
+    dalle PA2-S1 en PA, contour 1/A décalé 70 est 300 sud, 2/A décalé 70 ouest 300 sud,
+            2/B décalé 70 ouest 70 sud et 1/B décalé 70 est 70 sud,
+            dessus à 3000; 24ZH9lNo0BhR0kZD3ejsPI
+    dalle SL2-S2 en SL, contour 2/A décalé 70 est 300 sud, 3/A décalé 70 ouest 300 sud,
+            3/B décalé 70 ouest 70 sud et 2/B décalé 70 est 70 sud,
+            dessus à 5; 3B$o9_oKmsoQnrqm1Hh1Ab
+    dalle PA2-S2 en PA, contour 2/A décalé 70 est 300 sud, 3/A décalé 70 ouest 300 sud,
+            3/B décalé 70 ouest 70 sud et 2/B décalé 70 est 70 sud,
+            dessus à 3000; 2HxT8YBH$$6MAqPfMv7fzH
+    dalle SL2-S3 en SL, contour 3/A décalé 70 est 300 sud, 4/A décalé 70 ouest 300 sud,
+            4/B décalé 70 ouest 70 sud et 3/B décalé 70 est 70 sud,
+            dessus à 5; 13vcDOQe8cJbskNDne8dGn
+    dalle PA2-S3 en PA, contour 3/A décalé 70 est 300 sud, 4/A décalé 70 ouest 300 sud,
+            4/B décalé 70 ouest 70 sud et 3/B décalé 70 est 70 sud,
+            dessus à 3000; 2SLUNrDxvfiOe_R4F0WN$h
+    dalle SL2-S4 en SL, contour 4/A décalé 70 est 300 sud, 5/A décalé 70 ouest 300 sud,
+            5/B décalé 70 ouest 70 sud et 4/B décalé 70 est 70 sud,
+            dessus à 5; 0EXM0w1adWzRdorrAv5Fyz
+    dalle PA2-S4 en PA, contour 4/A décalé 70 est 300 sud, 5/A décalé 70 ouest 300 sud,
+            5/B décalé 70 ouest 70 sud et 4/B décalé 70 est 70 sud,
+            dessus à 3000; 1sEWcs$fhDLshO$mqeKl8W
+    dalle SL2-S5 en SL, contour 5/A décalé 70 est 300 sud, 6/A décalé 70 ouest 300 sud,
+            6/B décalé 70 ouest 70 sud et 5/B décalé 70 est 70 sud,
+            dessus à 5; 1tOgWHEeeXPYa4$pLeFRNN
+    dalle PA2-S5 en PA, contour 5/A décalé 70 est 300 sud, 6/A décalé 70 ouest 300 sud,
+            6/B décalé 70 ouest 70 sud et 5/B décalé 70 est 70 sud,
+            dessus à 3000; 2xOihRvDpIaFa9874OMIQc
+    dalle SL2-N2 en SL, contour 2/C décalé 70 est 70 nord, 3/C décalé 70 ouest 70 nord,
+            3/E décalé 70 ouest 300 nord et 2/E décalé 70 est 300 nord,
+            dessus à 5; 3Lfrxmm5EKID5E7u0GJ194
+    dalle PA2-N2 en PA, contour 2/C décalé 70 est 70 nord, 3/C décalé 70 ouest 70 nord,
+            3/E décalé 70 ouest 300 nord et 2/E décalé 70 est 300 nord,
+            dessus à 3000; 1oxJVFd985bhbFHkMaVAMV
+    dalle SL2-N3 en SL, contour 3/C décalé 70 est 70 nord, 4/C décalé 70 ouest 70 nord,
+            4/E décalé 70 ouest 300 nord et 3/E décalé 70 est 300 nord,
+            dessus à 5; 19SHnXjBjhg2Qc_w9xCI2$
+    dalle PA2-N3 en PA, contour 3/C décalé 70 est 70 nord, 4/C décalé 70 ouest 70 nord,
+            4/E décalé 70 ouest 300 nord et 3/E décalé 70 est 300 nord,
+            dessus à 3000; 0d$UzS77mqUZ_2N9oDhXm$
+    dalle SL2-N4 en SL, contour 4/C décalé 70 est 70 nord, 5/C décalé 70 ouest 70 nord,
+            5/E décalé 70 ouest 300 nord et 4/E décalé 70 est 300 nord,
+            dessus à 5; 0u6PpLTZHRbyfD_wnfLxfq
+    dalle PA2-N4 en PA, contour 4/C décalé 70 est 70 nord, 5/C décalé 70 ouest 70 nord,
+            5/E décalé 70 ouest 300 nord et 4/E décalé 70 est 300 nord,
+            dessus à 3000; 3K3zOf09dJKpJ_FICC6yqP
+    dalle SL2-N5 en SL, contour 5/C décalé 70 est 70 nord, 6/C décalé 100 ouest 70 nord,
+            6/E décalé 100 ouest 300 nord et 5/E décalé 70 est 300 nord,
+            dessus à 5; 2jAAjCBgogUMSxLy0seuoH
+    dalle PA2-N5 en PA, contour 5/C décalé 70 est 70 nord, 6/C décalé 100 ouest 70 nord,
+            6/E décalé 100 ouest 300 nord et 5/E décalé 70 est 300 nord,
+            dessus à 3000; 1s6GG9_RIginEuvV5clb4A
+    dalle FC2-1 en FC, contour 1/C décalé 3300 est 70 nord, 2/C décalé 70 ouest 70 nord,
+            2/E décalé 70 ouest 300 nord et 1/E décalé 3300 est 300 nord,
+            dessus à 10; 13xl9sLm2m08gAlI$TkxOE
+    dalle PA2-T en PA, contour 1/C décalé 3300 est 70 nord, 2/C décalé 70 ouest 70 nord,
+            2/E décalé 70 ouest 300 nord et 1/E décalé 3300 est 300 nord,
+            dessus à 2700; 0nnVZtikFXZvCmEDUXouMd
+    # L'escalier ouest et les toilettes.
+    vitrage GC-1 en GC, le long de 1/C décalé 110 est 680 nord,
+            1/C décalé 1780 est 680 nord et 1/D décalé 1780 est 700 nord, centré sur l'axe,
+            hauteur 1070; 3xKm$AP0bm41KOCyAiaUlV
+    meuble WC-9 en WC, à 1/D décalé 3700 est 3000 sud, tourné 90; 1mST4sniC74uNFcWk2KHYh
+    meuble WC-10 en WC, à 1/D décalé 3700 est 2000 sud, tourné 90; 3gSSL$Nh3$8XXd773zHnPR
+    meuble WC-11 en WC, à 1/D décalé 3700 est 1000 sud, tourné 90; 1XvB6_gntA$vYqeuJEfepc
+    meuble WC-12 en WC, à 1/D décalé 3700 est, tourné 90; 0kH9j6Wz_ceMeycoverGdN
+    meuble CB-9 en CB, à 2/D décalé 3930 ouest 2500 sud, tourné 90; 1shvrqidJ67rtXLQ2pk7fv
+    meuble CB-10 en CB, à 2/D décalé 3930 ouest 1500 sud, tourné 90; 1xpNUN9FKUK7wCGKwMAS8u
+    meuble CB-11 en CB, à 2/D décalé 3930 ouest 500 sud, tourné 90; 368hiK2rtEfKfAXvrriO8s
+    meuble CB-12 en CB, à 2/D décalé 3930 ouest 500 nord, tourné 90; 2DyBNAwPj1wETFQh6wJBDI
+    meuble LV2-3 en LV2, à 1/C décalé 3630 est 1250 nord, tourné 90; 1QoipFIHzMyTW8GpG1Gqdl
+    meuble WC-13 en WC, à 2/D décalé 1930 ouest 3000 sud, tourné 90; 2M13pdIeqm2rAQ5O0N$fpd
+    meuble WC-14 en WC, à 2/D décalé 1930 ouest 2000 sud, tourné 90; 2NnZ8BsXPXqOAuQ8HsS89t
+    meuble WC-15 en WC, à 2/D décalé 1930 ouest 1000 sud, tourné 90; 0iTKPx4mv6yNUvIs$U_OoU
+    meuble WC-16 en WC, à 2/D décalé 1930 ouest, tourné 90; 0M0SzwwezTSCwfXl9_cFOx
+    meuble CB-13 en CB, à 2/D décalé 1560 ouest 2500 sud, tourné 90; 3WU9V$Pbe1HcyUY6lT4C8P
+    meuble CB-14 en CB, à 2/D décalé 1560 ouest 1500 sud, tourné 90; 19vKqfcw4nxuQOx0bu_y2b
+    meuble CB-15 en CB, à 2/D décalé 1560 ouest 500 sud, tourné 90; 2r7vh0eON0oYkexgbiOoCP
+    meuble CB-16 en CB, à 2/D décalé 1560 ouest 500 nord, tourné 90; 0rVjaekzoufx$1Eu9yiRyI
+    meuble LV2-4 en LV2, à 2/C décalé 2000 ouest 1250 nord, tourné 90; 0sKvqbMaJx$pmaEdTdX0$N
+    # Les classes.
+    meuble TA1-8 en TA1, à 1/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 0Qtl_gkCvF4YS3srsFzmJg
+    meuble BU-11 en BU, à 1/A décalé 1250 est 2300 nord, tourné 270; 05uwOoBdakVuc94vx15njm
+    meuble CH-29 en CH, à 1/A décalé 750 est 2300 nord, tourné 90; 2oAmsuQTosYSTCI9PsTwC4
+    meuble TE-57 en TE, à 1/A décalé 2700 est 2700 nord, tourné 90; 39PuoVRdUjWRmfE$J0X5ci
+    meuble CE-113 en CE, à 1/A décalé 3170 est 2370 nord, tourné 270; 3LF6GTVX$O6DZw5OtIGhLW
+    meuble CE-114 en CE, à 1/A décalé 3170 est 3030 nord, tourné 270; 0uiNe5rMbzSHI3BurvJQkE
+    meuble TE-58 en TE, à 1/B décalé 2700 est 2800 sud, tourné 90; 2adZana4kb1l6b_j87dKhw
+    meuble CE-115 en CE, à 1/B décalé 3170 est 3130 sud, tourné 270; 0Ok5egZvY9WabvcpTpDG0F
+    meuble CE-116 en CE, à 1/B décalé 3170 est 2470 sud, tourné 270; 01LcsVCxSEwtP0vxbBCx2m
+    meuble TE-59 en TE, à 2/A décalé 3950 ouest 2700 nord, tourné 90; 3WEetSHdqay8XJpfFhZLan
+    meuble CE-117 en CE, à 2/A décalé 3480 ouest 2370 nord, tourné 270; 3d37FQq$9fS9cF_6KTWKXw
+    meuble CE-118 en CE, à 2/A décalé 3480 ouest 3030 nord, tourné 270; 0UA_J6Gj9$UIBXfvDwWRhS
+    meuble TE-60 en TE, à 2/B décalé 3950 ouest 2800 sud, tourné 90; 0oQb7qyieS1XQ7ORZOWVCr
+    meuble CE-119 en CE, à 2/B décalé 3480 ouest 3130 sud, tourné 270; 36ifnJZc36mI1WJMP71w0r
+    meuble CE-120 en CE, à 2/B décalé 3480 ouest 2470 sud, tourné 270; 2YmqJrzPn$u3lu_kWMTlVw
+    meuble TE-61 en TE, à 2/A décalé 2600 ouest 2700 nord, tourné 90; 2NLH9OfeckTgEE6MHtB6lo
+    meuble CE-121 en CE, à 2/A décalé 2130 ouest 2370 nord, tourné 270; 2ifM6xJi5W$158uO8qJtz3
+    meuble CE-122 en CE, à 2/A décalé 2130 ouest 3030 nord, tourné 270; 2cKPeOm5Dlrr_Uc_EFuTB2
+    meuble TE-62 en TE, à 2/B décalé 2600 ouest 2800 sud, tourné 90; 0yvWsazlCih$ScWCV4JddF
+    meuble CE-123 en CE, à 2/B décalé 2130 ouest 3130 sud, tourné 270; 1$CoVrEycq6dni81jNL$1O
+    meuble CE-124 en CE, à 2/B décalé 2130 ouest 2470 sud, tourné 270; 1Q7x4JMJfcXbWVy$RHLtJM
+    meuble TE-63 en TE, à 2/A décalé 1250 ouest 2700 nord, tourné 90; 0lfN7PEAgXgeNgRWcW8V1c
+    meuble CE-125 en CE, à 2/A décalé 780 ouest 2370 nord, tourné 270; 2jG7_CoGW8lnxYEh9cFgiJ
+    meuble CE-126 en CE, à 2/A décalé 780 ouest 3030 nord, tourné 270; 27QIHTQUPvMas1DeXyTxOe
+    meuble TE-64 en TE, à 2/B décalé 1250 ouest 2800 sud, tourné 90; 1iGPbo1IGAgUuePDzh8ohs
+    meuble CE-127 en CE, à 2/B décalé 780 ouest 3130 sud, tourné 270; 2EIhL5kpmfPMyW1Vl91wl$
+    meuble CE-128 en CE, à 2/B décalé 780 ouest 2470 sud, tourné 270; 1WA50LZk_voKkliGui_SoE
+    meuble ET-10 en ET, à 2/A décalé 220 ouest 4250 nord, tourné 270; 3Rri1IFR1zEc9td4a7_Qak
+    meuble TA1-9 en TA1, à 2/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 2QGyJ9psvWgQO$SSfhMLkp
+    meuble BU-12 en BU, à 2/A décalé 1250 est 2300 nord, tourné 270; 0Ao5cIg21Nkhww_Xs$sKB1
+    meuble CH-30 en CH, à 2/A décalé 750 est 2300 nord, tourné 90; 3O4XyjEgr2vNB97Hq3dT6y
+    meuble TE-65 en TE, à 2/A décalé 2700 est 2700 nord, tourné 90; 1dJEoD2iUThU$OWRHswRg$
+    meuble CE-129 en CE, à 2/A décalé 3170 est 2370 nord, tourné 270; 21D5Qv2WTXEnQTsu0yE_pf
+    meuble CE-130 en CE, à 2/A décalé 3170 est 3030 nord, tourné 270; 1ULKoLdFzGfINrNUXdXpRl
+    meuble TE-66 en TE, à 2/B décalé 2700 est 2800 sud, tourné 90; 2ixIYVZnM7Mk7CqsRHZoVf
+    meuble CE-131 en CE, à 2/B décalé 3170 est 3130 sud, tourné 270; 1GdtB96yvLwfBYE8sdAbmt
+    meuble CE-132 en CE, à 2/B décalé 3170 est 2470 sud, tourné 270; 0gAt2AKtKzs2Tzv5RNYLuD
+    meuble TE-67 en TE, à 3/A décalé 3950 ouest 2700 nord, tourné 90; 2s7NimkNjmu5BKFFCGhqsk
+    meuble CE-133 en CE, à 3/A décalé 3480 ouest 2370 nord, tourné 270; 3XPuj9VNgRg5IZm01SBFvQ
+    meuble CE-134 en CE, à 3/A décalé 3480 ouest 3030 nord, tourné 270; 31B9cTvn0L2WndjAoJUARq
+    meuble TE-68 en TE, à 3/B décalé 3950 ouest 2800 sud, tourné 90; 04U7B1UAIV$wGTAN4qkUlY
+    meuble CE-135 en CE, à 3/B décalé 3480 ouest 3130 sud, tourné 270; 0KrLS8Tv6Lg8vlkP7Faimv
+    meuble CE-136 en CE, à 3/B décalé 3480 ouest 2470 sud, tourné 270; 0rjhA1nDdsa5Vta7f$1fQ4
+    meuble TE-69 en TE, à 3/A décalé 2600 ouest 2700 nord, tourné 90; 3n2x2G_PTcCwKE5Efmy7s7
+    meuble CE-137 en CE, à 3/A décalé 2130 ouest 2370 nord, tourné 270; 3TXNNBVLhe1KQ1b7XdU$il
+    meuble CE-138 en CE, à 3/A décalé 2130 ouest 3030 nord, tourné 270; 01cyP2Povzh_BgOks5Zzsq
+    meuble TE-70 en TE, à 3/B décalé 2600 ouest 2800 sud, tourné 90; 0AmS1eMtD60YDZrs3ArQxi
+    meuble CE-139 en CE, à 3/B décalé 2130 ouest 3130 sud, tourné 270; 3Lr9J$vfewGVrgr9br4MAJ
+    meuble CE-140 en CE, à 3/B décalé 2130 ouest 2470 sud, tourné 270; 2vlwODNBCb64HGXToeYz57
+    meuble TE-71 en TE, à 3/A décalé 1250 ouest 2700 nord, tourné 90; 3KvKm79a6MLZSm3lL2c5UY
+    meuble CE-141 en CE, à 3/A décalé 780 ouest 2370 nord, tourné 270; 3oIDyRgkmcKo4MjlrNW88e
+    meuble CE-142 en CE, à 3/A décalé 780 ouest 3030 nord, tourné 270; 3NkRhz_AJtshAHUdewMmdG
+    meuble TE-72 en TE, à 3/B décalé 1250 ouest 2800 sud, tourné 90; 2Bbb$QkrvnxxCvfDhysPIq
+    meuble CE-143 en CE, à 3/B décalé 780 ouest 3130 sud, tourné 270; 08ntj9EMe1mzJNljKdumlp
+    meuble CE-144 en CE, à 3/B décalé 780 ouest 2470 sud, tourné 270; 0A$MFJABBlCyrdadpuUgmO
+    meuble ET-11 en ET, à 3/A décalé 220 ouest 4250 nord, tourné 270; 15hMNlpnxRjexP_IRPhZEK
+    meuble TA1-10 en TA1, à 3/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 11GSH54vDWJuMFD3yXgdLG
+    meuble BU-13 en BU, à 3/A décalé 1250 est 2300 nord, tourné 270; 1njY37766ZWGb8nRsi6cal
+    meuble CH-31 en CH, à 3/A décalé 750 est 2300 nord, tourné 90; 2PQsbJO$6WviWzbucPSHhf
+    meuble TE-73 en TE, à 3/A décalé 2700 est 2700 nord, tourné 90; 18OREZdFCoN4w2rDfYDwej
+    meuble CE-145 en CE, à 3/A décalé 3170 est 2370 nord, tourné 270; 3TOrGDpVoBWRR96Qxg4kvc
+    meuble CE-146 en CE, à 3/A décalé 3170 est 3030 nord, tourné 270; 0ODLzwQs5rJNImsZfHG2V9
+    meuble TE-74 en TE, à 3/B décalé 2700 est 2800 sud, tourné 90; 2Q3Vhxfu6ipeBOT_448xXJ
+    meuble CE-147 en CE, à 3/B décalé 3170 est 3130 sud, tourné 270; 28ZYch87BoRMRhGzJAo6NP
+    meuble CE-148 en CE, à 3/B décalé 3170 est 2470 sud, tourné 270; 1N3_wGgEC$7spcqgKM8U_I
+    meuble TE-75 en TE, à 4/A décalé 3950 ouest 2700 nord, tourné 90; 2O2gv$_woL_r28Fy90Jhsi
+    meuble CE-149 en CE, à 4/A décalé 3480 ouest 2370 nord, tourné 270; 2t8OPvQJJzxSyy9rDw8HRb
+    meuble CE-150 en CE, à 4/A décalé 3480 ouest 3030 nord, tourné 270; 3cVP0brdnUSmPqSj8Auy$Y
+    meuble TE-76 en TE, à 4/B décalé 3950 ouest 2800 sud, tourné 90; 2Q7XiHVlQksAeixlSq3MTF
+    meuble CE-151 en CE, à 4/B décalé 3480 ouest 3130 sud, tourné 270; 3qBJzO34jyUBFFFfdVb7N2
+    meuble CE-152 en CE, à 4/B décalé 3480 ouest 2470 sud, tourné 270; 3mCBW4DLnEYKsrmcpbEJOU
+    meuble TE-77 en TE, à 4/A décalé 2600 ouest 2700 nord, tourné 90; 29zQB$Aq79QkepiZdnJCG0
+    meuble CE-153 en CE, à 4/A décalé 2130 ouest 2370 nord, tourné 270; 1_2occWBdEGDuUT_4v7YZA
+    meuble CE-154 en CE, à 4/A décalé 2130 ouest 3030 nord, tourné 270; 0cOTtUvcD0FRvH5qbiOCjP
+    meuble TE-78 en TE, à 4/B décalé 2600 ouest 2800 sud, tourné 90; 1t7VtYBiJtHnBcDhbX9Gqs
+    meuble CE-155 en CE, à 4/B décalé 2130 ouest 3130 sud, tourné 270; 12JLRxqplgGqpUXVctuzmp
+    meuble CE-156 en CE, à 4/B décalé 2130 ouest 2470 sud, tourné 270; 2VbmdNCWrONpllbzgdtqKD
+    meuble TE-79 en TE, à 4/A décalé 1250 ouest 2700 nord, tourné 90; 2SFTIjjXeUpioq6lwni4SU
+    meuble CE-157 en CE, à 4/A décalé 780 ouest 2370 nord, tourné 270; 0bGmRtJV5KjlLGfMf7694X
+    meuble CE-158 en CE, à 4/A décalé 780 ouest 3030 nord, tourné 270; 2UxJ$rpZ8AYUQBpYRVWRI_
+    meuble TE-80 en TE, à 4/B décalé 1250 ouest 2800 sud, tourné 90; 1n6BIZR5OQCQ7mebQzGCL2
+    meuble CE-159 en CE, à 4/B décalé 780 ouest 3130 sud, tourné 270; 2n_r33u1EQ$oYHWBGkkVnL
+    meuble CE-160 en CE, à 4/B décalé 780 ouest 2470 sud, tourné 270; 22MtCsYSRZv1AYvnIxs$Jm
+    meuble ET-12 en ET, à 4/A décalé 220 ouest 4250 nord, tourné 270; 1LY04uileL7xbOvT7jUvT5
+    meuble TA1-11 en TA1, à 4/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 1mc2$rwkDN8k$Gz34_CZOK
+    meuble BU-14 en BU, à 4/A décalé 1250 est 2300 nord, tourné 270; 0RE$C$jLq8uL1TLkYoMC0X
+    meuble CH-32 en CH, à 4/A décalé 750 est 2300 nord, tourné 90; 2tWv1E1tMFAb1X6gRR_TE3
+    meuble TE-81 en TE, à 4/A décalé 2700 est 2700 nord, tourné 90; 0jDgjEpCSQnoQBdKI87QdS
+    meuble CE-161 en CE, à 4/A décalé 3170 est 2370 nord, tourné 270; 0KX6Jx4Lpp3DJ3OvDQ6NGh
+    meuble CE-162 en CE, à 4/A décalé 3170 est 3030 nord, tourné 270; 0LHi6v36wrKNs_Tz52lkrg
+    meuble TE-82 en TE, à 4/B décalé 2700 est 2800 sud, tourné 90; 2IYmtcfQxiVtBrr8_UOPZz
+    meuble CE-163 en CE, à 4/B décalé 3170 est 3130 sud, tourné 270; 01HhQ28v3LJM4Ipv02BMe1
+    meuble CE-164 en CE, à 4/B décalé 3170 est 2470 sud, tourné 270; 329C6anuLajgNLhiZ8P65l
+    meuble TE-83 en TE, à 5/A décalé 3950 ouest 2700 nord, tourné 90; 1oDy_2OX6dNz$LLup4JkH3
+    meuble CE-165 en CE, à 5/A décalé 3480 ouest 2370 nord, tourné 270; 1Cv6WLj6pldbAFUb1y7Vjt
+    meuble CE-166 en CE, à 5/A décalé 3480 ouest 3030 nord, tourné 270; 0mifqxrlJ4Aih19u4MAGfb
+    meuble TE-84 en TE, à 5/B décalé 3950 ouest 2800 sud, tourné 90; 1Yt0zskaCriy8gEo5QIV8m
+    meuble CE-167 en CE, à 5/B décalé 3480 ouest 3130 sud, tourné 270; 3Yr82XvJ1UMqGMKKGfeBPI
+    meuble CE-168 en CE, à 5/B décalé 3480 ouest 2470 sud, tourné 270; 3MdJ3wBP0YZgv2yqVM$z7a
+    meuble TE-85 en TE, à 5/A décalé 2600 ouest 2700 nord, tourné 90; 3ZWwuV8CuuTzB1w8RVHGg4
+    meuble CE-169 en CE, à 5/A décalé 2130 ouest 2370 nord, tourné 270; 1Mus$04503KkixduSAlB$e
+    meuble CE-170 en CE, à 5/A décalé 2130 ouest 3030 nord, tourné 270; 1f0w0IHlvAFt99tNWwA85f
+    meuble TE-86 en TE, à 5/B décalé 2600 ouest 2800 sud, tourné 90; 2WHraDpkff9jWQWjGer5pV
+    meuble CE-171 en CE, à 5/B décalé 2130 ouest 3130 sud, tourné 270; 0rjn_PURnyKHcJBuIl95UL
+    meuble CE-172 en CE, à 5/B décalé 2130 ouest 2470 sud, tourné 270; 26toNHic1iS2Z43_DavWcP
+    meuble TE-87 en TE, à 5/A décalé 1250 ouest 2700 nord, tourné 90; 320jSqMo4ngH4Jh0Rb3xZs
+    meuble CE-173 en CE, à 5/A décalé 780 ouest 2370 nord, tourné 270; 30m9kihvqNW6Q7UG5tXZWX
+    meuble CE-174 en CE, à 5/A décalé 780 ouest 3030 nord, tourné 270; 2L1tw84$VFFYQ4CBi_WtOm
+    meuble TE-88 en TE, à 5/B décalé 1250 ouest 2800 sud, tourné 90; 0k_r7_zJIiRGNFamgaEGO9
+    meuble CE-175 en CE, à 5/B décalé 780 ouest 3130 sud, tourné 270; 3TgP1llTAfGozdMtD49Vzz
+    meuble CE-176 en CE, à 5/B décalé 780 ouest 2470 sud, tourné 270; 0AsegWsYL7NIZl0c4XzL6c
+    meuble ET-13 en ET, à 5/A décalé 220 ouest 4250 nord, tourné 270; 1pCH2hF574G2sWfTkaHltO
+    meuble TA1-12 en TA1, à 5/A décalé 85 est 4250 nord, base 850,
+            tourné 90; 32u6e_S0gyYgM$mt2plOiH
+    meuble BU-15 en BU, à 5/A décalé 1250 est 2300 nord, tourné 270; 398zOtSYs8N2dOEnYVMKxB
+    meuble CH-33 en CH, à 5/A décalé 750 est 2300 nord, tourné 90; 1XR59f8NVe_QWNTA5JM$3I
+    meuble TE-89 en TE, à 5/A décalé 2700 est 2700 nord, tourné 90; 3wYyaeWsqf9bo$uvW7Bal1
+    meuble CE-177 en CE, à 5/A décalé 3170 est 2370 nord, tourné 270; 2elXguUL4FGOqbARY0TGZd
+    meuble CE-178 en CE, à 5/A décalé 3170 est 3030 nord, tourné 270; 0e99i887iafXL$5tMX04HS
+    meuble TE-90 en TE, à 5/B décalé 2700 est 2800 sud, tourné 90; 0iXgGYDQeXxVdIF0$pyIZ8
+    meuble CE-179 en CE, à 5/B décalé 3170 est 3130 sud, tourné 270; 3vFVltU_hv4Y75ZeZGPr2h
+    meuble CE-180 en CE, à 5/B décalé 3170 est 2470 sud, tourné 270; 2J8kACzUqe7XuDIGkuMIPA
+    meuble TE-91 en TE, à 6/A décalé 3950 ouest 2700 nord, tourné 90; 3dhCFupunZiA5VyRTqvRXq
+    meuble CE-181 en CE, à 6/A décalé 3480 ouest 2370 nord, tourné 270; 1lRtz6NC4iKhC2APZBrrS6
+    meuble CE-182 en CE, à 6/A décalé 3480 ouest 3030 nord, tourné 270; 3yphqtWFm7VQvW87rIUaIJ
+    meuble TE-92 en TE, à 6/B décalé 3950 ouest 2800 sud, tourné 90; 3Nq6rJCdcbDa2hsHx$DCc4
+    meuble CE-183 en CE, à 6/B décalé 3480 ouest 3130 sud, tourné 270; 2CTRR7q4fK$onmxRL8HnHg
+    meuble CE-184 en CE, à 6/B décalé 3480 ouest 2470 sud, tourné 270; 3BT67Hl$3S7X1IOIwI2$$P
+    meuble TE-93 en TE, à 6/A décalé 2600 ouest 2700 nord, tourné 90; 37lUcfiiXCLdBM6LrvWhsb
+    meuble CE-185 en CE, à 6/A décalé 2130 ouest 2370 nord, tourné 270; 26nxV31qMFs2zmBKqRh6tB
+    meuble CE-186 en CE, à 6/A décalé 2130 ouest 3030 nord, tourné 270; 0Ocf6XArVcDE56vbr6u5yI
+    meuble TE-94 en TE, à 6/B décalé 2600 ouest 2800 sud, tourné 90; 3eX5N4MELBovJEXC5pvJJc
+    meuble CE-187 en CE, à 6/B décalé 2130 ouest 3130 sud, tourné 270; 1Nh9YdMWhBW7B21MxW5m3i
+    meuble CE-188 en CE, à 6/B décalé 2130 ouest 2470 sud, tourné 270; 0heBNyr9CbKMTqagMmwbz0
+    meuble TE-95 en TE, à 6/A décalé 1250 ouest 2700 nord, tourné 90; 1p_8c4GuacElIwkERK049$
+    meuble CE-189 en CE, à 6/A décalé 780 ouest 2370 nord, tourné 270; 3GykF$7XuJAiiKMnpjfCF2
+    meuble CE-190 en CE, à 6/A décalé 780 ouest 3030 nord, tourné 270; 2qwbzNSyy5fAShlbbQM2R5
+    meuble TE-96 en TE, à 6/B décalé 1250 ouest 2800 sud, tourné 90; 0TyXnnYTHFA3RxLG7ll4sQ
+    meuble CE-191 en CE, à 6/B décalé 780 ouest 3130 sud, tourné 270; 1v3iFO$PxABOKQW9Y1agIR
+    meuble CE-192 en CE, à 6/B décalé 780 ouest 2470 sud, tourné 270; 0hRD$o2nWaz0lXhngh2AhQ
+    meuble ET-14 en ET, à 6/A décalé 220 ouest 4250 nord, tourné 270; 1lry1p35VdnHV58OsxlGj2
+    meuble TA1-13 en TA1, à 2/D décalé 85 est 2250 sud, base 850,
+            tourné 90; 0u0_$IMed_Ri0dYy6SUM2n
+    meuble BU-16 en BU, à 2/C décalé 1250 est 2300 nord, tourné 270; 15x8xouiuwPbkIhULV3c7H
+    meuble CH-34 en CH, à 2/C décalé 750 est 2300 nord, tourné 90; 2auSD9IHNK1H$vrDRF$lCk
+    meuble TE-97 en TE, à 2/C décalé 2700 est 2700 nord, tourné 90; 05SafzddB62gfZ5TFPlGUk
+    meuble CE-193 en CE, à 2/C décalé 3170 est 2370 nord, tourné 270; 39Y5pIGWS027U365Ugi8K5
+    meuble CE-194 en CE, à 2/C décalé 3170 est 3030 nord, tourné 270; 0epUq4gLzNzzim7CPNGwVL
+    meuble TE-98 en TE, à 2/D décalé 2700 est 800 sud, tourné 90; 3Bz5oIoPEbpGB6gsJ1150D
+    meuble CE-195 en CE, à 2/D décalé 3170 est 1130 sud, tourné 270; 2olwmC6qTzMvpm0frrLbKb
+    meuble CE-196 en CE, à 2/D décalé 3170 est 470 sud, tourné 270; 1EEpjJyqtZdnV7n4KBbxGh
+    meuble TE-99 en TE, à 3/C décalé 3950 ouest 2700 nord, tourné 90; 3qkXsZR7p8ScGxtWjeQFJr
+    meuble CE-197 en CE, à 3/C décalé 3480 ouest 2370 nord, tourné 270; 1TdCAuMjuyXkZ_FJORZpaZ
+    meuble CE-198 en CE, à 3/C décalé 3480 ouest 3030 nord, tourné 270; 2Mj6r0i1yYINKWR6BTjHSD
+    meuble TE-100 en TE, à 3/D décalé 3950 ouest 800 sud, tourné 90; 3KytaCCjtGkBAD4$mfBYnh
+    meuble CE-199 en CE, à 3/D décalé 3480 ouest 1130 sud, tourné 270; 02cdOrPkBeuevQHwzzkEYZ
+    meuble CE-200 en CE, à 3/D décalé 3480 ouest 470 sud, tourné 270; 0lyMpJWGtngVsW47XYztHW
+    meuble TE-101 en TE, à 3/C décalé 2600 ouest 2700 nord, tourné 90; 1aKIlDM1BPdx_9OiW2dIL2
+    meuble CE-201 en CE, à 3/C décalé 2130 ouest 2370 nord, tourné 270; 0nLpyjZ$j5DxqECQtmJN6L
+    meuble CE-202 en CE, à 3/C décalé 2130 ouest 3030 nord, tourné 270; 3wQyQgJBdkQn7EzRTix9OG
+    meuble TE-102 en TE, à 3/D décalé 2600 ouest 800 sud, tourné 90; 2XU1hGp2UcZ7vyqA8$QgYU
+    meuble CE-203 en CE, à 3/D décalé 2130 ouest 1130 sud, tourné 270; 0uB60RwKlgeAMbFtKFtM_r
+    meuble CE-204 en CE, à 3/D décalé 2130 ouest 470 sud, tourné 270; 1arXWt7O_668YRwWGDt51O
+    meuble TE-103 en TE, à 3/C décalé 1250 ouest 2700 nord, tourné 90; 3QEgejIyhiHTy4IYhDP669
+    meuble CE-205 en CE, à 3/C décalé 780 ouest 2370 nord, tourné 270; 0$Eo4_PPrMS7tKhTBhbm6e
+    meuble CE-206 en CE, à 3/C décalé 780 ouest 3030 nord, tourné 270; 3MQcvzIWaAqj2_NPYrxZG7
+    meuble TE-104 en TE, à 3/D décalé 1250 ouest 800 sud, tourné 90; 03$Zyjb6Vmg6A7UTjrlElf
+    meuble CE-207 en CE, à 3/D décalé 780 ouest 1130 sud, tourné 270; 29W22UyEEeNTmrMdhOc_g5
+    meuble CE-208 en CE, à 3/D décalé 780 ouest 470 sud, tourné 270; 1qX2BuBYWaxS4P65kpS0TQ
+    meuble ET-15 en ET, à 3/D décalé 220 ouest 2250 sud, tourné 270; 1SH49unPKXwMESAGJ5K_nm
+    meuble TA1-14 en TA1, à 3/D décalé 85 est 2250 sud, base 850,
+            tourné 90; 2BRGjbAmz_gQn3GIVM3z$t
+    meuble BU-17 en BU, à 3/C décalé 1250 est 2300 nord, tourné 270; 1dROBWLFA65icGhk6nujy1
+    meuble CH-35 en CH, à 3/C décalé 750 est 2300 nord, tourné 90; 38bs5Mzw6TuAeqIi$MBbDo
+    meuble TE-105 en TE, à 3/C décalé 2700 est 2700 nord, tourné 90; 0YYT9cJAGYl_LVrKRVDSe9
+    meuble CE-209 en CE, à 3/C décalé 3170 est 2370 nord, tourné 270; 2EORN6wAwFBTKVhrenAJyS
+    meuble CE-210 en CE, à 3/C décalé 3170 est 3030 nord, tourné 270; 3iS67tvKVn$lrnZrurocyX
+    meuble TE-106 en TE, à 3/D décalé 2700 est 800 sud, tourné 90; 14B9Z_M02gSgdgRluxOiwE
+    meuble CE-211 en CE, à 3/D décalé 3170 est 1130 sud, tourné 270; 1hG45FKXMbnHLiQ6DMUvbK
+    meuble CE-212 en CE, à 3/D décalé 3170 est 470 sud, tourné 270; 2s3q6A0ebyS4TXiYA0OKj2
+    meuble TE-107 en TE, à 4/C décalé 3950 ouest 2700 nord, tourné 90; 0FmTQ_I_UNISwzjWQyDr5M
+    meuble CE-213 en CE, à 4/C décalé 3480 ouest 2370 nord, tourné 270; 3UuBLoUYlkFDXewWRGcwHO
+    meuble CE-214 en CE, à 4/C décalé 3480 ouest 3030 nord, tourné 270; 13hKIKx3X41DW81BFInsPB
+    meuble TE-108 en TE, à 4/D décalé 3950 ouest 800 sud, tourné 90; 3mVq0JHhxWeA3iA31l9eKM
+    meuble CE-215 en CE, à 4/D décalé 3480 ouest 1130 sud, tourné 270; 0FHh124U7M8dgglf8aTgPm
+    meuble CE-216 en CE, à 4/D décalé 3480 ouest 470 sud, tourné 270; 099JVzMSKBdX$WxyNRzphy
+    meuble TE-109 en TE, à 4/C décalé 2600 ouest 2700 nord, tourné 90; 221LwsLmkNemtRxzF7dc$o
+    meuble CE-217 en CE, à 4/C décalé 2130 ouest 2370 nord, tourné 270; 0XNOMM7t_cp0zk0$Q$eRYN
+    meuble CE-218 en CE, à 4/C décalé 2130 ouest 3030 nord, tourné 270; 0M0tzn6ZMEqhjuqzkB0geu
+    meuble TE-110 en TE, à 4/D décalé 2600 ouest 800 sud, tourné 90; 3xsjM$vQHcB_Sh1X9LgWS$
+    meuble CE-219 en CE, à 4/D décalé 2130 ouest 1130 sud, tourné 270; 2ZxAN18LcRRmxrk1Vop$aN
+    meuble CE-220 en CE, à 4/D décalé 2130 ouest 470 sud, tourné 270; 24dljj04SQwVXWKQJW3hZW
+    meuble TE-111 en TE, à 4/C décalé 1250 ouest 2700 nord, tourné 90; 26VMfI4X0$SV1OLcC9okzb
+    meuble CE-221 en CE, à 4/C décalé 780 ouest 2370 nord, tourné 270; 34EExcwIKMjvQGcYTl0UQh
+    meuble CE-222 en CE, à 4/C décalé 780 ouest 3030 nord, tourné 270; 2tctz_tT3e3MYups3NkMxI
+    meuble TE-112 en TE, à 4/D décalé 1250 ouest 800 sud, tourné 90; 1K5k2p_nHpM9ZQvP6H60Wk
+    meuble CE-223 en CE, à 4/D décalé 780 ouest 1130 sud, tourné 270; 0Jahkj7$YHHtUK6qvqsTMV
+    meuble CE-224 en CE, à 4/D décalé 780 ouest 470 sud, tourné 270; 2g0l1kFOHUMq19lYip2Iz0
+    meuble ET-16 en ET, à 4/D décalé 220 ouest 2250 sud, tourné 270; 1WRPkKZMivXOV36BSR0RUG
+    meuble TA1-15 en TA1, à 4/D décalé 85 est 2250 sud, base 850,
+            tourné 90; 2tJqGygtMp_6K7jZVwhkMG
+    meuble BU-18 en BU, à 4/C décalé 1250 est 2300 nord, tourné 270; 1w0hK3z0IZGjySFVBI7i1t
+    meuble CH-36 en CH, à 4/C décalé 750 est 2300 nord, tourné 90; 0OY3b_P1LKcJqybVokJBdc
+    meuble TE-113 en TE, à 4/C décalé 2700 est 2700 nord, tourné 90; 32TbGnKSyM1i23fYFBeS4I
+    meuble CE-225 en CE, à 4/C décalé 3170 est 2370 nord, tourné 270; 2KBwsxjF2q0Mn1I25_ul2B
+    meuble CE-226 en CE, à 4/C décalé 3170 est 3030 nord, tourné 270; 1JhIilAhiE6$wn3aWQE2PL
+    meuble TE-114 en TE, à 4/D décalé 2700 est 800 sud, tourné 90; 31QngDgfv9OCeYLdWYTvu_
+    meuble CE-227 en CE, à 4/D décalé 3170 est 1130 sud, tourné 270; 3zXM2mFESqTLdn5dgD_z8w
+    meuble CE-228 en CE, à 4/D décalé 3170 est 470 sud, tourné 270; 0Maxq6NqM$XKVWMLeVlPSq
+    meuble TE-115 en TE, à 5/C décalé 3950 ouest 2700 nord, tourné 90; 2dx6igcQH2UUsXo$CdgDWj
+    meuble CE-229 en CE, à 5/C décalé 3480 ouest 2370 nord, tourné 270; 1nrv5fVTT0_rbSC3kNJHKX
+    meuble CE-230 en CE, à 5/C décalé 3480 ouest 3030 nord, tourné 270; 2ib7iU_xxwBh4vXBWsz3Ow
+    meuble TE-116 en TE, à 5/D décalé 3950 ouest 800 sud, tourné 90; 0kEPNozV2O3$lLXJ12iMhQ
+    meuble CE-231 en CE, à 5/D décalé 3480 ouest 1130 sud, tourné 270; 2SBh9_gOdJ8Smdy_z$DILm
+    meuble CE-232 en CE, à 5/D décalé 3480 ouest 470 sud, tourné 270; 1MnBt6JIUIoXghppMN6LK_
+    meuble TE-117 en TE, à 5/C décalé 2600 ouest 2700 nord, tourné 90; 2O2L_vSt2A2J3dN_RBSfwv
+    meuble CE-233 en CE, à 5/C décalé 2130 ouest 2370 nord, tourné 270; 0Sdb8tJMFmPkpvQKoUYzT3
+    meuble CE-234 en CE, à 5/C décalé 2130 ouest 3030 nord, tourné 270; 0AY06z1wHB$NKiAk5MK5Y3
+    meuble TE-118 en TE, à 5/D décalé 2600 ouest 800 sud, tourné 90; 3pfZJLcTF8I1$Ll7MwibYC
+    meuble CE-235 en CE, à 5/D décalé 2130 ouest 1130 sud, tourné 270; 0Sqc1fgDIB$B73P9Khsp_a
+    meuble CE-236 en CE, à 5/D décalé 2130 ouest 470 sud, tourné 270; 2kPB3ZPW3haDROUE866O5X
+    meuble TE-119 en TE, à 5/C décalé 1250 ouest 2700 nord, tourné 90; 3e4dvA00u3RyBZLQw_mw0r
+    meuble CE-237 en CE, à 5/C décalé 780 ouest 2370 nord, tourné 270; 3eO_4i4lnTLOTfct8iXB6f
+    meuble CE-238 en CE, à 5/C décalé 780 ouest 3030 nord, tourné 270; 1rYwgSZkUoDD0GYTSQ7tDZ
+    meuble TE-120 en TE, à 5/D décalé 1250 ouest 800 sud, tourné 90; 0Ui8JtY0$6d32iIVXRsm$w
+    meuble CE-239 en CE, à 5/D décalé 780 ouest 1130 sud, tourné 270; 0mh_y3kuW4nvWY7DrW0E_Y
+    meuble CE-240 en CE, à 5/D décalé 780 ouest 470 sud, tourné 270; 1s9uYd$9LEg_7qH7LWASqG
+    meuble ET-17 en ET, à 5/D décalé 220 ouest 2250 sud, tourné 270; 1rQMzLK3YNgGwyWiwospFj
+    meuble TA1-16 en TA1, à 5/D décalé 85 est 2250 sud, base 850,
+            tourné 90; 3n2or5WEROkGBvip6uQedc
+    meuble BU-19 en BU, à 5/C décalé 1250 est 2300 nord, tourné 270; 3kiPdR1CwZNrlyrlJWw3AO
+    meuble CH-37 en CH, à 5/C décalé 750 est 2300 nord, tourné 90; 31Z36soxlKlGFwlTkUiXK2
+    meuble TE-121 en TE, à 5/C décalé 2700 est 2700 nord, tourné 90; 0pfuK0W3aHbi7_bkj$K7Y$
+    meuble CE-241 en CE, à 5/C décalé 3170 est 2370 nord, tourné 270; 2tRyaWiR3VDNynWhtxlKSh
+    meuble CE-242 en CE, à 5/C décalé 3170 est 3030 nord, tourné 270; 2aYSkK$Ba5Cd8sKm8BxyfE
+    meuble TE-122 en TE, à 5/D décalé 2700 est 800 sud, tourné 90; 3HtAWGwP4A4jc1o5WTDLbk
+    meuble CE-243 en CE, à 5/D décalé 3170 est 1130 sud, tourné 270; 2kK9$CnxzW3Y3KKc3l6ho6
+    meuble CE-244 en CE, à 5/D décalé 3170 est 470 sud, tourné 270; 1YUSMlf32GnuPGavpdCQKA
+    meuble TE-123 en TE, à 6/C décalé 3950 ouest 2700 nord, tourné 90; 02MqJwZEraweenC75Fxrfp
+    meuble CE-245 en CE, à 6/C décalé 3480 ouest 2370 nord, tourné 270; 3WAmE825S5BTyorJkHaj0o
+    meuble CE-246 en CE, à 6/C décalé 3480 ouest 3030 nord, tourné 270; 06PNq7z922aEZBxwyQmVTZ
+    meuble TE-124 en TE, à 6/D décalé 3950 ouest 800 sud, tourné 90; 2RICpnsSOd584sLJaB_oXi
+    meuble CE-247 en CE, à 6/D décalé 3480 ouest 1130 sud, tourné 270; 2hqA0pa63QtMAX0fJGtmUU
+    meuble CE-248 en CE, à 6/D décalé 3480 ouest 470 sud, tourné 270; 1hmQ_kuDjBrTJDwsX5u5ne
+    meuble TE-125 en TE, à 6/C décalé 2600 ouest 2700 nord, tourné 90; 1ryT6smlnlMYFKuZ8iSAEz
+    meuble CE-249 en CE, à 6/C décalé 2130 ouest 2370 nord, tourné 270; 0fkuc$R3zQZZTWhJoon04n
+    meuble CE-250 en CE, à 6/C décalé 2130 ouest 3030 nord, tourné 270; 2OpsLRqSe0SAZkZupfvYeL
+    meuble TE-126 en TE, à 6/D décalé 2600 ouest 800 sud, tourné 90; 3GYnr1IaopqLkxupl2cbSJ
+    meuble CE-251 en CE, à 6/D décalé 2130 ouest 1130 sud, tourné 270; 2_QHIRskT2wCStqI7T27vb
+    meuble CE-252 en CE, à 6/D décalé 2130 ouest 470 sud, tourné 270; 1eSwm5AjfZXsvyECRaneAG
+    meuble TE-127 en TE, à 6/C décalé 1250 ouest 2700 nord, tourné 90; 1wj_Rg8HHLjlxgc5F19kzB
+    meuble CE-253 en CE, à 6/C décalé 780 ouest 2370 nord, tourné 270; 07yEtlakCFRG4FIT1AKChU
+    meuble CE-254 en CE, à 6/C décalé 780 ouest 3030 nord, tourné 270; 1zwfnd9Kj3UNsDsXai6hYN
+    meuble TE-128 en TE, à 6/D décalé 1250 ouest 800 sud, tourné 90; 0NeHa1IN6nVzYnSB6HgNqB
+    meuble CE-255 en CE, à 6/D décalé 780 ouest 1130 sud, tourné 270; 1HxHJYfm4Bvv_h5BFJvs$y
+    meuble CE-256 en CE, à 6/D décalé 780 ouest 470 sud, tourné 270; 2jiq06pQXrEILxSVajOpMP
+    meuble ET-18 en ET, à 6/D décalé 220 ouest 2250 sud, tourné 270; 0EAajAlD1F59befBOP_2Wm
+    meuble CS-10 en CS, à 1/B décalé 3600 est 270 nord, tourné 180; 2gPxLCOwC9hTHyUmHXbLfU
+    meuble CS-11 en CS, à 2/B décalé 3600 est 270 nord, tourné 180; 0jo49C514i1y83fPL6qhfZ
+    meuble CS-12 en CS, à 3/B décalé 3600 est 270 nord, tourné 180; 24Kug1noKWyFryGGSIMbz$
+    meuble CS-13 en CS, à 4/B décalé 3600 est 270 nord, tourné 180; 2dOz6FzIS$PeAgffniUhfP
+    meuble CS-14 en CS, à 5/B décalé 3600 est 270 nord, tourné 180; 11iMiM2cMYw9$e0nsuzqZr
+    # La galerie sur le hall et la salle du personnel.
+    vitrage GC-2 en GC, le long de 6/B décalé 100 est 70 sud et 6/B décalé 1980 est 70 sud,
+            centré sur l'axe, hauteur 1070; 3ai22nejCNFJF1l73O95Z9
+    vitrage GC-3 en GC, le long de 7/B décalé 3980 ouest 70 sud et 7/B décalé 310 ouest 70 sud,
+            centré sur l'axe, hauteur 1070; 0dXrc6vERLH5pMjOt1RbmQ
+    mur C2-A en C1, de 6/C décalé 100 est à 7/C décalé 310 ouest, centré sur l'axe, hauteur 3450; 0w8QEHSBzCX53Low4$6RKb
+        porte P-36 en P3, centrée à 1400; 2IhsfNQAxcNmzerVDFG8rm
+    mur M2-E en MB, de 7/D décalé 300 ouest 190 nord à 7/E décalé 300 ouest 300 nord, face intérieure sur l'axe, hauteur 4600; 0ZJchOzZVIw1ODjwwamLKE
+    dalle SL2-P en SL, contour 6/C décalé 100 est 70 nord, 7/C décalé 310 ouest 70 nord,
+            7/E décalé 310 ouest 300 nord et 6/E décalé 100 est 300 nord,
+            dessus à 5; 1zNcWdcET0sVqK4QB6OOfD
+    meuble TM-4 en TM, à 6/C décalé 3000 est 3000 nord; 0gXsY04rsWQjIK0E8Vz$mx
+    meuble CH-38 en CH, à 6/C décalé 2392 est 2380 nord, tourné 180; 07Fuu1xHYAfJyLNsYXbnS2
+    meuble CH-39 en CH, à 6/D décalé 2392 est 2880 sud; 32btFHKggP5yAW0MBubmM4
+    meuble CH-40 en CH, à 6/C décalé 3000 est 2380 nord, tourné 180; 0_0PyCeMeipb8kYWEkqS4_
+    meuble CH-41 en CH, à 6/D décalé 3000 est 2880 sud; 3X12MuAqU8Lwhd3aKiIsrE
+    meuble CH-42 en CH, à 6/C décalé 3608 est 2380 nord, tourné 180; 0uTwLtUyJ3QFhhYh4a1OkS
+    meuble CH-43 en CH, à 6/D décalé 3608 est 2880 sud; 3Saq4ppa9bJJ$$jsNdVmnf
+    meuble TM-5 en TM, à 6/D décalé 3000 est 500 sud; 2pbuP7VGJ2jncvsNNw5$N8
+    meuble CH-44 en CH, à 6/D décalé 2392 est 1120 sud, tourné 180; 3yPu6yFun8bqB6ckoSUKcG
+    meuble CH-45 en CH, à 6/D décalé 2392 est 120 nord; 1CDQqJXUlg8mFNZJYFGpw8
+    meuble CH-46 en CH, à 6/D décalé 3000 est 1120 sud, tourné 180; 2ODm3SdMcR5Zdj1Z1v38AH
+    meuble CH-47 en CH, à 6/D décalé 3000 est 120 nord; 2LtoYaiB9eAiOJ9kqm99kU
+    meuble CH-48 en CH, à 6/D décalé 3608 est 1120 sud, tourné 180; 2jXe7xQDqQNe7NTuEsa1Y2
+    meuble CH-49 en CH, à 6/D décalé 3608 est 120 nord; 1M_DStDkUj6XAm3HaF0JVB
+    meuble CA-3 en CA, à 7/D décalé 850 ouest 2500 sud, tourné 270; 2RrX7NvHuiLiEF06ebVGuZ
+    meuble ET-19 en ET, à 6/D décalé 280 est 2500 sud, tourné 90; 15TDKOU8tvfSEbyDskQ2gT
+
+au toiture
+    # Le parapet des classes.
+    lisse CO-1 en CO, le long de 7/E décalé 300 ouest 710 nord, 1/E décalé 710 ouest 710 nord,
+            1/A décalé 710 ouest 710 sud et 7/A décalé 300 ouest 710 sud,
+            face intérieure sur l'axe, base 600; 2c5_Vir_0SRW6vxjiq1LME
+    mur M-HP en MB, de 6/A décalé 300 sud à 7/A décalé 300 ouest 300 sud, face intérieure sur l'axe, hauteur 600; 2WWP5JgJRd8sWEtETz_OaL
+
+au gymnase
+    # Le toit du gymnase, sur ses fermes.
+    dalle PJG-1 en PJ, contour 7/A décalé 100 ouest 300 sud, 11/A décalé 290 est 300 sud,
+            11/D décalé 290 est 10 sud et 7/D décalé 100 ouest 10 sud, dessus à 150,
+            solives de 7 à 8; 2TgIQcdqoK8RYupjkL0wzP
+    dalle TAG-1 en TA, contour 7/A décalé 100 ouest 300 sud, 11/A décalé 290 est 300 sud,
+            11/D décalé 290 est 10 sud et 7/D décalé 100 ouest 10 sud,
+            dessus à 344; 3ZQRNXo2ES1FnueNs$IKfj
+    lisse CO-2 en CO, le long de 7/A décalé 310 ouest 690 sud,
+            11/A décalé 690 est 690 sud et 11/D décalé 690 est 200 nord,
+            face extérieure sur l'axe, base 500; 0bup2zigElbDZnParv7_VU
+    lisse CO-3 en CO, le long de 11/D décalé 690 est 20 nord,
+            7/D décalé 310 ouest 20 nord et 7/A décalé 310 ouest 690 sud,
+            face extérieure sur l'axe, base 500; 0$cwTsPV8j97l3Wk5JYo9q

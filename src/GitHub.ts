@@ -101,7 +101,7 @@ const extension = '.vbm'
 const newRepositoryWaits = [500, 1500, 3000]
 
 /** The address that signs in, then comes back to Ordito. */
-export const connectAddress = `${connector}/github/connect`
+export const connectAddress = `${connector}/github/connect?from=${encodeURIComponent(new URL(import.meta.env.BASE_URL, window.location.href).href)}`
 
 /** The address where the person chooses the repositories that Ordito may see. */
 export const installAddress = `${connector}/github/install`

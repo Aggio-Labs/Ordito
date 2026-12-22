@@ -3,10 +3,12 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { ItemAttribute, ItemData } from '@thatopen/fragments'
+import { appearanceControl } from './AppearanceControl'
 import type { Item } from './Language/Geometry'
 import { cutColourOf } from './Language/Materials'
 import {
     thicknessOf,
+    typeKindOf,
     wallHeight,
     wallLength,
     type Layer,
@@ -56,6 +58,7 @@ export class Details {
      * @param goToLine - Shows a line of the text, from 0.
      * @param visibility - What is hidden in the view.
      * @param onHide - Called when the panel hides something, or shows it again.
+     * @param onAppearance - Called when the panel makes something see-through or tinted.
      */
     constructor(
         private readonly panel: HTMLElement,
@@ -63,6 +66,7 @@ export class Details {
         private readonly goToLine: (line: number) => void,
         private readonly visibility: Visibility,
         private readonly onHide: () => void,
+        private readonly onAppearance: () => void,
     ) {}
 
     /**
@@ -138,6 +142,19 @@ export class Details {
         }
         const { item } = sheet
         if (item) {
+            const control = appearanceControl(
+                'touched element',
+                sheet.title,
+                this.visibility.appearance('element', nameOf(item)),
+                (appearance) => {
+                    this.visibility.setAppearance('element', nameOf(item), appearance)
+                    this.onAppearance()
+                },
+            )
+            const row = document.createElement('div')
+            row.classList.add('choice', 'whole')
+            row.append(make('span', words.appearance), control.button, control.settings)
+            parts.push(row)
             const button = make('button', words.hideElement)
             button.type = 'button'
             button.classList.add('button')
@@ -173,7 +190,18 @@ export class Details {
             button.classList.add('button')
             const row = document.createElement('li')
             row.classList.toggle('touched', layer === touched)
-            row.append(swatch, label, button)
+            const look = appearanceControl(
+                `touched layer ${layer.place}`,
+                `${layer.thickness} ${layer.role}`,
+                this.visibility.appearance('layer', layerKey(item, layer)),
+                (appearance) => {
+                    for (const each of box.checked ? others : [item]) {
+                        this.visibility.setAppearance('layer', layerKey(each, layer), appearance)
+                    }
+                    this.onAppearance()
+                },
+            )
+            row.append(swatch, label, look.button, button, look.settings)
             const isHidden = (): boolean => this.visibility.has('layer', layerKey(item, layer))
             const follow = (): void => {
                 button.textContent = isHidden() ? words.show : words.hide
@@ -206,6 +234,7 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, content: string): H
 function othersOf(item: Item, project: Project): Item[] {
     const all: Item[] = [
         ...project.walls.map((wall): Item => ({ kind: 'wall', wall })),
+        ...project.roofs.map((roof): Item => ({ kind: 'roof', roof })),
         ...project.objects.map((object): Item => ({ kind: 'object', object })),
     ]
     return all.filter((other) => other.kind === item.kind && typeOf(other) === typeOf(item))
@@ -221,21 +250,25 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
 
     if (item.kind === 'roof') {
         const { roof } = item
+        const type = roof.type === undefined ? undefined : typeOf(roof.type)
         return {
             title: `${words.roof} ${roof.name}`,
+            subtitle: type?.text,
             groups: [
                 {
                     rows: [
+                        ...(roof.type === undefined ? [] : [{ label: words.type, value: roof.type }]),
                         { label: words.level, value: levelOf(roof.level) },
                         // A pitch is said over twelve, as builders do.
                         { label: words.pitch, value: `${round(roof.pitch * 12)}/12` },
                         { label: words.overhang, value: millimetres(roof.overhang) },
-                        { label: words.thickness, value: millimetres(roof.thickness) },
+                        { label: words.thickness, value: millimetres(type ? slopeThickness(type) : roof.thickness) },
                         { label: words.ridge, value: `${roof.ridgeFrom} → ${roof.ridgeTo}` },
                     ],
                 },
-                { title: words.properties, rows: propertyRows(roof.properties) },
+                { title: words.properties, rows: propertyRows([...(type?.properties ?? []), ...roof.properties]) },
             ],
+            layers: type?.layers.length ? { type, touched } : undefined,
             guid: roof.guid,
             line: roof.line,
         }
@@ -247,7 +280,7 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
         const rows: Row[] = [
             { label: words.type, value: opening.type },
             { label: words.inWall, value: wall.name },
-            { label: words.level, value: levelOf(wall.level) },
+            { label: words.level, value: levelOf(opening.level) },
             { label: words.width, value: millimetres(type?.width) },
             { label: words.height, value: millimetres(type?.height) },
         ]
@@ -260,6 +293,12 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
         }
         if (opening.doubled ?? type?.doubled) {
             rows.push({ label: words.doubled, value: words.yes })
+        }
+        if (opening.kind === 'door' && type?.sliding) {
+            rows.push({ label: words.sliding, value: words.yes })
+        }
+        if (opening.kind === 'door' && type?.threshold) {
+            rows.push({ label: words.threshold, value: `${millimetres(type.threshold)}, ${words.aluminium}` })
         }
         return {
             title: `${opening.kind === 'door' ? words.door : words.window} ${opening.name}`,
@@ -312,7 +351,7 @@ function objectSheet(
     project: Project,
     levelOf: (name: string) => string,
 ): Sheet {
-    const type = project.types.find(({ kind, name }) => kind === object.kind && name === object.type)
+    const type = project.types.find(({ kind, name }) => kind === typeKindOf(object.kind) && name === object.type)
     const material = project.materials.find(({ name }) => name === (type ? type.material : object.type))
     const size = object.size ?? [type?.width, type?.height, type?.third].filter((length) => length !== undefined)
     const path = object.from && object.to ? `${object.from.text} → ${object.to.text}` : ''
@@ -326,6 +365,7 @@ function objectSheet(
         { label: words.thickness, value: type?.layers.length ? millimetres(thicknessOf(type)) : '' },
         { label: words.height, value: object.height === undefined ? '' : millimetres(object.height) },
         { label: words.top, value: object.topLevel === undefined ? '' : levelOf(object.topLevel) },
+        { label: words.pitch, value: object.descent ? `${round(object.descent.pitch * 12)}/12` : '' },
         { label: words.steps, value: String(object.steps ?? '') },
         { label: words.trees, value: String(object.trees ?? '') },
     ]
@@ -340,6 +380,11 @@ function objectSheet(
         guid: object.guid,
         line: object.line,
     }
+}
+
+// The thickness of the layers laid on the trusses of a roof.
+function slopeThickness(type: ObjectType): number {
+    return type.layers.reduce((sum, layer) => sum + (layer.studs ? 0 : layer.thickness), 0)
 }
 
 // The rows of the properties of the text; a plain word (*porteur*) is true.

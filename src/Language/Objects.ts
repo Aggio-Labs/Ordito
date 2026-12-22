@@ -5,24 +5,56 @@
 import * as THREE from 'three'
 import { buildFurniture } from './Furniture'
 import type { Item } from './Geometry'
-import { cutColourOf, type Palette } from './Materials'
+import { layJoists, type Strip } from './Joists'
+import type { Look } from './Catalogue'
+import { cutColourOf, finishOf, type Palette } from './Materials'
 import {
     pointOf,
     thicknessOf,
+    undersideOf,
+    uprightOf,
     type Justify,
+    type Layer,
     type Millimetres,
     type ObjectType,
     type Place,
     type PlacedObject,
     type Point,
     type Project,
+    type RunKind,
 } from './Model'
 import { randomFrom } from './Random'
-import { box, frameOf, isInside, parapetProfile, Pieces, raise, sweep, toScene, type Range } from './Shapes'
+import { addRun } from './Runs'
+import {
+    box,
+    frameOf,
+    isInside,
+    layDownSlope,
+    parapetProfile,
+    Pieces,
+    raise,
+    sweep,
+    toScene,
+    turnTexture,
+    withTextureInMetres,
+    type Range,
+} from './Shapes'
+import { addStair } from './Stairs'
 import { buildRock, buildTrees, buildWaterfall, Ground, type Planting } from './Site'
 
 /** The size of the bars of a window when its type gives none. */
 export const usualFrame = 50
+
+/** How what is laid along a path looks when its type names no material. */
+const runFinishes: Record<RunKind, [Look, number]> = {
+    footing: ['concrete', 0xa9a59c],
+    plate: ['wood', 0xe3c08a],
+    flashing: ['metal', 0x8f969c],
+    anchor: ['metal', 0x8f969c],
+    pipe: ['plain', 0xf0f0ec],
+    duct: ['metal', 0xb9bfc4],
+    cable: ['plain', 0xf4e04d],
+}
 
 /** What the objects of a project share while they are drawn. */
 interface Drawing {
@@ -66,8 +98,12 @@ export function buildObjects(project: Project, palette: Palette): THREE.Object3D
  *
  * @param justify - Which part follows the path.
  * @param thickness - The thickness.
+ * @param toStructure - How far its structure is from its exterior face.
  */
-export function acrossOf(justify: Justify, thickness: Millimetres): Range {
+export function acrossOf(justify: Justify, thickness: Millimetres, toStructure = 0): Range {
+    if (justify === 'structure') {
+        return [toStructure - thickness, toStructure]
+    }
     return justify === 'exterior'
         ? [-thickness, 0]
         : justify === 'interior'
@@ -96,8 +132,9 @@ export function addGlass(
     panes: [number, number],
     bar: Millimetres,
     materials: { bars: THREE.Material; glass: THREE.Material },
+    depth = bar,
 ): void {
-    const across: Range = [middle - bar / 2, middle + bar / 2]
+    const across: Range = [middle - depth / 2, middle + depth / 2]
     pieces.add(box(frame, along, [middle - 4, middle + 4], up), materials.glass)
     for (let index = 0; index <= panes[0]; index++) {
         const at = along[0] + (index / panes[0]) * (along[1] - along[0] - bar)
@@ -131,6 +168,18 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
     switch (object.kind) {
         case 'slab':
             return outline && type && buildSlab(drawing, object, type, outline, raised)
+        case 'slope': {
+            const type = drawing.types.get(`roof ${object.type}`)
+            const underside = undersideOf(project, object)
+            if (!type || !underside || !object.descent) {
+                return undefined
+            }
+            // Laid flat, as thick as it is measured upright, then tilted.
+            const upright = uprightOf(object.descent.pitch)
+            const flat = buildSlab(drawing, object, type, underside.outline, thicknessOf(type) * upright, upright)
+            tilt(flat, underside.elevationAt)
+            return flat
+        }
         case 'mass':
             if (!outline || top === undefined || top <= base) {
                 return undefined
@@ -183,8 +232,26 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
             if (!from || !to || !type || !object.steps || top === undefined || top <= base) {
                 return undefined
             }
-            addStair(drawing, pieces, type, [from, to], object.steps, [base, top])
+            addStair(palette, pieces, type, object, [from, to], [base, top])
             break
+        case 'footing':
+        case 'plate':
+        case 'flashing':
+        case 'anchor':
+        case 'pipe':
+        case 'duct':
+        case 'cable': {
+            if (!along || along.length < 2 || !type) {
+                return undefined
+            }
+            const points = along.map((point, index) => ({ ...point, z: base + (object.along?.[index].up ?? 0) }))
+            const across = acrossOf(object.justify, type.width ?? 0)
+            const [look, colour] = runFinishes[object.kind]
+            const material = palette.get(type.material, look, colour)
+            addRun(pieces, object.kind, type, points, across, object.every ?? 0, material)
+            break
+        }
+        case 'device':
         case 'furniture':
             return type && at && buildFurniture(object.name, type, palette, at, base, object.turned)
         case 'terrain': {
@@ -237,8 +304,13 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
     return pieces.build(object.name)
 }
 
-// The points of places, or undefined when there are none or one is unknown.
-function pointsOf(project: Project, places: Place[] | undefined): Point[] | undefined {
+/**
+ * The points of places, or undefined when there are none or one is unknown.
+ *
+ * @param project - The project and its grids.
+ * @param places - The places.
+ */
+export function pointsOf(project: Project, places: Place[] | undefined): Point[] | undefined {
     const points = places?.map((place) => pointOf(project, place))
     return points && points.length > 0 && points.every((point) => point !== undefined) ? points : undefined
 }
@@ -259,31 +331,102 @@ function groundAt(drawing: Drawing, at: Point): Millimetres | undefined {
     return undefined
 }
 
-// A slab, one piece a layer from the top down, with its holes; only its thickest layer is rounded.
+// A slab, one piece a layer from the top down, with its holes; only its thickest layer is rounded. Its
+// layers are stretched when it is then tilted, to keep their thickness across the slope.
 function buildSlab(
     drawing: Drawing,
     object: PlacedObject,
     type: ObjectType,
     outline: Point[],
     top: Millimetres,
+    stretch = 1,
 ): THREE.Object3D {
     const pieces = new Pieces()
-    const holes = object.voids.flatMap((places) => {
-        const points = pointsOf(drawing.project, places)
+    const holes = object.voids.flatMap((hole) => {
+        const points = pointsOf(drawing.project, hole.outline)
         return points ? [points] : []
     })
     const layers = type.layers.length > 0 ? type.layers : [undefined]
     const thickest = Math.max(...type.layers.map((layer) => layer.thickness))
     let under = top
     for (const layer of layers) {
-        const thickness = layer?.thickness ?? thicknessOf(type)
+        const isThickest = !layer || layer.thickness === thickest
+        const thickness = (layer?.thickness ?? thicknessOf(type)) * stretch
         const name = layer?.material ?? type.material
         const material = drawing.palette.get(name, 'concrete', 0xd9c9a8, cutColourOf(layer))
-        const rounding = !layer || thickness === thickest ? (type.rounding ?? 0) : 0
+        const alongX = joistsAlongX(drawing.project, object)
+        if (layer?.studs && alongX !== undefined) {
+            // Seen from below when nothing is under them, or from above when nothing covers them; the
+            // rafters of a slope show at its edges.
+            const isEnclosed = !object.descent && layer !== layers[0] && layer !== layers[layers.length - 1]
+            addJoists(drawing, pieces, layer, alongX, outline, holes, [under - thickness, under], isEnclosed)
+            under -= thickness
+            continue
+        }
+        const rounding = isThickest ? (type.rounding ?? 0) : 0
         pieces.add(raise(outline, holes, [under - thickness, under], rounding), material, layer)
         under -= thickness
     }
-    return pieces.build(object.name)
+    const slab = pieces.build(object.name)
+    // What lies on the joists, as the boards of a deck, runs across them.
+    if (!object.descent && joistsAlongX(drawing.project, object) === true) {
+        for (const part of slab.children as THREE.Mesh[]) {
+            if (!(part.userData.layer as Layer | undefined)?.studs) {
+                turnTexture(part.geometry)
+            }
+        }
+    }
+    return slab
+}
+
+// Whether the joists of a slab run east-west, as from one x grid towards another, or north-south; the
+// rafters of a slope run down it. Undefined when it does not say.
+export function joistsAlongX(project: Project, { joists, descent }: PlacedObject): boolean | undefined {
+    if (descent) {
+        return descent.towards === 'east' || descent.towards === 'west'
+    }
+    return joists && project.grids.find((grid) => grid.name === joists[0])?.axis === 'x'
+}
+
+// Tilts a flat slab: each of its points rises to the elevation of the slope over its place.
+function tilt(slab: THREE.Object3D, elevationAt: (point: Point) => Millimetres): void {
+    for (const part of slab.children as THREE.Mesh[]) {
+        const position = part.geometry.getAttribute('position')
+        for (let index = 0; index < position.count; index++) {
+            const place = { x: position.getX(index) * 1000, y: -position.getZ(index) * 1000 }
+            position.setY(index, position.getY(index) + elevationAt(place) / 1000)
+        }
+        part.geometry.computeVertexNormals()
+        layDownSlope(withTextureInMetres(part.geometry))
+    }
+}
+
+// The joists of a layer of a slab, or the rafters of a slope, and what is between them.
+function addJoists(
+    drawing: Drawing,
+    pieces: Pieces,
+    layer: Layer,
+    alongX: boolean,
+    outline: Point[],
+    holes: Point[][],
+    up: Range,
+    isEnclosed: boolean,
+): void {
+    const turn = (points: Point[]): Point[] => (alongX ? points : points.map(({ x, y }) => ({ x: y, y: x })))
+    const { joists, between } = layJoists(turn(outline), holes.map(turn), layer.studs!)
+    const plan = new THREE.Matrix4()
+    const put = (strips: Strip[], part: Layer): void => {
+        const [look, colour] = finishOf(part)
+        const material = drawing.palette.get(part.material, look, colour, cutColourOf(part))
+        for (const { along, across } of strips) {
+            const [xs, ys] = alongX ? [along, across] : [across, along]
+            pieces.add(box(plan, xs, [-ys[1], -ys[0]], up), material, part, isEnclosed)
+        }
+    }
+    put(joists, layer)
+    if (layer.between) {
+        put(between, layer.between)
+    }
 }
 
 // A glazing along a path, cut in panes no larger than its module.
@@ -312,38 +455,6 @@ function addGlazing(
         const frame = frameOf(along[index], along[index + 1], up[0])
         const middle = (across[0] + across[1]) / 2
         addGlass(pieces, frame, [0, length], [0, up[1] - up[0]], middle, [columns, rows], bar, materials)
-    }
-}
-
-// A straight stair that climbs from the first point to the second; hung, its steps are held by
-// rods from above, or else it is full down to the floor.
-function addStair(
-    drawing: Drawing,
-    pieces: Pieces,
-    type: ObjectType,
-    [from, to]: [Point, Point],
-    steps: number,
-    up: Range,
-): void {
-    const width = type.width ?? 900
-    const thickness = type.thickness ?? 60
-    const length = Math.hypot(to.x - from.x, to.y - from.y)
-    const [run, rise] = [length / steps, (up[1] - up[0]) / steps]
-    const frame = frameOf(from, to, up[0])
-    const across: Range = [-width / 2, width / 2]
-    const material = drawing.palette.get(type.material, 'concrete', 0xd9c9a8)
-    const rods = drawing.palette.get(type.second, 'metal', 0x7f2a1f)
-    for (let step = 0; step < steps; step++) {
-        const top = (step + 1) * rise
-        const start = step * run
-        const bottom = type.hanging ? top - thickness : 0
-        pieces.add(box(frame, [start, start + run + (type.hanging ? 40 : 0)], across, [bottom, top]), material)
-        if (type.hanging && step % 2 === 0) {
-            for (const side of [across[0] + 30, across[1] - 30]) {
-                const rod: Range = [start + run / 2 - 10, start + run / 2 + 10]
-                pieces.add(box(frame, rod, [side - 10, side + 10], [top, up[1] - up[0]]), rods)
-            }
-        }
     }
 }
 

@@ -17,16 +17,17 @@ au rdc
 ```
 
 > [!NOTE]
-> **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les
-> niveaux, les matériaux, les types, les murs avec leurs ouvertures, les toits à
-> deux versants, les dalles, les vitrages, les escaliers, le mobilier et le site.
-> Elle remplacera le format YAML décrit dans [Format](../Format/README.fr.md). La
-> grammaire est dans [Grammar](Grammar), et deux maisons, dans les deux langues,
-> dans [Examples](Examples) : une petite maison, et la Maison sur la cascade de
-> Frank Lloyd Wright, qui pousse le langage aussi loin qu'il va. Ordito lit le
-> texte, le vérifie et l'affiche en 3D à mesure qu'il est écrit
-> (`src/Language`) ; les propriétés, l'export IFC et le formateur viennent
-> ensuite.
+> **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les niveaux,
+> les matériaux, les types, les murs avec leurs ouvertures, les toits à deux
+> versants, les dalles, les vitrages, les escaliers, le mobilier, le site, les
+> jonctions, et les tuyaux, conduits et câbles. La grammaire est dans
+> [Grammar](Grammar), et dix projets, dans les deux langues, dans
+> [Examples](Examples) : une petite maison, une maison à ossature de bois
+> détaillée de ses semelles à ses circuits électriques, la Maison sur la
+> cascade de Frank Lloyd Wright, et sept bâtiments inventés, de la maison de
+> plain-pied à l'usine. Ordito lit le texte, le vérifie, l'affiche en
+> 3D à mesure qu'il est écrit, le met en forme et le traduit (`src/Language`),
+> et l'exporte en IFC (`src/Ifc`).
 
 &nbsp;
 
@@ -81,8 +82,9 @@ Tous les mots du langage d'un fichier sont dans cette langue.
 - **Une ligne, une chose.** Un objet, une couche ou une liste de propriétés.
 - **L'indentation dit ce qui appartient à quoi** : 4 espaces par niveau,
   jamais de tabulation. Une porte indentée sous un mur est dans ce mur.
-- **Une ligne trop longue continue** sur la suivante, indentée de 4 espaces
-  de plus. Seules les lignes `propriétés:` en ont besoin pour l'instant.
+- **Une ligne trop longue continue** sur la suivante, indentée de 8 espaces
+  de plus : avec 4, elle aurait l'air d'une ligne qui lui appartient. On la coupe
+  après une virgule ou après `et`, là où on le veut.
 - **Une virgule sépare les parties d'une ligne.** Dans une liste, le dernier
   élément vient après `et` (`and`) : `sud, est, nord et ouest`.
 
@@ -132,12 +134,17 @@ l'autre. Il suit un **point-virgule** à la fin de la ligne de l'objet :
 ```
 
 - **Il est écrit** sur ce qu'on désigne et suit dans le temps : le projet, le
-  bâtiment, les niveaux, les murs, les portes, les fenêtres et les toits.
+  bâtiment, les niveaux, et tout ce qui y est posé, avec les ouvertures et les
+  trémies.
 - **Il est calculé** pour le reste : un type à partir du guid du projet et de
-  son identifiant, un versant de toit à partir du guid du toit. Il reste le
-  même tant qu'on ne renomme pas le type.
-- **Un objet sans guid en reçoit un** du formateur, à la première écriture.
-  Personne n'a à le taper ni à le dicter.
+  son identifiant, un versant de toit à partir du guid du toit, un montant
+  à partir du guid du mur et de sa place dans ce mur. Il reste le même tant qu'on
+  ne renomme pas le type ou qu'on ne déplace pas le montant. C'est un UUID de
+  version 5, dont l'espace de noms est le guid de ce à quoi la chose appartient.
+- **Un objet sans guid en reçoit un** du formateur, tiré au hasard, quand le
+  projet est enregistré ou exporté pour la première fois. Personne n'a à le
+  taper ni à le dicter. Une ligne copiée avec son guid en reçoit un autre : la
+  première des deux le garde.
 - L'éditeur l'affiche en pâle, comme un commentaire.
 
 ### Les commentaires
@@ -148,6 +155,26 @@ de la ligne. Ordito l'ignore et le garde à sa place.
 ```text
     # Porte arrière à confirmer avec le client.
 ```
+
+### Le formateur
+
+*Mettre en forme*, au-dessus du texte, écrit chaque ligne d'une seule façon ;
+*Enregistrer* et *Exporter* le font aussi, pour qu'un changement ne montre dans
+Git que les lignes qu'il touche. Il règle :
+
+- l'indentation, les espaces, et une ligne vide avant chaque partie du projet ;
+- les longueurs : `0900`, `900.0` et `900 mm` deviennent `900` ;
+- les mots : une apostrophe typographique devient droite, et un mot s'accorde
+  avec ce dont il parle (`porte …, centrée à`, `mur extérieur`, `à etage`) ;
+  en anglais, `centered` devient `centred` ;
+- les guid qui manquent.
+
+Il garde les commentaires, les textes entre parenthèses, l'ordre des lignes et
+les endroits où une longue ligne est coupée. Une ligne qu'Ordito ne peut pas
+lire garde ses mots jusqu'à ce qu'on la corrige.
+
+`npm run vbm:format -- <fichiers>` fait la même chose sur un ordinateur, et
+`npm run language:test` l'essaie sur les exemples.
 
 &nbsp;
 
@@ -190,21 +217,102 @@ Chaque niveau a un identifiant, un nom entre parenthèses et une élévation.
 ```text
 matériaux
     gres (Grès de Pottsville, posé en lits inégaux) aspect pierre, couleur beige
-    beton (Béton peint, ocre clair) aspect béton, couleur ocre clair
-    vitre (Verre clair) aspect verre, couleur A9CFD6
+    clin (Clin de cèdre) aspect clin, couleur cèdre
+    brique (Brique d'argile) aspect brique
+    carreau (Carreaux) aspect céramique 600 x 600, joint 3 gris, couleur ivoire
 ```
 
 Un matériau a un nom, une description, un aspect et une couleur. Il est écrit
 une fois, puis nommé partout : dans une couche (`en gres`, à la fin de la
 ligne), sur la ligne `matériau:` d'un type, ou directement sur un objet du site.
 
-- **L'aspect** donne la texture et le relief : `uni`, `béton`, `pierre`,
-  `dallage`, `roche`, `bois`, `métal`, `verre`, `tissu`, `gravier`, `herbe` ou
-  `eau`.
-- **La couleur** se dit par son nom, suivi de `clair` ou de `foncé` au besoin :
-  `blanc`, `noir`, `gris`, `beige`, `ocre`, `crème`, `brun`, `noyer`, `rouge`,
-  `cherokee`, `orange`, `jaune`, `vert`, `bleu`. Six chiffres et lettres,
-  `A9CFD6`, donnent une teinte exacte.
+L'aspect nomme un des [matériaux de base](Materials.fr.md), près de 500 : il
+donne la texture, le relief et les vraies dimensions des morceaux. `brique` est
+la brique modulaire, 194 x 57 mm à joints de 9.5 mm, posée en panneresse. Sans
+couleur, un matériau prend celle, habituelle, de son aspect.
+
+| Famille | Par exemple |
+| --- | --- |
+| Briques et blocs | `brique`, `brique charbon`, `brique romaine`, `bloc de béton` |
+| Pierres | `pierre`, `granit gris`, `marbre de Carrare`, `quartz blanc`, `ardoise` |
+| Bétons et enduits | `béton`, `béton brut`, `béton poli`, `béton de comptoir`, `crépi` |
+| Parements | `clin`, `clin de cèdre`, `claire-voie`, `bardeau`, `panneau de façade` |
+| Toits | `bardeau d'asphalte`, `joint debout`, `membrane de toit` |
+| Métaux | `métal`, `acier inoxydable brossé`, `laiton poli`, `acier corten` |
+| Bois | `bois`, `chêne blanc`, `noyer`, `contreplaqué`, `bois lamellé` |
+| Planchers | `parquet`, `bâtons rompus`, `linoléum`, `moquette`, `planches` |
+| Céramiques | `céramique`, `faïence`, `petite céramique`, `mosaïque ronde`, `zellige` |
+| Verres | `verre`, `verre extra-clair`, `verre teinté`, `verre réfléchissant` |
+| Tissus | `tissu`, `lin`, `velours`, `tissu écossais`, `cuir` |
+| Isolants | `laine`, `mousse`, `cellulose`, `polyisocyanurate` |
+| Site | `pavé`, `asphalte`, `gravier`, `herbe`, `eau` |
+
+### Le fini
+
+Un fini peut suivre l'aspect, après une virgule. Il change le lustre, la force
+du grain et le relief, pas la couleur nommée.
+
+```text
+matériaux
+    porte (Porte de chêne) aspect chêne blanc, verni
+    armoire (Armoires) aspect érable, peint, couleur sauge
+    comptoir (Comptoir) aspect béton de comptoir, poli
+```
+
+`brut`, `mat`, `satiné`, `lustré`, `poli`, `huilé`, `teint`, `verni`, `peint`,
+`laqué`, `vieilli`.
+
+### Un motif propre au projet
+
+Après l'aspect, un matériau peut dire comment il est posé. Ce qu'il ne dit pas
+reste comme son aspect le veut d'habitude.
+
+```text
+matériaux
+    clin-large (Clin large, debout) aspect clin 200, vertical, couleur marine
+    longue (Brique) aspect brique 295 x 57, joint 10 gris foncé, joints au tiers
+    plancher (Noyer) aspect bois 900 x 150, en bâtons rompus, couleur noyer
+    dalles (Panneaux de béton) aspect béton 1500 x 1500, joint 12, joints alignés
+```
+
+| Écrit | Ce que ça dit |
+| --- | --- |
+| `600 x 300` | la longueur d'un morceau par la hauteur d'un rang |
+| `200` | la hauteur d'un rang seule ; un morceau carré reste carré |
+| `joint 3` | la largeur des joints ; une couleur peut suivre |
+| `joints alignés` | les joints sont l'un au-dessus de l'autre |
+| `joints décalés` | chaque rang avance d'un demi-morceau sur celui du dessous |
+| `joints au tiers` | chaque rang avance d'un tiers de morceau |
+| `joints au hasard` | les joints tombent n'importe où |
+| `en bâtons rompus` | les morceaux sont d'équerre l'un avec l'autre |
+| `en chevrons` | les morceaux, coupés à 45°, se rejoignent en pointe |
+| `en panier` | des carrés de morceaux, en travers l'un de l'autre |
+| `en hexagones` | des morceaux à six côtés, de la largeur du rang |
+| `en pastilles` | des morceaux ronds |
+| `en écailles` | des morceaux arrondis qui se couvrent |
+| `damier noir` | un morceau sur deux prend cette couleur |
+| `vertical`, `horizontal` | le sens des rangs ; nord-sud ou est-ouest au sol |
+
+Tout aspect se pose ainsi, même celui qui n'a pas de morceaux, comme `béton` ou
+`bois`. Sur une terrasse ou un plancher à solives, les morceaux vont en travers
+des solives ; sur un toit, les rangs sont de niveau et les joints debout
+descendent la pente.
+
+### Les couleurs
+
+Une couleur se dit par son nom, suivi de `clair` ou de `foncé` au besoin ; six
+chiffres et lettres, `A9CFD6`, donnent une teinte exacte.
+
+`blanc`, `ivoire`, `crème`, `beige`, `sable`, `taupe`, `gris`, `charbon`,
+`anthracite`, `noir`, `brun`, `ocre`, `rouge`, `bourgogne`, `cherokee`,
+`terracotta`, `orange`, `jaune`, `or`, `olive`, `vert`, `sauge`, `turquoise`,
+`bleu`, `marine`, `violet`, `rose`, `cèdre`, `épinette`, `pin`, `pruche`,
+`chêne`, `érable`, `bouleau`, `frêne`, `cerisier`, `noyer`, `teck`, `ipé`,
+`argile`, `calcaire`, `grès`, `ardoise`, `acier`, `galvanisé`, `aluminium`,
+`cuivre`, `laiton`, `bronze`, `perle`, `écru`, `graphite`, `argent`, `ciel`,
+`cobalt`, `pétrole`, `émeraude`, `menthe`, `kaki`, `moutarde`, `corail`,
+`saumon`, `pêche`, `lavande`, `prune`, `rouille`, `chocolat`, `hêtre`, `mélèze`,
+`acajou`, `wengé`.
 
 &nbsp;
 
@@ -225,7 +333,7 @@ type mur M1 (Mur extérieur 2x6)
             entre les montants, isolation (Laine minérale)
         13 finition (Gypse)
     propriétés: extérieur, porteur, résistance au feu 45 min,
-        transmission thermique 0.28 W/m²K
+            transmission thermique 0.28 W/m²K
 ```
 
 Une couche se lit « 19 mm de revêtement », suivie de sa description :
@@ -239,6 +347,9 @@ Une couche peut avoir des montants : `montants 38 aux 400` donne leur
 à l'épaisseur du mur. Ordito dessine les montants, les lisses, la sablière
 double, et les pièces autour des ouvertures.
 
+`fourrures 64 aux 400` pose plutôt des lattes côte à côte, sans lisse ni linteau.
+L'air entre elles reste vide.
+
 ### Un type de porte ou de fenêtre
 
 ```text
@@ -250,10 +361,61 @@ type fenêtre F1 (Fenêtre du salon)
 - `géométrie:` donne la largeur puis la hauteur, et pour une fenêtre son
   allège, la hauteur de son appui au-dessus du niveau.
 - Une porte s'écrit de la même façon, sans allège.
+- `embrasure 19` ferme les bords du trou avec des planches de 19 mm, sur toute
+  l'épaisseur du mur.
 - `linteau 235` donne la hauteur du linteau au-dessus de l'ouverture, dans un
   mur à montants. Sans lui, le linteau est dessiné de l'épaisseur d'un montant.
 - `montants doublés` met deux montants de chaque côté de l'ouverture : celui qui
   la touche porte le linteau, l'autre monte jusqu'à la sablière.
+- `coulissante` fait glisser les panneaux d'une porte au lieu de les faire
+  tourner. `divisée en 2 x 1` en donne le nombre : de deux, le second glisse
+  devant le premier ; de trois, celui du milieu ; de quatre, les deux du milieu
+  s'écartent. Un panneau seul, comme la porte d'un ascenseur, entre dans le mur,
+  vers son début.
+- `seuil 30` pose sous une porte un seuil d'aluminium de 30 mm de haut, sur toute
+  l'épaisseur du mur.
+
+### Un type de toit et un type de dalle
+
+Leurs couches se lisent `de haut en bas`. La structure d'un toit peut être faite
+de fermes ou de chevrons, et celle d'une dalle de solives, avec ce qui remplit
+l'espace entre eux :
+
+```text
+type toit TR (Toit sur fermes)
+    couches, de haut en bas
+        11 support (Panneau OSB)
+        300 structure (Fermes), fermes 38 aux 600
+    géométrie: talon 350
+
+type dalle PB (Plancher sur solives)
+    couches, de haut en bas
+        16 support (Contreplaqué)
+        235 structure (Solives 2x10), solives 38 aux 400
+            entre les solives, isolation (Laine minérale)
+        19 structure (Fourrures 1x3), fourrures 64 aux 600
+
+type dalle TE (Terrasse de cèdre)
+    couches, de haut en bas
+        32 revêtement (Planches de cèdre)
+        184 structure (Solives 2x8), solives 38 aux 400, solive de rive 76
+
+type toit TC (Versant à chevrons)
+    couches, de haut en bas
+        6 revêtement (Bardeaux d'asphalte)
+        16 support (Contreplaqué)
+        286 structure (Chevrons 2x12), chevrons 38 aux 600
+            entre les chevrons, isolation (Cellulose soufflée)
+```
+
+`talon` est la hauteur des fermes à la face des murs : il laisse la place de
+l'isolant au-dessus d'eux. Les fermes portent un toit à deux versants ; les
+chevrons, un versant.
+
+`solive de rive 76` ferme une dalle au bout de ses solives, par une pièce de
+76 mm (deux de 38 mm) ; une solive longe aussi chacun de ses autres côtés. Elle
+va dans une terrasse ou un balcon ; dans un plancher, une `lisse` le long des
+murs en tient lieu.
 
 ### Les autres types
 
@@ -274,13 +436,19 @@ type meuble TC (Tabouret à trois pieds)
 
 | Type | Ce que dit `géométrie:` | `matériau:` |
 | --- | --- | --- |
-| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `embrasure`, `divisée en 2 x 4`, `cadre`, et pour une porte `coulissante`, `seuil` | le cadre, puis le verre |
 | `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
 | `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
 | `poteau` | largeur x profondeur, ou `rond` et son diamètre | le poteau |
 | `poutre` | largeur x hauteur | la poutre |
-| `escalier` | `largeur`, `épaisseur` des marches, `suspendu` | les marches, puis les tiges |
+| `escalier` | `largeur` et `épaisseur` des marches, `suspendu`, `limons` ou `limons crantés`, `garde-corps 920` | les marches, puis les limons ou les tiges |
+| `semelle`, `lisse` | largeur x hauteur | la pièce |
+| `solin` | sa saillie x hauteur, `épaisseur` | la tôle |
+| `ancrage` | diamètre x longueur | le boulon |
+| `tuyau`, `câble` | `rond` et son diamètre | le tuyau, le câble |
+| `conduit` | `rond` et son diamètre, ou largeur x hauteur | le conduit |
+| `appareil` | `forme`, puis largeur x profondeur x hauteur | l'appareil |
 | `meuble` | `forme`, puis largeur x profondeur x hauteur | le meuble, puis ses coussins, son dessus ou son abat-jour |
 
 On dit la forme d'un meuble, et Ordito en dessine les pièces : `table`,
@@ -336,9 +504,10 @@ au rdc
 
 - **son tracé** : `de A/1 à B/1`, d'un point à un autre ;
 - **sa position sur le tracé** : `face extérieure sur l'axe`,
-  `face intérieure sur l'axe` ou `centré sur l'axe` ;
+  `face intérieure sur l'axe`, `centré sur l'axe`, ou `structure sur l'axe` quand
+  la face extérieure de sa structure suit le tracé ;
 - **son haut** : `jusqu'au toit`, le niveau où il s'arrête, ou une hauteur,
-  `hauteur 2400`.
+  `hauteur 2400`, ou `sous V-1 et V-2`, les versants jusqu'auxquels il monte.
 
 Le côté extérieur d'un mur est à sa droite, en regardant de son début vers sa
 fin. Une maison tracée dans le sens inverse des aiguilles d'une montre, comme
@@ -367,13 +536,52 @@ au toit
   `faîte de A à B` donne la direction du faîte, au milieu des murs.
 - `géométrie:` donne la pente, le débord (mesuré à l'horizontale depuis la
   face extérieure des murs) et l'épaisseur.
-- Un toit n'a pas de type pour l'instant : sa géométrie et ses propriétés
-  sont écrites sur lui.
+- `toit T1 en TR à deux versants…` lui donne un type, dont les couches et les
+  fermes sont alors dessinées ; sans type, c'est un plein de son épaisseur.
+- `, pignons en MR` à la fin de la ligne ferme ses deux bouts avec des murs d'un
+  type.
+
+### Un versant
+
+Un toit qui n'a pas deux versants pareils s'écrit versant par versant : un
+appentis, un toit asymétrique, une noue.
+
+```text
+au rdc
+    versant V-1 en TC, contour A/1, C/1, C/2 et A/2,
+            pente 4/12 vers le sud, pied à 2600
+    versant V-2 en TC, contour A/2, C/2, C/3 et A/3,
+            pente 9/12 vers le nord, pied à 2017
+        trémie T-1, contour B/3 décalé 2000 sud, B/3 décalé 1000 est 2000 sud,
+                B/3 décalé 1000 est 1000 sud et B/3 décalé 1000 sud
+    mur est en M1, de C/1 à C/3, structure sur l'axe, sous V-1 et V-2
+```
+
+- `contour` donne ses points vus en plan ; une `trémie` indentée dessous le perce.
+- `pente 4/12 vers le sud` donne sa pente et le côté vers lequel l'eau descend :
+  `vers le nord`, `vers le sud`, `vers l'est` ou `vers l'ouest`. Les chevrons
+  descendent du même côté.
+- `pied à 2600` est la hauteur de son dessous au point le plus bas de son
+  contour, mesurée depuis son niveau.
+- Son type est un type de toit, à chevrons ou plein. Ses épaisseurs se mesurent
+  d'équerre avec la pente.
+
+Un mur `sous` des versants est coupé en biais sous eux, et change de pente là où
+ils se rencontrent. Sa structure s'arrête sous les chevrons, avec deux sablières
+qui suivent la pente ; ce qui la couvre dehors monte jusqu'au support du toit,
+pour que l'isolant du mur rejoigne celui du toit. Si le versant dépasse le mur,
+tout s'arrête dessous.
+
+Un mur peut aussi se poser sur des versants : `base sur V-3 et V-4`, après son
+haut. Son bas suit alors le dessus de leur couverture, comme le pignon d'un étage
+au-dessus d'un toit bas : `mur P-1 en MC, de A/3 à A/1, sous V-1, base sur V-3`.
 
 ### Un point décalé
 
 Un point est une intersection de grilles, et au besoin la distance qui l'en
-sépare : `A/1 décalé 1200 est 600 nord`. Une liste de points, comme un contour,
+sépare : `A/1 décalé 1200 est 600 nord`. Ce qui monte, un tuyau, un conduit ou
+un câble, ajoute une hauteur au-dessus du niveau :
+`A/1 décalé 1200 est 2400 haut`. Une liste de points, comme un contour,
 finit par `et`, et peut continuer sur la ligne suivante après une virgule.
 
 ### Les autres objets
@@ -387,7 +595,7 @@ au premier
         trémie T-1, contour A/1 décalé 900 est 900 nord,
                 A/1 décalé 1900 est 900 nord et A/1 décalé 1900 est 3900 nord
     vitrage V-1 en VS, le long de A/1, B/1 et B/2, jusqu'au toit, base 900
-    escalier E-1 en ES, de A/1 à A/2, jusqu'au toit, 15 marches
+    escalier E-1 en ES, de A/1 à A/2, jusqu'au toit, 15 marches, garde-corps à gauche
     meuble T-1 en TC, à A/1 décalé 1200 est 600 nord, tourné 90
 ```
 
@@ -398,7 +606,7 @@ au premier
 | `parapet` | type | `le long de`, position sur le tracé, `base` |
 | `poteau` | type | `à`, haut, `base`, `tourné` |
 | `poutre` | type | `de … à …`, `dessus à` |
-| `escalier` | type | `de … à …` en montant, haut, `15 marches`, `base` |
+| `escalier` | type | `de … à …` en montant, haut, `15 marches`, `base`, `garde-corps`, `main courante` |
 | `meuble` | type | `à`, `tourné`, `base` |
 | `massif` | matériau | `contour`, haut, `base` : une cheminée, une pile, un muret |
 
@@ -408,6 +616,41 @@ au premier
 - `dessus à` est la hauteur du dessus de l'objet, mesurée depuis son niveau.
 - `tourné` est un angle en degrés, dans le sens inverse des aiguilles d'une
   montre. Un meuble qui n'est pas tourné regarde le sud.
+- Une dalle à solives ou à fourrures dit leur sens, d'une grille vers une
+  autre : `solives de 1 à 3`, `fourrures de A à E`.
+- Un escalier va de son pied au bord du plancher où il arrive. Ses marches
+  comptent toutes les hauteurs : sur `limons`, la dernière est ce plancher.
+  `largeur` est la largeur libre des marches ; les `limons` sont de chaque côté,
+  les `limons crantés` en dessous, et leur nombre est l'épaisseur de la planche.
+- `garde-corps à gauche`, `à droite` ou `des deux côtés` ferme les côtés ouverts
+  d'un escalier, vus en montant ; `main courante` ne pose qu'une lisse, le long
+  d'un mur. Le type en donne la hauteur au-dessus du nez des marches, et le
+  matériau si ce n'est pas le second : `garde-corps 920 en acier`.
+
+### Les jonctions et les réseaux
+
+Ce qui joint deux parties d'un bâtiment, et ce qui amène l'eau, l'air et le
+courant, se pose le long d'un tracé :
+
+```text
+au rdc
+    semelle SE-1 en SE, le long de A/1, E/1 et E/3, centrée sur l'axe, base -2840
+    lisse LA-1 en LA, le long de A/1 et E/1, face extérieure sur l'axe, base -290
+    ancrage BA-1 en BA, le long de A/1 et E/1, base -500, aux 1700
+    solin SO-1 en SL, le long de A/1 et E/1, base 2100
+    tuyau EF-1 en EF, le long de A/1 décalé 300 est,
+            A/1 décalé 300 est 2400 haut et B/1 décalé 2400 haut
+    appareil PR-1 en PD, à A/1 décalé 600 est, base 300
+```
+
+| Genre | Ses parties | Ce que c'est |
+| --- | --- | --- |
+| `semelle` | `le long de`, position sur le tracé, `base` | sous un mur de fondation |
+| `lisse` | `le long de`, position sur le tracé, `base` | une lisse d'assise, une solive de rive, une bordure de toit, une poutre composée |
+| `solin` | `le long de`, `base` | une tôle en L : une aile monte sur le tracé, l'autre sort à sa droite |
+| `ancrage` | `le long de`, `aux`, `base` | des boulons debout sur le tracé, d'un bout à l'autre |
+| `tuyau`, `conduit`, `câble` | `le long de`, `base` | une pièce droite d'un point au suivant |
+| `appareil` | `à`, `tourné`, `base` | une prise, un interrupteur, un luminaire, un panneau, un chauffe-eau |
 
 ### Le site
 
@@ -434,6 +677,39 @@ au rdc
   places, loin des dalles, des massifs et de l'eau. Un arbre est `feuillu`,
   `conifère` ou `arbuste` ; `en` et un matériau donnent la couleur des feuilles.
 
+### Les notes
+
+```text
+au rdc
+    note N-1 (Allège à confirmer), à A/1 décalé 5750 est 900 haut
+```
+
+Une note est une remarque laissée à un endroit du bâtiment : son identifiant, son
+texte entre parenthèses, puis `à` et un point, avec sa hauteur au-dessus du niveau
+au besoin. Elle n'est pas construite, et n'est pas exportée en IFC. *Notes*,
+au-dessus de la vue 3D, écrit la ligne de l'endroit touché.
+
+*Pourquoi : un commentaire après `#` parle d'une ligne du texte ; une note parle
+d'un endroit du bâtiment, donc elle s'y montre et suit les grilles.*
+
+&nbsp;
+
+## Un changement, de la voix à Git
+
+À la demande « déplace la fenêtre F-101 de 300 mm vers l'est », une personne ou
+une IA change une ligne :
+
+```diff
+-        fenêtre F-101 en F1, centrée à 5750; 28xOADLVnBTv0As74UPxbm
++        fenêtre F-101 en F1, centrée à 6050; 28xOADLVnBTv0As74UPxbm
+```
+
+- **Une demande, un commit**, dont le message dit ce qui a changé dans les mots
+  du dessin : « Mur sud : fenêtre F-101 déplacée de 300 mm vers l'est ».
+- **Seulement ce qui est demandé** : les lignes autour restent telles quelles.
+- **Ordito ne trouve aucun problème** dans le texte avant le commit ; sinon, le
+  changement n'est pas fait et la raison est donnée.
+
 &nbsp;
 
 ## La classe IFC
@@ -454,7 +730,8 @@ autre, on l'ajoute à la fin de la ligne, avant le guid :
 | `mur` | `IfcWall`, `IfcMaterialLayerSetUsage` | `IfcWallType`, `IfcMaterialLayerSet` |
 | `porte` | `IfcDoor` dans un `IfcOpeningElement` | `IfcDoorType` |
 | `fenêtre` | `IfcWindow` dans un `IfcOpeningElement` | `IfcWindowType` |
-| `toit` | `IfcRoof`, une `IfcSlab` par versant | |
+| `toit` | `IfcRoof`, une `IfcSlab` par versant | `IfcRoofType` |
+| `versant` | `IfcSlab`, type prédéfini `ROOF` | `IfcSlabType` |
 | `dalle` | `IfcSlab` | `IfcSlabType` |
 | `vitrage` | `IfcCurtainWall` | `IfcCurtainWallType` |
 | `parapet` | `IfcRailing` | `IfcRailingType` |
@@ -463,9 +740,41 @@ autre, on l'ajoute à la fin de la ligne, avant le guid :
 | `escalier` | `IfcStair` | `IfcStairType` |
 | `meuble` | `IfcFurniture` | `IfcFurnitureType` |
 | `massif` | `IfcBuildingElementProxy` | |
+| `semelle` | `IfcFooting` | `IfcFootingType` |
+| `lisse` | `IfcMember` | `IfcMemberType` |
+| `solin` | `IfcCovering` | `IfcCoveringType` |
+| `ancrage` | `IfcMechanicalFastener` | `IfcMechanicalFastenerType` |
+| `tuyau` | `IfcPipeSegment` | `IfcPipeSegmentType` |
+| `conduit` | `IfcDuctSegment` | `IfcDuctSegmentType` |
+| `câble` | `IfcCableSegment` | `IfcCableSegmentType` |
+| `appareil` | `IfcDistributionElement` | `IfcDistributionElementType` |
 | `terrain` | `IfcGeographicElement` | |
 | `plan d'eau`, `chute d'eau` | `IfcGeographicElement` | |
 | `rocher`, `arbre`, `boisé` | `IfcGeographicElement` | |
+
+Une classe qu'Ordito ne sait pas écrire est signalée avec les problèmes du
+texte ; une porte et une fenêtre ne peuvent que s'échanger la leur.
+
+### L'export
+
+*Exporter* écrit le projet en IFC4, en millimètres, avec ses couleurs.
+
+- **Un mur ou une dalle sans montants** est un seul solide, ses couches à côté
+  (`IfcMaterialLayerSetUsage`), avec ses ouvertures : le mur qu'un autre logiciel
+  lit comme le sien.
+- **Un mur ou une dalle avec des montants, des solives ou des fourrures** est fait
+  de ses pièces (`IfcRelAggregates`) : chaque couche est une
+  `IfcBuildingElementPart`, chaque montant, lisse et fourrure un `IfcMember`,
+  chaque linteau et solive une `IfcBeam`. Un versant s'écrit comme une dalle, avec
+  ses chevrons en `IfcMember`. Les fermes d'un toit sont des
+  `IfcElementAssembly`, faites de leurs membrures.
+- **Le reste** a la forme dessinée dans la vue, et un poteau ou une poutre son
+  solide.
+- **Le site** (terrain, eau, rochers, arbres) est dans l'`IfcSite`, pas dans un
+  niveau.
+- **Les propriétés** vont dans l'ensemble standard de la classe
+  (`Pset_WallCommon`) ; celle que cet ensemble n'a pas va dans un ensemble nommé
+  `Ordito`.
 
 &nbsp;
 
@@ -486,8 +795,22 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `isolation`, `membrane`, `finition` | `insulation`, `membrane`, `finish` |
 | `montants 38 aux 400` | `studs 38 every 400` |
 | `entre les montants` | `between the studs` |
+| `solives`, `entre les solives` | `joists`, `between the joists` |
+| `solive de rive` | `rim joist` |
+| `fermes`, `fourrures` | `trusses`, `furring` |
+| `chevrons`, `entre les chevrons` | `rafters`, `between the rafters` |
+| `talon`, `embrasure`, `limons` | `heel`, `lining`, `stringers` |
+| `limons crantés`, `garde-corps`, `main courante` | `cut stringers`, `guard`, `handrail` |
+| `à gauche`, `à droite`, `des deux côtés` | `on the left`, `on the right`, `on both sides` |
+| `solives de 1 à 3` | `joists from 1 to 3` |
+| `structure sur l'axe` | `structure on the axis` |
+| `pignons en` | `gables of` |
+| `semelle`, `lisse`, `solin` | `footing`, `plate`, `flashing` |
+| `ancrage`, `aux` | `anchor`, `every` |
+| `tuyau`, `conduit`, `câble`, `appareil` | `pipe`, `duct`, `cable`, `device` |
 | `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
 | `montants doublés` | `doubled studs` |
+| `coulissante`, `seuil` | `sliding`, `threshold` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
 | `résistance au feu` | `fire rating` |
@@ -501,6 +824,10 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `jusqu'au toit`, `hauteur` | `up to toit`, `height` |
 | `porte`, `fenêtre`, `centrée à` | `door`, `window`, `centred at` |
 | `toit T1 à deux versants sur` | `roof T1 with two slopes over` |
+| `versant`, `pied à` | `slope`, `foot at` |
+| `pente 4/12 vers le nord` | `pitch 4/12 down to the north` |
+| `sous V-1 et V-2` | `under V-1 and V-2` |
+| `base sur V-3` | `base on V-3` |
 | `faîte de A à B` | `ridge from A to B` |
 | `pente`, `débord`, `épaisseur` | `pitch`, `overhang`, `thickness` |
 | `et` | `and` |
@@ -508,7 +835,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `matériau:`, `clair`, `foncé` | `material:`, `light`, `dark` |
 | `couches, de haut en bas` | `layers, from the top down` |
 | `décalé 1200 est 600 nord` | `offset 1200 east 600 north` |
-| `ouest`, `sud` | `west`, `south` |
+| `ouest`, `sud`, `haut` | `west`, `south`, `up` |
 | `dalle`, `trémie`, `vitrage` | `slab`, `void`, `glazing` |
 | `parapet`, `poteau`, `poutre` | `parapet`, `column`, `beam` |
 | `escalier`, `meuble`, `massif` | `stair`, `furniture`, `mass` |
@@ -521,11 +848,14 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `bord arrondi`, `rond`, `largeur` | `rounded edge`, `round`, `width` |
 | `divisée en`, `module`, `cadre` | `divided in`, `module`, `frame` |
 | `suspendu`, `forme` | `hanging`, `shape` |
+| `note` | `note` |
 | `classe IFC` | `IFC class` |
 
-Ordito traduit les mots du langage tout seul. Les textes entre parenthèses se
-traduisent à la main ou par l'IA ; les deux fichiers de [Examples](Examples)
-sont le même projet, ligne pour ligne.
+*Traduire*, au-dessus du texte, écrit le projet dans l'autre langue : Ordito
+connaît le jumeau de chaque mot (`src/Language/Words.ts`), et les guid restent,
+donc c'est toujours le même projet. Les commentaires et les textes entre
+parenthèses se traduisent à la main ou par l'IA ; les deux fichiers de
+[Examples](Examples) sont le même projet, ligne pour ligne.
 
 &nbsp;
 
@@ -557,13 +887,19 @@ Ces points seront fixés avec la grammaire, avant la version 1 :
 
 - **La version du langage** dans la première ligne du projet, pour que chaque
   changement du langage ait son script de migration.
-- **Les unités impériales** (`3'-6"`, `36"`), que le format YAML accepte.
+- **Les unités impériales** (`3'-6"`, `36"`).
 - **Un projet en plusieurs fichiers**, un par niveau par exemple, quand il
   devient long.
 - **Les courbes** : un mur, un parapet ou un vitrage arrondi, un escalier
   tournant.
 - **La forme des objets faits sur mesure** : un meuble, un rocher ou un plafond
   à gradins que les formes du langage ne rendent pas.
+- **Les autres pièces d'une charpente** : étriers, entremises, croix de
+  Saint-André, gouttières.
+- **Les circuits** : quel disjoncteur alimente quel appareil, et quel appareil
+  sanitaire un tuyau dessert.
 - **La répétition** : huit poutres au même écart, écrites en une ligne.
-- La suite des objets : pièces, plafonds, murs joints entre eux, cotes, et les
-  détails 2D.
+- La suite des objets : pièces, plafonds, murs joints entre eux, et les détails
+  2D.
+- **Les cotes**, qui nomment ce qu'elles mesurent (la face d'un mur, le centre
+  d'une porte, une grille) et bougent avec.

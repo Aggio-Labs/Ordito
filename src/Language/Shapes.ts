@@ -47,7 +47,8 @@ export class Pieces {
 
     /**
      * Puts the pieces together in an object; each mesh keeps its layer in `userData.layer`, and
-     * `userData.isEnclosed`, by which Visibility.ts draws it only when something shows it.
+     * `userData.isEnclosed`, by which Visibility.ts draws it only when something shows it, and the number
+     * of corners of each piece in `userData.pieces`, by which the export tells them apart.
      *
      * @param name - The name of the object.
      */
@@ -56,6 +57,7 @@ export class Pieces {
         object.name = name
         for (const { material, layer, isEnclosed, shapes } of this.groups) {
             const mesh = new THREE.Mesh(mergeGeometries(shapes), material)
+            mesh.userData.pieces = shapes.map((shape) => shape.getAttribute('position').count)
             shapes.forEach((shape) => shape.dispose())
             mesh.name = name
             mesh.castShadow = !material.transparent
@@ -135,6 +137,43 @@ export function withTextureInMetres(source: THREE.BufferGeometry): THREE.BufferG
 }
 
 /**
+ * Lays the textures of the sloping faces of a shape down their slope, at their full size: the courses
+ * of a roof are level, and its seams run down.
+ *
+ * @param geometry - The shape, its textures already in metres.
+ */
+export function layDownSlope(geometry: THREE.BufferGeometry): void {
+    const [position, uv] = [geometry.getAttribute('position'), geometry.getAttribute('uv')]
+    const normal = new THREE.Vector3()
+    const triangle = new THREE.Triangle()
+    for (let index = 0; index + 2 < position.count; index += 3) {
+        triangle.setFromAttributeAndIndices(position, index, index + 1, index + 2).getNormal(normal)
+        const rise = Math.hypot(normal.x, normal.z)
+        if (Math.abs(normal.y) < 0.3 || rise < 0.01) {
+            continue
+        }
+        for (let corner = index; corner < index + 3; corner++) {
+            const along = Math.abs(normal.x) > Math.abs(normal.z) ? position.getZ(corner) : position.getX(corner)
+            uv.setXY(corner, along, position.getY(corner) / rise)
+        }
+    }
+}
+
+/**
+ * Turns the texture a quarter on the flat faces of a shape: it then runs north-south.
+ *
+ * @param geometry - The shape, its textures already in metres.
+ */
+export function turnTexture(geometry: THREE.BufferGeometry): void {
+    const [normal, uv] = [geometry.getAttribute('normal'), geometry.getAttribute('uv')]
+    for (let index = 0; index < uv.count; index++) {
+        if (Math.abs(normal.getY(index)) > 0.9) {
+            uv.setXY(index, uv.getY(index), uv.getX(index))
+        }
+    }
+}
+
+/**
  * A box between two ends along each axis of a frame, in millimetres.
  *
  * @param frame - The frame the box is in: x along, y up, z across.
@@ -147,6 +186,46 @@ export function box(frame: THREE.Matrix4, along: Range, across: Range, up: Range
     return new THREE.BoxGeometry(size[0], size[1], size[2])
         .translate((along[0] + along[1]) / 2000, (up[0] + up[1]) / 2000, (across[0] + across[1]) / 2000)
         .applyMatrix4(frame)
+}
+
+/**
+ * A flat shape pushed along a line: the member of a truss, the layer of a gable.
+ *
+ * @param points - The points around the shape, which is convex.
+ * @param by - Which way it is pushed, and how far.
+ */
+export function push(points: THREE.Vector3[], by: THREE.Vector3): THREE.BufferGeometry {
+    const far = points.map((point) => point.clone().add(by))
+    const corners = points.map((_, index) => index)
+    return join(
+        [points],
+        [far],
+        corners.slice(2).map((corner) => [0, corner - 1, corner]),
+    )
+}
+
+/**
+ * A solid between two flat shapes, each point of one joined to that of the other: a layer of a wall
+ * under a slope, whose ends may be cut at an angle.
+ *
+ * @param rings - The points around the first shape, then around each of its holes, the other way round.
+ * @param far - Those of the other shape, in the same order.
+ * @param faces - The triangles that fill the shape, by the places of their points in all the rings, turning as the
+ * first ring does.
+ */
+export function join(rings: THREE.Vector3[][], far: THREE.Vector3[][], faces: number[][]): THREE.BufferGeometry {
+    const [near, across] = [rings.flat(), far.flat()]
+    const points = faces.flatMap(([a, b, c]) => [near[a], near[c], near[b], across[a], across[b], across[c]])
+    for (const [ring, one] of rings.entries()) {
+        const other = far[ring]
+        for (let index = 0; index < one.length; index++) {
+            const next = (index + 1) % one.length
+            points.push(one[index], one[next], other[next], one[index], other[next], other[index])
+        }
+    }
+    const geometry = new THREE.BufferGeometry().setFromPoints(points)
+    geometry.computeVertexNormals()
+    return geometry
 }
 
 /**

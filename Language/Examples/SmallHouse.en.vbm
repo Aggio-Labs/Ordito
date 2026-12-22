@@ -27,22 +27,28 @@ levels
     rdc (Ground floor) at 0; 3VZv2EmjnEF8lkX3QKXKNG
     toit (Roof) at 2700; 1Ine0fA2r7qBZZxXK1zA4u
 
+materials
+    clin (Stained wood siding) look siding, colour cedar
+    copeaux (OSB panel) look strand board
+    gypse (Painted gypsum) look plain, colour white
+    laine (Mineral wool) look wool
+
 type wall M1 (Exterior wall 2x6)
     layers, from the outside in
-        19 cladding (Wood siding, stained, laid horizontally)
-        11 sheathing (OSB sheathing)
+        19 cladding (Wood siding, stained, laid horizontally) of clin
+        11 sheathing (OSB sheathing) of copeaux
         140 structure (2x6 studs), studs 38 every 400
-            between the studs, insulation (Mineral wool)
-        13 finish (Gypsum board)
+            between the studs, insulation (Mineral wool) of laine
+        13 finish (Gypsum board) of gypse
     properties: exterior, load-bearing, fire rating 45 min,
-        thermal transmittance 0.28 W/m²K
+            thermal transmittance 0.28 W/m²K
 
 type door P1 (Front door)
-    geometry: 914 x 2032
+    geometry: 914 x 2032, threshold 25
     properties: exterior, thermal transmittance 1.8 W/m²K
 
 type door P2 (Back door)
-    geometry: 864 x 2032
+    geometry: 914 x 2032, threshold 25
     properties: exterior, thermal transmittance 1.8 W/m²K
 
 type window F1 (Living room window)
@@ -68,6 +74,7 @@ on rdc
         door P-102 of P2, centred at 6432; 217ue6y$LF9wB1D6LXD8dN
     wall ouest of M1, from A/2 to A/1, exterior face on the axis, up to toit; 2fsmSX7SvABuvrH3FjgWro
         window F-103 of F3, centred at 3100; 1URNaxUIb8w8sMlLTiB7xc
+    note N-1 (Check the height of the sill with the client), at A/1 offset 5750 east 900 up; 0JXIs04HjDThQNxQKDDiX0
 
 on toit
     roof T1 with two slopes over sud, est, nord and ouest, ridge from A to B; 2mMmwOafL2Agwr$cGNLciG

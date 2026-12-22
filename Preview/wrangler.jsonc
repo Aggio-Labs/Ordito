@@ -1,0 +1,14 @@
+// wrangler.jsonc - how the preview site is published on Cloudflare Workers (npx wrangler deploy
+// --config Preview/wrangler.jsonc), at https://ordito-dev.aggiolabs.app: only files, no code
+// Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ordito-dev",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Cloudflare writes the DNS record and the certificate of this name by itself.
+  "routes": [{ "pattern": "ordito-dev.aggiolabs.app", "custom_domain": true }],
+  // Filled by preview.yml: a folder per open pull request, and the page that lists them.
+  "assets": { "directory": "../dist" }
+}

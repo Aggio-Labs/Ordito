@@ -81,12 +81,25 @@ export class CutBubble {
     }
 
     /**
-     * Makes a material follow the bubble, from now on; one it already has, or one that is not lit
-     * (a line), is left as it is.
+     * The side a material draws when nothing cuts it.
      *
      * @param material - A material of a solid.
      */
+    sideOf(material: THREE.Material): THREE.Side {
+        return this.materials.get(material) ?? material.side
+    }
+
+    /**
+     * Makes a material follow the bubble, from now on; one it already has, or one that is neither
+     * lit nor that of lines, is left as it is.
+     *
+     * @param material - A material of a solid, or of its lines.
+     */
     add(material: THREE.Material): void {
+        if (material instanceof THREE.LineBasicMaterial && !(material instanceof THREE.LineDashedMaterial)) {
+            this.addLines(material)
+            return
+        }
         const isLit = material instanceof THREE.MeshStandardMaterial || material instanceof THREE.MeshLambertMaterial
         if (!isLit || this.materials.has(material)) {
             return
@@ -95,9 +108,16 @@ export class CutBubble {
         material.addEventListener('dispose', () => this.materials.delete(material))
 
         const written = material.userData.cutColor as THREE.ColorRepresentation | undefined
-        const cutColor = written === undefined ? material.color.clone().multiplyScalar(0.15) : new THREE.Color(written)
-        // A sheet, as a leaf, has a back but no inside.
-        const hasInside = material.userData.isSheet !== true
+        const cutColor =
+            written === undefined
+                ? new THREE.Color((material.userData.colour as number | undefined) ?? material.color).multiplyScalar(
+                      0.15,
+                  )
+                : new THREE.Color(written)
+        // A sheet, as a leaf, has a back but no inside. A see-through solid, as a pane of glass, has no
+        // cut face, unless it is one that was made so to look through it.
+        const hasInside =
+            material.userData.isSheet !== true && (!material.transparent || material.userData.isDimmed === true)
         material.onBeforeCompile = (shader) => {
             if (!this.cuts) {
                 return
@@ -105,7 +125,6 @@ export class CutBubble {
             shader.uniforms.bubbleRadius = this.radiusUniform
             shader.uniforms.bubbleNear = this.nearUniform
             shader.uniforms.bubbleColor = { value: cutColor }
-            // A see-through solid, as a pane of glass, has no cut face.
             shader.fragmentShader = shader.fragmentShader
                 .replace(
                     'void main() {',
@@ -114,7 +133,7 @@ export class CutBubble {
                     uniform vec3 bubbleColor;
                     void main() {
                         if (length(vViewPosition) < bubbleRadius) discard;
-                        bool isCut = ${hasInside} && !gl_FrontFacing && opacity >= 1.0;
+                        bool isCut = ${hasInside} && !gl_FrontFacing;
                         gl_FragDepth = gl_FragCoord.z;
                         if (isCut) {
                             gl_FragDepth -= bubbleNear * ${cutOffset} * gl_FragCoord.w * gl_FragCoord.w;
@@ -129,6 +148,26 @@ export class CutBubble {
         if (this.cuts) {
             material.side = THREE.DoubleSide
             material.needsUpdate = true
+        }
+    }
+
+    // Makes lines stop at the bubble.
+    private addLines(material: THREE.LineBasicMaterial): void {
+        // What the lines already do to their shader is done first.
+        const compile = material.onBeforeCompile.bind(material)
+        material.onBeforeCompile = (shader, renderer) => {
+            compile(shader, renderer)
+            shader.uniforms.bubbleRadius = this.radiusUniform
+            shader.vertexShader = shader.vertexShader
+                .replace('void main() {', 'varying vec3 vBubblePlace;\nvoid main() {')
+                .replace('#include <project_vertex>', '#include <project_vertex>\nvBubblePlace = mvPosition.xyz;')
+            shader.fragmentShader = shader.fragmentShader.replace(
+                'void main() {',
+                `uniform float bubbleRadius;
+                varying vec3 vBubblePlace;
+                void main() {
+                    if (length(vBubblePlace) < bubbleRadius) discard;`,
+            )
         }
     }
 }

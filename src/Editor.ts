@@ -76,7 +76,7 @@ export class Editor {
     }
 
     /**
-     * Turns the text into another by the part that differs only, so that the cursor and the lines
+     * Turns the text into another by the parts that differ only, so that the cursor and the lines
      * shown stay where they are; it is undone in one step.
      *
      * @param value - The whole new text.
@@ -84,19 +84,27 @@ export class Editor {
     revise(value: string): void {
         const before = this.text
         const after = value.replaceAll('\r\n', '\n')
-        const shortest = Math.min(before.length, after.length)
-        let start = 0
-        while (start < shortest && before[start] === after[start]) {
-            start++
+        const whole = differenceOf(before, after, 0)
+        if (!whole) {
+            return
         }
-        let end = 0
-        while (end < shortest - start && before[before.length - 1 - end] === after[after.length - 1 - end]) {
-            end++
+        // Where as many lines are left, as when the text is formatted, each one is changed apart.
+        const from = before.lastIndexOf('\n', whole.from - 1) + 1
+        const [old, next] = [before.slice(from).split('\n'), after.slice(from).split('\n')]
+        const changes: Change[] = []
+        if (old.length === next.length) {
+            let start = from
+            for (const [index, line] of old.entries()) {
+                const change = differenceOf(line, next[index], start)
+                if (change) {
+                    changes.push(change)
+                }
+                start += line.length + 1
+            }
+        } else {
+            changes.push(whole)
         }
-        this.view.dispatch({
-            changes: { from: start, to: before.length - end, insert: after.slice(start, after.length - end) },
-            annotations: isolateHistory.of('full'),
-        })
+        this.view.dispatch({ changes, annotations: isolateHistory.of('full') })
     }
 
     /**
@@ -128,4 +136,29 @@ export class Editor {
         this.view.dispatch({ selection: { anchor: target.from }, scrollIntoView: true })
         this.view.focus()
     }
+}
+
+/** A part of the text put in the place of another. */
+interface Change {
+    from: number
+    to: number
+    insert: string
+}
+
+// The part that differs between two texts, the first one starting at an offset; undefined when they
+// are the same.
+function differenceOf(before: string, after: string, offset: number): Change | undefined {
+    if (before === after) {
+        return undefined
+    }
+    const shortest = Math.min(before.length, after.length)
+    let start = 0
+    while (start < shortest && before[start] === after[start]) {
+        start++
+    }
+    let end = 0
+    while (end < shortest - start && before[before.length - 1 - end] === after[after.length - 1 - end]) {
+        end++
+    }
+    return { from: offset + start, to: offset + before.length - end, insert: after.slice(start, after.length - end) }
 }
