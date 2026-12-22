@@ -56,6 +56,9 @@ const sectionInput = element<HTMLInputElement>('section')
 const sectionValue = element<HTMLOutputElement>('section-value')
 const ghostButton = element<HTMLButtonElement>('ghost')
 const walkButton = element<HTMLButtonElement>('walk')
+const eyeRange = element<HTMLDivElement>('eye-range')
+const eyeInput = element<HTMLInputElement>('eye-height')
+const eyeValue = element<HTMLOutputElement>('eye-height-value')
 const showAllButton = element<HTMLButtonElement>('show-all')
 const clearLooksButton = element<HTMLButtonElement>('clear-looks')
 const modeGroup = element<HTMLDivElement>('display-modes')
@@ -105,6 +108,7 @@ ghostButton.textContent = text.ghost
 ghostButton.title = text.ghostHint
 walkButton.textContent = text.walk
 walkButton.title = text.walkHint
+element('eye-height-label').textContent = text.eyeHeight
 showAllButton.textContent = text.visibility.showAll
 showAllButton.title = text.visibility.showAllHint
 clearLooksButton.textContent = text.visibility.clearAppearances
@@ -738,6 +742,12 @@ function updateRadius(): void {
     radiusValue.textContent = `${viewer.bubbleRadius.toFixed(viewer.bubbleRadius < 10 ? 1 : 0)} m`
 }
 
+// Follows the slider of the height of the eyes.
+function updateEyeHeight(): void {
+    viewer.eyeHeight = eyeInput.valueAsNumber
+    eyeValue.textContent = `${viewer.eyeHeight.toFixed(2)} m`
+}
+
 // Starts or ends the visit on foot.
 async function setWalk(isWalking: boolean): Promise<void> {
     if (isWalking === viewer.walking) {
@@ -758,6 +768,7 @@ async function setWalk(isWalking: boolean): Promise<void> {
     walkButton.setAttribute('aria-pressed', String(viewer.walking))
     // Each visit starts with walls that stop.
     ghostButton.hidden = !viewer.walking
+    eyeRange.hidden = !viewer.walking
     ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
 }
 
@@ -879,6 +890,14 @@ ghostButton.addEventListener('click', () => {
     viewer.ghost = !viewer.ghost
     ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
     show(viewer.ghost ? text.ghostOn : text.ghostOff)
+})
+// The height of the eyes is kept on the device.
+const eyeKey = 'ordito.eye-height'
+eyeInput.value = localStorage.getItem(eyeKey) ?? eyeInput.value
+updateEyeHeight()
+eyeInput.addEventListener('input', () => {
+    updateEyeHeight()
+    localStorage.setItem(eyeKey, eyeInput.value)
 })
 walkButton.addEventListener('click', () => {
     setWalk(!viewer.walking).catch((error: unknown) => {

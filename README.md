@@ -83,15 +83,15 @@ pinch is off. *Cut* opens a bubble around the camera, of the range you set, that
 shows the inside of the walls it goes through, layer by layer. It also places
 cutting planes and a box where you touch the model, moved by the handles over
 the view: a plane is first laid along the surface touched, then across it or
-level. *Walk* visits the model on foot, with the sticks or with the keyboard and
-the mouse, and *Go through* lets one pass the walls where there is no door; a
-touch on an element shows its data and its layers, each of which can be hidden.
-*Visibility* ticks what is shown, by kind, level, layer or type, and the round
-button of each line makes it see-through or tints it. It also draws the grid
-lines and the levels with the names the text gives them, and chooses how the
-models are drawn: with their materials, in plain colours, with hidden lines, or
-as wires one sees through. On a tablet or a phone on the same network,
-`npm run dev -- --host` gives an address to open there.
+level. *Walk* visits the model on foot, at the eye height you set, with the
+sticks or with the keyboard and the mouse, and *Go through* lets one pass the
+walls where there is no door; a touch on an element shows its data and its
+layers, each of which can be hidden. *Visibility* ticks what is shown, by kind,
+level, layer or type, and the round button of each line makes it see-through or
+tints it. It also draws the grid lines and the levels with the names the text
+gives them, and chooses how the models are drawn: with their materials, in plain
+colours, with hidden lines, or as wires one sees through. On a tablet or a phone
+on the same network, `npm run dev -- --host` gives an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).
