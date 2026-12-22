@@ -209,6 +209,7 @@ select.button {
     min-height: 0;
     overflow: hidden;
     touch-action: none;
+    user-select: none;
 }
 
 .empty {
@@ -386,6 +387,9 @@ select.button {
     /* Not quite opaque: Chromium leaves a hole in the view behind an opaque panel that scrolls */
     background: color-mix(in srgb, var(--surface) 96%, transparent);
     touch-action: pan-y;
+
+    /* What it says can be copied */
+    user-select: text;
 }
 
 .details-close {
