@@ -3,10 +3,9 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
-import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
-import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js'
+import type { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { make } from './Element'
+import { discardLines, drawLines, makeLines, Overlay } from './Overlay'
 import { text } from './Text'
 
 const up = new THREE.Vector3(0, 1, 0)
@@ -69,8 +68,8 @@ export class Sections {
     private isShown = false
     /** Whether a cut moved since it was last asked. */
     private hasMoved = false
-    /** The camera at the last frame, by which a finger moves the handles. */
-    private camera?: THREE.PerspectiveCamera
+    /** Where the places of the model are seen, by which a finger moves the handles. */
+    private readonly overlay: Overlay
 
     /**
      * @param view - The element of the view, which the handles are laid over.
@@ -81,7 +80,9 @@ export class Sections {
         private readonly view: HTMLElement,
         private readonly scene: THREE.Scene,
         private readonly bounds: () => THREE.Box3,
-    ) {}
+    ) {
+        this.overlay = new Overlay(view)
+    }
 
     /** The planes of all the cuts. */
     get planes(): THREE.Plane[] {
@@ -103,8 +104,8 @@ export class Sections {
         for (const cut of this.cuts) {
             cut.outline.visible = isShown
         }
-        if (this.camera) {
-            this.layHandles(this.camera)
+        if (this.overlay.camera) {
+            this.layHandles(this.overlay.camera)
         }
     }
 
@@ -162,15 +163,11 @@ export class Sections {
 
     /** Lays the handles over their places in the model, after each frame. */
     layHandles(camera: THREE.PerspectiveCamera): void {
-        this.camera = camera
+        this.overlay.camera = camera
         for (const { button, place, axis, hasBack } of this.cuts.flatMap((cut) => cut.handles)) {
-            const spot = this.isShown ? this.spotOf(place()) : undefined
-            const isSeen = spot !== undefined && this.isInView(spot)
-            button.hidden = !isSeen
-            if (!isSeen) {
+            if (!this.overlay.lay(button, this.isShown ? place() : undefined)) {
                 continue
             }
-            button.style.translate = `${spot.x}px ${spot.y}px`
             // The handles of the faces seen are over those of the faces behind.
             button.classList.toggle('behind', hasBack === true && axis !== undefined && isAway(axis(), place(), camera))
             const way = axis && this.wayOf(place(), axis())
@@ -194,9 +191,7 @@ export class Sections {
     // Takes what a cut draws out of the view.
     private discard(cut: Cut): void {
         cut.handles.forEach(({ button }) => button.remove())
-        cut.outline.removeFromParent()
-        cut.outline.geometry.dispose()
-        cut.outline.material.dispose()
+        discardLines(cut.outline)
     }
 
     // Makes a plane laid on a surface, which can be turned across it.
@@ -216,19 +211,22 @@ export class Sections {
         anchor.addScaledVector(hidden, -depthPlaced)
 
         const plane = new THREE.Plane()
-        const outline = makeOutline()
+        const outline = makeLines(outlineColor)
         const follow = (): void => {
             plane.setFromNormalAndCoplanarPoint(hidden.clone().negate(), anchor)
-            draw(outline, frameOf(this.bounds(), anchor, hidden))
+            drawLines(outline, frameOf(this.bounds(), anchor, hidden))
             this.hasMoved = true
         }
         // A handle out of the view comes back to its middle, on the same plane.
         const place = (): THREE.Vector3 => {
-            const spot = this.spotOf(anchor)
-            if ((spot && this.isInView(spot)) || !this.camera) {
+            const spot = this.overlay.spotOf(anchor)
+            if ((spot && this.overlay.isInView(spot)) || !this.overlay.camera) {
                 return anchor
             }
-            const ahead = new THREE.Ray(this.camera.position, this.camera.getWorldDirection(new THREE.Vector3()))
+            const ahead = new THREE.Ray(
+                this.overlay.camera.position,
+                this.overlay.camera.getWorldDirection(new THREE.Vector3()),
+            )
             const met = ahead.intersectPlane(plane, new THREE.Vector3())
             return met && this.bounds().expandByScalar(1).containsPoint(met) ? met : anchor
         }
@@ -251,7 +249,7 @@ export class Sections {
             turn: () => {
                 anchor.copy(place())
                 way = (way + 1) % ways.length
-                face(this.camera?.position ?? eye)
+                face(this.overlay.camera?.position ?? eye)
                 follow()
             },
             flip: () => {
@@ -272,14 +270,14 @@ export class Sections {
             [-1, 1].map((sign) => ({ index, out: axis.clone().multiplyScalar(sign) })),
         )
         const planes = faces.map(() => new THREE.Plane())
-        const outline = makeOutline()
+        const outline = makeLines(outlineColor)
         const placeOf = ({ index, out }: (typeof faces)[number]): THREE.Vector3 =>
             middle.clone().addScaledVector(out, half[index])
         const follow = (): void => {
             faces.forEach((face, index) => {
                 planes[index].setFromNormalAndCoplanarPoint(face.out.clone().negate(), placeOf(face))
             })
-            draw(outline, edgesOf(middle, axes, half))
+            drawLines(outline, edgesOf(middle, axes, half))
             this.hasMoved = true
         }
         const handles: Handle[] = faces.map((face) => ({
@@ -373,8 +371,8 @@ export class Sections {
         axis: THREE.Vector3 | undefined,
         isAcross: boolean,
     ): THREE.Vector3 | undefined {
-        const { camera } = this
-        const pixels = this.pixelsAt(place)
+        const { camera } = this.overlay
+        const pixels = this.overlay.pixelsAt(place)
         if (!camera || pixels === undefined) {
             return undefined
         }
@@ -395,45 +393,18 @@ export class Sections {
     // How an axis is seen from a place: the pixels a metre of it takes, and whether that is enough to
     // follow it.
     private wayOf(place: THREE.Vector3, axis: THREE.Vector3): { seen: THREE.Vector2; isAcross: boolean } | undefined {
-        const pixels = this.pixelsAt(place)
+        const pixels = this.overlay.pixelsAt(place)
         if (pixels === undefined) {
             return undefined
         }
         const step = 1 / pixels
-        const from = this.spotOf(place)
-        const to = this.spotOf(place.clone().addScaledVector(axis, step))
+        const from = this.overlay.spotOf(place)
+        const to = this.overlay.spotOf(place.clone().addScaledVector(axis, step))
         if (!from || !to) {
             return undefined
         }
         const seen = to.sub(from).divideScalar(step)
         return { seen, isAcross: seen.length() > pixels * leastSeen }
-    }
-
-    // How many pixels a metre takes at a place, or nothing behind the camera.
-    private pixelsAt(place: THREE.Vector3): number | undefined {
-        if (!this.camera) {
-            return undefined
-        }
-        const depth = -place.clone().applyMatrix4(this.camera.matrixWorldInverse).z
-        const height = this.view.clientHeight
-        return depth > 0 ? (this.camera.projectionMatrix.elements[5] * height) / 2 / depth : undefined
-    }
-
-    // Where a place is seen, in pixels from the top left corner of the view, or nothing behind the camera.
-    private spotOf(place: THREE.Vector3): THREE.Vector2 | undefined {
-        if (!this.camera || this.pixelsAt(place) === undefined) {
-            return undefined
-        }
-        const spot = place.clone().project(this.camera)
-        return new THREE.Vector2(
-            ((spot.x + 1) / 2) * this.view.clientWidth,
-            ((1 - spot.y) / 2) * this.view.clientHeight,
-        )
-    }
-
-    // Whether a spot is in the view.
-    private isInView({ x, y }: THREE.Vector2): boolean {
-        return x >= 0 && y >= 0 && x <= this.view.clientWidth && y <= this.view.clientHeight
     }
 }
 
@@ -458,25 +429,6 @@ function waysFrom(surface: THREE.Vector3): THREE.Vector3[] {
     }
     const ways = [heading, side, up.clone()]
     return Math.abs(surface.y) > 0.1 ? [surface.clone().normalize(), ...ways] : ways
-}
-
-// Makes the outline of a cut: ShaderMaterial leaves out the planes of the renderer unless it is told
-// to follow them, so the outline is not cut by its own cut.
-function makeOutline(): LineSegments2 {
-    const material = new LineMaterial({ color: outlineColor, linewidth: 2, transparent: true, depthTest: false })
-    material.clipping = false
-    material.toneMapped = false
-    const outline = new LineSegments2(new LineSegmentsGeometry(), material)
-    outline.renderOrder = 1000
-    outline.frustumCulled = false
-    return outline
-}
-
-// Draws an outline by the ends of its lines.
-function draw(outline: LineSegments2, ends: THREE.Vector3[]): void {
-    // The size of the buffers never changes, but three.js wants another geometry to draw it again.
-    outline.geometry.dispose()
-    outline.geometry = new LineSegmentsGeometry().setPositions(ends.flatMap((end) => end.toArray()))
 }
 
 // The frame of a plane, as wide as what it cuts.
