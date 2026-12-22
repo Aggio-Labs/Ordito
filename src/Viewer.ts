@@ -381,7 +381,6 @@ export class Viewer {
         }
         this.textModel = model
         if (frame) {
-            this.visibility.clear()
             this.visibility.clearAppearances()
             this.sections.clear()
             this.measures.clear()

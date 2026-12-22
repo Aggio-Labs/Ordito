@@ -116,6 +116,36 @@ export class Visibility {
         return [...this.hidden[facet]]
     }
 
+    /** What is hidden, as a text to keep on the device. */
+    get kept(): string {
+        return JSON.stringify(
+            Object.fromEntries(Object.entries(this.hidden).map(([facet, names]) => [facet, [...names]])),
+        )
+    }
+
+    /**
+     * Hides again what was kept; a text that cannot be read hides nothing.
+     *
+     * @param kept - The text `kept` gave at the last visit.
+     */
+    restore(kept: string): void {
+        this.clear()
+        let read: unknown
+        try {
+            read = JSON.parse(kept)
+        } catch {
+            return
+        }
+        for (const [facet, names] of Object.entries(this.hidden)) {
+            const values = (read as Record<string, unknown> | null)?.[facet]
+            for (const value of Array.isArray(values) ? values : []) {
+                if (typeof value === 'string') {
+                    names.add(value)
+                }
+            }
+        }
+    }
+
     /** Shows everything again; `apply` then shows it in the model. */
     clear(): void {
         Object.values(this.hidden).forEach((values) => values.clear())

@@ -328,6 +328,8 @@ const cutHeight = 1800
 
 /** The text is kept on the device between two visits, under this key. */
 const storageKey = 'ordito.project.vbm'
+/** What is hidden in the project open is kept under this one. */
+const hiddenKey = 'ordito.project.hidden'
 /** What is known of the project open: its name, its place on GitHub, its text as last saved. */
 let current: Current = recall() ?? { name: language === 'fr' ? 'projet.vbm' : 'project.vbm' }
 /** Whether the model of the text has been framed once; later changes keep the camera still. */
@@ -505,8 +507,10 @@ async function tidyFor(done: string, unchanged: string, to?: 'fr' | 'en'): Promi
     }
 }
 
-// Shows the model as what is ticked now says, and the button that shows everything again.
+// Shows the model as what is ticked now says, and the button that shows everything again; what is
+// hidden is kept on the device for the next visit.
 function renewVisibility(): void {
+    localStorage.setItem(hiddenKey, viewer.visibility.kept)
     void viewer.renewVisibility()
     contents.renewHidden()
     showVisibilityState()
@@ -806,6 +810,9 @@ async function openProject(source: string, name: string, place?: Place): Promise
         }
     }
     load(source)
+    // What was hidden in the last project says nothing of this one.
+    viewer.visibility.clear()
+    renewVisibility()
     // The editor writes the ends of lines its own way: its text is the one compared.
     setSaved(editor.text, name, place)
     showEditor()
@@ -1320,6 +1327,7 @@ updateRadius()
 
 // The text of the last visit, or the example the first time.
 const lastText = localStorage.getItem(storageKey)
+viewer.visibility.restore(localStorage.getItem(hiddenKey) ?? '{}')
 load(lastText ?? firstExample)
 if (lastText === null) {
     setSaved(editor.text, `SmallHouse.${language}.vbm`)
