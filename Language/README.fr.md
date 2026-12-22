@@ -20,8 +20,7 @@ au rdc
 > **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les niveaux,
 > les matériaux, les types, les murs avec leurs ouvertures, les toits à deux
 > versants, les dalles, les vitrages, les escaliers, le mobilier, le site, les
-> jonctions, et les tuyaux, conduits et câbles. Elle remplacera le format YAML
-> décrit dans [Format](../Format/README.fr.md). La grammaire est dans
+> jonctions, et les tuyaux, conduits et câbles. La grammaire est dans
 > [Grammar](Grammar), et trois maisons, dans les deux langues, dans
 > [Examples](Examples) : une petite maison, une maison à ossature de bois
 > détaillée de ses semelles à ses circuits électriques, et la Maison sur la
@@ -570,6 +569,24 @@ au rdc
 
 &nbsp;
 
+## Un changement, de la voix à Git
+
+À la demande « déplace la fenêtre F-101 de 300 mm vers l'est », une personne ou
+une IA change une ligne :
+
+```diff
+-        fenêtre F-101 en F1, centrée à 5750; 28xOADLVnBTv0As74UPxbm
++        fenêtre F-101 en F1, centrée à 6050; 28xOADLVnBTv0As74UPxbm
+```
+
+- **Une demande, un commit**, dont le message dit ce qui a changé dans les mots
+  du dessin : « Mur sud : fenêtre F-101 déplacée de 300 mm vers l'est ».
+- **Seulement ce qui est demandé** : les lignes autour restent telles quelles.
+- **Ordito ne trouve aucun problème** dans le texte avant le commit ; sinon, le
+  changement n'est pas fait et la raison est donnée.
+
+&nbsp;
+
 ## La classe IFC
 
 Elle se déduit du genre de l'objet et n'est pas écrite. Pour en imposer une
@@ -716,7 +733,7 @@ Ces points seront fixés avec la grammaire, avant la version 1 :
 
 - **La version du langage** dans la première ligne du projet, pour que chaque
   changement du langage ait son script de migration.
-- **Les unités impériales** (`3'-6"`, `36"`), que le format YAML accepte.
+- **Les unités impériales** (`3'-6"`, `36"`).
 - **Un projet en plusieurs fichiers**, un par niveau par exemple, quand il
   devient long.
 - **Les courbes** : un mur, un parapet ou un vitrage arrondi, un escalier
@@ -728,5 +745,7 @@ Ces points seront fixés avec la grammaire, avant la version 1 :
 - **Les circuits** : quel disjoncteur alimente quel appareil, et quel appareil
   sanitaire un tuyau dessert.
 - **La répétition** : huit poutres au même écart, écrites en une ligne.
-- La suite des objets : pièces, plafonds, murs joints entre eux, cotes, et les
-  détails 2D.
+- La suite des objets : pièces, plafonds, murs joints entre eux, et les détails
+  2D.
+- **Les cotes**, qui nomment ce qu'elles mesurent (la face d'un mur, le centre
+  d'une porte, une grille) et bougent avec.
