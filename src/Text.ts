@@ -288,6 +288,7 @@ interface Words {
     walk: string
     walkHint: string
     walkPreparing: string
+    eyeHeight: string
     ghost: string
     ghostHint: string
     ghostOn: string
@@ -554,6 +555,7 @@ const french: Words = {
     ghostOn: 'Les murs et les objets ne vous arrêtent plus ; les planchers vous portent toujours.',
     ghostOff: 'Les murs et les objets vous arrêtent de nouveau.',
     walkPreparing: 'Préparation de la visite…',
+    eyeHeight: 'Hauteur des yeux',
     walkStartedTouch: 'Visite : glissez un doigt à gauche de la vue pour marcher, à droite pour regarder.',
     walkStartedNoSticks: 'Visite : allumez les manettes, dans les réglages sur la vue, pour marcher avec les doigts.',
     sticks: 'Manettes',
@@ -998,6 +1000,7 @@ const english: Words = {
     ghostOn: 'The walls and the objects no longer stop you; the floors still carry you.',
     ghostOff: 'The walls and the objects stop you again.',
     walkPreparing: 'Preparing the visit…',
+    eyeHeight: 'Eye height',
     walkStartedTouch: 'Walk: slide a finger on the left of the view to move, on the right to look around.',
     walkStartedNoSticks: 'Walk: turn on the sticks, in the settings on the view, to move with the fingers.',
     sticks: 'Sticks',
