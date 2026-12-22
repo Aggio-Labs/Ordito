@@ -225,12 +225,12 @@ type glazing GC (Glass guard)
     material: acier and vitre
 
 type door P1 (Glazed doors)
-    geometry: 1830 x 2400, divided in 2 x 1, frame 80
+    geometry: 1830 x 2400, divided in 2 x 1, frame 80, threshold 25
     material: acier and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type door P2 (Exit)
-    geometry: 965 x 2134, lining 40
+    geometry: 965 x 2134, lining 40, threshold 25
     material: acier
     properties: exterior
 
@@ -245,7 +245,7 @@ type door P6 (Stair door)
     properties: interior, fire rating 60 min
 
 type door P7 (Lift door)
-    geometry: 1100 x 2134
+    geometry: 1100 x 2134, sliding
     material: inox
     properties: interior
 

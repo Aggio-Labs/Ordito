@@ -45,11 +45,13 @@ matériaux
     email (Porcelaine émaillée) aspect uni, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
-    brique (Brique d'argile rouge) aspect pierre, couleur A9614A
+    brique (Brique d'argile rouge) aspect brique, couleur A9614A
     noir-air (Lame d'air) aspect uni, couleur 55524E
     bloc (Bloc de béton) aspect béton, couleur A7A39A
     corniche (Bois et tôle peints) aspect uni, couleur 2F4A43
     planche (Bois traité peint) aspect bois, couleur 9A8F80
+    fibre (Fibre de verre, fini antidérapant) aspect fibre de verre, couleur A9ABA6
+    lame-alu (Lames d'aluminium emboîtées, fini strié) aspect strié, couleur B4B8BB
     membrane-toit (Membrane blanche) aspect uni, couleur E4E4E0
 
 # Les murs, les planchers et le toit.
@@ -152,9 +154,15 @@ type dalle TT (Toit plat)
         235 structure (Solives 38x235) en epinette, solives 38 aux 400
             entre les solives, isolation (Laine minérale) en laine
 
-type dalle BL (Balcon)
+type dalle BL (Balcon de la rue, en fibre de verre)
     couches, de haut en bas
-        32 revêtement (Planches 32x140) en planche
+        7 revêtement (Fibre de verre stratifiée, fini antidérapant) en fibre
+        25 support (Contreplaqué traité) en planche
+        140 structure (Solives traitées 38x140) en planche, solives 38 aux 400
+
+type dalle BR (Balcon de la ruelle, en lames d'aluminium)
+    couches, de haut en bas
+        32 revêtement (Lames d'aluminium extrudé 32x152, sans joint) en lame-alu
         140 structure (Solives traitées 38x140) en planche, solives 38 aux 400
 
 type lisse SR (Solive de rive 38x235)
@@ -190,12 +198,12 @@ type escalier EX (Escalier extérieur d'acier)
     matériau: planche et acier
 
 type porte P1 (Porte d'entrée vitrée)
-    géométrie: 914 x 2083, divisée en 1 x 2, cadre 110, embrasure 30, linteau 235, montants doublés
+    géométrie: 914 x 2083, divisée en 1 x 2, cadre 110, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: corniche et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
-type porte P2 (Porte-fenêtre du balcon)
-    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
+type porte P2 (Porte coulissante du balcon)
+    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés, coulissante, seuil 30
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -454,7 +462,7 @@ au rdc
             centré sur l'axe, hauteur 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
     escalier ES-A1 en EX, de A/1 décalé 700 est 2150 sud à C/1 décalé 700 est 2150 sud,
             hauteur 3840, 21 marches, base -900; 0B_RDFeJmk$RnC0LjpGzEE
-    dalle BL-R1 en BL, contour D/5 décalé 1500 nord, A/5 décalé 1500 nord,
+    dalle BL-R1 en BR, contour D/5 décalé 1500 nord, A/5 décalé 1500 nord,
             A/5 décalé 170 nord et D/5 décalé 170 nord, dessus à -60,
             solives de 1 à 5; 1nTfB8QIHg96XUPmK3nOFh
     escalier ES-PR1 en EX, de A/5 décalé 750 est 2700 nord à A/5 décalé 750 est 1500 nord,
@@ -612,7 +620,7 @@ au rdc
             base -3900; 1VLfxG9PZWYi0XohtUbmvx
     poteau PM-A2-3 en PM, à D/1 décalé 60 ouest 2640 sud, hauteur 3668,
             base -3900; 0SJRO9Hi45DQ_00BJdFzsu
-    dalle BL-R2 en BL, contour D/5 décalé 2700 nord, C/5 décalé 500 est 2700 nord,
+    dalle BL-R2 en BR, contour D/5 décalé 2700 nord, C/5 décalé 500 est 2700 nord,
             C/5 décalé 500 est 1600 nord, A/5 décalé 1400 est 1600 nord,
             A/5 décalé 1400 est 2700 nord, A/5 décalé 2700 nord,
             A/5 décalé 170 nord et D/5 décalé 170 nord, dessus à -60,
@@ -747,7 +755,7 @@ au rdc
             base -3060; 21b2lQ6QOikDI4OoT23qDD
     poteau PM-A3-3 en PM, à D/1 décalé 60 ouest 2640 sud, hauteur 2828,
             base -3060; 1feUrDxLUDgNdl73nv8PLs
-    dalle BL-R3 en BL, contour D/5 décalé 1600 nord, A/5 décalé 1400 est 1600 nord,
+    dalle BL-R3 en BR, contour D/5 décalé 1600 nord, A/5 décalé 1400 est 1600 nord,
             A/5 décalé 1400 est 2700 nord, A/5 décalé 2700 nord,
             A/5 décalé 170 nord et D/5 décalé 170 nord, dessus à -60,
             solives de 1 à 5; 1NgXhtPDTlno1x2i2n_ECs

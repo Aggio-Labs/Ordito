@@ -38,11 +38,11 @@ type wall M1 (Exterior wall 2x6)
             thermal transmittance 0.28 W/m²K
 
 type door P1 (Front door)
-    geometry: 914 x 2032
+    geometry: 914 x 2032, threshold 25
     properties: exterior, thermal transmittance 1.8 W/m²K
 
 type door P2 (Back door)
-    geometry: 864 x 2032
+    geometry: 864 x 2032, threshold 25
     properties: exterior, thermal transmittance 1.8 W/m²K
 
 type window F1 (Living room window)

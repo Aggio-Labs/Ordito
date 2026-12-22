@@ -44,6 +44,7 @@ materials
     etoffe (Grey fabric) look fabric, colour 8C8F94
     comptoir-pierre (Quartz) look stone, colour E8E6E0
     cedre (Oiled cedar siding) look wood, colour B47B4C
+    platelage (Cedar boards, gaps of 5 mm) look boards, colour B47B4C
     fibrociment (Fibre cement panels) look plain, colour 3F464C
     toile (Standing seam steel) look metal, colour 53585E
     poli (Polished concrete) look concrete, colour C9C5BC
@@ -111,7 +112,7 @@ type slab TG (Flat roof of the garage)
 
 type slab TE (Cedar deck)
     layers, from the top down
-        32 cladding (Cedar boards 32x140) of cedre
+        32 cladding (Cedar boards 32x140, gaps of 5 mm) of platelage
         140 structure (Treated joists 38x140) of epinette, joists 38 every 400
 
 type slab BP (Strip of clean stone)
@@ -160,12 +161,12 @@ type beam PL (Glued laminated beam)
     material: cedre
 
 type door P1 (Entrance door)
-    geometry: 965 x 2134, lining 30, lintel 235, doubled studs
+    geometry: 965 x 2134, lining 30, lintel 235, doubled studs, threshold 25
     material: cedre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type door P2 (Garden sliding door)
-    geometry: 3600 x 2400, divided in 3 x 1, frame 70, lining 30, lintel 286, doubled studs
+    geometry: 3600 x 2400, divided in 3 x 1, frame 70, lining 30, lintel 286, doubled studs, sliding, threshold 30
     material: acier and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -175,7 +176,7 @@ type door PG (Garage door)
     properties: exterior
 
 type door PX (Door from the garage)
-    geometry: 864 x 2032, lining 25
+    geometry: 864 x 2032, lining 25, threshold 25
     material: garniture
     properties: exterior, fire rating 20 min
 

@@ -259,12 +259,12 @@ type stair EX (Concrete stoop)
 # The doors and the windows.
 
 type door P1 (Insulated entrance door)
-    geometry: 914 x 2083, lining 30, lintel 235, doubled studs
+    geometry: 914 x 2083, lining 30, lintel 235, doubled studs, threshold 25
     material: garniture
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type door P2 (Patio door of the kitchen)
-    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs
+    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs, sliding, threshold 30
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 

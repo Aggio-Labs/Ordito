@@ -58,7 +58,7 @@ matériaux
     peinture (Peinture de sol) aspect uni, couleur F2F2EE
     noir-air (Lame d'air) aspect uni, couleur 55524E
     bloc (Bloc de béton peint) aspect béton, couleur DAD6CB
-    brique (Brique d'argile ocre) aspect pierre, couleur C08E62
+    brique (Brique d'argile ocre) aspect brique, couleur C08E62
     panneau (Panneau métallique) aspect métal, couleur 5E7F8C
     lino (Linoléum) aspect uni, couleur B9C2B4
     lino-couloir (Linoléum du corridor) aspect uni, couleur D2A85C
@@ -216,12 +216,12 @@ type vitrage GC (Garde-corps de verre)
     matériau: acier et vitre
 
 type porte P1 (Portes doubles du hall)
-    géométrie: 1830 x 2300, divisée en 2 x 1, cadre 80
+    géométrie: 1830 x 2300, divisée en 2 x 1, cadre 80, seuil 25
     matériau: acier et vitre
     propriétés: extérieure, transmission thermique 1.6 W/m²K
 
 type porte P2 (Sortie de secours)
-    géométrie: 965 x 2134, embrasure 40
+    géométrie: 965 x 2134, embrasure 40, seuil 25
     matériau: acier
     propriétés: extérieure
 

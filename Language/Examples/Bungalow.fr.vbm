@@ -44,6 +44,7 @@ matériaux
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
     cedre (Clin de cèdre huilé) aspect bois, couleur B47B4C
+    platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B47B4C
     fibrociment (Panneaux de fibrociment) aspect uni, couleur 3F464C
     toile (Tôle d'acier à joints debout) aspect métal, couleur 53585E
     poli (Béton poli) aspect béton, couleur C9C5BC
@@ -111,7 +112,7 @@ type dalle TG (Toit plat du garage)
 
 type dalle TE (Terrasse de cèdre)
     couches, de haut en bas
-        32 revêtement (Planches de cèdre 32x140) en cedre
+        32 revêtement (Planches de cèdre 32x140, joints de 5 mm) en platelage
         140 structure (Solives 38x140 traitées) en epinette, solives 38 aux 400
 
 type dalle BP (Bordure de pierre nette)
@@ -160,12 +161,12 @@ type poutre PL (Poutre lamellée-collée)
     matériau: cedre
 
 type porte P1 (Porte d'entrée)
-    géométrie: 965 x 2134, embrasure 30, linteau 235, montants doublés
+    géométrie: 965 x 2134, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: cedre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type porte P2 (Porte coulissante du jardin)
-    géométrie: 3600 x 2400, divisée en 3 x 1, cadre 70, embrasure 30, linteau 286, montants doublés
+    géométrie: 3600 x 2400, divisée en 3 x 1, cadre 70, embrasure 30, linteau 286, montants doublés, coulissante, seuil 30
     matériau: acier et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -175,7 +176,7 @@ type porte PG (Porte de garage)
     propriétés: extérieure
 
 type porte PX (Porte du garage à la maison)
-    géométrie: 864 x 2032, embrasure 25
+    géométrie: 864 x 2032, embrasure 25, seuil 25
     matériau: garniture
     propriétés: extérieure, résistance au feu 20 min
 

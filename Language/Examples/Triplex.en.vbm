@@ -45,11 +45,13 @@ materials
     email (Enamelled porcelain) look plain, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
     comptoir-pierre (Quartz) look stone, colour E8E6E0
-    brique (Red clay brick) look stone, colour A9614A
+    brique (Red clay brick) look brick, colour A9614A
     noir-air (Air space) look plain, colour 55524E
     bloc (Concrete block) look concrete, colour A7A39A
     corniche (Painted wood and sheet metal) look plain, colour 2F4A43
     planche (Painted treated wood) look wood, colour 9A8F80
+    fibre (Fibreglass, slip resistant finish) look fibreglass, colour A9ABA6
+    lame-alu (Aluminium planks fitted together, ribbed finish) look ribbed, colour B4B8BB
     membrane-toit (White membrane) look plain, colour E4E4E0
 
 # The walls, the floors and the roof.
@@ -152,9 +154,15 @@ type slab TT (Flat roof)
         235 structure (Joists 38x235) of epinette, joists 38 every 400
             between the joists, insulation (Mineral wool) of laine
 
-type slab BL (Balcony)
+type slab BL (Street balcony, in fibreglass)
     layers, from the top down
-        32 cladding (Boards 32x140) of planche
+        7 cladding (Laminated fibreglass, slip resistant finish) of fibre
+        25 sheathing (Treated plywood) of planche
+        140 structure (Treated joists 38x140) of planche, joists 38 every 400
+
+type slab BR (Lane balcony, in aluminium planks)
+    layers, from the top down
+        32 cladding (Extruded aluminium planks 32x152, no gap) of lame-alu
         140 structure (Treated joists 38x140) of planche, joists 38 every 400
 
 type plate SR (Rim joist 38x235)
@@ -190,12 +198,12 @@ type stair EX (Outside steel stair)
     material: planche and acier
 
 type door P1 (Glazed entrance door)
-    geometry: 914 x 2083, divided in 1 x 2, frame 110, lining 30, lintel 235, doubled studs
+    geometry: 914 x 2083, divided in 1 x 2, frame 110, lining 30, lintel 235, doubled studs, threshold 25
     material: corniche and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
-type door P2 (Balcony door)
-    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs
+type door P2 (Balcony sliding door)
+    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs, sliding, threshold 30
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -454,7 +462,7 @@ on rdc
             centred on the axis, height 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
     stair ES-A1 of EX, from A/1 offset 700 east 2150 south to C/1 offset 700 east 2150 south,
             height 3840, 21 steps, base -900; 0B_RDFeJmk$RnC0LjpGzEE
-    slab BL-R1 of BL, outline D/5 offset 1500 north, A/5 offset 1500 north,
+    slab BL-R1 of BR, outline D/5 offset 1500 north, A/5 offset 1500 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
             joists from 1 to 5; 1nTfB8QIHg96XUPmK3nOFh
     stair ES-PR1 of EX, from A/5 offset 750 east 2700 north to A/5 offset 750 east 1500 north,
@@ -612,7 +620,7 @@ on etage2
             base -3900; 1VLfxG9PZWYi0XohtUbmvx
     column PM-A2-3 of PM, at D/1 offset 60 west 2640 south, height 3668,
             base -3900; 0SJRO9Hi45DQ_00BJdFzsu
-    slab BL-R2 of BL, outline D/5 offset 2700 north, C/5 offset 500 east 2700 north,
+    slab BL-R2 of BR, outline D/5 offset 2700 north, C/5 offset 500 east 2700 north,
             C/5 offset 500 east 1600 north, A/5 offset 1400 east 1600 north,
             A/5 offset 1400 east 2700 north, A/5 offset 2700 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
@@ -747,7 +755,7 @@ on etage3
             base -3060; 21b2lQ6QOikDI4OoT23qDD
     column PM-A3-3 of PM, at D/1 offset 60 west 2640 south, height 2828,
             base -3060; 1feUrDxLUDgNdl73nv8PLs
-    slab BL-R3 of BL, outline D/5 offset 1600 north, A/5 offset 1400 east 1600 north,
+    slab BL-R3 of BR, outline D/5 offset 1600 north, A/5 offset 1400 east 1600 north,
             A/5 offset 1400 east 2700 north, A/5 offset 2700 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
             joists from 1 to 5; 1NgXhtPDTlno1x2i2n_ECs

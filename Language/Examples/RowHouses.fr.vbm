@@ -47,13 +47,14 @@ matériaux
     email (Porcelaine émaillée) aspect uni, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
-    brique-grise (Brique d'argile grise) aspect pierre, couleur 9A958D
-    brique-rouge (Brique d'argile brune) aspect pierre, couleur 8E6350
+    brique-grise (Brique d'argile grise) aspect brique, couleur 9A958D
+    brique-rouge (Brique d'argile brune) aspect brique, couleur 8E6350
     clin-blanc (Clin de fibrociment blanc) aspect bois, couleur E9E7E0
     clin-bleu (Clin de fibrociment bleu) aspect bois, couleur 5A6E7F
     noir-air (Lame d'air) aspect uni, couleur 55524E
     bardeau (Bardeaux d'asphalte) aspect gravier, couleur 4B4C50
     cedre (Cèdre) aspect bois, couleur B08457
+    platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B08457
 
 # Les murs, les planchers et les toits.
 
@@ -228,7 +229,7 @@ type dalle IC (Plafond isolé sous le comble)
 
 type dalle TE (Terrasse de cèdre)
     couches, de haut en bas
-        32 revêtement (Planches 32x140) en cedre
+        32 revêtement (Planches 32x140, joints de 5 mm) en platelage
         140 structure (Solives traitées 38x140) en cedre, solives 38 aux 400
 
 type dalle PB (Perron de béton)
@@ -291,12 +292,12 @@ type escalier ET1 (Marches de la terrasse)
     matériau: cedre
 
 type porte P1 (Porte d'entrée)
-    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés
+    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: cedre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type porte P2 (Porte coulissante du jardin)
-    géométrie: 2400 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
+    géométrie: 2400 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés, coulissante, seuil 30
     matériau: acier et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 

@@ -259,12 +259,12 @@ type escalier EX (Perron de béton)
 # Les portes et les fenêtres.
 
 type porte P1 (Porte d'entrée isolée)
-    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés
+    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: garniture
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
-type porte P2 (Porte-fenêtre de la cuisine)
-    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
+type porte P2 (Porte patio de la cuisine)
+    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés, coulissante, seuil 30
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
