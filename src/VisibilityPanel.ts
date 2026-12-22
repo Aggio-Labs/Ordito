@@ -1,8 +1,9 @@
-// VisibilityPanel.ts - the window where one ticks what the 3D view shows: the kinds of elements, the
-// levels, the layers, the types, and what was hidden one by one
+// VisibilityPanel.ts - the window where one ticks what the 3D view shows, and sets how it appears: the
+// kinds of elements, the levels, the layers, the types, and what was set one by one
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type * as THREE from 'three'
+import { appearanceControl } from './AppearanceControl'
 import type { Item } from './Language/Geometry'
 import type { Layer, Project } from './Language/Model'
 import { text } from './Text'
@@ -32,11 +33,13 @@ export class VisibilityPanel {
      * @param content - The part of the window that is filled.
      * @param visibility - What is hidden.
      * @param onChange - Called when something is ticked or unticked.
+     * @param onAppearance - Called when something is made see-through or tinted.
      */
     constructor(
         private readonly content: HTMLElement,
         private readonly visibility: Visibility,
         private readonly onChange: () => void,
+        private readonly onAppearance: () => void,
     ) {}
 
     /**
@@ -78,14 +81,14 @@ export class VisibilityPanel {
             if (type !== undefined) {
                 count('type', type, known?.text ? `${known.text} (${type})` : type)
             }
-            if (this.visibility.has('element', nameOf(item))) {
+            if (this.isSet('element', nameOf(item))) {
                 count('element', nameOf(item), title)
             }
             const layers = new Set(object.children.map((part) => part.userData.layer as Layer | undefined))
             for (const layer of layers) {
                 if (layer) {
                     count('role', layer.role, layer.role.charAt(0).toUpperCase() + layer.role.slice(1))
-                    if (this.visibility.has('layer', layerKey(item, layer))) {
+                    if (this.isSet('layer', layerKey(item, layer))) {
                         count('layer', layerKey(item, layer), `${title} : ${layer.thickness} ${layer.role}`)
                     }
                 }
@@ -99,6 +102,11 @@ export class VisibilityPanel {
                 return values.length > 0 ? [this.group(facet, values)] : []
             }),
         )
+    }
+
+    // Whether a value is hidden, or appears otherwise than the project says.
+    private isSet(facet: Facet, value: string): boolean {
+        return this.visibility.has(facet, value) || Object.keys(this.visibility.appearance(facet, value)).length > 0
     }
 
     // A group of values to tick, that folds.
@@ -123,7 +131,19 @@ export class VisibilityPanel {
                 this.onChange()
             })
             boxes.push(row.box)
-            return row.label
+            const { button, settings } = appearanceControl(
+                `${facet} ${value}`,
+                label,
+                this.visibility.appearance(facet, value),
+                (appearance) => {
+                    this.visibility.setAppearance(facet, value, appearance)
+                    this.onAppearance()
+                },
+            )
+            const line = document.createElement('div')
+            line.classList.add('choice')
+            line.append(row.label, button, settings)
+            return line
         })
         // The box of the whole group says whether all, none or some of its values are shown.
         const follow = (): void => {

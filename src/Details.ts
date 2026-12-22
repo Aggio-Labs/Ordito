@@ -3,6 +3,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { ItemAttribute, ItemData } from '@thatopen/fragments'
+import { appearanceControl } from './AppearanceControl'
 import type { Item } from './Language/Geometry'
 import { cutColourOf } from './Language/Materials'
 import {
@@ -56,6 +57,7 @@ export class Details {
      * @param goToLine - Shows a line of the text, from 0.
      * @param visibility - What is hidden in the view.
      * @param onHide - Called when the panel hides something, or shows it again.
+     * @param onAppearance - Called when the panel makes something see-through or tinted.
      */
     constructor(
         private readonly panel: HTMLElement,
@@ -63,6 +65,7 @@ export class Details {
         private readonly goToLine: (line: number) => void,
         private readonly visibility: Visibility,
         private readonly onHide: () => void,
+        private readonly onAppearance: () => void,
     ) {}
 
     /**
@@ -138,6 +141,19 @@ export class Details {
         }
         const { item } = sheet
         if (item) {
+            const control = appearanceControl(
+                'touched element',
+                sheet.title,
+                this.visibility.appearance('element', nameOf(item)),
+                (appearance) => {
+                    this.visibility.setAppearance('element', nameOf(item), appearance)
+                    this.onAppearance()
+                },
+            )
+            const row = document.createElement('div')
+            row.classList.add('choice', 'whole')
+            row.append(make('span', words.appearance), control.button, control.settings)
+            parts.push(row)
             const button = make('button', words.hideElement)
             button.type = 'button'
             button.classList.add('button')
@@ -173,7 +189,18 @@ export class Details {
             button.classList.add('button')
             const row = document.createElement('li')
             row.classList.toggle('touched', layer === touched)
-            row.append(swatch, label, button)
+            const look = appearanceControl(
+                `touched layer ${layer.place}`,
+                `${layer.thickness} ${layer.role}`,
+                this.visibility.appearance('layer', layerKey(item, layer)),
+                (appearance) => {
+                    for (const each of box.checked ? others : [item]) {
+                        this.visibility.setAppearance('layer', layerKey(each, layer), appearance)
+                    }
+                    this.onAppearance()
+                },
+            )
+            row.append(swatch, label, look.button, button, look.settings)
             const isHidden = (): boolean => this.visibility.has('layer', layerKey(item, layer))
             const follow = (): void => {
                 button.textContent = isHidden() ? words.show : words.hide

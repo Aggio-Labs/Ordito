@@ -2,7 +2,9 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { LinkState } from './Claude'
+import type { DisplayMode } from './Display'
 import type { GitHubProblem } from './GitHub'
+import type { Reference } from './Language/References'
 import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
 import type { Facet, ItemKind } from './Visibility'
 
@@ -38,6 +40,7 @@ interface DetailWords {
     show: string
     /** The box that hides a layer in every element of a type. */
     everywhere: (type: string) => string
+    appearance: string
     properties: string
     material: string
     description: string
@@ -137,6 +140,20 @@ interface VisibilityWords {
     showAll: string
     showAllHint: string
     all: string
+    /** How the models are drawn, and the ways offered. */
+    display: string
+    modes: Record<DisplayMode, string>
+    /** What the text refers to, drawn or not. */
+    references: Record<Reference, string>
+    /** Shown while the lines of an IFC model are worked out. */
+    drawing: string
+    appearance: string
+    transparency: string
+    tint: string
+    noTint: string
+    otherTint: string
+    clearAppearances: string
+    clearAppearancesHint: string
     facets: Record<Facet, string>
     kinds: Record<ItemKind, string>
 }
@@ -320,13 +337,24 @@ const french: Words = {
     },
     visibility: {
         title: 'Visibilité',
-        hint: 'Choisir ce qui est visible',
+        hint: "Choisir ce qui est visible, et le mode d'affichage",
         showAll: 'Tout montrer',
         showAllHint: 'Montrer de nouveau tout ce qui est caché',
         all: 'Tout',
+        display: "Mode d'affichage",
+        modes: { materials: 'Matériaux', colours: 'Couleurs', hidden: 'Lignes cachées', wires: 'Filaire' },
+        references: { grids: 'Grilles', levels: 'Niveaux' },
+        drawing: 'Préparation des lignes…',
+        appearance: 'Transparence et teinte',
+        transparency: 'Transparence',
+        tint: 'Teinte',
+        noTint: 'Sans teinte',
+        otherTint: 'Autre teinte',
+        clearAppearances: "Apparence d'origine",
+        clearAppearancesHint: 'Enlever toutes les transparences et toutes les teintes',
         facets: {
-            element: 'Éléments cachés un par un',
-            layer: 'Couches cachées une par une',
+            element: 'Éléments réglés un par un',
+            layer: 'Couches réglées une par une',
             kind: 'Genres',
             level: 'Étages',
             role: 'Couches',
@@ -528,6 +556,7 @@ const french: Words = {
         hideElement: 'Cacher cet élément',
         show: 'Montrer',
         everywhere: (type) => `Dans tout ce qui est en ${type}`,
+        appearance: 'Transparence et teinte',
         properties: 'Propriétés',
         material: 'Matériau',
         description: 'Description',
@@ -667,13 +696,24 @@ const english: Words = {
     },
     visibility: {
         title: 'Visibility',
-        hint: 'Choose what is visible',
+        hint: 'Choose what is visible, and the display mode',
         showAll: 'Show all',
         showAllHint: 'Show again all that is hidden',
         all: 'All',
+        display: 'Display mode',
+        modes: { materials: 'Materials', colours: 'Colours', hidden: 'Hidden lines', wires: 'Wireframe' },
+        references: { grids: 'Grids', levels: 'Levels' },
+        drawing: 'Preparing the lines…',
+        appearance: 'Transparency and tint',
+        transparency: 'Transparency',
+        tint: 'Tint',
+        noTint: 'No tint',
+        otherTint: 'Another tint',
+        clearAppearances: 'Original look',
+        clearAppearancesHint: 'Remove every transparency and every tint',
         facets: {
-            element: 'Elements hidden one by one',
-            layer: 'Layers hidden one by one',
+            element: 'Elements set one by one',
+            layer: 'Layers set one by one',
             kind: 'Kinds',
             level: 'Levels',
             role: 'Layers',
@@ -874,6 +914,7 @@ const english: Words = {
         hideElement: 'Hide this element',
         show: 'Show',
         everywhere: (type) => `In everything of ${type}`,
+        appearance: 'Transparency and tint',
         properties: 'Properties',
         material: 'Material',
         description: 'Description',

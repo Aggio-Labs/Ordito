@@ -178,6 +178,7 @@ export class Ground {
         const top = new THREE.Mesh(surface, paintedOf(material))
         top.receiveShadow = true
         top.castShadow = true
+        top.userData.isGround = true
         const edge = new THREE.BufferGeometry()
         edge.setAttribute('position', new THREE.Float32BufferAttribute(sides, 3))
         group.add(top, new THREE.Mesh(withTextureInMetres(edge), materialOf('rock', 0x75695c, 0x4a3d30)))
@@ -332,10 +333,12 @@ export function buildWaterfall(edge: Point[], up: Range, material: THREE.Materia
     )
     const group = new THREE.Group()
     group.userData.isPassable = true
-    group.add(
-        new THREE.Mesh(withTextureInMetres(sheet), foam(material)),
-        new THREE.Mesh(mergeGeometries(drops), materialOf('plain', 0xf2f6f6)),
-    )
+    const water = new THREE.Mesh(withTextureInMetres(sheet), foam(material))
+    const spray = new THREE.Mesh(mergeGeometries(drops), materialOf('plain', 0xf2f6f6))
+    for (const mesh of [water, spray]) {
+        mesh.userData.isRound = true
+        group.add(mesh)
+    }
     return group
 }
 
@@ -442,6 +445,7 @@ export function buildTrees(
             foliage.setColorAt(index, colour)
         })
         foliage.userData.isPassable = true
+        foliage.userData.isRound = true
         for (const mesh of [foliage, trunks]) {
             mesh.castShadow = true
             mesh.receiveShadow = true
