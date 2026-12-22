@@ -10,7 +10,7 @@
 Ordito is a free, open source drawing and BIM application for architects and
 builders, by Aggio Labs. It runs in a web browser on any device (computer,
 tablet, phone), and later as an app for Mac and Windows. A project is kept as
-[plain text](Format/README.md) that a person can read and ask changes of by
+[plain text](Language/README.md) that a person can read and ask changes of by
 voice, its versions kept with Git; IFC, the open format of BIM, is read and
 written to share it.
 
@@ -104,7 +104,6 @@ The first start downloads the tools that build the grammar in WebAssembly
 | `public` | The files served as they are (the icons) |
 | `Language` | Voice Building Modeling: its description, grammar and examples |
 | `Connector` | The connector that lets Claude change a project open in Ordito, and the sign-in with GitHub |
-| `Format` | The YAML format of a project, which the language replaces |
 | `Conventions` | The rules of this repository |
 | `.github` | The workflows and the settings of the linters |
 

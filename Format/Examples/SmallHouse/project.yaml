@@ -1,5 +1,0 @@
-format: ordito/0.1
-name: Petite maison
-units: mm
-ifc:
-  schema: IFC4X3

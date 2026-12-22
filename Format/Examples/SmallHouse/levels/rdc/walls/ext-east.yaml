@@ -1,8 +1,0 @@
-id: ext-east
-class: wall
-type: M1
-axis: { from: D/2, to: D/1 }
-justify: left
-top: etage
-openings:
-  - { id: F-103, type: F2, offset: 3600mm }

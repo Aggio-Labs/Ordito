@@ -20,8 +20,7 @@ on rdc
 > **Version 0.1, a draft.** It describes the project, the grids, the levels,
 > the materials, the types, walls with their openings, roofs with two slopes,
 > slabs, glazings, stairs, furniture, the site, the joints, and the pipes, ducts
-> and cables. It will take the place of the
-> YAML format described in [Format](../Format/README.md). The grammar is in
+> and cables. The grammar is in
 > [Grammar](Grammar), and three houses, in both languages, in
 > [Examples](Examples): a small house, a wood-frame house detailed from its
 > footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright.
@@ -570,6 +569,23 @@ on rdc
 
 &nbsp;
 
+## A Change, From the Voice to Git
+
+Asked to move the window F-101 300 mm east, a person or an AI changes one line:
+
+```diff
+-        window F-101 of F1, centred at 5750; 28xOADLVnBTv0As74UPxbm
++        window F-101 of F1, centred at 6050; 28xOADLVnBTv0As74UPxbm
+```
+
+- **One request, one commit**, its message saying what changed in the words of
+  the drawing: "South wall: window F-101 moved 300 mm east".
+- **Only what was asked**: the lines around it stay as they are.
+- **Ordito finds no problem** in the text before the commit; when it does, the
+  change is not made and the reason is said.
+
+&nbsp;
+
 ## The IFC Class
 
 It is worked out from the kind of the object and is not written. To force
@@ -736,7 +752,7 @@ These points will be settled with the grammar, before version 1:
 
 - **The version of the language** in the first line of the project, so that
   each change of the language has its migration script.
-- **Imperial units** (`3'-6"`, `36"`), which the YAML format takes.
+- **Imperial units** (`3'-6"`, `36"`).
 - **A project in several files**, one a level for instance, when it grows
   long.
 - **Curves**: a rounded wall, parapet or glazing, a winding stair.
@@ -746,5 +762,7 @@ These points will be settled with the grammar, before version 1:
   gutters.
 - **Circuits**: which breaker feeds which device, and which fixture a pipe serves.
 - **Repetition**: eight beams at the same spacing, written in one line.
-- The objects to come: rooms, ceilings, walls joined together, dimensions, and
-  the 2D details.
+- The objects to come: rooms, ceilings, walls joined together, and the 2D
+  details.
+- **Dimensions**, which name what they measure (the face of a wall, the centre of
+  a door, a grid) and move with it.
