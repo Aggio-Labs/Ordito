@@ -13,8 +13,14 @@
   // The address of a project holds its key, so the requests are not kept in the logs.
   "observability": { "enabled": false },
   "vars": {
-    // The pages that may open a project, parted by spaces.
-    "ORIGINS": "https://ordito.aggiolabs.app"
+    // The pages that may open a project or sign in with GitHub, parted by spaces.
+    "ORIGINS": "https://ordito.aggiolabs.app",
+    "GITHUB_SITE": "https://github.com",
+    "GITHUB_API": "https://api.github.com",
+    // The GitHub App of Ordito: its name in github.com/apps/<name>, and its client id, which is not
+    // a secret. Its secret is GITHUB_CLIENT_SECRET, given by connector.yml.
+    "GITHUB_APP": "ordito",
+    "GITHUB_CLIENT_ID": ""
   },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
   // The storage of the rooms is the one the free plan of Cloudflare has.
