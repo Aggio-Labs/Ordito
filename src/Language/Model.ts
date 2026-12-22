@@ -177,6 +177,8 @@ export interface Opening {
     kind: 'door' | 'window'
     name: string
     type: string
+    /** The level it opens on, worked out from its height: a tall wall holds those of several levels. */
+    level: string
     /** The distance from the start of the wall to its centre, along the wall. */
     at: Millimetres
     sill?: Millimetres
@@ -607,6 +609,10 @@ export function read(tree: Tree): Reading {
         stack.push({ column, node, object })
     }
 
+    // Once every level and every type is read, wherever they are in the text.
+    for (const wall of project.walls) {
+        wall.openings.forEach((opening) => (opening.level = openingLevel(project, wall, opening)))
+    }
     checkReferences(project, tree, report)
     return { project, problems }
 }
@@ -826,6 +832,7 @@ function readStatement(
                 kind: kinds[field('kind')?.text ?? ''] === 'window' ? 'window' : 'door',
                 name: field('name')?.text ?? '',
                 type: field('type')?.text ?? '',
+                level: (parent?.object as Wall).level,
                 at: lengthOf(field('at')),
                 sill: part('sill'),
                 lintel: part('lintel'),
@@ -1264,6 +1271,21 @@ export function wallHeight(project: Project, wall: Wall): Millimetres | undefine
     }
     const top = project.levels.find((level) => level.name === wall.topLevel)
     return base && top ? top.elevation - base.elevation - wall.base : undefined
+}
+
+// The level an opening of a wall is on: the highest one its foot reaches, and never under the level
+// of its wall, whose foot may go down below its floor.
+function openingLevel(project: Project, wall: Wall, opening: Opening): string {
+    const base = project.levels.find((level) => level.name === wall.level)
+    if (!base) {
+        return wall.level
+    }
+    const type = project.types.find(({ kind, name }) => kind === opening.kind && name === opening.type)
+    const sill = opening.kind === 'window' ? (opening.sill ?? type?.sill ?? 0) : 0
+    const foot = base.elevation + wall.base + sill
+    return project.levels
+        .filter((level) => level.elevation > base.elevation && level.elevation <= foot)
+        .reduce((highest, level) => (level.elevation > highest.elevation ? level : highest), base).name
 }
 
 /** The thickness of a type, the sum of its layers or as written; 200 mm when it has none. */

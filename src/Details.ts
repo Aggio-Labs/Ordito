@@ -279,7 +279,7 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
         const rows: Row[] = [
             { label: words.type, value: opening.type },
             { label: words.inWall, value: wall.name },
-            { label: words.level, value: levelOf(wall.level) },
+            { label: words.level, value: levelOf(opening.level) },
             { label: words.width, value: millimetres(type?.width) },
             { label: words.height, value: millimetres(type?.height) },
         ]

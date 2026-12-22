@@ -218,12 +218,21 @@ export function nameOf(item: Item): string {
 }
 
 /**
- * The name of the level of an element; that of its wall for a door or a window.
+ * The name of the level of an element; for a door or a window, the one it opens on.
  *
  * @param item - The element.
  */
 export function levelOf(item: Item): string {
-    return item.kind === 'roof' ? item.roof.level : item.kind === 'object' ? item.object.level : item.wall.level
+    switch (item.kind) {
+        case 'wall':
+            return item.wall.level
+        case 'opening':
+            return item.opening.level
+        case 'roof':
+            return item.roof.level
+        case 'object':
+            return item.object.level
+    }
 }
 
 /**
