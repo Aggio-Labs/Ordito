@@ -239,6 +239,7 @@ export default grammar({
                 $.size,
                 $.round,
                 $.sill,
+                $.lintel,
                 $.pitch,
                 $.overhang,
                 $.thickness,
@@ -303,6 +304,9 @@ export default grammar({
             ),
 
         sill: ($) => seq(word('allège', 'sill'), $.length),
+
+        // The height of the lintel over a door or a window.
+        lintel: ($) => seq(word('linteau', 'lintel'), $.length),
 
         pitch: ($) => seq(word('pente', 'pitch'), choice($.slope, $.length)),
 
@@ -391,6 +395,7 @@ export default grammar({
                 choice(seq(choice('centrée', 'centré'), 'à'), seq(choice('centred', 'centered'), 'at')),
                 field('at', $.length),
                 optional(seq(',', $.sill)),
+                optional(seq(',', $.lintel)),
                 optional(seq(',', $.ifc_class)),
                 optional($.guid),
             ),
