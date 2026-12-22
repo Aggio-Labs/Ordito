@@ -73,8 +73,12 @@ portée voulue, qui montre l'intérieur des murs qu'elle traverse, couche par
 couche ; *Visite* parcourt le modèle à pied, avec les manettes ou avec le
 clavier et la souris, et *Traverser* laisse passer à travers les murs là où il
 n'y a pas de porte ; toucher un élément montre ses données et ses couches, que
-l'on peut cacher une à une ; *Visibilité* coche ce qui est montré, par genre,
-étage, couche ou type. Pour une tablette ou un téléphone sur le même réseau,
+l'on peut cacher une à une. *Visibilité* coche ce qui est montré, par genre,
+étage, couche ou type, et le bouton rond de chaque ligne la rend transparente ou
+la teinte. Elle montre aussi les grilles et les niveaux, avec les noms que le
+texte leur donne, et choisit comment les modèles sont dessinés : avec leurs
+matériaux, en simples couleurs, en lignes cachées, ou en filaire, à travers les
+surfaces. Pour une tablette ou un téléphone sur le même réseau,
 `npm run dev -- --host` donne une adresse à ouvrir sur l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en
