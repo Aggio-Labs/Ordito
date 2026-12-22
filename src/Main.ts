@@ -3,12 +3,8 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import './Style.css'
-import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
-import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
-import woodHouseEnglish from '../Language/Examples/WoodHouse.en.vbm?raw'
-import woodHouseFrench from '../Language/Examples/WoodHouse.fr.vbm?raw'
 import newFrench from '../Language/Examples/New.fr.vbm?raw'
 import newEnglish from '../Language/Examples/New.en.vbm?raw'
 import { Vector3 } from 'three'
@@ -174,17 +170,30 @@ element('claude-steps').replaceChildren(
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
 
-/** The projects given as examples: the name of their file, and their text. */
-const examples = {
-    SmallHouse: { label: text.smallHouse, source: language === 'fr' ? smallHouseFrench : smallHouseEnglish },
-    WoodHouse: { label: text.woodHouse, source: language === 'fr' ? woodHouseFrench : woodHouseEnglish },
-    Fallingwater: { label: text.fallingwater, source: language === 'fr' ? fallingwaterFrench : fallingwaterEnglish },
+/** The project shown the first time, which is there with the page. */
+const firstExample = language === 'fr' ? smallHouseFrench : smallHouseEnglish
+
+/** The texts of the other examples, each loaded only when it is opened: they are long. */
+const exampleFiles = import.meta.glob<string>(['../Language/Examples/*.vbm', '!**/SmallHouse.*.vbm', '!**/New.*.vbm'], {
+    query: '?raw',
+    import: 'default',
+})
+
+// Opens an example, by the name of its file.
+async function openExample(name: string): Promise<void> {
+    const file = `${name}.${language}.vbm`
+    try {
+        const source = name === 'SmallHouse' ? firstExample : await exampleFiles[`../Language/Examples/${file}`]()
+        await openProject(source, file)
+    } catch (error) {
+        show(text.failed(error instanceof Error ? error.message : String(error)), true)
+    }
 }
 
 // The list says what it is for, then goes back to it once an example is chosen.
 exampleSelect.add(new Option(text.example, ''))
-for (const [name, example] of Object.entries(examples)) {
-    exampleSelect.add(new Option(example.label, name))
+for (const [name, label] of Object.entries(text.examples)) {
+    exampleSelect.add(new Option(label, name))
 }
 
 /** The project last read from the text. */
@@ -313,10 +322,7 @@ const home = new Home(
     {
         resume: () => showEditor(),
         open: openProject,
-        openExample: async (name) => {
-            const { source } = examples[name as keyof typeof examples]
-            await openProject(source, `${name}.${language}.vbm`)
-        },
+        openExample,
         startOf: async (name) => {
             const source = (language === 'fr' ? newFrench : newEnglish).replaceAll(
                 /\((Nouveau projet|New project)\)/g,
@@ -329,7 +335,7 @@ const home = new Home(
             return tidied
         },
     },
-    Object.fromEntries(Object.entries(examples).map(([name, { label }]) => [name, label])),
+    text.examples,
 )
 
 const claude = new ClaudeLink({
@@ -1202,8 +1208,7 @@ translateButton.addEventListener(
 exportButton.addEventListener('click', () => void exportProject())
 saveButton.addEventListener('click', () => void save())
 exampleSelect.addEventListener('change', () => {
-    const name = exampleSelect.value as keyof typeof examples
-    void openProject(examples[name].source, `${name}.${language}.vbm`)
+    void openExample(exampleSelect.value)
     exampleSelect.value = ''
 })
 levelSelect.addEventListener('change', () => {
@@ -1237,7 +1242,7 @@ updateRadius()
 
 // The text of the last visit, or the example the first time.
 const lastText = localStorage.getItem(storageKey)
-load(lastText ?? examples.SmallHouse.source)
+load(lastText ?? firstExample)
 if (lastText === null) {
     setSaved(editor.text, `SmallHouse.${language}.vbm`)
 }

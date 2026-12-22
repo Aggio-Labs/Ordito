@@ -254,9 +254,8 @@ interface Words {
     textHint: string
     example: string
     exampleHint: string
-    smallHouse: string
-    fallingwater: string
-    woodHouse: string
+    /** The names shown of the examples, by the name of their file, in the order of the list. */
+    examples: Record<string, string>
     levels: string
     levelsAll: string
     section: string
@@ -366,9 +365,18 @@ const french: Words = {
     textHint: 'Lire et écrire le texte du projet',
     example: 'Exemples',
     exampleHint: "Remplacer le texte par un projet d'exemple",
-    smallHouse: 'Petite maison',
-    fallingwater: 'Maison sur la cascade',
-    woodHouse: 'Maison à ossature de bois',
+    examples: {
+        SmallHouse: 'Petite maison',
+        Bungalow: 'Maison de plain-pied',
+        Triplex: 'Triplex',
+        RowHouses: 'Maisons en rangée',
+        WoodHouse: 'Maison à ossature de bois',
+        Fallingwater: 'Maison sur la cascade',
+        School: 'École',
+        CondoTower: 'Tour à condos',
+        TimberOffice: 'Tour à bureaux en gros bois',
+        Factory: 'Bâtiment industriel',
+    },
     levels: 'Étages',
     levelsAll: 'Tous les étages',
     section: 'Position',
@@ -801,9 +809,18 @@ const english: Words = {
     textHint: 'Read and write the text of the project',
     example: 'Examples',
     exampleHint: 'Replace the text with an example project',
-    smallHouse: 'Small house',
-    fallingwater: 'Fallingwater',
-    woodHouse: 'Wood-frame house',
+    examples: {
+        SmallHouse: 'Small house',
+        Bungalow: 'Bungalow',
+        Triplex: 'Triplex',
+        RowHouses: 'Row houses',
+        WoodHouse: 'Wood-frame house',
+        Fallingwater: 'Fallingwater',
+        School: 'School',
+        CondoTower: 'Condo tower',
+        TimberOffice: 'Mass timber office tower',
+        Factory: 'Industrial building',
+    },
     levels: 'Levels',
     levelsAll: 'All levels',
     section: 'Position',

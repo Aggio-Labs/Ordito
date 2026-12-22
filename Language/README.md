@@ -21,9 +21,10 @@ on rdc
 > the materials, the types, walls with their openings, roofs with two slopes,
 > slabs, glazings, stairs, furniture, the site, the joints, and the pipes, ducts
 > and cables. The grammar is in
-> [Grammar](Grammar), and three houses, in both languages, in
+> [Grammar](Grammar), and ten projects, in both languages, in
 > [Examples](Examples): a small house, a wood-frame house detailed from its
-> footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright.
+> footings to its electrical circuits, Fallingwater by Frank Lloyd Wright, and
+> seven made-up buildings, from a bungalow to a factory.
 > Ordito reads the text, checks it, shows it in 3D as it is written, formats it
 > and translates it (`src/Language`), and exports it to IFC (`src/Ifc`).
 

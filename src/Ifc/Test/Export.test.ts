@@ -34,6 +34,19 @@ parser.setLanguage(await Language.load(new URL('public/tree-sitter-vbm.wasm', ro
 const api = new WebIfc.IfcAPI()
 await api.Init()
 
+const examples = [
+    'SmallHouse',
+    'WoodHouse',
+    'Fallingwater',
+    'Bungalow',
+    'Triplex',
+    'RowHouses',
+    'School',
+    'CondoTower',
+    'TimberOffice',
+    'Factory',
+]
+
 /** The text of an example. */
 const example = (name: string): Promise<string> =>
     readFile(new URL(`Language/Examples/${name}.vbm`, root), 'utf8').then((text) => text.replaceAll('\r\n', '\n'))
@@ -67,7 +80,7 @@ function countIn(text: string, ...types: number[]): number[] {
 }
 
 void test('the examples open in another reader, with every object', async () => {
-    for (const name of ['SmallHouse', 'WoodHouse', 'Fallingwater']) {
+    for (const name of examples) {
         const source = await example(`${name}.fr`)
         const { project, problems } = readProject(source)
         assert.deepEqual(problems, [], name)
