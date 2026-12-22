@@ -1,9 +1,10 @@
-// Navigator.ts - the list of what a project holds, that folds: its levels from the highest, the kinds
+// Navigator.ts - the list of what a project holds, that folds: where it is, its levels from the highest, the kinds
 // of elements of each, the elements themselves, then the types; what is chosen shows in the 3D view
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { Item } from './Language/Geometry'
 import type { Project } from './Language/Model'
+import { placeList } from './Place'
 import { text } from './Text'
 import { kindOf, levelOf, nameOf, typeOf, type ItemKind, type Visibility } from './Visibility'
 
@@ -61,6 +62,12 @@ export class Navigator {
             const empty = document.createElement('p')
             empty.textContent = words.empty
             parts.push(empty)
+        }
+
+        if (project.location) {
+            const { address, text: label } = project.location
+            const line = { key: 'place', label: words.place, note: address?.town ?? label, items: [] }
+            parts.push(this.group(line, false, [placeList(project.location)]))
         }
 
         const levels = [...project.levels].sort((a, b) => b.elevation - a.elevation)
@@ -138,7 +145,7 @@ export class Navigator {
         group.open = this.opened.get(line.key) ?? isOpen
         group.addEventListener('toggle', () => this.opened.set(line.key, group.open))
         const title = document.createElement('summary')
-        title.append(...labelOf(line.label, String(count)))
+        title.append(...labelOf(line.label, line.note ?? String(count)))
         title.addEventListener('click', (event) => {
             if (this.isDouble(line.key, event) && line.items.length > 0) {
                 this.light(undefined)

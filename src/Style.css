@@ -436,6 +436,28 @@ select.button {
     color: #fff;
 }
 
+/* Where the project is: a label over each value, which can be chosen to be copied */
+.navigator dl {
+    margin: 0 0.5rem 0.75rem 1.8rem;
+    user-select: text;
+}
+
+.navigator dt {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+}
+
+.navigator dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.navigator h3 {
+    margin: 0.75rem 0.5rem 0 1.8rem;
+    font-size: 0.9375rem;
+}
+
 .navigator .hidden-item {
     opacity: 0.45;
 }
