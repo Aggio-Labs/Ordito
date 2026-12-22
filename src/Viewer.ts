@@ -240,14 +240,46 @@ export class Viewer {
      */
     cutAt(elevation: number | undefined, floor: number): void {
         this.gridElevation = floor
+        this.cutPlane.set(new THREE.Vector3(0, -1, 0), (elevation ?? 0) / 1000)
+        this.setPlane(elevation !== undefined)
+    }
+
+    /**
+     * Cuts the models straight up and down, so their joints are seen as in a section drawing.
+     *
+     * @param towards - Which way one looks at the section; what is before it is not drawn.
+     * @param at - Where it is, in millimetres: an x when one looks east, a y when one looks north.
+     * @param floor - The elevation the grid lines are drawn at.
+     */
+    cutAcross(towards: 'north' | 'east', at: number, floor: number): void {
+        this.gridElevation = floor
+        const normal = towards === 'north' ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(1, 0, 0)
+        this.cutPlane.set(normal, -at / 1000)
+        this.setPlane(true)
+    }
+
+    /**
+     * Brings the camera before a section, square to it.
+     *
+     * @param towards - Which way one looks at it.
+     * @param middle - The middle of what is looked at, in millimetres: x, y and the elevation.
+     * @param width - How wide it is, in millimetres.
+     */
+    async faceCut(towards: 'north' | 'east', middle: [number, number, number], width: number): Promise<void> {
+        const [x, y, z] = [middle[0] / 1000, middle[2] / 1000, -middle[1] / 1000]
+        const away = width / 1000
+        const eye = towards === 'north' ? [x, y, z + away] : [x - away, y, z]
+        await this.world.camera.controls.setLookAt(eye[0], eye[1], eye[2], x, y, z, true)
+    }
+
+    /** Starts or ends the cut by the plane, once it is in its place. */
+    private setPlane(isCut: boolean): void {
         const renderer = this.world.renderer?.three
-        if (!renderer) {
-            return
+        if (renderer) {
+            renderer.clippingPlanes = isCut ? [this.cutPlane] : []
+            this.bubble.planeEnabled = isCut
+            void this.renewVisibility()
         }
-        this.cutPlane.constant = (elevation ?? 0) / 1000
-        renderer.clippingPlanes = elevation === undefined ? [] : [this.cutPlane]
-        this.bubble.planeEnabled = elevation !== undefined
-        void this.renewVisibility()
     }
 
     /** Sets up web-ifc with its WASM files, served with the application under wasm/ (see vite.config.ts). */

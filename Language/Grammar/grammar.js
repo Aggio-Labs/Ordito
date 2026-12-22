@@ -181,6 +181,15 @@ export default grammar({
                             ['poutre', 'beam'],
                             ['escalier', 'stair'],
                             ['meuble', 'furniture'],
+                            ['toit', 'roof'],
+                            ['semelle', 'footing'],
+                            ['lisse', 'plate'],
+                            ['solin', 'flashing'],
+                            ['ancrage', 'anchor'],
+                            ['tuyau', 'pipe'],
+                            ['conduit', 'duct'],
+                            ['câble', 'cable'],
+                            ['appareil', 'device'],
                         ),
                     ),
                 ),
@@ -206,14 +215,23 @@ export default grammar({
                 optional(seq(',', $.studs)),
             ),
 
-        // A framed layer: the thickness of its studs and the step between them.
+        // A framed layer: the thickness of the studs of a wall, the joists of a slab, the trusses of a
+        // roof, or the furring of a wall or a slab, and the step between them.
         studs: ($) =>
-            seq(word('montants', 'studs'), field('width', $.length), word('aux', 'every'), field('spacing', $.length)),
+            seq(
+                words(['montants', 'studs'], ['solives', 'joists'], ['fermes', 'trusses'], ['fourrures', 'furring']),
+                field('width', $.length),
+                word('aux', 'every'),
+                field('spacing', $.length),
+            ),
 
-        // What fills the room between the studs of the layer above it.
+        // What fills the room between the studs or the joists of the layer above it.
         between: ($) =>
             seq(
-                field('kind', word('entre les montants', 'between the studs')),
+                field(
+                    'kind',
+                    words(['entre les montants', 'between the studs'], ['entre les solives', 'between the joists']),
+                ),
                 ',',
                 field('role', $.role),
                 field('text', $.text),
@@ -251,6 +269,9 @@ export default grammar({
                 $.frame,
                 $.shape,
                 $.hanging,
+                $.lining,
+                $.stringers,
+                $.heel,
             ),
 
         size: ($) =>
@@ -267,6 +288,15 @@ export default grammar({
         module: ($) => seq('module', field('width', $.length), 'x', field('height', $.length)),
 
         frame: ($) => seq(word('cadre', 'frame'), $.length),
+
+        // How high the trusses of a roof are at the face of the walls.
+        heel: ($) => seq(word('talon', 'heel'), $.length),
+
+        // A stair held by a board on each side, open under it.
+        stringers: ($) => seq(word('limons', 'stringers'), $.length),
+
+        // The boards that line the hole of an opening, through the whole wall.
+        lining: ($) => seq(word('embrasure', 'lining'), $.length),
 
         hanging: (_) => word('suspendu', 'hanging'),
 
@@ -376,6 +406,8 @@ export default grammar({
             choice(
                 seq('face', choice('extérieure', 'intérieure'), 'sur', apostrophes("l'axe")),
                 seq(choice('centré', 'centrée'), 'sur', apostrophes("l'axe")),
+                seq('structure', 'sur', apostrophes("l'axe")),
+                seq('structure', 'on', 'the', 'axis'),
                 seq(choice('exterior', 'interior'), 'face', 'on', 'the', 'axis'),
                 seq(choice('centred', 'centered'), 'on', 'the', 'axis'),
             ),
@@ -409,6 +441,7 @@ export default grammar({
             seq(
                 field('kind', word('toit', 'roof')),
                 field('name', $.identifier),
+                optional(seq(word('en', 'of'), field('type', $.identifier))),
                 choice(seq('à', 'deux', 'versants'), seq('with', 'two', 'slopes')),
                 word('sur', 'over'),
                 field('walls', list($.identifier)),
@@ -418,6 +451,7 @@ export default grammar({
                 field('from', $.identifier),
                 choice('à', 'to'),
                 field('to', $.identifier),
+                optional(seq(',', word('pignons en', 'gables of'), field('gables', $.identifier))),
                 optional($.guid),
             ),
 
@@ -449,6 +483,14 @@ export default grammar({
                 ['rocher', 'rock'],
                 ['arbre', 'tree'],
                 ['boisé', 'woods'],
+                ['semelle', 'footing'],
+                ['lisse', 'plate'],
+                ['solin', 'flashing'],
+                ['ancrage', 'anchor'],
+                ['tuyau', 'pipe'],
+                ['conduit', 'duct'],
+                ['câble', 'cable'],
+                ['appareil', 'device'],
             ),
 
         _part: ($) =>
@@ -466,8 +508,24 @@ export default grammar({
                 $.trees,
                 $.species,
                 $.size,
+                $.joists,
+                $.every,
                 $.ifc_class,
             ),
+
+        // Which way the joists or the furring of a slab run, from one grid towards another.
+        joists: ($) =>
+            seq(
+                words(['solives de', 'joists from'], ['fourrures de', 'furring from']),
+                field('from', $._grid_name),
+                word('à', 'to'),
+                field('to', $._grid_name),
+            ),
+
+        _grid_name: ($) => choice($.identifier, alias($.number, $.identifier)),
+
+        // The step between the pieces laid along a path.
+        every: ($) => seq(word('aux', 'every'), $.length),
 
         outline: ($) => seq(word('contour', 'outline'), points($)),
 
@@ -518,13 +576,16 @@ export default grammar({
                 field('x', $.identifier),
                 token.immediate('/'),
                 field('y', $.identifier),
-                optional(seq(word('décalé', 'offset'), $.offset, optional($.offset))),
+                optional(seq(word('décalé', 'offset'), $.offset, optional($.offset), optional($.offset))),
             ),
 
         offset: ($) =>
             seq(
                 field('distance', $.length),
-                field('towards', words(['est', 'east'], ['ouest', 'west'], ['nord', 'north'], ['sud', 'south'])),
+                field(
+                    'towards',
+                    words(['est', 'east'], ['ouest', 'west'], ['nord', 'north'], ['sud', 'south'], ['haut', 'up']),
+                ),
             ),
 
         length: ($) => seq($.number, optional(alias(choice('mm', 'cm', 'm'), $.unit))),

@@ -1,0 +1,1071 @@
+# Wood-frame house, in Voice Building Modeling, English version.
+# WoodHouse.fr.vbm is the same project in French: each line has its twin there.
+# A house made up for Ordito, built as in Quebec, from the footing to the wiring.
+# The spans and the footings follow the tables of "Canadian Wood-Frame House
+# Construction" (CMHC, 2014). This is not a construction drawing: an architect, an
+# engineer and the trades must check and complete each part.
+# The axes A, E, 1 and 3 follow the exterior face of the concrete and of the framing.
+
+project (Wood-frame house), in English; 1FZ2Gphe0GI3NRDGptXMH1
+    building (House); 1Hh9AvQqd32YaMiG9f6IZx
+
+grids
+    A at x 0
+    B at x 4200
+    C at x 5250
+    D at x 6260
+    E at x 9600
+    1 at y 0
+    2 at y 3900
+    3 at y 8100
+
+levels
+    sous-sol (Basement) at -2640; 2K2cttYboCa1368ckNJ57L
+    rdc (Ground floor) at 0; 3klcPO_Stf6PnkLmMOhCIg
+    etage (Upper floor) at 2690; 0ic64he7KJx5DPYPpUZz75
+    toit (Top of the walls) at 5129; 3BnahXJ8vSdEpMHppfTirY
+
+materials
+    beton (Concrete, 25 MPa) look concrete, colour light grey
+    acier (Galvanized steel) look metal, colour grey
+    clin (Painted wood siding) look wood, colour 5F7480
+    garniture (Wood painted white) look plain, colour white
+    epinette (Spruce-pine-fir, No. 2 or better) look wood, colour E3C08A
+    lvl (Laminated veneer lumber (LVL)) look wood, colour C99A5B
+    bardeau (Asphalt shingles) look gravel, colour dark grey
+    gypse (Painted gypsum board) look plain, colour F1EEE6
+    erable (Maple strip flooring) look wood, colour D9B27C
+    carreau (Ceramic tiles) look paving, colour light grey
+    laine (Mineral wool) look fabric, colour EAA9B4
+    rigide (Rigid mineral wool) look fabric, colour C9B36A
+    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    urethane (Sprayed polyurethane, 32 kg/m³) look plain, colour E9D9A0
+    cellulose (Blown cellulose) look fabric, colour B9B4A8
+    caillou (Clean stone, 20 mm) look gravel, colour grey
+    gazon (Topsoil and grass) look grass, colour green
+    remblai (Free-draining backfill) look gravel, colour light brown
+    vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
+    abs (Black ABS) look plain, colour 2B2B2D
+    eau-froide (Blue PEX) look plain, colour 2F6FC4
+    eau-chaude (Red PEX) look plain, colour C43A2F
+    air-frais (Fresh air duct) look metal, colour 7FB2D6
+    air-vicie (Stale air duct) look metal, colour C9A27A
+    nmd (NMD90 cable) look plain, colour white
+    nmd-240 (NMD90 cable for 240 V) look plain, colour red
+    plastique (White plastic) look plain, colour F4F4F0
+    coffret (Painted steel cabinet) look metal, colour dark grey
+    email (Enamelled porcelain) look plain, colour white
+    etoffe (Grey fabric) look fabric, colour grey
+
+# The walls. The layers go on from a wall to the edge of the floor, so the insulation and the air barrier do not stop.
+
+type wall ME (Exterior wall 38x140)
+    layers, from the outside in
+        19 cladding (Wood siding, laid level) of clin
+        19 sheathing (Furring 19x64 and drained air space) of epinette, furring 64 every 400
+        1 membrane (Air and weather barrier, taped joints)
+        38 insulation (Rigid mineral wool) of rigide
+        11 sheathing (OSB panel, 3 mm joints)
+        140 structure (Studs 38x140) of epinette, studs 38 every 400
+            between the studs, insulation (Mineral wool batts, RSI 3.87) of laine
+        1 membrane (Polyethylene 0.15 mm, sealed joints)
+        19 sheathing (Furring 19x64) of epinette, furring 64 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: exterior, load-bearing, thermal transmittance 0.19 W/m²K
+
+type wall MR (Cladding over the floor edge and the gables)
+    layers, from the outside in
+        19 cladding (Wood siding, laid level) of clin
+        19 sheathing (Furring 19x64 and drained air space) of epinette, furring 64 every 400
+        1 membrane (Air and weather barrier, taped joints)
+        38 insulation (Rigid mineral wool) of rigide
+        11 sheathing (OSB panel, 3 mm joints)
+    properties: exterior
+
+type wall MF (Foundation wall 200 mm)
+    layers, from the outside in
+        200 structure (Poured concrete) of beton
+    properties: exterior, load-bearing
+
+type wall MD (Damp-proofing of the foundation)
+    layers, from the outside in
+        2 membrane (Bituminous coating and drainage membrane)
+    properties: exterior
+
+type wall MI (Basement insulation)
+    layers, from the outside in
+        51 insulation (Extruded polystyrene glued to the concrete, RSI 1.76) of xps
+        89 structure (Studs 38x89) of epinette, studs 38 every 400
+            between the studs, insulation (Mineral wool, RSI 2.1) of laine
+        1 membrane (Polyethylene 0.15 mm)
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: interior
+
+type wall C1 (Partition 38x89)
+    layers, from the outside in
+        13 finish (Gypsum board 12.7 mm) of gypse
+        89 structure (Studs 38x89) of epinette, studs 38 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: interior
+
+type wall C2 (Bearing partition 38x89)
+    layers, from the outside in
+        13 finish (Gypsum board 12.7 mm) of gypse
+        89 structure (Studs 38x89) of epinette, studs 38 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: interior, load-bearing
+
+# The floors. The framing, the deck and the finish are slabs apart: hide one to see the other.
+
+type slab PS (Joists 38x235 every 400)
+    layers, from the top down
+        235 structure (Joists 38x235, on hangers at the beam) of epinette, joists 38 every 400
+
+type slab PSR (Insulated floor edge, joists every 400)
+    layers, from the top down
+        235 structure (Ends of the 38x235 joists) of epinette, joists 38 every 400
+            between the joists, insulation (Sprayed polyurethane 100 mm) of urethane
+
+type slab PN (Joists 38x235 every 300)
+    layers, from the top down
+        235 structure (Joists 38x235, on hangers at the beam) of epinette, joists 38 every 300
+
+type slab PNR (Insulated floor edge, joists every 300)
+    layers, from the top down
+        235 structure (Ends of the 38x235 joists) of epinette, joists 38 every 300
+            between the joists, insulation (Sprayed polyurethane 100 mm) of urethane
+
+type slab SP (Floor deck)
+    layers, from the top down
+        16 sheathing (Tongue-and-groove plywood, glued and screwed)
+
+type slab FE (Maple floor)
+    layers, from the top down
+        19 finish (Nailed maple strips) of erable
+
+type slab FC (Ceramic floor)
+    layers, from the top down
+        10 finish (Tiles and grout) of carreau
+        9 sheathing (Backer board and thinset)
+
+type slab PF (Ceiling under the joists)
+    layers, from the top down
+        19 sheathing (Furring 19x64) of epinette, furring 64 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+
+type slab PT (Ceiling under the trusses)
+    layers, from the top down
+        1 membrane (Polyethylene 0.15 mm, sealed to that of the walls)
+        19 sheathing (Furring 19x64) of epinette, furring 64 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+
+type slab LC (Strapping under the basement joists)
+    layers, from the top down
+        19 sheathing (Continuous strapping 19x64) of epinette, furring 64 every 600
+
+type slab IC (Attic insulation)
+    layers, from the top down
+        400 insulation (Blown cellulose, RSI 9) of cellulose
+
+type slab DB (Basement slab)
+    layers, from the top down
+        100 structure (Concrete, 25 MPa) of beton
+        1 membrane (Polyethylene 0.15 mm)
+        51 insulation (Extruded polystyrene, RSI 1.76) of xps
+
+type slab GR (Stone bed)
+    layers, from the top down
+        140 sheathing (Compacted clean stone) of caillou
+
+type slab GD (Stone around the drain)
+    layers, from the top down
+        300 sheathing (Clean stone under geotextile) of caillou
+
+type slab SO (Ground)
+    layers, from the top down
+        150 cladding (Topsoil and grass) of gazon
+        2042 sheathing (Free-draining backfill, compacted in lifts) of remblai
+
+type slab SF (Vented soffit)
+    layers, from the top down
+        10 finish (Perforated aluminium) of garniture
+
+type roof TT (Roof on raised-heel trusses)
+    layers, from the top down
+        6 cladding (Asphalt shingles) of bardeau
+        1 membrane (Underlay, eave protection over 900 mm)
+        13 sheathing (Plywood, H clips)
+        89 structure (Prefabricated trusses, for their maker to calculate) of epinette, trusses 38 every 600
+    geometry: heel 450
+
+# What makes the joints: footings, plates, rim joists, anchors and flashings.
+
+type footing SE (Strip footing)
+    geometry: 500 x 200
+    material: beton
+
+type plate LA (Sill plate 38x140, on foam gasket)
+    geometry: 140 x 38
+    material: epinette
+
+type plate SR (Rim joist 38x235)
+    geometry: 38 x 235
+    material: epinette
+
+type plate UR (Sprayed polyurethane against the rim)
+    geometry: 100 x 235
+    material: urethane
+
+type plate PL (Flush beam, 3 LVL 45x235)
+    geometry: 134 x 235
+    material: lvl
+
+type plate BF (Fascia 19x150)
+    geometry: 19 x 150
+    material: garniture
+
+type anchor BA (Anchor bolt 13x300)
+    geometry: 13 x 300
+    material: acier
+
+type flashing SL (Head flashing)
+    geometry: 65 x 60, thickness 1
+    material: acier
+
+type flashing SB (Sill flashing, with drip)
+    geometry: 70 x 25, thickness 1
+    material: acier
+
+type column PA (Adjustable steel post)
+    geometry: round 89
+    material: acier
+
+type column PB (Wood post 140x140)
+    geometry: 140 x 140
+    material: epinette
+
+type parapet GC (Guard)
+    geometry: 60 x 1070
+    material: garniture
+
+type stair EI (Inside stair)
+    geometry: width 920, thickness 32, stringers 38
+    material: erable and epinette
+
+type stair EX (Concrete stoop)
+    geometry: width 1500
+    material: beton
+
+# The doors and the windows.
+
+type door P1 (Insulated entrance door)
+    geometry: 914 x 2083, lining 30, lintel 235, doubled studs
+    material: garniture
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type door P2 (Patio door of the kitchen)
+    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type door P3 (Inside door)
+    geometry: 762 x 2032, lining 19
+    material: garniture
+    properties: interior
+
+type window F1 (Double window)
+    geometry: 1800 x 1400, sill 700, divided in 2 x 1, frame 60, lining 19, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F2 (Casement window)
+    geometry: 1200 x 1300, sill 800, divided in 2 x 1, frame 60, lining 19, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F3 (Kitchen and bathroom window)
+    geometry: 1000 x 1000, sill 1100, divided in 1 x 1, frame 60, lining 19, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+# The plumbing.
+
+type pipe AB1 (ABS drain 75)
+    geometry: round 89
+    material: abs
+
+type pipe AB2 (ABS drain 38)
+    geometry: round 48
+    material: abs
+
+type pipe AB3 (ABS building drain 100)
+    geometry: round 114
+    material: abs
+
+type pipe DF (Footing drain 100)
+    geometry: round 114
+    material: plastique
+
+type pipe EF (Cold water PEX 19)
+    geometry: round 22
+    material: eau-froide
+
+type pipe EC (Hot water PEX 19)
+    geometry: round 22
+    material: eau-chaude
+
+type pipe EF2 (Cold water PEX 13)
+    geometry: round 16
+    material: eau-froide
+
+type pipe EC2 (Hot water PEX 13)
+    geometry: round 16
+    material: eau-chaude
+
+# The ventilation.
+
+type duct AF (Fresh air 150)
+    geometry: round 150
+    material: air-frais
+
+type duct AF1 (Fresh air in a wall 82x254)
+    geometry: 82 x 254
+    material: air-frais
+
+type duct AV (Stale air 150)
+    geometry: round 150
+    material: air-vicie
+
+type duct AV1 (Stale air in a wall 82x254)
+    geometry: 82 x 254
+    material: air-vicie
+
+type duct HT (Range hood, to the outside)
+    geometry: round 150
+    material: acier
+
+# The wiring.
+
+type cable N14 (NMD90 14/2, 15 A)
+    geometry: round 10
+    material: nmd
+
+type cable N12 (NMD90 12/2, 20 A)
+    geometry: round 11
+    material: nmd
+
+type cable N122 (NMD90 12/2, 20 A, 240 V)
+    geometry: round 11
+    material: nmd-240
+
+type cable N103 (NMD90 10/3, 30 A, 240 V)
+    geometry: round 15
+    material: nmd-240
+
+type cable N83 (NMD90 8/3, 40 A, 240 V)
+    geometry: round 18
+    material: nmd-240
+
+type cable BR (Service conduit, 200 A)
+    geometry: round 60
+    material: plastique
+
+# The devices: what the mechanical and electrical systems serve.
+
+type device PD (Duplex receptacle)
+    geometry: shape box, 70 x 45 x 115
+    material: plastique
+
+type device IN (Switch)
+    geometry: shape box, 70 x 45 x 115
+    material: plastique
+
+type device LU (LED ceiling light)
+    geometry: shape box, 300 x 300 x 50
+    material: plastique
+
+type device AU (Smoke and CO alarm)
+    geometry: shape box, 140 x 140 x 45
+    material: plastique
+
+type device PE (Electric baseboard 1500 W)
+    geometry: shape box, 1200 x 65 x 150
+    material: plastique
+
+type device PD2 (Electric baseboard 1000 W)
+    geometry: shape box, 900 x 65 x 150
+    material: plastique
+
+type device PU (Panel 200 A, 40 circuits)
+    geometry: shape box, 370 x 95 x 1000
+    material: coffret
+
+type device CM (Meter)
+    geometry: shape box, 300 x 150 x 450
+    material: coffret
+
+type device VR (Heat recovery ventilator)
+    geometry: shape box, 750 x 450 x 600
+    material: coffret
+
+type device GR1 (Air grille)
+    geometry: shape box, 300 x 20 x 150
+    material: plastique
+
+type device BE (Outside hood)
+    geometry: shape box, 200 x 120 x 200
+    material: plastique
+
+type device CH (Range hood)
+    geometry: shape box, 762 x 480 x 150
+    material: coffret
+
+type device CE (Water heater 270 L)
+    geometry: shape cylinder, 560 x 560 x 1520
+    material: email
+
+type device LV (Basin)
+    geometry: shape sink, 600 x 480 x 850
+    material: email and acier
+
+type device TO (Toilet)
+    geometry: shape toilet, 380 x 700 x 760
+    material: email
+
+type device BN (Bathtub)
+    geometry: shape bathtub, 1525 x 760 x 520
+    material: email
+
+# The furniture.
+
+type furniture CP (Kitchen counter)
+    geometry: shape counter, 2900 x 620 x 900
+    material: garniture and erable
+
+type furniture CU (Range)
+    geometry: shape box, 762 x 650 x 900
+    material: coffret
+
+type furniture FR (Refrigerator)
+    geometry: shape box, 800 x 750 x 1750
+    material: coffret
+
+type furniture TA (Dining table)
+    geometry: shape table, 1800 x 900 x 740
+    material: erable
+
+type furniture CS (Chair)
+    geometry: shape chair, 450 x 500 x 850
+    material: erable
+
+type furniture SA (Sofa)
+    geometry: shape bench, 2100 x 850 x 420
+    material: erable and etoffe
+
+type furniture FA (Armchair)
+    geometry: shape armchair, 800 x 800 x 850
+    material: erable and etoffe
+
+type furniture LI (Double bed)
+    geometry: shape bed, 1500 x 2000 x 550
+    material: erable and etoffe
+
+type furniture SE1 (Washer or dryer)
+    geometry: shape box, 690 x 700 x 950
+    material: email
+
+type furniture TP (Rug)
+    geometry: shape rug, 2400 x 1700 x 10
+    material: etoffe
+
+on sous-sol
+    # The foundation: footing below frost, 200 mm wall, floating slab insulated below.
+    footing SE-1 of SE, along A/1 offset 100 east 100 north, E/1 offset 100 west 100 north,
+        E/3 offset 100 west 100 south,
+        A/3 offset 100 east 100 south and A/1 offset 100 east 100 north, base -352; 2Tgm86dQDbijTx4Hb9xMwh
+    wall MF-S of MF, from A/1 to E/1, structure on the axis, height 2503, base -152; 0O7UuBTpKyr3cOATlTYNiG
+    wall MF-E of MF, from E/1 to E/3, structure on the axis, height 2503, base -152; 2kpPpPcIPlgTuq4t_87FQb
+    wall MF-N of MF, from E/3 to A/3, structure on the axis, height 2503, base -152; 1JrhZ6BAiOQeySmzbeXod5
+    wall MF-O of MF, from A/3 to A/1, structure on the axis, height 2503, base -152; 3guXSxfmWYvbICKKedo9Tj
+    # The coating and the membrane stop at the level of the ground.
+    wall MD-S of MD, from A/1 to E/1, interior face on the axis, height 2292, base -152; 3T$LxNDuzHULmZjpmYXm8e
+    wall MD-E of MD, from E/1 to E/3, interior face on the axis, height 2292, base -152; 3YSb46lKXUVTJkm_X1eqOf
+    wall MD-N of MD, from E/3 to A/3, interior face on the axis, height 2292, base -152; 1kt3ebnmDf88LAi26kF_0T
+    wall MD-O of MD, from A/3 to A/1, interior face on the axis, height 2292, base -152; 0FAcJgxhflDJlm$Pg$UEEm
+    wall MI-S of MI, from A/1 offset 200 east 200 north to E/1 offset 200 west 200 north, exterior face on the axis, height 2370; 2XvQThtzdUdru__oTZAhTf
+    wall MI-E of MI, from E/1 offset 200 west 200 north to E/3 offset 200 west 200 south, exterior face on the axis, height 2370; 2XfNcEI5vEMbyL4r4Pgblo
+    wall MI-N of MI, from E/3 offset 200 west 200 south to A/3 offset 200 east 200 south, exterior face on the axis, height 2370; 25t3ed$$FP9_4f$kKIbxv3
+    wall MI-O of MI, from A/3 offset 200 east 200 south to A/1 offset 200 east 200 north, exterior face on the axis, height 2370; 3skT9edrBx5kSVHblWgVhj
+    slab DB-1 of DB, outline A/1 offset 200 east 200 north, E/1 offset 200 west 200 north,
+        E/3 offset 200 west 200 south and A/3 offset 200 east 200 south, top at 0; 08SS0AaNiyQ5Yut7VQYgR1
+    slab GR-1 of GR, outline A/1 offset 350 east 350 north, E/1 offset 350 west 350 north,
+        E/3 offset 350 west 350 south and A/3 offset 350 east 350 south, top at -152; 3zBuizuqcoZw_7yEd2GgwR
+        void GT-1, outline A/2 offset 1650 east 450 south, B/2 offset 1650 west 450 south,
+            B/2 offset 1650 west 450 north and A/2 offset 1650 east 450 north; 26wQSw$e$8uabTCckmrL0t
+        void GT-2, outline B/2 offset 350 west 450 south, C/2 offset 360 east 450 south,
+            C/2 offset 360 east 450 north and B/2 offset 350 west 450 north; 2ybK017M9WyNN0cINWH3po
+        void GT-3, outline D/2 offset 690 east 450 south, D/2 offset 1590 east 450 south,
+            D/2 offset 1590 east 450 north and D/2 offset 690 east 450 north; 32QBLNHxbMkDMqaG0935Ew
+    mass SI-1 of beton, outline A/2 offset 1650 east 450 south, B/2 offset 1650 west 450 south,
+        B/2 offset 1650 west 450 north and A/2 offset 1650 east 450 north, height 300, base -452; 1yDkykwBTUOaDfYJqxmzK9
+    mass SI-2 of beton, outline B/2 offset 350 west 450 south, C/2 offset 360 east 450 south,
+        C/2 offset 360 east 450 north and B/2 offset 350 west 450 north, height 300, base -452; 1yVogz8rh7OR$U2RnKbs3g
+    mass SI-3 of beton, outline D/2 offset 690 east 450 south, D/2 offset 1590 east 450 south,
+        D/2 offset 1590 east 450 north and D/2 offset 690 east 450 north, height 300, base -452; 2P5YHO27D9ONrt3bhg8ytp
+    column PA-1 of PA, at A/2 offset 2100 east, height 2389; 1yYyE8uFXBw96m9I_0zdSs
+    column PA-2 of PA, at B/2 offset 50 west, height 2389; 0X321Kqq6P6SQogzy2Uspa
+    column PA-3 of PA, at C/2 offset 60 east, height 2389; 2pw1SgLITP5r11UBNCOWR7
+    column PA-4 of PA, at D/2 offset 1140 east, height 2389; 3JmFLnoMf3jswbkFCqoo9o
+    # The footing drain, in its stone, then the backfill up to 211 mm under the top of the concrete.
+    slab GD-1 of GD, outline A/1 offset 600 west 600 south, E/1 offset 600 east 600 south,
+        E/3 offset 600 east 600 north and A/3 offset 600 west 600 north, top at -52; 3wFcvbUT3c$5c8DV7d$Han
+        void GT-4, outline A/1 offset 150 west 150 south, E/1 offset 150 east 150 south,
+            E/3 offset 150 east 150 north and A/3 offset 150 west 150 north; 1dMnFIb0tfffTYKzDMStJs
+    pipe DF-1 of DF, along A/1 offset 300 west 300 south, E/1 offset 300 east 300 south,
+        E/3 offset 300 east 300 north,
+        A/3 offset 300 west 300 north and A/1 offset 300 west 300 south, base -270; 2Nl4fozwv2Nh$6gmlBge6K
+    # The sill plate, bolted to the concrete, carries the rim joist.
+    plate LA-1 of LA, along A/1, E/1, E/3,
+        A/3 and A/1, exterior face on the axis, base 2351; 3gZ_64KWoCh2a$P37i2sF$
+    anchor BA-1 of BA, along A/1 offset 70 east 70 north, E/1 offset 70 west 70 north,
+        E/3 offset 70 west 70 south,
+        A/3 offset 70 east 70 south and A/1 offset 70 east 70 north, base 2140, every 1700; 1QjVGmwIlb1MqIqKLYWdyD
+    stair ES-1 of EI, from B/2 offset 525 east 452 south to B/3 offset 525 east 1082 south, up to rdc, 14 steps; 1Kw6dmiMo1Sq8YNV2YtiRQ
+    # The plumbing: the building drain under the slab, then the water under the joists.
+    pipe EG-1 of AB3, along D/3 offset 528 east 478 south -300 up and D/1 offset 528 east 2500 south -500 up; 3o$rQ$R1F02NeV4yDLWjbW
+    pipe EG-2 of AB1, along B/3 offset 1312 west 478 south 2640 up,
+        B/3 offset 1312 west 478 south -240 up and D/3 offset 528 east 478 south -300 up; 2GN4r76$V4BGeRKVwQ32yW
+    pipe CO-1 of AB1, along D/3 offset 528 east 478 south -300 up and D/3 offset 528 east 478 south 2640 up; 3Y_DZjQXlLl5KZNHBn6O5y
+    pipe EV-1 of AB2, along E/2 offset 500 west 1700 north 2640 up,
+        E/2 offset 500 west 1700 north 2310 up,
+        D/2 offset 528 east 1700 north 2260 up and D/3 offset 528 east 478 south 2220 up; 1htQ9XELbC8cjMYsPyBatn
+    pipe EV-2 of AB2, along B/3 offset 1312 west 1700 south 2640 up,
+        B/3 offset 1312 west 1700 south 2310 up and B/3 offset 1312 west 478 south 2280 up; 0_62qKJo_H0D$XkS6XVPNg
+    device CE-1 of CE, at E/1 offset 700 west 800 north; 2Rpagp7DOH2zbgfzhSrfx6
+    pipe EF-1 of EF, along E/1 offset 1600 west 2500 south -500 up,
+        E/1 offset 1600 west 300 north -500 up, E/1 offset 1600 west 420 north -500 up,
+        E/1 offset 1600 west 420 north 2330 up and E/3 offset 1600 west 800 south 2330 up; 2OWCY4k61cGtsGtQFA7q5g
+    pipe EF-2 of EF2, along E/1 offset 1600 west 800 north 2330 up,
+        E/1 offset 800 west 800 north 2330 up and E/1 offset 800 west 800 north 1500 up; 28iU1gcRm_b4O$84Wm0ExS
+    pipe EC-1 of EC, along E/1 offset 600 west 800 north 1500 up,
+        E/1 offset 600 west 800 north 2270 up,
+        E/1 offset 1500 west 800 north 2270 up and E/3 offset 1500 west 800 south 2270 up; 0PPBuIp6rLPdxvHihHJqWG
+    pipe EF-3 of EF2, along E/2 offset 1600 west 1800 north 2330 up,
+        E/2 offset 450 west 1800 north 2330 up and E/2 offset 450 west 1800 north 3190 up; 3h_4f_FohiULfYeIGuFYI3
+    pipe EF-4 of EF2, along E/3 offset 1600 west 800 south 2330 up,
+        E/3 offset 1600 west 620 south 2330 up,
+        D/3 offset 470 east 620 south 2330 up and D/3 offset 470 east 620 south 5250 up; 1ulklcXSicIA9UXx6x$wvK
+    pipe EF-5 of EF2, along D/3 offset 470 east 620 south 2330 up, B/3 offset 1000 west 620 south 2330 up,
+        B/3 offset 1000 west 1700 south 2330 up and B/3 offset 1000 west 1700 south 3190 up; 0geWy5nKFqL9JT0rlZkWQi
+    pipe EC-3 of EC2, along E/2 offset 1500 west 1860 north 2270 up,
+        E/2 offset 510 west 1860 north 2270 up and E/2 offset 510 west 1860 north 3190 up; 2kTxprHQTdxN1Q5FB_6Sus
+    pipe EC-4 of EC2, along E/3 offset 1500 west 800 south 2270 up,
+        E/3 offset 1500 west 560 south 2270 up,
+        D/3 offset 440 east 560 south 2270 up and D/3 offset 440 east 560 south 5250 up; 0bjoJfEQfbsfFcabCN90Q3
+    pipe EC-5 of EC2, along D/3 offset 440 east 560 south 2270 up, B/3 offset 940 west 560 south 2270 up,
+        B/3 offset 940 west 1700 south 2270 up and B/3 offset 940 west 1700 south 3190 up; 19tg3OAqcn7C_5NbBSYI8_
+    # The ventilation: the unit is near the north wall, its two outside hoods more than 1.8 m apart.
+    device VR-1 of VR, at A/3 offset 1300 east 800 south, base 1500; 3nhhRPlU5obDdDiQRLJU77
+    duct AF-1 of AF, along A/3 offset 1088 east 800 south 2100 up,
+        A/3 offset 1088 east 800 south 2505 up and A/3 offset 1088 east 100 north 2505 up; 3WPoV0nrAtNtXmRrA_Ccyx
+    duct AV-1 of AV, along A/3 offset 1500 east 800 south 2100 up, A/3 offset 1500 east 800 south 2200 up,
+        B/3 offset 712 west 800 south 2200 up,
+        B/3 offset 712 west 800 south 2505 up and B/3 offset 712 west 100 north 2505 up; 0EZxZogYKYcX1CpynPROrC
+    device BE-1 of BE, at A/3 offset 1088 east 150 north, base 2405, turned 180; 33klbAyQKe_BaRCfvY474y
+    device BE-2 of BE, at B/3 offset 712 west 150 north, base 2405, turned 180; 3Lyt6sjuKsjcegkUdJ6asG
+    duct AF-2 of AF, along A/3 offset 1088 east 800 south 1500 up, A/3 offset 1088 east 800 south 1950 up,
+        A/3 offset 700 east 800 south 1950 up, A/2 offset 700 east 400 north 1950 up,
+        B/2 offset 1670 west 400 north 1950 up,
+        B/1 offset 1670 west 773 north 1950 up and D/1 offset 410 west 773 north 1950 up; 2tPpG2gG1bsItUl6bYhtF0
+    duct AV-2 of AV, along A/3 offset 1500 east 800 south 1500 up, A/3 offset 1500 east 800 south 1350 up,
+        A/3 offset 1500 east 1458 south 1350 up,
+        B/3 offset 1670 west 1458 south 1350 up and B/3 offset 1670 west 1458 south 2300 up; 2lqSkuYTWNmBM$HU3BZr$5
+    # The wiring: the meter outside, the panel in the basement, the circuits under the joists.
+    device PU-1 of PU, at A/1 offset 405 east 1500 north, base 900, turned 90; 0wyWqzWZj68gRr7nxcrZ_T
+
+on rdc
+    # The framing of the floor: edge, flush beam, joists, then the deck, glued and screwed.
+    plate SR-R of SR, along A/1, E/1, E/3,
+        A/3 and A/1, exterior face on the axis, base -251; 0AqCm$UFvsehWlPPFrO63d
+    plate PL-R of PL, along A/2 offset 38 east and E/2 offset 38 west, base -251; 1m5VpniAX2OsaQt$SPTBHw
+    slab PS-R of PS, outline A/1 offset 38 east 138 north, E/1 offset 38 west 138 north,
+        E/2 offset 38 west 67 south and A/2 offset 38 east 67 south, joists from 1 to 3, top at -16; 2hRoDEf7BrUaLwOBejxLLC
+    slab PN-R of PN, outline A/2 offset 38 east 67 north, E/2 offset 38 west 67 north,
+        E/3 offset 38 west 138 south and A/3 offset 38 east 138 south, joists from 1 to 3, top at -16; 1ckwBEmUAlJ61B6twicTqW
+        void TR-R, outline B/2 offset 58 east 67 north, C/2 offset 58 west 67 north,
+            C/3 offset 58 west 1082 south and B/3 offset 58 east 1082 south; 3b_BcejsfmuqVW9X3oko8J
+    slab RS-R of PSR, outline A/1 offset 38 east 38 north, E/1 offset 38 west 38 north,
+        E/1 offset 38 west 138 north and A/1 offset 38 east 138 north, joists from 1 to 3, top at -16; 0wpE8fODmp$57lbcqUKT7S
+    slab RN-R of PNR, outline A/3 offset 38 east 138 south, E/3 offset 38 west 138 south,
+        E/3 offset 38 west 38 south and A/3 offset 38 east 38 south, joists from 1 to 3, top at -16; 3IAT8lpeeDv33fzRgN0yrb
+    plate UR-R1 of UR, along A/1 offset 126 east 138 north and A/2 offset 126 east 67 south, base -251; 0QrZNlqvMEeOXF4J$KQY1S
+    plate UR-R2 of UR, along A/2 offset 126 east 67 north and A/3 offset 126 east 138 south, base -251; 0XxKJnWw0tZZ5JYRjkgR0g
+    plate UR-R3 of UR, along E/1 offset 126 west 138 north and E/2 offset 126 west 67 south, base -251; 2XHPQVevRZnn0UeFeW_qaX
+    plate UR-R4 of UR, along E/2 offset 126 west 67 north and E/3 offset 126 west 138 south, base -251; 0ihPrR2E2HoRdmUjZZmpsY
+    slab SP-R of SP, outline A/1, E/1, E/3 and A/3, top at 0; 1qy1X2ID6isq4T5WeafA92
+        void TS-R, outline B/2 offset 58 east 67 north, C/2 offset 58 west 67 north,
+            C/3 offset 58 west 1082 south and B/3 offset 58 east 1082 south; 35BPX2CIgShvnmSFXFjGK9
+    # The strapping under the basement joists, then the cladding that goes down in front of the floor edge.
+    slab LC-1 of LC, outline A/1 offset 200 east 200 north, E/1 offset 200 west 200 north,
+        E/3 offset 200 west 200 south and A/3 offset 200 east 200 south, furring from A to E, top at -251; 2DIs2yYqmplrcdOlztv_lg
+        void LT-1, outline B/2 offset 58 east 67 north, C/2 offset 58 west 67 north,
+            C/3 offset 58 west 1082 south and B/3 offset 58 east 1082 south; 0M9ClS17ZvKsN0bUNSvins
+    wall MR-RS of MR, from A/1 to E/1, interior face on the axis, height 300, base -300; 26VN_cRYiNvpKkryi60uii
+    wall MR-RE of MR, from E/1 to E/3, interior face on the axis, height 300, base -300; 1ws0nACKR5w6TJhkHdjE9d
+    wall MR-RN of MR, from E/3 to A/3, interior face on the axis, height 300, base -300; 0FpuaTscrOjg39qG2AEJiN
+    wall MR-RO of MR, from A/3 to A/1, interior face on the axis, height 300, base -300; 15ypAcOFehEcQrhYEGMh_E
+    # The walls of the ground floor.
+    wall ME-R-S of ME, from A/1 to E/1, structure on the axis, height 2439; 0ZHjtgrJPzh4INkiq0y8xY
+        window F-101 of F1, centred at 2100; 3m9sE8hHBscPgiw2cJoVsB
+        door P-101 of P1, centred at 4725; 1JmC1fPsgcsLXZ6dxiiuHZ
+        window F-102 of F1, centred at 7600; 0yaLbTsx00BNjWdbI$GE2T
+    wall ME-R-E of ME, from E/1 to E/3, structure on the axis, height 2439; 3fwc3M5WGPzH1_YtnO2q0r
+        window F-103 of F2, centred at 2200; 2$WdySewj0bdza_8I7KiEr
+        window F-104 of F3, centred at 5600; 2zYlFXbrvUwWYv_XABDUGJ
+    wall ME-R-N of ME, from E/3 to A/3, structure on the axis, height 2439; 1u2PzQvgQ77kbUrfsE3wCO
+        door P-102 of P2, centred at 1750; 3kPabdX_AyvR_Qwyz4lGqa
+        window F-105 of F2, centred at 8250; 2mVu0SxW2uWf$psBs5CEtP
+    wall ME-R-O of ME, from A/3 to A/1, structure on the axis, height 2439; 2epQdQexZ4qxhkhBEHMToi
+        window F-106 of F2, centred at 2100; 1NQlzuoX1Y6wUkV_S9zYbz
+        window F-107 of F1, centred at 6000; 3iA4D_lN9r2NANYsPY4_xZ
+    # The flashings over and under each opening, brought out in front of the siding.
+    flashing ST-F-101 of SL, along A/1 offset 1150 east 50 south and B/1 offset 1150 west 50 south, base 2100; 2YHnnlg1kOJzRbsPy13kN0
+    flashing SA-F-101 of SB, along A/1 offset 1200 east 50 south and B/1 offset 1200 west 50 south, base 675; 2KPK_lPXZYTDKKgMnFPSnP
+    flashing ST-P-101 of SL, along B/1 offset 18 east 50 south and C/1 offset 18 west 50 south, base 2083; 1auhoXlGVyTsMqyCD5QUYy
+    flashing ST-F-102 of SL, along D/1 offset 390 east 50 south and E/1 offset 1050 west 50 south, base 2100; 1KYSRL19I9w0mYAlsPqFVV
+    flashing SA-F-102 of SB, along D/1 offset 440 east 50 south and E/1 offset 1100 west 50 south, base 675; 1ccccVPXqD4hwq8Kn8zNYZ
+    flashing ST-F-103 of SL, along E/1 offset 50 east 1550 north and E/2 offset 50 east 1050 south, base 2100; 0SOzF0tNcNkhDSqr4ZQ9RB
+    flashing SA-F-103 of SB, along E/1 offset 50 east 1600 north and E/2 offset 50 east 1100 south, base 775; 0$tglr65UqDO0f58X2Sw1Z
+    flashing ST-F-104 of SL, along E/2 offset 50 east 1150 north and E/3 offset 50 east 1950 south, base 2100; 019kDYBrUGcEs42UywGDiK
+    flashing SA-F-104 of SB, along E/2 offset 50 east 1200 north and E/3 offset 50 east 2000 south, base 1075; 3VwrTmAX2hWMQx717AtwRY
+    flashing ST-P-102 of SL, along E/3 offset 938 west 50 north and D/3 offset 778 east 50 north, base 2083; 0_gBXDLjTEO9Okq2iFWWTL
+    flashing ST-F-105 of SL, along A/3 offset 2000 east 50 north and A/3 offset 700 east 50 north, base 2100; 07MUHWgIaQQwnGJWvKyrma
+    flashing SA-F-105 of SB, along A/3 offset 1950 east 50 north and A/3 offset 750 east 50 north, base 775; 29iamkrzHNl14cbl2Ii2E8
+    flashing ST-F-106 of SL, along A/3 offset 50 west 1450 south and A/2 offset 50 west 1450 north, base 2100; 2bb0gkP6oG1mlGPcyFsKXu
+    flashing SA-F-106 of SB, along A/3 offset 50 west 1500 south and A/2 offset 50 west 1500 north, base 775; 0ETmnEmq9LAKuV8VAEfENi
+    flashing ST-F-107 of SL, along A/2 offset 50 west 850 south and A/1 offset 50 west 1150 north, base 2100; 04X0LPldvwHb40UUlYAdze
+    flashing SA-F-107 of SB, along A/2 offset 50 west 900 south and A/1 offset 50 west 1200 north, base 675; 3gD4xR9nM8xJypgPbc_bjz
+    wall CR-1 of C2, from A/2 offset 2100 east to B/2 offset 58 west, centred on the axis, height 2439; 2tmv9JL6B$ZskDOQdtDtkJ
+    wall CR-2 of C2, from B/2 offset 58 south to B/3 offset 173 south, centred on the axis, height 2439; 1QZVd0nMLe3TDThFaZoVmj
+        door P-111 of P3, centred at 3700, lintel 184, doubled studs; 1LsfZ91cuNPb1sxwuizfZi
+    wall CR-3 of C2, from C/2 offset 58 south to C/3 offset 1024 south, centred on the axis, height 2439; 0MvSZEflvPYT5T0h0V9G72
+    wall CR-4 of C1, from B/3 offset 58 east 1024 south to C/3 offset 58 west 1024 south, centred on the axis, height 2439; 3QFpHhrJwCJzc$xFpho7Bt
+        door P-112 of P3, centred at 467; 2Y2rsZLm7DJksz_zH9tZwV
+    wall CR-5 of C1, from B/2 offset 1670 west 1342 north to B/3 offset 1670 west 173 south, centred on the axis, height 2439; 2yedp4tPfOSIn6h3nzd3fN
+    wall CR-6 of C1, from B/2 offset 1612 west 1400 north to B/2 offset 58 west 1400 north, centred on the axis, height 2439; 11BocegDfua7lr9FzQ9mIk
+    wall CR-7 of C1, from B/1 offset 400 west 173 north to B/2 offset 400 west 1800 south, centred on the axis, height 2439; 1AE9VSKuQ62t8a$uu9PQUS
+    wall CR-8 of C1, from D/1 offset 410 west 173 north to D/2 offset 410 west 1800 south, centred on the axis, height 2439; 0Thonry8noMEFLDf8b_1_i
+    wall CR-9 of C1, from D/3 offset 340 east 800 south to D/3 offset 340 east 173 south, centred on the axis, height 2439; 1U4uOE5070HRya0gzbF0to
+    wall CR-10 of C1, from D/3 offset 398 east 742 south to D/3 offset 652 east 742 south, centred on the axis, height 2439; 2tTElVrWdyTSSFB7CaTnzw
+    wall CR-11 of C1, from D/3 offset 710 east 800 south to D/3 offset 710 east 173 south, centred on the axis, height 2439; 3femAzZtHmQ2hxMK8O5UDk
+    column PB-1 of PB, at D/2 offset 1140 east, height 2439; 0AYp$QLaGAXubVkt0czbaB
+    # The finished floors and the ceilings, room by room, stopped against the partitions.
+    slab FR-salon of FE, outline A/1 offset 173 east 173 north, B/1 offset 458 west 173 north,
+        B/2 offset 458 west 1800 south, B/2 offset 342 west 1800 south, B/2 offset 342 west 58 south,
+        A/2 offset 2100 east 58 south, A/2 offset 2100 east 58 north, B/2 offset 58 west 58 north,
+        B/2 offset 58 west 1342 north, B/2 offset 1728 west 1342 north,
+        B/3 offset 1728 west 173 south and A/3 offset 173 east 173 south, top at 19; 1wHbUll7v2ZlbznSnlVrC$
+    slab PR-salon of PF, outline A/1 offset 173 east 173 north, B/1 offset 458 west 173 north,
+        B/2 offset 458 west 1800 south, B/2 offset 342 west 1800 south, B/2 offset 342 west 58 south,
+        A/2 offset 2100 east 58 south, A/2 offset 2100 east 58 north, B/2 offset 58 west 58 north,
+        B/2 offset 58 west 1342 north, B/2 offset 1728 west 1342 north,
+        B/3 offset 1728 west 173 south and A/3 offset 173 east 173 south, furring from A to E, top at 2439; 0hA$cIpFgYiTjviL929pxw
+    slab FR-entree of FC, outline B/1 offset 342 west 173 north, D/1 offset 468 west 173 north,
+        D/2 offset 468 west 1800 south,
+        D/2 offset 468 west 58 south and B/2 offset 342 west 58 south, top at 19; 3tTc0yy3TkBqwsQ7UcajLJ
+    slab PR-entree of PF, outline B/1 offset 342 west 173 north, D/1 offset 468 west 173 north,
+        D/2 offset 468 west 1800 south,
+        D/2 offset 468 west 58 south and B/2 offset 342 west 58 south, furring from A to E, top at 2439; 3RVJSnBEGGifkIHcpnt0Ra
+    slab FR-repas of FE, outline D/1 offset 352 west 173 north, E/1 offset 173 west 173 north,
+        E/2 offset 173 west 58 north, C/2 offset 58 east 58 north, C/2 offset 58 east 58 south,
+        D/2 offset 468 west 58 south,
+        D/2 offset 468 west 1800 south and D/2 offset 352 west 1800 south, top at 19; 0SjvgLkO1ep55fyFKWLNxx
+    slab PR-repas of PF, outline D/1 offset 352 west 173 north, E/1 offset 173 west 173 north,
+        E/2 offset 173 west 58 north, C/2 offset 58 east 58 north, C/2 offset 58 east 58 south,
+        D/2 offset 468 west 58 south,
+        D/2 offset 468 west 1800 south and D/2 offset 352 west 1800 south, furring from A to E, top at 2439; 3kqYKRjNDGhS1Zfa2kuEuM
+    slab FR-cuisine of FC, outline C/2 offset 58 east 58 north, E/2 offset 173 west 58 north,
+        E/3 offset 173 west 173 south, D/3 offset 768 east 173 south, D/3 offset 768 east 800 south,
+        D/3 offset 282 east 800 south, D/3 offset 282 east 173 south, B/3 offset 58 east 173 south,
+        B/3 offset 58 east 966 south and C/3 offset 58 east 966 south, top at 19; 0pbaRkD4KdackgsePtBNJE
+    slab PR-cuisine of PF, outline C/2 offset 58 east 58 north, E/2 offset 173 west 58 north,
+        E/3 offset 173 west 173 south, D/3 offset 768 east 173 south, D/3 offset 768 east 800 south,
+        D/3 offset 282 east 800 south, D/3 offset 282 east 173 south, B/3 offset 58 east 173 south,
+        B/3 offset 58 east 966 south and C/3 offset 58 east 966 south, furring from A to E, top at 2439; 3fE61chtWQP8G5qBT7q4yk
+    slab FR-eau of FC, outline B/2 offset 1612 west 1458 north, B/2 offset 58 west 1458 north,
+        B/3 offset 58 west 173 south and B/3 offset 1612 west 173 south, top at 19; 2JpAAbJ432Hm$nZewzCoGp
+    slab PR-eau of PF, outline B/2 offset 1612 west 1458 north, B/2 offset 58 west 1458 north,
+        B/3 offset 58 west 173 south and B/3 offset 1612 west 173 south, furring from A to E, top at 2439; 0q9VR6r69t13m9YR9MxAYr
+    stair ES-2 of EI, from B/2 offset 525 east 452 south to B/3 offset 525 east 1082 south, up to etage, 14 steps; 2ko7tF62eAjVljGDV6$orS
+    stair ES-3 of EX, from B/1 offset 525 east 1300 south to B/1 offset 525 east 100 south, height 500, 3 steps, base -500; 1nhNONzVBjcK$h1w27dnPn
+    # The plumbing fixtures and the kitchen.
+    device TO-1 of TO, at B/3 offset 1312 west 540 south, base 19; 2hLXHnbsncSaSrXUIFAVeP
+    device LV-1 of LV, at B/3 offset 1350 west 1700 south, base 19, turned 90; 0n5Xpms4uMRnD4oGGuxuSh
+    furniture LS-1 of SE1, at B/2 offset 420 west 1860 north, turned 270, base 19; 1u4yKFL8915g__O0v5pOKu
+    furniture LS-2 of SE1, at B/2 offset 420 west 1860 north, turned 270, base 975; 3rh4oAm8ouUZr5Nrcvl2hR
+    furniture CP-1 of CP, at E/3 offset 490 west 1650 south, turned 270, base 19; 02bjULTdViilvRk9BoCkvk
+    furniture CU-1 of CU, at E/2 offset 500 west 700 north, turned 270, base 19; 29zvzJ_vzoiApOjr5yRUSL
+    furniture FR-1 of FR, at C/2 offset 450 east 1100 north, turned 90, base 19; 1k$vdUPQm_wjYp4a9HiGca
+    device CH-1 of CH, at E/2 offset 420 west 700 north, base 1650, turned 270; 14uZIB5qzMLtcqi3lMs76c
+    duct HT-1 of HT, along E/2 offset 400 west 700 north 1800 up,
+        E/2 offset 400 west 700 north 2100 up and E/2 offset 150 east 700 north 2100 up; 09vCsUEVgz7MFx_SS$UEsZ
+    device BE-3 of BE, at E/2 offset 160 east 700 north, base 2000, turned 270; 0RxFKtRewvMFOrNTwsmm4p
+    furniture SA-1 of SA, at A/2 offset 2100 east 1000 south, base 19; 3zuEdHYT_9b7eAtStTmzKJ
+    furniture FA-1 of FA, at A/1 offset 700 east 1400 north, turned 90, base 19; 30Lxh6zPV0jsL1yHzVBUcG
+    furniture TP-1 of TP, at A/1 offset 2100 east 1700 north, base 19; 1QElevGftAFly35yzjco3W
+    furniture TA-1 of TA, at D/2 offset 1340 east 1900 south, base 19; 1YRfc1_dJzRjgl3PU4a8Vh
+    furniture CS-1 of CS, at D/2 offset 840 east 1250 south, base 19; 1G50FxEDG6ZU9F3ImP0h4W
+    furniture CS-2 of CS, at E/2 offset 1500 west 1250 south, base 19; 0CjKUAFVfQ2ZDoJOOk7P$q
+    furniture CS-3 of CS, at D/1 offset 840 east 1350 north, turned 180, base 19; 2KYX_$2IVU1_uf_FMwZ98k
+    furniture CS-4 of CS, at E/1 offset 1500 west 1350 north, turned 180, base 19; 1XSwiMlt5K_npHvSjeR84Q
+    # The plumbing in the partitions: the stack goes up in its shaft, to the roof.
+    pipe CO-2 of AB1, along D/3 offset 528 east 478 south and D/3 offset 528 east 478 south 2690 up; 0$DF0P62wyZ9rZaJWQM$iL
+    pipe EF-6 of EF2, along D/3 offset 470 east 620 south 2560 up, D/3 offset 1110 east 620 south 2560 up,
+        D/3 offset 1110 east 220 south 2560 up and D/3 offset 1110 east 220 south 3240 up; 3xcRWXFnoTKSEqsEafOMnW
+    pipe EC-6 of EC2, along D/3 offset 440 east 560 south 2560 up, D/3 offset 1170 east 560 south 2560 up,
+        D/3 offset 1170 east 220 south 2560 up and D/3 offset 1170 east 220 south 3240 up; 0qZCYvENueyuzJf6k$vSwF
+    # The fresh air goes up to the bedrooms in the partitions; the stale air comes from the wet rooms.
+    duct AF-3 of AF, along B/2 offset 1670 west 400 north -690 up and B/2 offset 1670 west 1942 north -690 up; 03PPUBnIDM9aL5k7pTNWm_
+    duct AM-1 of AF1, along B/2 offset 1670 west 1942 north -690 up,
+        B/2 offset 1670 west 1942 north 2560 up,
+        B/2 offset 1670 west 800 north 2560 up and B/2 offset 1670 west 800 north 2700 up; 3yK0f$QY0r6TENRQwV2Pr7
+    duct AM-2 of AF1, along B/1 offset 400 west 773 north -690 up,
+        B/1 offset 400 west 773 north 2560 up,
+        B/2 offset 400 west 1300 south 2560 up and B/2 offset 400 west 1300 south 2700 up; 1QD6VQZhPbB1vt7vdclTZk
+    duct AM-3 of AF1, along D/1 offset 410 west 773 north -690 up,
+        D/1 offset 410 west 773 north 2560 up,
+        D/1 offset 410 west 1600 north 2560 up and D/1 offset 410 west 1600 north 2700 up; 2WEoikz5i77My9LThpcq45
+    duct AV-3 of AV1, along B/3 offset 1670 west 1458 south -340 up,
+        B/3 offset 1670 west 1458 south 2250 up and B/3 offset 1600 west 1458 south 2250 up; 2NAzK7XlQbjNzYTx7A2GFD
+    device GR-R1 of GR1, at B/3 offset 1600 west 1458 south, base 2175, turned 90; 0PkQJuJk$YbgqZlqqlwySA
+    # The circuits: each leaves the panel, runs under the joists and goes up in the wall it serves.
+    device CM-1 of CM, at A/1 offset 170 west 700 north, base 900, turned 270; 1eioEbFeyQ8nVIfZEUIZLI
+    cable BR-1 of BR, along A/1 offset 170 west 700 north 900 up,
+        A/1 offset 170 west 700 north -700 up,
+        A/1 offset 420 east 700 north -700 up and A/1 offset 420 east 1500 north -700 up; 0zaY9YI7lOscAYE77n5oI1
+    cable E-1 of N14, along A/1 offset 420 east 1500 north -740 up, A/1 offset 420 east 1500 north -330 up,
+        A/2 offset 420 east 300 south -330 up, B/2 offset 900 west 300 south -330 up,
+        B/1 offset 900 west 70 north -330 up, B/1 offset 900 west 70 north 358 up,
+        A/1 offset 650 east 70 north 358 up, A/1 offset 70 east 70 north 358 up,
+        A/1 offset 70 east 650 north 358 up and A/2 offset 70 east 600 south 358 up; 0GeTE25EsMi3prWj7TFKAs
+    device PD-101 of PD, at B/1 offset 900 west 196 north, base 300, turned 180; 1P_$$rk1l7RPo$JqZvC6Ui
+    device PD-102 of PD, at A/1 offset 650 east 196 north, base 300, turned 180; 20o_FXuMv82UtIRRmxTrPe
+    device PD-103 of PD, at A/1 offset 196 east 650 north, base 300, turned 90; 1asrx0CNzAfrWRaWIHZV8K
+    device PD-104 of PD, at A/2 offset 196 east 600 south, base 300, turned 90; 09ROuXe3Blw6FUQ2qM1158
+    cable E-2 of N14, along A/1 offset 420 east 1500 north -752 up, A/1 offset 420 east 1500 north -342 up,
+        A/2 offset 420 east 300 south -342 up, D/2 offset 40 east 300 south -342 up,
+        D/1 offset 40 east 70 north -342 up, D/1 offset 40 east 70 north 358 up,
+        E/1 offset 700 west 70 north 358 up, E/1 offset 70 west 70 north 358 up,
+        E/1 offset 70 west 900 north 358 up and E/2 offset 70 west 600 south 358 up; 0nz2YXDWPtsYHFPDV6L7h5
+    device PD-105 of PD, at D/1 offset 40 east 196 north, base 300, turned 180; 1zc2hNN_3oNKd7GodkLt2y
+    device PD-106 of PD, at E/1 offset 700 west 196 north, base 300, turned 180; 0rYPNPlxXZG0JykWCFfpf2
+    device PD-107 of PD, at E/1 offset 196 west 900 north, base 300, turned 270; 078$q3ZO9SFrzTb6Kjmwpg
+    device PD-108 of PD, at E/2 offset 196 west 600 south, base 300, turned 270; 1le7PZmPZchRbjflYxgBax
+    cable E-3 of N12, along A/1 offset 420 east 1500 north -764 up, A/1 offset 420 east 1500 north -354 up,
+        A/2 offset 420 east 300 south -354 up, E/2 offset 70 west 300 south -354 up,
+        E/3 offset 70 west 1200 south -354 up,
+        E/3 offset 70 west 1200 south 1058 up and E/3 offset 70 west 1800 south 1058 up; 0ydMHiANW3rXDMS5EIjtlZ
+    device PD-109 of PD, at E/3 offset 196 west 1200 south, base 1000, turned 270; 1dV_Qwb$bBzPh3hAiO$Tbm
+    device PD-110 of PD, at E/3 offset 196 west 1800 south, base 1000, turned 270; 3mOV_cb4G3zX313olpSNDq
+    cable E-4 of N12, along A/1 offset 420 east 1500 north -776 up, A/1 offset 420 east 1500 north -366 up,
+        A/2 offset 420 east 300 south -366 up, E/2 offset 70 west 300 south -366 up,
+        E/2 offset 70 west 1140 north -366 up and E/2 offset 70 west 1140 north 1058 up; 0RDSyFokJ3SoM6ymqlza9Z
+    device PD-111 of PD, at E/2 offset 196 west 1140 north, base 1000, turned 270; 21KZTG4kzQG0VlfplpN9cf
+    cable E-5 of N14, along A/1 offset 420 east 1500 north -788 up, A/1 offset 420 east 1500 north -378 up,
+        A/2 offset 420 east 300 south -378 up, A/2 offset 70 east 300 south -378 up,
+        A/2 offset 70 east 500 north -378 up,
+        A/2 offset 70 east 500 north 358 up and A/3 offset 70 east 600 south 358 up; 2iy9h2YfTbbnP8wjliPmMw
+    device PD-112 of PD, at A/2 offset 196 east 500 north, base 300, turned 90; 2g4pB7pS373Zaz3L4M30lO
+    device PD-113 of PD, at A/3 offset 196 east 600 south, base 300, turned 90; 1Qx74qCO_iiuUvh_OeVxIH
+    cable E-6 of N83, along A/1 offset 420 east 1500 north -800 up, A/1 offset 420 east 1500 north -390 up,
+        A/2 offset 420 east 300 south -390 up, E/2 offset 70 west 300 south -390 up,
+        E/2 offset 70 west 600 north -390 up and E/2 offset 70 west 600 north 358 up; 3a_6p37un53Mh_5qMHsTKp
+    cable E-7 of N103, along A/1 offset 420 east 1500 north -815 up,
+        A/1 offset 420 east 1500 north -405 up, A/2 offset 420 east 300 south -405 up,
+        B/2 offset 300 south -405 up,
+        B/2 offset 1860 north -405 up and B/2 offset 1860 north 958 up; 2TVklyeixDlVMJLOT2hU0U
+    device PE-101 of PE, at A/1 offset 2100 east 210 north, base 20, turned 180; 33GhyZW3vewTGFhd8C85uK
+    cable E-11 of N122, along A/1 offset 420 east 1500 north -830 up,
+        A/1 offset 420 east 1500 north -420 up, A/2 offset 420 east 300 south -420 up,
+        B/2 offset 1050 west 300 south -420 up, B/1 offset 1050 west 70 north -420 up,
+        B/1 offset 1050 west 70 north 95 up and A/1 offset 2100 east 70 north 95 up; 1mCDQgnL6ikxzF$BFkm3Tp
+    device PE-102 of PE, at A/2 offset 210 east 1800 south, base 20, turned 90; 1gkAhnbpJyEBIFHfj4hzb5
+    cable E-12 of N122, along A/1 offset 420 east 1500 north -842 up,
+        A/1 offset 420 east 1500 north -432 up, A/2 offset 420 east 300 south -432 up,
+        A/2 offset 70 east 300 south -432 up, A/2 offset 70 east 750 south -432 up,
+        A/2 offset 70 east 750 south 95 up and A/2 offset 70 east 1800 south 95 up; 2LAkNFIGCOFCEcxaB3Z2DZ
+    device PE-103 of PE, at D/1 offset 1340 east 210 north, base 20, turned 180; 07cJ9r8H$gnS_2Kk0ZgbmR
+    cable E-13 of N122, along A/1 offset 420 east 1500 north -854 up,
+        A/1 offset 420 east 1500 north -444 up, A/2 offset 420 east 300 south -444 up,
+        E/2 offset 950 west 300 south -444 up, E/1 offset 950 west 70 north -444 up,
+        E/1 offset 950 west 70 north 95 up and D/1 offset 1340 east 70 north 95 up; 3ytxY$xG_oOsxUW_RDkndU
+    device PE-104 of PE, at E/2 offset 210 west 1700 south, base 20, turned 270; 168GK13vXODWuza4elmVNv
+    cable E-14 of N122, along A/1 offset 420 east 1500 north -866 up,
+        A/1 offset 420 east 1500 north -456 up, A/2 offset 420 east 300 south -456 up,
+        E/2 offset 70 west 300 south -456 up, E/2 offset 70 west 850 south -456 up,
+        E/2 offset 70 west 850 south 95 up and E/2 offset 70 west 1700 south 95 up; 0oBhEDG4BznBPH6ozsQKoc
+    device PE-105 of PE, at A/2 offset 210 east 2100 north, base 20, turned 90; 3Fz8ujSyis3hP09OPAt2Z6
+    cable E-15 of N122, along A/1 offset 420 east 1500 north -878 up,
+        A/1 offset 420 east 1500 north -468 up, A/2 offset 420 east 300 south -468 up,
+        A/2 offset 70 east 300 south -468 up, A/3 offset 70 east 1050 south -468 up,
+        A/3 offset 70 east 1050 south 95 up and A/2 offset 70 east 2100 north 95 up; 1slWa5Nj$wWCGCzwPABjCG
+    device PE-106 of PE, at C/3 offset 95 east 1900 south, base 20, turned 90; 2X1A6KH6OdVQZ0jaYdIUwQ
+    cable E-16 of N122, along A/1 offset 420 east 1500 north -890 up,
+        A/1 offset 420 east 1500 north -480 up, A/2 offset 420 east 300 south -480 up,
+        C/2 offset 300 south -480 up, C/3 offset 1900 south -480 up,
+        C/3 offset 1900 south 95 up and C/3 offset 1900 south 95 up; 1bq5nFZbzxt0F1MGx192vp
+    # The lighting: the switch, then the ceiling light of the room, between the joists.
+    cable E-20 of N14, along A/1 offset 420 east 1500 north -910 up,
+        A/1 offset 420 east 1500 north -500 up,
+        A/2 offset 420 east 300 south -500 up and B/2 offset 200 west 300 south -500 up; 1WTtbw8F9WlPKdAiosb$et
+    device IN-101 of IN, at B/2 offset 80 west 400 north, base 1100, turned 270; 1SV8SfLUZBK3$vHZLHRpLW
+    device LU-101 of LU, at A/2 offset 2100 east 1700 south, base 2357; 0gb_WLO6F3sHVLPRbjPOx4
+    cable E-21 of N14, along B/2 offset 200 west 300 south -500 up, B/2 offset 32 west 300 south -500 up,
+        B/2 offset 32 west 400 north -500 up, B/2 offset 32 west 400 north 2560 up,
+        A/2 offset 2100 east 400 north 2560 up,
+        A/2 offset 2100 east 1700 south 2560 up and A/2 offset 2100 east 1700 south 2400 up; 2C3yYmnZagBzzUI8T1RSPP
+    device IN-102 of IN, at D/1 offset 490 west 1500 north, base 1100, turned 270; 0Qs8qAxcZ8Wuko6nrxbWLc
+    device LU-102 of LU, at C/1 offset 450 west 1500 north, base 2357; 2GwkyfIBate$oUe3F0q7LH
+    cable E-22 of N14, along B/2 offset 200 west 300 south -500 up,
+        D/2 offset 410 west 300 south -500 up, D/1 offset 410 west 1500 north -500 up,
+        D/1 offset 410 west 1500 north 2560 up,
+        C/1 offset 450 west 1500 north 2560 up and C/1 offset 450 west 1500 north 2400 up; 0t4Rjb8B1cv_Gae3P2lf1r
+    device IN-103 of IN, at D/1 offset 330 west 1900 north, base 1100, turned 90; 23MgiLkzwv5g3x1JTMafEU
+    device LU-103 of LU, at D/2 offset 1340 east 1900 south, base 2357; 13zDSkayEgXTHatPTGBGf4
+    cable E-23 of N14, along B/2 offset 200 west 300 south -500 up,
+        D/2 offset 410 west 300 south -500 up, D/1 offset 410 west 1900 north -500 up,
+        D/1 offset 410 west 1900 north 2560 up, D/1 offset 1340 east 1900 north 2560 up,
+        D/2 offset 1340 east 1900 south 2560 up and D/2 offset 1340 east 1900 south 2400 up; 2cTHLu2XUd_QIuTePEzr1d
+    device IN-104 of IN, at C/2 offset 81 east 400 north, base 1100, turned 90; 2811UrFbLy_O9_w$auTcRc
+    device LU-104 of LU, at D/2 offset 1240 east 2000 north, base 2357; 3fhUxJYNNdG$78eYxRXWE0
+    cable E-24 of N14, along B/2 offset 200 west 300 south -500 up, C/2 offset 31 east 300 south -500 up,
+        C/2 offset 31 east 400 north -500 up, C/2 offset 31 east 400 north 2560 up,
+        D/2 offset 1240 east 400 north 2560 up,
+        D/2 offset 1240 east 2000 north 2560 up and D/2 offset 1240 east 2000 north 2400 up; 3zgHGuvwc5DBcHXqV9kAeO
+    device IN-105 of IN, at B/3 offset 80 west 1200 south, base 1100, turned 270; 1rfhu2IpcEwsyLzWxnotBi
+    device LU-105 of LU, at B/3 offset 800 west 1400 south, base 2357; 2bVy4XuMOfCUOqwk35xYIV
+    cable E-25 of N14, along B/2 offset 200 west 300 south -500 up, B/2 offset 32 west 300 south -500 up,
+        B/3 offset 32 west 1200 south -500 up, B/3 offset 32 west 1200 south 2560 up,
+        B/3 offset 800 west 1200 south 2560 up,
+        B/3 offset 800 west 1400 south 2560 up and B/3 offset 800 west 1400 south 2400 up; 0jllRf$BZzQfmNkMo$wdJx
+    device AU-101 of AU, at C/2 offset 350 west 1300 south, base 2362; 3HiszSC0Xp3Hu7p2cJjS7C
+
+on etage
+    # The framing of the floor: edge, flush beam, joists, then the deck, glued and screwed.
+    plate SR-E of SR, along A/1, E/1, E/3,
+        A/3 and A/1, exterior face on the axis, base -251; 01vBCnG6DDXSSyLF9K2RSx
+    plate PL-E of PL, along A/2 offset 38 east and E/2 offset 38 west, base -251; 3PjS0gvD0Kw9e4Y$0AsRlO
+    slab PS-E of PS, outline A/1 offset 38 east 138 north, E/1 offset 38 west 138 north,
+        E/2 offset 38 west 67 south and A/2 offset 38 east 67 south, joists from 1 to 3, top at -16; 3JBMegTyuxaimq02NTRtag
+    slab PN-E of PN, outline A/2 offset 38 east 67 north, E/2 offset 38 west 67 north,
+        E/3 offset 38 west 138 south and A/3 offset 38 east 138 south, joists from 1 to 3, top at -16; 1oRZw_sbofgBKdHNCFkYtR
+        void TR-E, outline B/2 offset 58 east 67 north, C/2 offset 58 west 67 north,
+            C/3 offset 58 west 1082 south and B/3 offset 58 east 1082 south; 1fYj5r9tkE_ZhKpkXN0n29
+    slab RS-E of PSR, outline A/1 offset 38 east 38 north, E/1 offset 38 west 38 north,
+        E/1 offset 38 west 138 north and A/1 offset 38 east 138 north, joists from 1 to 3, top at -16; 00_rFiVesCgwz1HnPEhc86
+    slab RN-E of PNR, outline A/3 offset 38 east 138 south, E/3 offset 38 west 138 south,
+        E/3 offset 38 west 38 south and A/3 offset 38 east 38 south, joists from 1 to 3, top at -16; 3Mph47rI0ETcfKVBXlG4LM
+    plate UR-E1 of UR, along A/1 offset 126 east 138 north and A/2 offset 126 east 67 south, base -251; 0Ws$8J8706AIt9v5sV9rVA
+    plate UR-E2 of UR, along A/2 offset 126 east 67 north and A/3 offset 126 east 138 south, base -251; 3P6j7mY$PLGe$cidPqsd7B
+    plate UR-E3 of UR, along E/1 offset 126 west 138 north and E/2 offset 126 west 67 south, base -251; 2h_51krGjjCtrVd5CPDWBg
+    plate UR-E4 of UR, along E/2 offset 126 west 67 north and E/3 offset 126 west 138 south, base -251; 38rXhy6fyVJMj9a3h1sd$S
+    slab SP-E of SP, outline A/1, E/1, E/3 and A/3, top at 0; 1u7dfZ4GRQetX4H3bdpvCR
+        void TS-E, outline B/2 offset 58 east 67 north, C/2 offset 58 west 67 north,
+            C/3 offset 58 west 1082 south and B/3 offset 58 east 1082 south; 2e9MkLRb_N2MuNYkMKXoQx
+    wall MR-ES of MR, from A/1 to E/1, interior face on the axis, height 251, base -251; 1oNqdIwgp8B9Lk$UoMrsfP
+    wall MR-EE of MR, from E/1 to E/3, interior face on the axis, height 251, base -251; 1PsuotECFZd7vm2sCjc1WY
+    wall MR-EN of MR, from E/3 to A/3, interior face on the axis, height 251, base -251; 1rW7JGzLMiv3$bsHeLEmPN
+    wall MR-EO of MR, from A/3 to A/1, interior face on the axis, height 251, base -251; 38TpQwZFcGuzhEAPJrdieK
+    # The walls of the upper floor.
+    wall ME-E-S of ME, from A/1 to E/1, structure on the axis, height 2439; 1tM7kZliBapm$YhXgtqLI0
+        window F-201 of F1, centred at 2100; 0tW0i2EMBpObF0TvgnkzLi
+        window F-202 of F1, centred at 7600; 0q0vpxDu5NgIlNd0em9UQK
+    wall ME-E-E of ME, from E/1 to E/3, structure on the axis, height 2439; 3QhIFIluQzdhGNIXSezHtu
+        window F-203 of F2, centred at 2200; 2lpS_keC5AKtrXpDsA$Amq
+        window F-204 of F3, centred at 5400; 3YoPyIMS5efVf3_C9gz4Es
+    wall ME-E-N of ME, from E/3 to A/3, structure on the axis, height 2439; 233sDCIx0dZ1vhL24yCGKu
+        window F-205 of F2, centred at 4875; 3HGwx$w5nQNH$shpf0eGmR
+        window F-206 of F1, centred at 7500; 1Tq5i7ryw1y2T5zNLdDlXo
+    wall ME-E-O of ME, from A/3 to A/1, structure on the axis, height 2439; 2zrJJi$bv2qg1u0n0NHRPS
+        window F-207 of F2, centred at 2100; 28t4Cyj6obrayesyVj6uiG
+        window F-208 of F2, centred at 6000; 1J1pfyWMjGqaR90c2O57BD
+    # The flashings over and under each opening, brought out in front of the siding.
+    flashing ST-F-201 of SL, along A/1 offset 1150 east 50 south and B/1 offset 1150 west 50 south, base 2100; 3vUHjGT$4zI5VeH_PfVGSn
+    flashing SA-F-201 of SB, along A/1 offset 1200 east 50 south and B/1 offset 1200 west 50 south, base 675; 1U9QgsdxTizwORnwtU9XZ7
+    flashing ST-F-202 of SL, along D/1 offset 390 east 50 south and E/1 offset 1050 west 50 south, base 2100; 1qk0TbISUZil5O_NkKbJ8c
+    flashing SA-F-202 of SB, along D/1 offset 440 east 50 south and E/1 offset 1100 west 50 south, base 675; 1WXQejORtjjT7qrIeYVOUm
+    flashing ST-F-203 of SL, along E/1 offset 50 east 1550 north and E/2 offset 50 east 1050 south, base 2100; 3w8o3lH2wx537KknBtHW6Z
+    flashing SA-F-203 of SB, along E/1 offset 50 east 1600 north and E/2 offset 50 east 1100 south, base 775; 1jgfGT9nTLKbxlj0BbpuiK
+    flashing ST-F-204 of SL, along E/2 offset 50 east 950 north and E/2 offset 50 east 2050 north, base 2100; 1QD_etfnV_8lSHA0IC_ncH
+    flashing SA-F-204 of SB, along E/2 offset 50 east 1000 north and E/2 offset 50 east 2000 north, base 1075; 3L1eC$PVLogs8$dVqGyJ9T
+    flashing ST-F-205 of SL, along C/3 offset 125 east 50 north and B/3 offset 125 west 50 north, base 2100; 2$StKbSqTr3e$LAWB1P3hx
+    flashing SA-F-205 of SB, along C/3 offset 75 east 50 north and B/3 offset 75 west 50 north, base 775; 38HYX8ac0Tadge3JBOVbMY
+    flashing ST-F-206 of SL, along B/3 offset 1150 west 50 north and A/3 offset 1150 east 50 north, base 2100; 3ASJJq8FDOA_7e6FK6$597
+    flashing SA-F-206 of SB, along B/3 offset 1200 west 50 north and A/3 offset 1200 east 50 north, base 675; 0Ojw2h2RLSYBb1mvlr$lz4
+    flashing ST-F-207 of SL, along A/3 offset 50 west 1450 south and A/2 offset 50 west 1450 north, base 2100; 1VCa4SmJ9CmlN3TaCWMds2
+    flashing SA-F-207 of SB, along A/3 offset 50 west 1500 south and A/2 offset 50 west 1500 north, base 775; 3XZLsS1HL3oDogg_H2WX7e
+    flashing ST-F-208 of SL, along A/2 offset 50 west 1150 south and A/1 offset 50 west 1450 north, base 2100; 0Rz2hurdGk97_EQWvNDGbw
+    flashing SA-F-208 of SB, along A/2 offset 50 west 1200 south and A/1 offset 50 west 1500 north, base 775; 11WQ_xx6mA6CaJpKq2kGV_
+    wall CT-1 of C1, from A/2 offset 173 east to C/2 offset 58 west, centred on the axis, height 2439; 1MVTlIhWg8YGQEIDkY0JTy
+    wall CT-2 of C1, from B/2 offset 58 north to B/3 offset 173 south, centred on the axis, height 2439; 3Q$URUJ1_HXD4zR7eqOQer
+        door P-203 of P3, centred at 3500; 3KcumWehKx5rqrajJd0CH6
+    wall CT-3 of C1, from C/2 offset 1058 south to C/2 offset 58 north, centred on the axis, height 2439; 2ipy3Ng$D0FS9CVQdOw7xB
+        door P-201 of P3, centred at 500; 3QE6rTA$q4GYyYtWTe3teI
+    wall CT-4 of C1, from C/2 offset 58 east 1000 south to D/2 offset 1000 south, centred on the axis, height 2439; 1P6Aea5Z1FqCiONiGIL7rX
+        door P-202 of P3, centred at 440; 25YeVoSjdEinkCrrnuOfk$
+    wall CT-5 of C1, from D/2 offset 942 south to D/3 offset 173 south, centred on the axis, height 2439; 2XECkE6rTERfP$6Vz6QmEx
+        door P-204 of P3, centred at 2300; 2w96ppj6$CIBYnTuG0v7cN
+    wall CT-6 of C1, from D/2 offset 58 east to E/2 offset 173 west, centred on the axis, height 2439; 22qFKDiz$uU_qRtgvifoRL
+    wall CT-7 of C1, from C/1 offset 173 north to C/2 offset 1058 south, centred on the axis, height 2439; 34GP_y33IRgTfxQbtmdyzM
+    parapet GC-1 of GC, along C/2 offset 28 west 58 north and C/3 offset 28 west 1082 south, base 0; 0VEopfEuCeI3VCwMae5gWP
+    # The finished floors and the ceilings of the upper floor.
+    slab FE-chambre-1 of FE, outline A/1 offset 173 east 173 north, C/1 offset 58 west 173 north,
+        C/2 offset 58 west 58 south and A/2 offset 173 east 58 south, top at 19; 1s5RvaKZupXZZvf4YMTjUD
+    slab PE-chambre-1 of PT, outline A/1 offset 173 east 173 north, C/1 offset 58 west 173 north,
+        C/2 offset 58 west 58 south and A/2 offset 173 east 58 south, furring from A to E, top at 2439; 0O$$Sgy4xKnxBhp$gUC8Ou
+    slab FE-chambre-2 of FE, outline C/1 offset 58 east 173 north, E/1 offset 173 west 173 north,
+        E/2 offset 173 west 58 south, D/2 offset 58 east 58 south,
+        D/2 offset 58 east 1058 south and C/2 offset 58 east 1058 south, top at 19; 2xK_Iuyn9bctQox8Jl24q5
+    slab PE-chambre-2 of PT, outline C/1 offset 58 east 173 north, E/1 offset 173 west 173 north,
+        E/2 offset 173 west 58 south, D/2 offset 58 east 58 south,
+        D/2 offset 58 east 1058 south and C/2 offset 58 east 1058 south, furring from A to E, top at 2439; 2QlmJf36mvgK1Izkb7LB3o
+    slab FE-chambre-3 of FE, outline A/2 offset 173 east 58 north, B/2 offset 58 west 58 north,
+        B/3 offset 58 west 173 south and A/3 offset 173 east 173 south, top at 19; 1MZtqhX9S3f7w9t29vplY3
+    slab PE-chambre-3 of PT, outline A/2 offset 173 east 58 north, B/2 offset 58 west 58 north,
+        B/3 offset 58 west 173 south and A/3 offset 173 east 173 south, furring from A to E, top at 2439; 0RVeAR0wvN6kysbV4k4lij
+    slab FE-bain of FC, outline D/2 offset 58 east 58 north, E/2 offset 173 west 58 north,
+        E/3 offset 173 west 173 south and D/3 offset 58 east 173 south, top at 19; 2TjpdyGCuj_JtWHcLwAD5J
+    slab PE-bain of PT, outline D/2 offset 58 east 58 north, E/2 offset 173 west 58 north,
+        E/3 offset 173 west 173 south and D/3 offset 58 east 173 south, furring from A to E, top at 2439; 1zeYH1AyWUgZdFM3ogYKhN
+    slab FE-palier of FE, outline C/2 offset 58 east 942 south, D/2 offset 58 west 942 south,
+        D/3 offset 58 west 173 south, B/3 offset 58 east 173 south, B/3 offset 58 east 1082 south,
+        C/3 offset 58 west 1082 south,
+        C/2 offset 58 west 67 north and C/2 offset 58 east 67 north, top at 19; 0AEBiamczrz1$zT8_XPSWt
+    slab PE-palier of PT, outline C/2 offset 58 east 942 south, D/2 offset 58 west 942 south,
+        D/3 offset 58 west 173 south, B/3 offset 58 east 173 south,
+        B/2 offset 58 east 58 north and C/2 offset 58 east 58 north, furring from A to E, top at 2439; 36FGS6NgVPNiJrhh5bFh5S
+    # The bathroom, over the shaft of the kitchen.
+    device TO-2 of TO, at D/3 offset 528 east 540 south, base 19; 0QMVBw5Ec4NJ35JJiqYqvF
+    device LV-2 of LV, at D/3 offset 1140 east 420 south, base 19; 1FAdeKVdrJPla8J84jXdWJ
+    device BN-1 of BN, at E/3 offset 560 west 950 south, base 19, turned 90; 149xstCr6oLHSSulNexezn
+    pipe EV-3 of AB2, along D/3 offset 1140 east 250 south 560 up, D/3 offset 1140 east 250 south -120 up,
+        D/3 offset 528 east 250 south -140 up and D/3 offset 528 east 478 south -150 up; 1KIW5H46LnHq8Wijjja4$m
+    pipe EV-4 of AB2, along E/3 offset 560 west 360 south 40 up,
+        E/3 offset 560 west 360 south -90 up and D/3 offset 528 east 360 south -145 up; 2Oh52DbmvLkAqD4WWWJLYE
+    pipe CO-3 of AB1, along D/3 offset 528 east 478 south and D/3 offset 528 east 478 south 60 up; 1_v5B09Db_UjjEhwoyMHzU
+    pipe EF-7 of EF2, along D/3 offset 890 east 250 south -130 up,
+        E/3 offset 560 west 250 south -130 up and E/3 offset 560 west 250 south 650 up; 0oCje9E9Cd78$A1VmLGeVz
+    pipe EC-7 of EC2, along D/3 offset 1010 east 250 south -130 up,
+        E/3 offset 500 west 250 south -130 up and E/3 offset 500 west 250 south 650 up; 0UhLEw8cU$iKKlQ8bSgy7M
+    pipe EVT-1 of AB2, along D/3 offset 1140 east 80 south 560 up,
+        D/3 offset 1140 east 80 south 2700 up and D/3 offset 220 east 1100 south 2750 up; 0vjn7lTqs$dNhNE_mUicZF
+    pipe EVT-2 of AB1, along D/3 offset 220 east 1100 south 2750 up and D/3 offset 220 east 1100 south 4400 up; 0YjDquvZF89iglck5vA8kH
+    device GR-E1 of GR1, at B/2 offset 1670 west 800 north, base 19; 3mJo7PKKjjWSZfZK30ZZn_
+    device GR-E2 of GR1, at B/2 offset 400 west 1300 south, base 19; 0p1meod4b$TtlNRLc_8sG0
+    device GR-E3 of GR1, at D/1 offset 410 west 1600 north, base 19; 1WqG30kQM720j$BOXYACNQ
+    furniture LI-1 of LI, at A/2 offset 2100 east 1200 south, base 19; 071izjK5S2x9BzPO8j6qIu
+    furniture LI-2 of LI, at E/2 offset 1300 west 1200 south, base 19; 3C1cWY$YS7w3Z6bGEwaSnL
+    furniture LI-3 of LI, at A/2 offset 1300 east 2100 north, turned 90, base 19; 36DzgIpvbIZPBD7K$9VbQ7
+    # The wiring of the upper floor goes up in the exterior walls, beside the windows.
+    cable E-31 of N14, along A/1 offset 420 east 1500 north -3620 up,
+        A/1 offset 420 east 1500 north -3210 up, A/2 offset 420 east 300 south -3210 up,
+        B/2 offset 700 west 300 south -3210 up, B/1 offset 700 west 70 north -3210 up,
+        B/1 offset 700 west 70 north 358 up, A/1 offset 600 east 70 north 358 up,
+        A/1 offset 70 east 70 north 358 up,
+        A/1 offset 70 east 600 north 358 up and A/2 offset 70 east 500 south 358 up; 3VTAbO0OcDr_tVXq2m1bcj
+    device PD-114 of PD, at B/1 offset 700 west 196 north, base 300, turned 180; 2DAx1IOpRRP_licPRXdctm
+    device PD-115 of PD, at A/1 offset 600 east 196 north, base 300, turned 180; 3rt576MFN5Yxp8kG8iYSZn
+    device PD-116 of PD, at A/1 offset 196 east 600 north, base 300, turned 90; 00wlS8qzq2vw4KmphHp9bj
+    device PD-117 of PD, at A/2 offset 196 east 500 south, base 300, turned 90; 0T65Ih31BN6IGgv7AsrNG_
+    cable E-32 of N14, along A/1 offset 420 east 1500 north -3632 up,
+        A/1 offset 420 east 1500 north -3222 up, A/2 offset 420 east 300 south -3222 up,
+        D/2 offset 60 west 300 south -3222 up, D/1 offset 60 west 70 north -3222 up,
+        D/1 offset 60 west 70 north 358 up, E/1 offset 600 west 70 north 358 up,
+        E/1 offset 70 west 70 north 358 up,
+        E/1 offset 70 west 1000 north 358 up and E/2 offset 70 west 500 south 358 up; 1jiWOLqJIf9UhKrCBBBvBC
+    device PD-118 of PD, at D/1 offset 60 west 196 north, base 300, turned 180; 1ZX2XgPOX5i7jBo3QajAwQ
+    device PD-119 of PD, at E/1 offset 600 west 196 north, base 300, turned 180; 3Dy7RCZ46KCmR13S796s6Q
+    device PD-120 of PD, at E/1 offset 196 west 1000 north, base 300, turned 270; 2XfjrOceYmTEaNPwgZaUQm
+    device PD-121 of PD, at E/2 offset 196 west 500 south, base 300, turned 270; 2H54UkDVyiIFVcinnuKVGp
+    cable E-33 of N14, along A/1 offset 420 east 1500 north -3644 up,
+        A/1 offset 420 east 1500 north -3234 up, A/2 offset 420 east 300 south -3234 up,
+        A/2 offset 70 east 300 south -3234 up, A/2 offset 70 east 800 north -3234 up,
+        A/2 offset 70 east 800 north 358 up and A/3 offset 70 east 800 south 358 up; 0Hpq6EFuLDbUgIdTWRLfAu
+    device PD-122 of PD, at A/2 offset 196 east 800 north, base 300, turned 90; 0UH6V8BHTwLxb$gzI5C3zh
+    device PD-123 of PD, at A/3 offset 196 east 800 south, base 300, turned 90; 3suN3oaPJEzoGaUtqQ63tr
+    device PE-107 of PE, at A/1 offset 2100 east 210 north, base 20, turned 180; 23EgfApmojVoG7P6XQpdzj
+    cable E-34 of N122, along A/1 offset 420 east 1500 north -3656 up,
+        A/1 offset 420 east 1500 north -3246 up, A/2 offset 420 east 300 south -3246 up,
+        B/2 offset 950 west 300 south -3246 up, B/1 offset 950 west 70 north -3246 up,
+        B/1 offset 950 west 70 north 95 up and A/1 offset 2100 east 70 north 95 up; 2FvPSlJD5AZ9yA1PN0veSd
+    device PE-108 of PE, at D/1 offset 1340 east 210 north, base 20, turned 180; 0qHMmJYn12RJV$mwXLksoD
+    cable E-35 of N122, along A/1 offset 420 east 1500 north -3668 up,
+        A/1 offset 420 east 1500 north -3258 up, A/2 offset 420 east 300 south -3258 up,
+        D/2 offset 90 east 300 south -3258 up, D/1 offset 90 east 70 north -3258 up,
+        D/1 offset 90 east 70 north 95 up and D/1 offset 1340 east 70 north 95 up; 0DeYlm35KZ0MmmN8WAjUX7
+    device PE-109 of PE, at A/2 offset 210 east 2100 north, base 20, turned 90; 1YdEfMIGGM4fyrBNZ_QTXq
+    cable E-36 of N122, along A/1 offset 420 east 1500 north -3680 up,
+        A/1 offset 420 east 1500 north -3270 up, A/2 offset 420 east 300 south -3270 up,
+        A/2 offset 70 east 300 south -3270 up, A/3 offset 70 east 1100 south -3270 up,
+        A/3 offset 70 east 1100 south 95 up and A/2 offset 70 east 2100 north 95 up; 2puD4dEpFnk5AYfHiLAJBB
+    device PE-110 of PE, at E/2 offset 210 west 1500 north, base 20, turned 270; 0Zl9H3gFjtz5jMgMbgmUBo
+    cable E-37 of N122, along A/1 offset 420 east 1500 north -3692 up,
+        A/1 offset 420 east 1500 north -3282 up, A/2 offset 420 east 300 south -3282 up,
+        E/2 offset 70 west 300 south -3282 up, E/3 offset 70 west 1900 south -3282 up,
+        E/3 offset 70 west 1900 south 95 up and E/2 offset 70 west 1500 north 95 up; 03YqXeVMHXYXkWQMwtXhlz
+    device IN-106 of IN, at C/2 offset 80 west 950 south, base 1100, turned 270; 3vqc4u2oCu9NvSwAAgkd_D
+    device LU-106 of LU, at B/2 offset 1500 west 1900 south, base 2356; 0kBHktQs0bpebdqfwnukjC
+    cable E-41 of N14, along C/2 offset 950 south 1158 up, C/2 offset 950 south 2860 up,
+        B/2 offset 1500 west 1900 south 2860 up and B/2 offset 1500 west 1900 south 2400 up; 32eUAwvbeGKiyyzqesZVu0
+    device IN-107 of IN, at D/2 offset 60 west 1080 south, base 1100; 15fnBokkx4cVO2_I4$RJvH
+    device LU-107 of LU, at D/1 offset 1140 east 1700 north, base 2356; 1B1W83WcX1oiGfaokkiREu
+    cable E-42 of N14, along D/2 offset 60 west 1000 south 1158 up,
+        D/2 offset 60 west 1000 south 2860 up,
+        D/1 offset 1140 east 1700 north 2860 up and D/1 offset 1140 east 1700 north 2400 up; 1PIPpivLYoIh5jWIsThSzc
+    device IN-108 of IN, at B/3 offset 80 west 1150 south, base 1100, turned 270; 3rPqwf9W9HF02J5qTs8jZS
+    device LU-108 of LU, at A/2 offset 2100 east 2000 north, base 2356; 3zogq5CcqMd2xGDldwS9Eg
+    cable E-43 of N14, along B/3 offset 1150 south 1158 up, B/3 offset 1150 south 2860 up,
+        A/2 offset 2100 east 2000 north 2860 up and A/2 offset 2100 east 2000 north 2400 up; 1HpADOuB0YOqsYfoKiyA16
+    device IN-109 of IN, at D/2 offset 80 east 1800 north, base 1100, turned 90; 3kQNl8Vydo3liq32Oyt2LB
+    device LU-109 of LU, at D/2 offset 1540 east 2000 north, base 2356; 1lH3Zm5pmzObbQaYcW5Oi1
+    cable E-44 of N14, along D/2 offset 1800 north 1158 up, D/2 offset 1800 north 2860 up,
+        D/2 offset 1540 east 2000 north 2860 up and D/2 offset 1540 east 2000 north 2400 up; 3reGNSF6BQ6IURrowdJvjv
+    device IN-110 of IN, at D/2 offset 80 west 300 south, base 1100, turned 270; 25V5PrRjzYQ19Lh1lYaFWR
+    device LU-110 of LU, at C/2 offset 450 east 1500 north, base 2356; 00GtyURrMWIyjmqg6E8Bfu
+    cable E-45 of N14, along D/2 offset 300 south 1158 up, D/2 offset 300 south 2860 up,
+        C/2 offset 450 east 1500 north 2860 up and C/2 offset 450 east 1500 north 2400 up; 1QBMX5mduhCJfKATJzhxXx
+    cable E-40 of N14, along A/1 offset 420 east 1500 north -3710 up,
+        A/1 offset 420 east 1500 north -3300 up, A/2 offset 420 east 300 south -3300 up,
+        D/2 offset 410 west 300 south -3300 up, D/2 offset 410 west 1900 south -3300 up,
+        D/2 offset 410 west 1900 south -130 up, D/2 offset 410 west 1000 south -130 up,
+        D/2 offset 35 west 1000 south -130 up, D/2 offset 35 west 1000 south 2860 up,
+        C/2 offset 950 south 2860 up and B/3 offset 1150 south 2860 up; 0V2P0VCbGwQE1bCN34uamJ
+    cable E-46 of N14, along D/2 offset 35 west 1000 south 2860 up,
+        D/2 offset 300 south 2860 up and D/2 offset 1800 north 2860 up; 26Ro7Jeeaj4rJkDLg3SNMn
+    device AU-102 of AU, at B/2 offset 1500 west 700 south, base 2361; 0AMWcTx0hQ$1jmbIr1O5HH
+    device AU-103 of AU, at D/2 offset 1140 east 900 south, base 2361; 1vjikMrvYFkYTsAUfVqS5q
+    device AU-104 of AU, at A/3 offset 2100 east 1100 south, base 2361; 22m8D0Jg2$k3MnWrlporRs
+    device AU-105 of AU, at C/3 offset 500 east 1700 south, base 2361; 284OQ_EdNQIp63p4Z1Ymsl
+
+on toit
+    # The roof: raised-heel trusses, to keep the full insulation over the walls.
+    roof T1 of TT with two slopes over ME-E-S, ME-E-E, ME-E-N and ME-E-O, ridge from A to E, gables of MR; 15miKX4jVCalUtEePZc2QW
+        geometry: pitch 6/12, overhang 450
+        properties: exterior, thermal transmittance 0.11 W/m²K
+    slab IC-1 of IC, outline A/1, E/1, E/3 and A/3, top at 400; 0xXbX6PlEGqC$SAdWMkscy
+    # The cladding goes on up to the trusses; the fascia and the soffit close the overhang.
+    wall MR-TS of MR, from A/1 to E/1, interior face on the axis, height 445; 18j_VPmDwVcWote8qCtXI6
+    wall MR-TN of MR, from E/3 to A/3, interior face on the axis, height 445; 022snIBE6vuww2ClZw5DM7
+    plate BF-S of BF, along A/1 offset 538 west 538 south and E/1 offset 538 east 538 south, interior face on the axis, base 100; 2IzAnUwPcCdQm2msd0X3cF
+    plate BF-N of BF, along E/3 offset 538 east 538 north and A/3 offset 538 west 538 north, interior face on the axis, base 100; 0lw0uNNgtuFRHXlAc5YF_j
+    slab SF-S of SF, outline A/1 offset 538 west 538 south, E/1 offset 538 east 538 south,
+        E/1 offset 538 east 88 south and A/1 offset 538 west 88 south, top at 110; 0z_EMtQ$KsAU6AbSkER0Y3
+    slab SF-N of SF, outline A/3 offset 538 west 88 north, E/3 offset 538 east 88 north,
+        E/3 offset 538 east 538 north and A/3 offset 538 west 538 north, top at 110; 0nzhoz45vKArEWTwq3J8Ti
+
+on rdc
+    # The ground around: hide "SO-1" to see the foundation and the drain.
+    slab SO-1 of SO, outline A/1 offset 3500 west 3500 south, E/1 offset 3500 east 3500 south,
+        E/3 offset 3500 east 3500 north and A/3 offset 3500 west 3500 north, top at -500; 0gi1X3hhm3YgLjaq2Gu6wg
+        void SO-T, outline A/1 offset 2 west 2 south, E/1 offset 2 east 2 south,
+            E/3 offset 2 east 2 north and A/3 offset 2 west 2 north; 2Kk6lpmPMXr6QA0Wif_4ma

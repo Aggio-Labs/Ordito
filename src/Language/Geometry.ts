@@ -1,12 +1,13 @@
 // Language/Geometry.ts - works out the 3D geometry of a project of Voice Building Modeling: its
-// walls, layer by layer, with the holes of their openings, its doors and windows, its roofs, its other objects
-// (Objects.ts), its grid lines and its levels (References.ts)
+// walls, layer by layer, with the holes of their openings, its doors and windows, its roofs
+// (Roofs.ts), its other objects (Objects.ts), its grid lines and its levels (References.ts)
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
 import { cutAround, frameWall, type FramedHole, type Panel } from './Framing'
 import { cutColourOf, finishOf, Palette } from './Materials'
 import {
+    depthToStructure,
     pointOf,
     thicknessOf,
     wallHeight,
@@ -21,7 +22,8 @@ import {
 } from './Model'
 import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
 import { buildReferences } from './References'
-import { box, frameOf, Pieces, slopedBox, toScene, type Range } from './Shapes'
+import { buildRoof } from './Roofs'
+import { box, frameOf, Pieces, slopedBox, type Range } from './Shapes'
 
 /** What a 3D object stands for, kept in its `userData.item`. */
 export type Item =
@@ -29,9 +31,6 @@ export type Item =
     | { kind: 'opening'; wall: Wall; opening: Opening }
     | { kind: 'roof'; roof: Roof }
     | { kind: 'object'; object: PlacedObject }
-
-/** The material of the roofs, made once. */
-const roofMaterial = new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8 })
 
 /** The thickness of a door leaf, in millimetres. */
 const leafThickness = 45
@@ -57,7 +56,7 @@ export function build(project: Project): THREE.Group {
         }
     }
     for (const roof of project.roofs) {
-        const object = buildRoof(project, roof)
+        const object = buildRoof(project, palette, roof)
         if (object) {
             group.add(object)
         }
@@ -87,7 +86,7 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
         return undefined
     }
     const type = project.types.find((candidate) => candidate.name === wall.type)
-    const across = acrossOf(wall.justify, thicknessOf(type))
+    const across = acrossOf(wall.justify, thicknessOf(type), depthToStructure(type))
     const frame = frameOf(from, to, level.elevation + wall.base)
     const pieces = new Pieces()
 
@@ -149,8 +148,7 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
         }
     }
 
-    const middle = (across[0] + across[1]) / 2
-    const fillings = holes.map((hole) => buildFilling(palette, wall, frame, hole, middle))
+    const fillings = holes.flatMap((hole) => buildFilling(palette, wall, frame, hole, across))
     const object = pieces.build(wall.name)
     object.userData.item = { kind: 'wall', wall } satisfies Item
     fillings.forEach((filling) => object.add(filling))
@@ -176,20 +174,19 @@ function cornersOf(project: Project, wall: Wall): [number, number] {
         const others = project.walls.flatMap((other): [Point, Point, Wall][] => {
             const ends = [pointOf(project, other.from), pointOf(project, other.to)]
             const touches = ends.some((point) => point && meets(point, end))
-            return other !== wall && other.level === wall.level && touches ? [[ends[0]!, ends[1]!, other]] : []
+            // The walls over or under it, and the partitions, do not count.
+            const isLike =
+                other.justify === wall.justify &&
+                other.base === wall.base &&
+                thickness(other) === thickness(wall) &&
+                wallHeight(project, other) === wallHeight(project, wall)
+            return other !== wall && other.level === wall.level && touches && isLike
+                ? [[ends[0]!, ends[1]!, other]]
+                : []
         })
         const [next] = others
         // Only a plain corner: two walls, one after the other, of the same thickness and height.
-        if (
-            others.length !== 1 ||
-            !next[0] ||
-            !next[1] ||
-            !meets(isStart ? next[1] : next[0], end) ||
-            next[2].justify !== wall.justify ||
-            next[2].base !== wall.base ||
-            thickness(next[2]) !== thickness(wall) ||
-            wallHeight(project, next[2]) !== wallHeight(project, wall)
-        ) {
+        if (others.length !== 1 || !next[0] || !next[1] || !meets(isStart ? next[1] : next[0], end)) {
             return 0
         }
         const turn = isStart ? turnTo([next[0], next[1]], [from, to]) : turnTo([from, to], [next[0], next[1]])
@@ -206,29 +203,59 @@ function squareEnds(length: number, across: Range, corners: [number, number]): R
     return [Math.max(...across.map((at) => at * corners[0])), length + Math.max(...across.map((at) => at * corners[1]))]
 }
 
-/** The door or the window in a hole: a leaf, or glass with its bars when it has some. */
-function buildFilling(palette: Palette, wall: Wall, frame: THREE.Matrix4, hole: Hole, middle: number): THREE.Object3D {
+/**
+ * The door or the window in a hole: a leaf, or glass with its bars when it has some, inside the
+ * boards that line the hole. The boards stay in place when the door opens.
+ */
+function buildFilling(palette: Palette, wall: Wall, frame: THREE.Matrix4, hole: Hole, across: Range): THREE.Object3D[] {
     const { opening, type } = hole
+    const middle = (across[0] + across[1]) / 2
+    const item: Item = { kind: 'opening', wall, opening }
+    const objects: THREE.Object3D[] = []
+    const lining = type.lining ?? 0
+    const [along, up] = [hole.along, hole.up]
+    if (lining > 0) {
+        const boards = new Pieces()
+        const material = palette.get(type.material, 'plain', 0xf5f5f4)
+        // A little past the faces of the wall, over the edge of its layers.
+        const through: Range = [across[0] - 4, across[1] + 4]
+        const foot = opening.kind === 'window' ? up[0] + lining : up[0]
+        boards.add(box(frame, [along[0], along[0] + lining], through, up), material)
+        boards.add(box(frame, [along[1] - lining, along[1]], through, up), material)
+        boards.add(box(frame, [along[0] + lining, along[1] - lining], through, [up[1] - lining, up[1]]), material)
+        if (foot > up[0]) {
+            boards.add(box(frame, [along[0] + lining, along[1] - lining], through, [up[0], foot]), material)
+        }
+        const lined = boards.build(opening.name)
+        lined.userData.item = item
+        objects.push(lined)
+    }
+    const inside = {
+        along: [along[0] + lining, along[1] - lining] as Range,
+        up: [opening.kind === 'window' ? up[0] + lining : up[0], up[1] - lining] as Range,
+    }
+
     const pieces = new Pieces()
     if (opening.kind === 'door' && !type.second) {
         const leaf: Range = [middle - leafThickness / 2, middle + leafThickness / 2]
-        pieces.add(box(frame, hole.along, leaf, hole.up), palette.get(type.material, 'wood', 0x8a5a33))
+        pieces.add(box(frame, inside.along, leaf, inside.up), palette.get(type.material, 'wood', 0x8a5a33))
     } else {
-        addGlass(pieces, frame, hole.along, hole.up, middle, type.division ?? [1, 1], type.frame ?? usualFrame, {
+        addGlass(pieces, frame, inside.along, inside.up, middle, type.division ?? [1, 1], type.frame ?? usualFrame, {
             bars: palette.get(type.material, 'plain', 0xf5f5f4),
             glass: palette.get(type.second, 'glass', 0x9cc8e8),
         })
     }
     const object = pieces.build(opening.name)
-    object.userData.item = { kind: 'opening', wall, opening } satisfies Item
+    object.userData.item = item
     if (opening.kind === 'door') {
         object.userData.door = true
         hinge(
             object,
-            frame.clone().multiply(new THREE.Matrix4().makeTranslation(hole.along[0] / 1000, 0, middle / 1000)),
+            frame.clone().multiply(new THREE.Matrix4().makeTranslation(inside.along[0] / 1000, 0, middle / 1000)),
         )
     }
-    return object
+    objects.push(object)
+    return objects
 }
 
 /**
@@ -243,91 +270,4 @@ function hinge(door: THREE.Object3D, place: THREE.Matrix4): void {
         part.geometry.boundingBox!.getCenter(part.position)
         part.geometry.translate(-part.position.x, -part.position.y, -part.position.z)
     }
-}
-
-/**
- * A roof with two slopes over the walls it names: its eaves rest on the exterior faces of the
- * walls at the elevation of its level, its ridge runs halfway between them.
- */
-function buildRoof(project: Project, roof: Roof): THREE.Object3D | undefined {
-    const level = project.levels.find((candidate) => candidate.name === roof.level)
-    const from = project.grids.find((grid) => grid.name === roof.ridgeFrom)
-    const to = project.grids.find((grid) => grid.name === roof.ridgeTo)
-    if (!level || !from || !to) {
-        return undefined
-    }
-
-    // The outline of the walls under the roof: the box of their ends.
-    const points = roof.walls.flatMap((name) => {
-        const wall = project.walls.find((candidate) => candidate.name === name)
-        return wall ? [pointOf(project, wall.from), pointOf(project, wall.to)] : []
-    })
-    const known = points.filter((point) => point !== undefined)
-    if (known.length === 0) {
-        return undefined
-    }
-    const xs = known.map((point) => point.x)
-    const ys = known.map((point) => point.y)
-    const box = { west: Math.min(...xs), east: Math.max(...xs), south: Math.min(...ys), north: Math.max(...ys) }
-
-    // A ridge from one x grid to another runs east-west, from one y grid to another north-south.
-    const alongX = from.axis === 'x'
-    const span = alongX ? box.north - box.south : box.east - box.west
-    const run = span / 2 + roof.overhang
-    const rise = run * roof.pitch
-    const eave = level.elevation - roof.overhang * roof.pitch
-    const ridge = eave + rise
-    const lengthStart = (alongX ? box.west : box.south) - roof.overhang
-    const lengthEnd = (alongX ? box.east : box.north) + roof.overhang
-    const middle = alongX ? (box.south + box.north) / 2 : (box.west + box.east) / 2
-    const crossStart = middle - run
-    const crossEnd = middle + run
-
-    // A point of the roof by its place along the ridge, across it, and its height.
-    const at = (along: number, cross: number, height: number): THREE.Vector3 =>
-        alongX ? toScene(along, cross, height) : toScene(cross, along, height)
-
-    const object = new THREE.Group()
-    object.name = roof.name
-    object.userData.item = { kind: 'roof', roof } satisfies Item
-    const depth = roof.thickness / Math.cos(Math.atan(roof.pitch))
-    for (const edge of [crossStart, crossEnd]) {
-        const top = [
-            at(lengthStart, middle, ridge),
-            at(lengthEnd, middle, ridge),
-            at(lengthEnd, edge, eave),
-            at(lengthStart, edge, eave),
-        ]
-        const bottom = top.map((point) => point.clone().add(new THREE.Vector3(0, -depth / 1000, 0)))
-        object.add(new THREE.Mesh(slab(top, bottom), roofMaterial))
-    }
-    return object
-}
-
-/** A closed slab between two outlines of four points, the top and the bottom, its faces turned outwards. */
-function slab(top: THREE.Vector3[], bottom: THREE.Vector3[]): THREE.BufferGeometry {
-    const corners = [...top, ...bottom]
-    const faces = [
-        [0, 1, 2, 3],
-        [7, 6, 5, 4],
-        [0, 4, 5, 1],
-        [1, 5, 6, 2],
-        [2, 6, 7, 3],
-        [3, 7, 4, 0],
-    ]
-    // The top may turn either way, by the slope of the roof it is; the faces follow it, since the
-    // cut tells the inside of a solid by the back of its faces.
-    const [first, second, third] = top
-    const normal = second.clone().sub(first).cross(third.clone().sub(first))
-    const outwards = normal.y > 0
-    const positions: number[] = []
-    for (const [a, b, c, d] of faces) {
-        for (const index of outwards ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) {
-            positions.push(corners[index].x, corners[index].y, corners[index].z)
-        }
-    }
-    const geometry = new THREE.BufferGeometry()
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
-    geometry.computeVertexNormals()
-    return geometry
 }
