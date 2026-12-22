@@ -84,6 +84,8 @@ export interface Studs {
     spacing: Millimetres
     /** Strips laid side by side, with no plate, lintel or header. */
     isFurring: boolean
+    /** Rafters, laid down the slope of a roof as joists are across a floor; the other pieces of a roof are trusses. */
+    isRafters: boolean
 }
 
 /** A property of an object, in the words of its text; one with no value is a plain word (*porteur*). */
@@ -202,6 +204,8 @@ export interface Wall {
     justify: Justify
     topLevel?: string
     height?: Millimetres
+    /** The slopes of the roof it goes up to, when it has neither. */
+    under: string[]
     /** How far above its level the wall starts. */
     base: Millimetres
     openings: Opening[]
@@ -234,6 +238,7 @@ export interface Roof {
 export type ObjectKind =
     | 'glazing'
     | 'slab'
+    | 'slope'
     | 'parapet'
     | 'column'
     | 'beam'
@@ -248,6 +253,9 @@ export type ObjectKind =
     | 'woods'
     | RunKind
     | 'device'
+
+/** A side of the plan. */
+export type Side = 'north' | 'south' | 'east' | 'west'
 
 /** The species of a tree, by its shape. */
 export type Species = 'broadleaf' | 'conifer' | 'shrub'
@@ -284,6 +292,10 @@ export interface PlacedObject {
     size?: [Millimetres, Millimetres, Millimetres]
     /** The two grids the joists of a slab run between. */
     joists?: [string, string]
+    /** How steep a slope of a roof is, as rise over run, and the side it goes down towards. */
+    descent?: { pitch: number; towards: Side }
+    /** The elevation of the underside of a slope at its lowest edge, from its level. */
+    foot?: Millimetres
     /** The step between the pieces laid along its path. */
     every?: Millimetres
     voids: Place[][]
@@ -316,6 +328,8 @@ export type ProblemCode =
     | 'unknownType'
     | 'wrongType'
     | 'unknownWall'
+    | 'unknownSlope'
+    | 'noSlopeAbove'
     | 'misplaced'
     | 'emptyWall'
     | 'openingOutside'
@@ -368,7 +382,7 @@ const laidKinds: Record<string, RunKind | 'device'> = {
 const framedWords: Partial<Record<TypeKind, RegExp>> = {
     wall: /montants|studs|fourrures|furring/,
     slab: /solives|joists|fourrures|furring/,
-    roof: /fermes|trusses/,
+    roof: /fermes|trusses|chevrons|rafters/,
 }
 
 /** The kinds of objects, by their words in either language. */
@@ -403,6 +417,8 @@ const objectKinds: Record<string, ObjectKind> = {
     glazing: 'glazing',
     dalle: 'slab',
     slab: 'slab',
+    versant: 'slope',
+    slope: 'slope',
     parapet: 'parapet',
     poteau: 'column',
     column: 'column',
@@ -428,13 +444,26 @@ const objectKinds: Record<string, ObjectKind> = {
     ...laidKinds,
 }
 
+/** The sides of the plan, by their words in either language. */
+const sides: Record<string, Side> = {
+    nord: 'north',
+    north: 'north',
+    sud: 'south',
+    south: 'south',
+    est: 'east',
+    east: 'east',
+    ouest: 'west',
+    west: 'west',
+}
+
 /** The parts each kind cannot do without; `top` is a top level or a height. */
 const neededParts: Record<
     ObjectKind,
-    ('outline' | 'along' | 'path' | 'place' | 'top' | 'steps' | 'size' | 'type' | 'every')[]
+    ('outline' | 'along' | 'path' | 'place' | 'top' | 'steps' | 'size' | 'type' | 'every' | 'descent' | 'foot')[]
 > = {
     glazing: ['type', 'along', 'top'],
     slab: ['type', 'outline'],
+    slope: ['type', 'outline', 'descent', 'foot'],
     parapet: ['type', 'along'],
     column: ['type', 'place', 'top'],
     beam: ['type', 'path'],
@@ -461,6 +490,7 @@ const neededParts: Record<
 const typedKinds = new Set<ObjectKind>([
     'glazing',
     'slab',
+    'slope',
     'parapet',
     'column',
     'beam',
@@ -721,6 +751,7 @@ function readStatement(
                         width,
                         spacing,
                         isFurring: /fourrures|furring/.test(studs.text),
+                        isRafters: /chevrons|rafters/.test(studs.text),
                     }
                 }
             }
@@ -805,6 +836,9 @@ function readStatement(
                 base: lengthOf(base?.namedChildren[0] ?? null),
                 topLevel: top?.childForFieldName('level')?.text,
                 height: top?.childForFieldName('height') ? lengthOf(top.childForFieldName('height')) : undefined,
+                under: (top?.childrenForFieldName('under') ?? [])
+                    .filter((slope) => slope.type === 'identifier')
+                    .map((slope) => slope.text),
                 openings: [],
                 properties: [],
                 guid: guidOf(node),
@@ -874,7 +908,7 @@ function readStatement(
         }
         case 'void': {
             const slab = parentType === 'object' ? (parent?.object as PlacedObject | undefined) : undefined
-            if (slab?.kind !== 'slab') {
+            if (slab?.kind !== 'slab' && slab?.kind !== 'slope') {
                 report('misplaced', node, firstLine(node.text))
                 return undefined
             }
@@ -1007,6 +1041,15 @@ function readObject(node: Node, level: string): PlacedObject {
             case 'joists':
                 object.joists = [field('from')?.text ?? '', field('to')?.text ?? '']
                 break
+            case 'descent':
+                object.descent = {
+                    pitch: slopeOf(field('pitch')?.text ?? ''),
+                    towards: sides[field('towards')?.text ?? ''] ?? 'south',
+                }
+                break
+            case 'foot':
+                object.foot = lengthOf(first)
+                break
             case 'every':
                 object.every = lengthOf(first)
                 break
@@ -1091,6 +1134,11 @@ function checkReferences(
         if (wall.topLevel !== undefined && !levels.has(wall.topLevel)) {
             report('unknownLevel', node, wall.topLevel)
         }
+        for (const name of wall.under) {
+            if (!project.objects.some((object) => object.kind === 'slope' && object.name === name)) {
+                report('unknownSlope', node, name)
+            }
+        }
         point(wall.from, node)
         point(wall.to, node)
         const type = types.get(wall.type)
@@ -1103,7 +1151,11 @@ function checkReferences(
         if (length === 0) {
             report('emptyWall', node, wall.name)
         }
-        const height = wallHeight(project, wall)
+        const wallTop = wallHeight(project, wall)
+        if (wall.under.length > 0 && wallTop === undefined) {
+            report('noSlopeAbove', node, wall.name)
+        }
+        const tops = wallTops(project, wall)
         for (const opening of wall.openings) {
             const openingNode = lineNode(opening.line)
             const openingType = types.get(opening.type)
@@ -1123,6 +1175,13 @@ function checkReferences(
                 report('openingOutside', openingNode, opening.name, wall.name)
             }
             const sill = opening.kind === 'window' ? (opening.sill ?? openingType.sill ?? 0) : 0
+            // Under a slope, the lowest place over the opening counts.
+            const sides = [opening.at - openingType.width / 2, opening.at + openingType.width / 2]
+            const over = tops.flatMap(({ along, heightAt }) => {
+                const [start, end] = [Math.max(along[0], sides[0]), Math.min(along[1], sides[1])]
+                return end > start ? [heightAt(start, 0), heightAt(end, 0)] : []
+            })
+            const height = over.length > 0 ? Math.min(...over) : wallTop
             if (height !== undefined && sill + openingType.height > height) {
                 report('openingTooHigh', openingNode, opening.name, wall.name)
                 continue
@@ -1159,6 +1218,8 @@ function checkReferences(
             size: object.size,
             type: object.type,
             every: object.every,
+            descent: object.descent,
+            foot: object.foot,
         }
         for (const part of neededParts[object.kind]) {
             if (has[part] === undefined) {
@@ -1188,8 +1249,13 @@ function checkReferences(
             const type = types.get(object.type)
             if (!type) {
                 report('unknownType', node, object.type)
-            } else if (type.kind !== object.kind) {
+            } else if (type.kind !== typeKindOf(object.kind)) {
                 report('wrongType', node, object.type)
+            } else if (object.kind === 'slope') {
+                // A slope has rafters: trusses hold two of them.
+                if (type.layers.some((layer) => layer.studs && !layer.studs.isRafters)) {
+                    report('wrongType', node, object.type)
+                }
             } else if (type.layers.some((layer) => layer.studs) && !object.joists) {
                 report('missingPart', node, object.name, 'joists')
             } else if (type.kind in runSizes && !runSizes[type.kind as RunKind].some((name) => type[name])) {
@@ -1219,6 +1285,8 @@ function checkReferences(
                 report('unknownType', node, name)
             } else if (name !== undefined && type?.kind !== kind) {
                 report('wrongType', node, name)
+            } else if (kind === 'roof' && type?.layers.some((layer) => layer.studs?.isRafters)) {
+                report('wrongType', node, type.name)
             }
         }
         for (const name of [roof.ridgeFrom, roof.ridgeTo]) {
@@ -1262,8 +1330,148 @@ export function wallHeight(project: Project, wall: Wall): Millimetres | undefine
     if (wall.height !== undefined) {
         return wall.height
     }
+    if (wall.under.length > 0) {
+        const tops = wallTops(project, wall).flatMap(({ along, heightAt }) => along.map((at) => heightAt(at, 0)))
+        return tops.length > 0 ? Math.max(...tops) : undefined
+    }
     const top = project.levels.find((level) => level.name === wall.topLevel)
     return base && top ? top.elevation - base.elevation - wall.base : undefined
+}
+
+/** The kind of type an object of a kind names: a slope is of a type of roof. */
+export function typeKindOf(kind: ObjectKind): ObjectKind | 'roof' {
+    return kind === 'slope' ? 'roof' : kind
+}
+
+/** How much higher a slope is than its thickness, measured upright. */
+export function uprightOf(pitch: number): number {
+    return Math.hypot(1, pitch)
+}
+
+/**
+ * The underside of a slope of a roof: the points around it, and its elevation over a point of the
+ * plan. Undefined when a part of the slope is missing.
+ */
+export function undersideOf(
+    project: Project,
+    slope: PlacedObject,
+): { outline: Point[]; elevationAt: (point: Point) => Millimetres } | undefined {
+    const level = project.levels.find(({ name }) => name === slope.level)
+    const outline = (slope.outline ?? []).map((place) => pointOf(project, place))
+    const known = outline.filter((point) => point !== undefined)
+    const { descent, foot } = slope
+    if (!level || !descent || foot === undefined || known.length < 3 || known.length < outline.length) {
+        return undefined
+    }
+    const { pitch, towards } = descent
+    // How far a point is down the slope; the lowest edge is the farthest.
+    const down = ({ x, y }: Point): Millimetres =>
+        towards === 'north' ? y : towards === 'south' ? -y : towards === 'east' ? x : -x
+    const lowest = Math.max(...known.map(down))
+    return { outline: known, elevationAt: (point) => level.elevation + foot + (lowest - down(point)) * pitch }
+}
+
+/** A part of the top of a wall that goes up to a slope of a roof. */
+export interface WallTop {
+    /** Its ends along the wall. */
+    along: [Millimetres, Millimetres]
+    /** The height of the underside of the slope over the foot of the wall, at a place along it and across it. */
+    heightAt: (along: Millimetres, across: Millimetres) => Millimetres
+    /** How much higher the top of the rafters is, or 0 when the slope goes on past the wall. */
+    depth: Millimetres
+}
+
+/**
+ * The top of a wall that goes up to slopes of a roof, part by part from its start: over each, the
+ * lowest slope. Nothing where no slope is over it.
+ */
+export function wallTops(project: Project, wall: Wall): WallTop[] {
+    const from = pointOf(project, wall.from)
+    const to = pointOf(project, wall.to)
+    const level = project.levels.find(({ name }) => name === wall.level)
+    const length = wallLength(project, wall)
+    if (!from || !to || !level || length === 0) {
+        return []
+    }
+    const [east, north] = [(to.x - from.x) / length, (to.y - from.y) / length]
+    // The exterior is on the right of the path.
+    const at = (along: Millimetres, across: Millimetres): Point => ({
+        x: from.x + east * along + north * across,
+        y: from.y + north * along - east * across,
+    })
+    // Looked for over the middle of the structure: a slope often stops at its exterior face.
+    const type = project.types.find(({ kind, name }) => kind === 'wall' && name === wall.type)
+    const structure = type?.layers.find(({ role }) => role === 'structure')?.thickness ?? thicknessOf(type)
+    const past = depthToStructure(type)
+    const outside = { exterior: 0, interior: thicknessOf(type), centre: thicknessOf(type) / 2, structure: past }
+    const middle = outside[wall.justify] - past - structure / 2
+
+    const covers = wall.under.flatMap((name) => {
+        const slope = project.objects.find((object) => object.kind === 'slope' && object.name === name)
+        const underside = slope && undersideOf(project, slope)
+        if (!underside) {
+            return []
+        }
+        const layers = project.types.find(({ kind, name }) => kind === 'roof' && name === slope.type)?.layers ?? []
+        const framed = layers.findIndex((layer) => layer.studs)
+        const depth = framed < 0 ? 0 : layers.slice(framed).reduce((sum, layer) => sum + layer.thickness, 0)
+        const heightAt = (along: Millimetres, across: Millimetres): Millimetres =>
+            underside.elevationAt(at(along, across)) - level.elevation - wall.base
+        const rangesAt = (across: Millimetres): [Millimetres, Millimetres][] =>
+            rangesInside(at(0, across), at(length, across), underside.outline).map(([start, end]) => [
+                start * length,
+                end * length,
+            ])
+        const upright = depth * uprightOf(slope.descent?.pitch ?? 0)
+        return [{ ranges: rangesAt(middle), past: rangesAt(outside[wall.justify] + 1), heightAt, depth: upright }]
+    })
+
+    // Where the slope over the wall may change: at the edges of each, and where two of them cross.
+    const marks = covers.flatMap(({ ranges }) => ranges.flat())
+    for (const [index, one] of covers.entries()) {
+        for (const other of covers.slice(index + 1)) {
+            const gap = (along: Millimetres): Millimetres => one.heightAt(along, 0) - other.heightAt(along, 0)
+            const change = gap(length) - gap(0)
+            marks.push(...(change === 0 ? [] : [(-gap(0) / change) * length]))
+        }
+    }
+    const steps = [...marks].filter((mark) => mark >= 0 && mark <= length).sort((a, b) => a - b)
+    return steps.slice(1).flatMap((end, index): WallTop[] => {
+        const start = steps[index]
+        const half = (start + end) / 2
+        const isOver = (ranges: [Millimetres, Millimetres][]): boolean =>
+            ranges.some((range) => range[0] <= half && range[1] >= half)
+        const [lowest] = covers
+            .filter(({ ranges }) => isOver(ranges))
+            .sort((a, b) => a.heightAt(half, 0) - b.heightAt(half, 0))
+        if (end - start <= 0.01 || !lowest) {
+            return []
+        }
+        const { heightAt, past, depth } = lowest
+        return [{ along: [start, end], heightAt, depth: isOver(past) ? 0 : depth }]
+    })
+}
+
+/** The parts of a line that are inside an outline, from 0 at its start to 1 at its end. */
+function rangesInside(from: Point, to: Point, outline: Point[]): [number, number][] {
+    const [dx, dy] = [to.x - from.x, to.y - from.y]
+    const side = (point: Point): number => dx * (point.y - from.y) - dy * (point.x - from.x)
+    const crossings = outline
+        .flatMap((a, index) => {
+            const b = outline[(index + 1) % outline.length]
+            const [sideA, sideB] = [side(a), side(b)]
+            if (sideA > 0 === sideB > 0) {
+                return []
+            }
+            const part = sideA / (sideA - sideB)
+            const [x, y] = [a.x + (b.x - a.x) * part, a.y + (b.y - a.y) * part]
+            return [((x - from.x) * dx + (y - from.y) * dy) / (dx * dx + dy * dy)]
+        })
+        .sort((a, b) => a - b)
+    return crossings.flatMap((start, index): [number, number][] => {
+        const range: [number, number] = [Math.max(0, start), Math.min(1, crossings[index + 1] ?? 0)]
+        return index % 2 === 0 && range[1] > range[0] ? [range] : []
+    })
 }
 
 /** The thickness of a type, the sum of its layers or as written; 200 mm when it has none. */
