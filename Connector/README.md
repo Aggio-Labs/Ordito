@@ -51,7 +51,7 @@ only to who holds the secret of its GitHub App, which a page cannot keep:
 
 | Address | What |
 | --- | --- |
-| `/github/connect` | Sends the person to GitHub, which brings them back to `/github/callback` |
+| `/github/connect` | Sends the person to GitHub, which brings them back to `/github/callback`, then to the page of Ordito given by `from` |
 | `/github/install` | Leads to the page of GitHub where the repositories are chosen |
 | `/github/token` | Gives the token to the page of Ordito, renewed when it is over |
 | `/github/leave` | Ends the token and forgets it |

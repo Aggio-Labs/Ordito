@@ -111,6 +111,21 @@ void test('The sign-in goes to GitHub and comes back with a token that no page c
     assert.equal(asked.length, 1)
 })
 
+void test('The sign-in comes back to the preview it started from, and to no other site', async () => {
+    const ends = async (from: string): Promise<string | null> => {
+        const start = await ask(`connect?from=${encodeURIComponent(from)}`)
+        const state = new URL(start.headers.get('Location') ?? '').searchParams.get('state') ?? ''
+        return (await ask(`callback?code=abc&state=${state}`, keptBy(start))).headers.get('Location')
+    }
+    const preview = 'https://ordito-dev.aggiolabs.app'
+    assert.equal(await ends(`${preview}/pr-12/`), `${preview}/pr-12/?github=connected`)
+    assert.equal(await ends('https://example.com/'), `${origin}/?github=connected`)
+    assert.equal(await ends(`${preview}.example.com/`), `${origin}/?github=connected`)
+    assert.equal(await ends('nothing'), `${origin}/?github=connected`)
+    const token = await ask('token', '__Host-github-access=ghu_first', 'POST', preview)
+    assert.equal(token.headers.get('Access-Control-Allow-Origin'), preview)
+})
+
 void test('A way back that was not started here is refused, and asks GitHub nothing', async () => {
     const start = await ask('connect')
     const end = await ask('callback?code=abc&state=other', keptBy(start))
