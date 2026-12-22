@@ -24,8 +24,8 @@ const lineColor = 0x1c2430
 /** How faint a line may get: that of an element nearly see-through is still seen. */
 const faintest = 0.15
 
-/** How strong the outlines of leaves and water are among wires: all are seen at once, and would hide the rest. */
-const roundWires = 0.2
+/** How strong the lines are among wires, where all are seen at once: those of leaves, water and studs would hide the rest. */
+const wires = { usual: 0.6, faint: 0.15 }
 
 /** What the drawing of a solid depends on. */
 interface Drawing {
@@ -126,8 +126,9 @@ export class Display {
             dress.lines.visible = hasLines
             dress.lines.renderOrder = order && order + 2
             if (hasLines) {
-                const isFaint = drawing.mode === 'wires' && mesh.userData.isRound === true
-                dress.lines.material = this.lineMaterial(drawing, isFaint ? roundWires : 1)
+                const isFaint = mesh.userData.isRound === true || mesh.userData.isEnclosed === true
+                const strength = isFaint && !drawing.isPicked ? wires.faint : wires.usual
+                dress.lines.material = this.lineMaterial(drawing, drawing.mode === 'wires' ? strength : 1)
             }
         }
     }
