@@ -19,8 +19,8 @@
     "GITHUB_API": "https://api.github.com",
     // The GitHub App of Ordito: its name in github.com/apps/<name>, and its client id, which is not
     // a secret. Its secret is GITHUB_CLIENT_SECRET, given by connector.yml.
-    "GITHUB_APP": "ordito",
-    "GITHUB_CLIENT_ID": ""
+    "GITHUB_APP": "ordito-by-aggio-labs",
+    "GITHUB_CLIENT_ID": "Iv23liYuVGnWk4aj8YBY"
   },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
   // The storage of the rooms is the one the free plan of Cloudflare has.
