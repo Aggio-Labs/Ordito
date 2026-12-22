@@ -66,7 +66,7 @@ type wall ME (Exterior wall 38x140)
         1 membrane (Air and weather barrier, taped joints)
         38 insulation (Rigid mineral wool) of rigide
         11 sheathing (OSB panel, 3 mm joints)
-        140 structure (Studs 38x140) of epinette, studs 38 every 400, lintels 235
+        140 structure (Studs 38x140) of epinette, studs 38 every 400
             between the studs, insulation (Mineral wool batts, RSI 3.87) of laine
         1 membrane (Polyethylene 0.15 mm, sealed joints)
         19 sheathing (Furring 19x64) of epinette, furring 64 every 400
@@ -111,7 +111,7 @@ type wall C1 (Partition 38x89)
 type wall C2 (Bearing partition 38x89)
     layers, from the outside in
         13 finish (Gypsum board 12.7 mm) of gypse
-        89 structure (Studs 38x89) of epinette, studs 38 every 400, lintels 184
+        89 structure (Studs 38x89) of epinette, studs 38 every 400
         13 finish (Gypsum board 12.7 mm) of gypse
     properties: interior, load-bearing
 
@@ -259,12 +259,12 @@ type stair EX (Concrete stoop)
 # The doors and the windows.
 
 type door P1 (Insulated entrance door)
-    geometry: 914 x 2083, lining 30
+    geometry: 914 x 2083, lining 30, lintel 235
     material: garniture
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type door P2 (Patio door of the kitchen)
-    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30
+    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -274,17 +274,17 @@ type door P3 (Inside door)
     properties: interior
 
 type window F1 (Double window)
-    geometry: 1800 x 1400, sill 700, divided in 2 x 1, frame 60, lining 19
+    geometry: 1800 x 1400, sill 700, divided in 2 x 1, frame 60, lining 19, lintel 235
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type window F2 (Casement window)
-    geometry: 1200 x 1300, sill 800, divided in 2 x 1, frame 60, lining 19
+    geometry: 1200 x 1300, sill 800, divided in 2 x 1, frame 60, lining 19, lintel 235
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type window F3 (Kitchen and bathroom window)
-    geometry: 1000 x 1000, sill 1100, divided in 1 x 1, frame 60, lining 19
+    geometry: 1000 x 1000, sill 1100, divided in 1 x 1, frame 60, lining 19, lintel 235
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -647,7 +647,7 @@ on rdc
     flashing SA-F-107 of SB, along A/2 offset 50 west 900 south and A/1 offset 50 west 1200 north, base 675; 3gD4xR9nM8xJypgPbc_bjz
     wall CR-1 of C2, from A/2 offset 2100 east to B/2 offset 58 west, centred on the axis, height 2439; 2tmv9JL6B$ZskDOQdtDtkJ
     wall CR-2 of C2, from B/2 offset 58 south to B/3 offset 173 south, centred on the axis, height 2439; 1QZVd0nMLe3TDThFaZoVmj
-        door P-111 of P3, centred at 3700; 1LsfZ91cuNPb1sxwuizfZi
+        door P-111 of P3, centred at 3700, lintel 184; 1LsfZ91cuNPb1sxwuizfZi
     wall CR-3 of C2, from C/2 offset 58 south to C/3 offset 1024 south, centred on the axis, height 2439; 0MvSZEflvPYT5T0h0V9G72
     wall CR-4 of C1, from B/3 offset 58 east 1024 south to C/3 offset 58 west 1024 south, centred on the axis, height 2439; 3QFpHhrJwCJzc$xFpho7Bt
         door P-112 of P3, centred at 467; 2Y2rsZLm7DJksz_zH9tZwV

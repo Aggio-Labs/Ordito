@@ -259,6 +259,10 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
         if (opening.kind === 'window') {
             rows.push({ label: words.sill, value: millimetres(opening.sill ?? type?.sill ?? 0) })
         }
+        const lintel = opening.lintel ?? type?.lintel
+        if (lintel !== undefined) {
+            rows.push({ label: words.lintel, value: millimetres(lintel) })
+        }
         return {
             title: `${opening.kind === 'door' ? words.door : words.window} ${opening.name}`,
             subtitle: type?.text,

@@ -11,6 +11,11 @@ export interface Panel {
     up: Range
 }
 
+/** The hole of an opening, with the height of its lintel when the text gives it. */
+export interface FramedHole extends Panel {
+    lintel?: Millimetres
+}
+
 /** The parts of a framed layer. */
 export interface Framing {
     /** The plates, the sills, the lintels and the studs that hold them. */
@@ -73,13 +78,14 @@ export function cutAround(face: Panel, taken: Panel[]): Panel[] {
  * Works out a framed layer, as a carpenter lays it out: a plate at the bottom and two at the top, a
  * stud at each step from the start of the wall and one at its end, and around each opening a stud
  * on each side, a lintel, and a sill under a window. The lintel is one piece as thick as a stud, unless
- * the text gives its height: it then rests on that stud, and a second one goes up beside it. Furring is only its strips: the air goes up between them.
+ * the text gives its height: it then rests on that stud, and a second one goes up beside it. Furring is
+ * only its strips: the air goes up between them.
  *
  * @param face - The whole face of the layer.
  * @param holes - The holes of the openings.
  * @param studs - The thickness of the studs and their step.
  */
-export function frameWall(face: Panel, holes: Panel[], studs: Studs): Framing {
+export function frameWall(face: Panel, holes: FramedHole[], studs: Studs): Framing {
     const { width, isFurring } = studs
     const [start, end] = face.along
     const [bottom, top] = face.up
@@ -89,10 +95,10 @@ export function frameWall(face: Panel, holes: Panel[], studs: Studs): Framing {
     const upright: Range[] = [
         [start, start + width],
         [end - width, end],
-        ...holes.flatMap(({ along }): Range[] => [
+        ...holes.flatMap(({ along, lintel }): Range[] => [
             [along[0] - width, along[0]],
             [along[1], along[1] + width],
-            ...(studs.lintel === undefined
+            ...(lintel === undefined
                 ? []
                 : ([
                       [along[0] - 2 * width, along[0] - width],
@@ -113,8 +119,7 @@ export function frameWall(face: Panel, holes: Panel[], studs: Studs): Framing {
         { along: [start, end], up: [top - 2 * width, top - width] },
         { along: [start, end], up: [top - width, top] },
     ]
-    const { lintel } = studs
-    const around: Panel[] = holes.flatMap(({ along, up }) => [
+    const around: Panel[] = holes.flatMap(({ along, up, lintel }) => [
         // A lintel with a height rests on the first stud of each side.
         lintel === undefined
             ? { along: [...along], up: [up[1], up[1] + width] }

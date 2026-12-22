@@ -239,9 +239,7 @@ A layer may have studs: `studs 38 every 400` gives their thickness and their
 spacing, from centre to centre. The line indented under it, `between the studs`,
 says what fills the room between them; it adds nothing to the thickness of the
 wall. Ordito draws the studs, the bottom plate, the double top plate, and the
-pieces around the openings. `studs 38 every 400, lintels 235` gives the height of
-the lintels too, each held by a stud on both sides; one that is not given is
-drawn as thick as a stud.
+pieces around the openings.
 
 `furring 64 every 400` lays strips side by side instead, with no plate and no
 lintel. The air between them stays empty.
@@ -259,6 +257,9 @@ type window F1 (Living room window)
 - A door is written the same way, without a sill.
 - `lining 19` closes the edges of the hole with boards 19 mm thick, through the
   whole wall.
+- `lintel 235` gives the height of the lintel over the opening, in a framed
+  wall. Without it, the lintel is drawn as high as a stud is thick. With it,
+  the lintel rests on a stud on each side, with a second one beside it.
 
 ### A Roof Type and a Slab Type
 
@@ -302,7 +303,7 @@ type furniture TC (Three-legged stool)
 
 | Type | What `geometry:` says | `material:` |
 | --- | --- | --- |
-| `door`, `window` | width x height, `sill`, `divided in 2 x 4`, `frame` | the frame, then the glass |
+| `door`, `window` | width x height, `sill`, `lintel`, `divided in 2 x 4`, `frame` | the frame, then the glass |
 | `glazing` | `module`: the largest pane, `frame` | the frame, then the glass |
 | `slab` | `thickness` when it has no layers, `rounded edge` | the slab |
 | `parapet` | thickness x height, `rounded edge` | the parapet |
@@ -383,8 +384,9 @@ so has its exterior outside.
 
 It is indented under its wall: `door` or `window`, its id, `of` and its type,
 then `centred at` and the distance from the start of the wall to its centre,
-along the path. A window may give its own sill (`sill 1000`) when it differs
-from the one of its type.
+along the path. A window may give its own sill (`sill 1000`), and a door or a
+window its own lintel (`lintel 286`), when it differs from the one of its type;
+the sill comes first.
 
 ### A Roof
 
@@ -557,7 +559,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `studs 38 every 400` | `montants 38 aux 400` |
 | `between the studs` | `entre les montants` |
 | `joists`, `between the joists` | `solives`, `entre les solives` |
-| `trusses`, `furring`, `lintels` | `fermes`, `fourrures`, `linteaux` |
+| `trusses`, `furring` | `fermes`, `fourrures` |
 | `heel`, `lining`, `stringers` | `talon`, `embrasure`, `limons` |
 | `joists from 1 to 3` | `solives de 1 à 3` |
 | `structure on the axis` | `structure sur l'axe` |
@@ -565,7 +567,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `footing`, `plate`, `flashing` | `semelle`, `lisse`, `solin` |
 | `anchor`, `every` | `ancrage`, `aux` |
 | `pipe`, `duct`, `cable`, `device` | `tuyau`, `conduit`, `câble`, `appareil` |
-| `geometry:`, `sill` | `géométrie:`, `allège` |
+| `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
 | `properties:` | `propriétés:` |
 | `exterior`, `interior`, `load-bearing` | `extérieur`, `intérieur`, `porteur` |
 | `fire rating` | `résistance au feu` |

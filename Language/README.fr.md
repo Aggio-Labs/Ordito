@@ -238,9 +238,7 @@ Une couche peut avoir des montants : `montants 38 aux 400` donne leur
 épaisseur et leur espacement, d'axe en axe. La ligne indentée dessous,
 `entre les montants`, dit ce qui remplit l'espace entre eux ; elle n'ajoute rien
 à l'épaisseur du mur. Ordito dessine les montants, les lisses, la sablière
-double, et les pièces autour des ouvertures. `montants 38 aux 400, linteaux 235`
-donne aussi la hauteur des linteaux, chacun porté par un montant de chaque
-côté ; un linteau sans hauteur est dessiné de l'épaisseur d'un montant.
+double, et les pièces autour des ouvertures.
 
 `fourrures 64 aux 400` pose plutôt des lattes côte à côte, sans lisse ni linteau.
 L'air entre elles reste vide.
@@ -258,6 +256,9 @@ type fenêtre F1 (Fenêtre du salon)
 - Une porte s'écrit de la même façon, sans allège.
 - `embrasure 19` ferme les bords du trou avec des planches de 19 mm, sur toute
   l'épaisseur du mur.
+- `linteau 235` donne la hauteur du linteau au-dessus de l'ouverture, dans un
+  mur à montants. Sans lui, le linteau est dessiné de l'épaisseur d'un montant.
+  Avec lui, le linteau s'appuie sur un montant de chaque côté, doublé d'un autre.
 
 ### Un type de toit et un type de dalle
 
@@ -302,7 +303,7 @@ type meuble TC (Tabouret à trois pieds)
 
 | Type | Ce que dit `géométrie:` | `matériau:` |
 | --- | --- | --- |
-| `porte`, `fenêtre` | largeur x hauteur, `allège`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
 | `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
 | `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
@@ -384,7 +385,9 @@ l'exemple (sud, est, nord, ouest), a donc son extérieur dehors.
 Elle est indentée sous son mur : `porte` ou `fenêtre`, son identifiant, `en`
 et son type, puis `centrée à` et la distance du début du mur jusqu'à son
 centre, le long du tracé. Une fenêtre peut donner sa propre allège
-(`allège 1000`) quand elle diffère de celle de son type.
+(`allège 1000`), et une porte ou une fenêtre son propre linteau
+(`linteau 286`), quand ils diffèrent de ceux de son type ; l'allège vient en
+premier.
 
 ### Un toit
 
@@ -558,7 +561,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `montants 38 aux 400` | `studs 38 every 400` |
 | `entre les montants` | `between the studs` |
 | `solives`, `entre les solives` | `joists`, `between the joists` |
-| `fermes`, `fourrures`, `linteaux` | `trusses`, `furring`, `lintels` |
+| `fermes`, `fourrures` | `trusses`, `furring` |
 | `talon`, `embrasure`, `limons` | `heel`, `lining`, `stringers` |
 | `solives de 1 à 3` | `joists from 1 to 3` |
 | `structure sur l'axe` | `structure on the axis` |
@@ -566,7 +569,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `semelle`, `lisse`, `solin` | `footing`, `plate`, `flashing` |
 | `ancrage`, `aux` | `anchor`, `every` |
 | `tuyau`, `conduit`, `câble`, `appareil` | `pipe`, `duct`, `cable`, `device` |
-| `géométrie:`, `allège` | `geometry:`, `sill` |
+| `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
 | `résistance au feu` | `fire rating` |

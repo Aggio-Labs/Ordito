@@ -46,7 +46,7 @@ A window type, in English
 
 type window F1 (Living room window)
     layers, from the outside in
-    geometry: 1500 x 1200, sill 900
+    geometry: 1500 x 1200, sill 900, lintel 235
     properties: exterior, thermal transmittance 1.22 W/m²K
 
 --------------------------------------------------------------------------------
@@ -63,6 +63,9 @@ type window F1 (Living room window)
       height: (length
         (number)))
     (sill
+      (length
+        (number)))
+    (lintel
       (length
         (number))))
   (properties
@@ -206,14 +209,14 @@ type slab PB (Joisted floor)
         (number)))))
 
 ================================================================================
-A framed wall with its lintels, and a lined window
+A framed wall, and a lined window with its lintel
 ================================================================================
 
 type mur ME (Mur extérieur)
     couches, de l'extérieur vers l'intérieur
-        140 structure (Montants 2x6), montants 38 aux 400, linteaux 235
+        140 structure (Montants 2x6), montants 38 aux 400
 type fenêtre F1 (Fenêtre)
-    géométrie: 1200 x 1200, allège 900, embrasure 19
+    géométrie: 1200 x 1200, allège 900, embrasure 19, linteau 235
 
 --------------------------------------------------------------------------------
 
@@ -231,8 +234,6 @@ type fenêtre F1 (Fenêtre)
       (length
         (number))
       (length
-        (number))
-      (length
         (number))))
   (type
     (identifier)
@@ -247,6 +248,9 @@ type fenêtre F1 (Fenêtre)
       (length
         (number)))
     (lining
+      (length
+        (number)))
+    (lintel
       (length
         (number)))))
 

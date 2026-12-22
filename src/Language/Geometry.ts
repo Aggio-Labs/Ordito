@@ -4,7 +4,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import { cutAround, frameWall, type Panel } from './Framing'
+import { cutAround, frameWall, type FramedHole, type Panel } from './Framing'
 import { cutColourOf, finishOf, Palette } from './Materials'
 import {
     depthToStructure,
@@ -71,7 +71,7 @@ export function build(project: Project): THREE.Group {
 }
 
 /** The part of a wall one of its openings takes, along the wall and up. */
-interface Hole extends Panel {
+interface Hole extends FramedHole {
     opening: Opening
     type: ObjectType
 }
@@ -119,7 +119,8 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
                 Math.min(length, opening.at + openingType.width / 2),
             ]
             const up: Range = [bottom, Math.min(height, bottom + openingType.height)]
-            return along[1] > along[0] ? [{ opening, type: openingType, along, up }] : []
+            const lintel = opening.lintel ?? openingType.lintel
+            return along[1] > along[0] ? [{ opening, type: openingType, along, up, lintel }] : []
         })
         .sort((a, b) => a.along[0] - b.along[0])
 

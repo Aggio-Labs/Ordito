@@ -84,8 +84,6 @@ export interface Studs {
     spacing: Millimetres
     /** Strips laid side by side, with no plate, lintel or header. */
     isFurring: boolean
-    /** The height of the lintels over the openings, held by a stud on each side; one as thick as a stud when unsaid. */
-    lintel?: Millimetres
 }
 
 /** A property of an object, in the words of its text; one with no value is a plain word (*porteur*). */
@@ -143,6 +141,8 @@ export interface ObjectType {
     width?: Millimetres
     height?: Millimetres
     sill?: Millimetres
+    /** The height of the lintel over a door or a window; the thickness of a stud when not written. */
+    lintel?: Millimetres
     /** The third measure of a size: the height of a piece of furniture. */
     third?: Millimetres
     /** The diameter of a round column. */
@@ -178,6 +178,8 @@ export interface Opening {
     /** The distance from the start of the wall to its centre, along the wall. */
     at: Millimetres
     sill?: Millimetres
+    /** The height of its lintel, when not the one of its type. */
+    lintel?: Millimetres
     properties: Property[]
     guid?: string
     line: number
@@ -314,6 +316,7 @@ export type ProblemCode =
     | 'emptyWall'
     | 'openingOutside'
     | 'openingTooHigh'
+    | 'lintelTooHigh'
     | 'noSize'
     | 'unknownMaterial'
     | 'unknownColour'
@@ -705,7 +708,6 @@ function readStatement(
             if (studs) {
                 const width = lengthOf(studs.childForFieldName('width'))
                 const spacing = lengthOf(studs.childForFieldName('spacing'))
-                const lintel = studs.childForFieldName('lintel')
                 if (!framedWords[type.kind]?.test(studs.text)) {
                     report('misplaced', studs, studs.text)
                 } else if (width <= 0 || spacing <= width) {
@@ -715,7 +717,6 @@ function readStatement(
                         width,
                         spacing,
                         isFurring: /fourrures|furring/.test(studs.text),
-                        lintel: lintel ? lengthOf(lintel) : undefined,
                     }
                 }
             }
@@ -813,13 +814,17 @@ function readStatement(
                 report('misplaced', node, firstLine(node.text))
                 return undefined
             }
-            const sill = node.namedChildren.find((child) => child.type === 'sill')
+            const part = (kind: string): Millimetres | undefined => {
+                const found = node.namedChildren.find((child) => child.type === kind)
+                return found && lengthOf(found.namedChildren.find((child) => child.type === 'length') ?? null)
+            }
             const opening: Opening = {
                 kind: kinds[field('kind')?.text ?? ''] === 'window' ? 'window' : 'door',
                 name: field('name')?.text ?? '',
                 type: field('type')?.text ?? '',
                 at: lengthOf(field('at')),
-                sill: sill ? lengthOf(sill.namedChildren.find((child) => child.type === 'length') ?? null) : undefined,
+                sill: part('sill'),
+                lintel: part('lintel'),
                 properties: [],
                 guid: guidOf(node),
                 line: node.startPosition.row,
@@ -899,6 +904,9 @@ function readTypeGeometry(node: Node, type: ObjectType): void {
                 break
             case 'sill':
                 type.sill = value
+                break
+            case 'lintel':
+                type.lintel = value
                 break
             case 'round':
                 type.round = value
@@ -1109,6 +1117,18 @@ function checkReferences(
             const sill = opening.kind === 'window' ? (opening.sill ?? openingType.sill ?? 0) : 0
             if (height !== undefined && sill + openingType.height > height) {
                 report('openingTooHigh', openingNode, opening.name, wall.name)
+                continue
+            }
+            // A lintel goes under the double top plate.
+            const lintel = opening.lintel ?? openingType.lintel
+            const studs = type?.layers.find((layer) => layer.studs && !layer.studs.isFurring)?.studs
+            if (
+                height !== undefined &&
+                lintel !== undefined &&
+                studs &&
+                sill + openingType.height + lintel > height - 2 * studs.width
+            ) {
+                report('lintelTooHigh', openingNode, opening.name, wall.name)
             }
         }
     }
