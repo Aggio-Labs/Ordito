@@ -99,6 +99,8 @@
                     <div class="tools">
                         <button id="ghost" class="button" type="button" aria-pressed="false" hidden>Traverser</button>
                         <button id="cut" class="button" type="button" aria-pressed="false" disabled>Coupe</button>
+                        <button id="measure" class="button" type="button" aria-pressed="false" disabled>Mesure</button>
+                        <button id="notes-button" class="button" type="button" aria-pressed="false" disabled>Notes</button>
                         <button id="walk" class="button" type="button" aria-pressed="false" disabled>Visite</button>
                         <button id="visibility-button" class="button" type="button" aria-pressed="false" disabled>Visibilité</button>
                         <button id="sensitivity" class="button icon-button" type="button" aria-pressed="false">
@@ -123,6 +125,27 @@
                                 <button id="add-plane" class="button" type="button" aria-pressed="false">Ajouter un plan</button>
                                 <button id="add-box" class="button" type="button" aria-pressed="false">Ajouter une boîte</button>
                             </div>
+                        </div>
+                        <div id="measures" class="range cuts" hidden>
+                            <p id="measure-hint" class="hint" role="status"></p>
+                            <ul id="measure-list" class="cut-list"></ul>
+                            <button id="measure-clear" class="button" type="button" hidden>Tout effacer</button>
+                        </div>
+                        <div id="notes" class="range cuts" hidden>
+                            <label class="switch">
+                                <input id="show-notes" type="checkbox">
+                                <span id="show-notes-label">Montrer les notes sur le modèle</span>
+                            </label>
+                            <ul id="note-list" class="cut-list note-list"></ul>
+                            <button id="note-add" class="button" type="button" aria-pressed="false">Ajouter une note</button>
+                            <form id="note-form" class="note-form" hidden>
+                                <textarea id="note-text" class="field" rows="3" maxlength="1000" aria-label="Texte de la note" required></textarea>
+                                <div class="note-buttons">
+                                    <button id="note-save" class="button primary" type="submit">Garder</button>
+                                    <button id="note-remove" class="button" type="button">Supprimer</button>
+                                    <button id="note-cancel" class="button" type="button">Annuler</button>
+                                </div>
+                            </form>
                         </div>
                         <div id="section-range" class="range" hidden>
                             <label id="section-label" for="section">Position</label>

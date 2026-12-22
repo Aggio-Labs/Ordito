@@ -571,7 +571,7 @@ on rdc
 
 ```text
 on rdc
-    note N-1 (Check the height of the sill with the client), at A/1 offset 5750 east 900 up
+    note N-1 (Sill to confirm), at A/1 offset 5750 east 900 up
 ```
 
 A note is a remark left at a place of the building: its id, its text between

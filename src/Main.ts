@@ -11,6 +11,7 @@ import woodHouseEnglish from '../Language/Examples/WoodHouse.en.vbm?raw'
 import woodHouseFrench from '../Language/Examples/WoodHouse.fr.vbm?raw'
 import newFrench from '../Language/Examples/New.fr.vbm?raw'
 import newEnglish from '../Language/Examples/New.en.vbm?raw'
+import { Vector3 } from 'three'
 import { ask } from './Ask'
 import { ClaudeLink, type LinkState } from './Claude'
 import { recall, remember, type Current } from './Current'
@@ -22,12 +23,18 @@ import { element } from './Element'
 import { GitHub, GitHubError, type Place } from './GitHub'
 import { Home, sayProblem } from './Home'
 import { exportIfc } from './Ifc/Export'
+import { addIfcNote, changeIfcNote, notesOf } from './IfcNotes'
 import { format, languageOf } from './Language/Format'
 import { build, type Item } from './Language/Geometry'
-import { read, type Level, type Project } from './Language/Model'
+import { pointOf, read, type Level, type Project } from './Language/Model'
+import { addNote, changeNote, removeNote } from './Language/Notes'
 import { groundOf } from './Language/References'
 import { VbmParser } from './Language/Parser'
+import { toScene } from './Language/Shapes'
+import { MeasurePanel } from './MeasurePanel'
 import { Navigator } from './Navigator'
+import { NotePanel } from './NotePanel'
+import type { ShownNote } from './NotePins'
 import { language, text } from './Text'
 import { Viewer, type Area } from './Viewer'
 import { VisibilityPanel } from './VisibilityPanel'
@@ -58,6 +65,11 @@ const radiusValue = element<HTMLOutputElement>('radius-value')
 const sectionRange = element<HTMLDivElement>('section-range')
 const sectionInput = element<HTMLInputElement>('section')
 const sectionValue = element<HTMLOutputElement>('section-value')
+const measureButton = element<HTMLButtonElement>('measure')
+const measuresBox = element<HTMLDivElement>('measures')
+const notesButton = element<HTMLButtonElement>('notes-button')
+const notesBox = element<HTMLDivElement>('notes')
+const showNotesInput = element<HTMLInputElement>('show-notes')
 const ghostButton = element<HTMLButtonElement>('ghost')
 const walkButton = element<HTMLButtonElement>('walk')
 const showAllButton = element<HTMLButtonElement>('show-all')
@@ -105,6 +117,17 @@ element('add-plane').textContent = text.cuts.addPlane
 element('add-box').textContent = text.cuts.addBox
 element('radius-label').textContent = text.cutRadius
 element('section-label').textContent = text.section
+measureButton.textContent = text.measures.title
+measureButton.title = text.measures.hint
+element('measure-clear').textContent = text.measures.clear
+notesButton.textContent = text.notes.title
+notesButton.title = text.notes.hint
+element('show-notes-label').textContent = text.notes.show
+element('note-add').textContent = text.notes.add
+element('note-text').ariaLabel = text.notes.field
+element('note-save').textContent = text.notes.save
+element('note-remove').textContent = text.notes.remove
+element('note-cancel').textContent = text.notes.cancel
 ghostButton.textContent = text.ghost
 ghostButton.title = text.ghostHint
 walkButton.textContent = text.walk
@@ -167,16 +190,24 @@ for (const [name, example] of Object.entries(examples)) {
 /** The project last read from the text. */
 let project: Project | undefined
 
-const viewer = new Viewer(view, element('move-stick'), element('look-stick'), (picked) => {
-    details.show(picked, project)
-    contents.follow(picked?.source === 'text' ? picked.item : undefined)
-    if (picked) {
-        letTouchesThrough()
-        showCuts(false)
-        showVisibility(false)
-        showSensitivity(false)
-    }
-})
+const viewer = new Viewer(
+    view,
+    element('move-stick'),
+    element('look-stick'),
+    (picked) => {
+        details.show(picked, project)
+        contents.follow(picked?.source === 'text' ? picked.item : undefined)
+        if (picked) {
+            letTouchesThrough()
+            showPanel(undefined)
+        }
+    },
+    (note) => {
+        viewer.unpick()
+        showPanel('notes')
+        notePanel.open(note)
+    },
+)
 const details = new Details(
     element('details'),
     element('details-content'),
@@ -210,6 +241,40 @@ viewer.sections.onChange = () => {
     cutPanel.renew()
     showCutState()
 }
+const measurePanel = new MeasurePanel(
+    element('measure-list'),
+    element('measure-hint'),
+    element('measure-clear'),
+    viewer.measures,
+)
+viewer.measures.onChange = () => {
+    measurePanel.renew()
+    measureButton.classList.toggle('has-hidden', viewer.measures.all.length > 0)
+}
+const notePanel = new NotePanel(
+    {
+        list: element('note-list'),
+        add: element('note-add'),
+        form: element('note-form'),
+        field: element('note-text'),
+        remove: element('note-remove'),
+        cancel: element('note-cancel'),
+    },
+    viewer.notes,
+    {
+        wait: (isWaiting) => {
+            show(isWaiting ? text.notes.touch : '')
+            viewer.takeTouch = isWaiting
+                ? ({ place, model }) => {
+                      void ifcProjectOf(model).then((ifc) => notePanel.open({ place, ifc }))
+                  }
+                : undefined
+        },
+        add: ({ place, ifc }, words) => void keepNote(place, ifc, words),
+        change: (note, words) => void reviseNote(note, words),
+        goTo: (note) => void setWalk(false).then(() => viewer.zoomToPlace(note.place, freeArea())),
+    },
+)
 viewer.sections.onPlace = (kind) => cutPanel.sayPlaced(kind)
 viewer.onDoublePick = () => void viewer.zoomTo(undefined, freeArea())
 
@@ -330,6 +395,7 @@ async function update(source: string): Promise<void> {
     )
     framed ||= drawn
     contents.fill(found)
+    await showNotes()
     renewVisibility()
     fillVisibility()
     emptyBox.hidden = source.trim() !== ''
@@ -442,6 +508,159 @@ function showCuts(isShown: boolean): void {
 // Shows the dot that says something cuts the model.
 function showCutState(): void {
     cutButton.classList.toggle('has-hidden', viewer.bubbleEnabled || viewer.sections.cuts.length > 0)
+}
+
+// Opens or closes the measures: while they are open, a touch of the model places an end of one.
+function showMeasures(isShown: boolean): void {
+    if (isShown === !measuresBox.hidden) {
+        return
+    }
+    measuresBox.hidden = !isShown
+    measureButton.setAttribute('aria-pressed', String(isShown))
+    viewer.measures.active = isShown
+    viewer.takeTouch = isShown ? (touched) => viewer.measures.place(touched) : undefined
+}
+
+// Opens or closes the window of the notes.
+function showNoteList(isShown: boolean): void {
+    if (isShown === !notesBox.hidden) {
+        return
+    }
+    notesBox.hidden = !isShown
+    notesButton.setAttribute('aria-pressed', String(isShown))
+    notePanel.close()
+}
+
+/** The windows of the view, by what each opens or closes; one is open at most. */
+const panels = {
+    cuts: showCuts,
+    measures: showMeasures,
+    notes: showNoteList,
+    sensitivity: showSensitivity,
+    visibility: showVisibility,
+}
+
+// Opens a window of the view and closes the others, or closes all of them.
+function showPanel(name: keyof typeof panels | undefined): void {
+    for (const [each, open] of Object.entries(panels)) {
+        if (each !== name) {
+            open(false)
+        }
+    }
+    if (name) {
+        panels[name](true)
+    }
+}
+
+// Opens a window for its button, or closes it when it is open; the element touched is left.
+function togglePanel(name: keyof typeof panels, box: HTMLElement): void {
+    viewer.unpick()
+    showPanel(box.hidden ? name : undefined)
+}
+
+// The guid of the project of an IFC model, by which its notes are kept, or else the name of its file.
+async function ifcProjectOf(model: Viewer['ifcModels'][number] | undefined): Promise<string | undefined> {
+    if (!model) {
+        return undefined
+    }
+    const [id] = Object.values(await model.getItemsOfCategories([/^IFCPROJECT$/])).flat()
+    const [guid] = id === undefined ? [] : await model.getGuidsByLocalIds([id])
+    return guid ?? model.modelId
+}
+
+// Shows the notes of the text and those of the IFC models open.
+async function showNotes(): Promise<void> {
+    const notes: ShownNote[] = (project?.notes ?? []).flatMap(({ name, text: words, level, place }) => {
+        const point = project && pointOf(project, place)
+        const floor = project?.levels.find((each) => each.name === level)?.elevation
+        return point && floor !== undefined
+            ? [{ name, text: words, place: toScene(point.x, point.y, floor + place.up) }]
+            : []
+    })
+    for (const model of viewer.ifcModels) {
+        const ifc = await ifcProjectOf(model)
+        if (ifc === undefined) {
+            continue
+        }
+        const own = (await model.getCoordinationMatrix()).clone().invert().premultiply(model.object.matrixWorld)
+        notes.push(
+            ...notesOf(ifc).map(({ name, text: words, place }) => ({
+                name,
+                text: words,
+                place: new Vector3(...place).applyMatrix4(own),
+                ifc,
+            })),
+        )
+    }
+    viewer.notes.show(notes)
+    notePanel.renew()
+}
+
+// Keeps a new note: in the text of the project, or on the device for an IFC model.
+async function keepNote(place: Vector3, ifc: string | undefined, words: string): Promise<void> {
+    if (ifc === undefined) {
+        const spot = { x: place.x * 1000, y: -place.z * 1000, z: place.y * 1000 }
+        await reviseText((tree, source, found) => addNote(tree, source, found, words, spot)?.source, text.notes.added)
+        return
+    }
+    for (const model of viewer.ifcModels) {
+        if ((await ifcProjectOf(model)) === ifc) {
+            const own = (await model.getCoordinationMatrix())
+                .clone()
+                .multiply(model.object.matrixWorld.clone().invert())
+            await keepOnDevice(
+                () => addIfcNote(ifc, words, place.clone().applyMatrix4(own).toArray()),
+                text.notes.addedOnIfc,
+            )
+            return
+        }
+    }
+}
+
+// Changes what a note says, or takes it away when it says nothing.
+async function reviseNote(note: ShownNote, words: string | undefined): Promise<void> {
+    const { name, ifc } = note
+    const done = words === undefined ? text.notes.removed : text.notes.changed
+    if (ifc !== undefined) {
+        await keepOnDevice(() => changeIfcNote(ifc, name, words), done)
+        return
+    }
+    await reviseText(
+        (tree, source) =>
+            words === undefined ? removeNote(tree, source, name) : changeNote(tree, source, name, words),
+        done,
+    )
+}
+
+// Changes the notes kept on the device, and shows them; the browser may have no room left.
+async function keepOnDevice(change: () => void, done: string): Promise<void> {
+    try {
+        change()
+        show(done)
+    } catch (error) {
+        if (!(error instanceof DOMException)) {
+            throw error
+        }
+        show(text.notes.notKept, true)
+    }
+    await showNotes()
+}
+
+// Changes the text by its tree and its project as it is now, and says so once it is read again.
+async function reviseText(
+    change: (tree: ReturnType<VbmParser['parse']>, source: string, project: Project) => string | undefined,
+    done: string,
+): Promise<void> {
+    const source = editor.text
+    const tree = (await parser).parse(source)
+    const revised = change(tree, source, read(tree).project)
+    tree.delete()
+    if (revised === undefined) {
+        show(text.notes.noGrids, true)
+    } else if (revised !== source) {
+        editor.revise(revised)
+        news = done
+    }
 }
 
 /** The two sections of the list of levels, by a value no level can have. */
@@ -596,6 +815,7 @@ async function openFile(file: File): Promise<void> {
         show(text.loading)
         const bytes = new Uint8Array(await file.arrayBuffer())
         await viewer.open(bytes, file.name, (share) => show(text.converting(Math.round(share * 100))))
+        await showNotes()
         emptyBox.hidden = true
         setViewButtons(true)
         show(text.loaded(file.name))
@@ -606,7 +826,7 @@ async function openFile(file: File): Promise<void> {
 
 // Lets the buttons of the view be used when there is something to see.
 function setViewButtons(isShown: boolean): void {
-    for (const button of [fitButton, cutButton, walkButton, visibilityButton]) {
+    for (const button of [fitButton, cutButton, measureButton, notesButton, walkButton, visibilityButton]) {
         button.disabled = !isShown
     }
 }
@@ -622,9 +842,7 @@ function choose(items: Item[]): void {
     }
     // On a narrow view the data would hide the element: a touch of it in the view shows them.
     if (items.length === 1 && view.clientWidth >= 512) {
-        showCuts(false)
-        showVisibility(false)
-        showSensitivity(false)
+        showPanel(undefined)
         details.show({ source: 'text', item }, project)
     }
     if (!isDrawn) {
@@ -854,12 +1072,9 @@ fileInput.addEventListener('change', () => {
 })
 
 fitButton.addEventListener('click', () => void setWalk(false).then(() => viewer.fitAll()))
-cutButton.addEventListener('click', () => {
-    viewer.unpick()
-    showSensitivity(false)
-    showVisibility(false)
-    showCuts(cutsBox.hidden !== false)
-})
+cutButton.addEventListener('click', () => togglePanel('cuts', cutsBox))
+measureButton.addEventListener('click', () => togglePanel('measures', measuresBox))
+notesButton.addEventListener('click', () => togglePanel('notes', notesBox))
 bubbleInput.addEventListener('change', () => {
     viewer.bubbleEnabled = bubbleInput.checked
     cutRange.hidden = !viewer.bubbleEnabled
@@ -888,6 +1103,14 @@ clearLooksButton.addEventListener('click', () => {
     viewer.visibility.clearAppearances()
     renewAppearance()
     fillVisibility()
+})
+// The notes are shown until the person unticks them; the choice is kept on the device.
+const showNotesKey = 'ordito.show.notes'
+showNotesInput.checked = localStorage.getItem(showNotesKey) !== 'false'
+viewer.notes.isShown = showNotesInput.checked
+showNotesInput.addEventListener('change', () => {
+    viewer.notes.isShown = showNotesInput.checked
+    localStorage.setItem(showNotesKey, String(showNotesInput.checked))
 })
 // The mode is kept on the device.
 const modeKey = 'ordito.display'
@@ -920,21 +1143,10 @@ for (const reference of ['grids', 'levels'] as const) {
         renewAppearance()
     })
 }
-visibilityButton.addEventListener('click', () => {
-    viewer.unpick()
-    showCuts(false)
-    showSensitivity(false)
-    showVisibility(visibilityBox.hidden !== false)
-})
+visibilityButton.addEventListener('click', () => togglePanel('visibility', visibilityBox))
 element('visibility-close').addEventListener('click', () => showVisibility(false))
 
-sensitivityButton.addEventListener('click', () => {
-    // The sliders come where the data and the window of what is visible are.
-    viewer.unpick()
-    showCuts(false)
-    showVisibility(false)
-    showSensitivity(sensitivityRange.hidden !== false)
-})
+sensitivityButton.addEventListener('click', () => togglePanel('sensitivity', sensitivityRange))
 // The sticks are off until the person turns them on; the choice is kept on the device.
 const sticksKey = 'ordito.sticks.on'
 sticksInput.checked = localStorage.getItem(sticksKey) === 'true'

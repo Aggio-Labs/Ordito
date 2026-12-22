@@ -19,6 +19,7 @@
     "grammar:wasm": "cd Language/Grammar && tree-sitter generate && tree-sitter build --wasm -o ../../public/tree-sitter-vbm.wasm",
     "language:test": "node --test src/Language/Test/Format.test.ts src/Language/Test/Notes.test.ts",
     "prelanguage:test": "npm run grammar:wasm",
+    "view:test": "node --test src/Test/Snap.test.ts",
     "vbm:format": "node src/Language/FormatCli.ts",
     "ifc:test": "node --test src/Ifc/Test/Export.test.ts",
     "preifc:test": "npm run grammar:wasm",

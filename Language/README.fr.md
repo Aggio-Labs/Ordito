@@ -574,7 +574,7 @@ au rdc
 
 ```text
 au rdc
-    note N-1 (Vérifier la hauteur de l'allège avec le client), à A/1 décalé 5750 est 900 haut
+    note N-1 (Allège à confirmer), à A/1 décalé 5750 est 900 haut
 ```
 
 Une note est une remarque laissée à un endroit du bâtiment : son identifiant, son
