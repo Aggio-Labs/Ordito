@@ -203,12 +203,12 @@ type glazing GC (Glass guard)
     material: aluminium and vitre
 
 type door P1 (Lobby doors)
-    geometry: 1830 x 2400, divided in 2 x 1, frame 80
+    geometry: 1830 x 2400, divided in 2 x 1, frame 80, threshold 25
     material: acier and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type door P2 (Balcony sliding door)
-    geometry: 2800 x 2350, divided in 2 x 1, frame 70
+    geometry: 2800 x 2350, divided in 2 x 1, frame 70, sliding, threshold 30
     material: aluminium and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -218,7 +218,7 @@ type door P3 (Bedroom door)
     properties: interior
 
 type door P5 (Flat entrance door)
-    geometry: 914 x 2134, lining 30
+    geometry: 974 x 2134, lining 30
     material: noyer-fonce
     properties: interior, fire rating 45 min
 
@@ -228,7 +228,7 @@ type door P6 (Stair door)
     properties: interior, fire rating 90 min
 
 type door P7 (Lift door)
-    geometry: 1100 x 2134
+    geometry: 1100 x 2134, sliding
     material: inox
     properties: interior
 

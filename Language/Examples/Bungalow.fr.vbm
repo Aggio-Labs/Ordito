@@ -43,7 +43,9 @@ matériaux
     email (Porcelaine émaillée) aspect uni, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
-    cedre (Clin de cèdre huilé) aspect bois, couleur B47B4C
+    cedre (Cèdre huilé) aspect bois, couleur B47B4C
+    clin-cedre (Clin de cèdre huilé, posé à l'horizontale) aspect clin, couleur B47B4C
+    platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B47B4C
     fibrociment (Panneaux de fibrociment) aspect uni, couleur 3F464C
     toile (Tôle d'acier à joints debout) aspect métal, couleur 53585E
     poli (Béton poli) aspect béton, couleur C9C5BC
@@ -52,7 +54,7 @@ matériaux
 
 type mur MC (Mur extérieur, cèdre)
     couches, de l'extérieur vers l'intérieur
-        19 revêtement (Clin de cèdre) en cedre
+        19 revêtement (Clin de cèdre, posé à l'horizontale) en clin-cedre
         19 support (Fourrures 19x64 et lame d'air) en epinette, fourrures 64 aux 400
         1 membrane (Pare-air et pare-intempéries)
         38 isolation (Laine minérale rigide) en laine
@@ -111,8 +113,8 @@ type dalle TG (Toit plat du garage)
 
 type dalle TE (Terrasse de cèdre)
     couches, de haut en bas
-        32 revêtement (Planches de cèdre 32x140) en cedre
-        140 structure (Solives 38x140 traitées) en epinette, solives 38 aux 400
+        32 revêtement (Planches de cèdre 32x114, joints de 5 mm) en platelage
+        184 structure (Solives 38x184 traitées) en epinette, solives 38 aux 400, solive de rive 76
 
 type dalle BP (Bordure de pierre nette)
     géométrie: épaisseur 200
@@ -151,6 +153,14 @@ type lisse CO (Couronnement des murs)
     géométrie: 290 x 30
     matériau: toile
 
+type poteau PI (Pilier de béton coulé sous le gel, 250)
+    géométrie: rond 250
+    matériau: beton
+
+type escalier EX (Marches de béton)
+    géométrie: largeur 1500
+    matériau: beton
+
 type poteau PB (Poteau de cèdre)
     géométrie: 140 x 140
     matériau: cedre
@@ -160,12 +170,12 @@ type poutre PL (Poutre lamellée-collée)
     matériau: cedre
 
 type porte P1 (Porte d'entrée)
-    géométrie: 965 x 2134, embrasure 30, linteau 235, montants doublés
+    géométrie: 974 x 2134, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: cedre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type porte P2 (Porte coulissante du jardin)
-    géométrie: 3600 x 2400, divisée en 3 x 1, cadre 70, embrasure 30, linteau 286, montants doublés
+    géométrie: 3600 x 2400, divisée en 3 x 1, cadre 70, embrasure 30, linteau 286, montants doublés, coulissante, seuil 30
     matériau: acier et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -175,7 +185,7 @@ type porte PG (Porte de garage)
     propriétés: extérieure
 
 type porte PX (Porte du garage à la maison)
-    géométrie: 864 x 2032, embrasure 25
+    géométrie: 964 x 2032, embrasure 25, seuil 25
     matériau: garniture
     propriétés: extérieure, résistance au feu 20 min
 
@@ -313,17 +323,17 @@ au rdc
     semelle SE-1 en SE, le long de A/1 décalé 100 est 100 nord, D/1 décalé 100 ouest 100 nord,
             D/5 décalé 100 ouest 100 sud,
             A/5 décalé 100 est 100 sud et A/1 décalé 100 est 100 nord, centrée sur l'axe,
-            base -1700; 2EN30F5Xl1CK_1Oy9SShNd
+            base -2000; 2EN30F5Xl1CK_1Oy9SShNd
     semelle SE-2 en SE, le long de D/2 décalé 100 ouest 100 nord, E/2 décalé 100 ouest 100 nord,
             E/5 décalé 100 ouest 100 sud et D/5 décalé 100 ouest 100 sud, centrée sur l'axe,
-            base -1700; 2b39eXKUnbh6JXOydZZR5t
-    mur MF-S en MF, de A/1 à D/1, structure sur l'axe, hauteur 1490, base -1500; 0TixD6k9ugOWggkvi$2Xus
-    mur MF-E en MF, de D/1 à D/5, structure sur l'axe, hauteur 1490, base -1500; 3dJO8SU3rKmavcUyheU2NX
-    mur MF-N en MF, de D/5 à A/5, structure sur l'axe, hauteur 1490, base -1500; 3YO5NtSUbYM5l2s2awikEX
-    mur MF-O en MF, de A/5 à A/1, structure sur l'axe, hauteur 1490, base -1500; 3d6cGK521T4PDkG4HLRZv0
-    mur MF-GS en MF, de D/2 à E/2, structure sur l'axe, hauteur 1490, base -1500; 1tEnoQ1T8hRnyhVV8_gFsV
-    mur MF-GE en MF, de E/2 à E/5, structure sur l'axe, hauteur 1490, base -1500; 0ABP$7faPz5rtO$ewqMJlc
-    mur MF-GN en MF, de E/5 à D/5, structure sur l'axe, hauteur 1490, base -1500; 2EB8lIwaB3LD7oFtPMSXw5
+            base -2000; 2b39eXKUnbh6JXOydZZR5t
+    mur MF-S en MF, de A/1 à D/1, structure sur l'axe, hauteur 1790, base -1800; 0TixD6k9ugOWggkvi$2Xus
+    mur MF-E en MF, de D/1 à D/5, structure sur l'axe, hauteur 1790, base -1800; 3dJO8SU3rKmavcUyheU2NX
+    mur MF-N en MF, de D/5 à A/5, structure sur l'axe, hauteur 1790, base -1800; 3YO5NtSUbYM5l2s2awikEX
+    mur MF-O en MF, de A/5 à A/1, structure sur l'axe, hauteur 1790, base -1800; 3d6cGK521T4PDkG4HLRZv0
+    mur MF-GS en MF, de D/2 à E/2, structure sur l'axe, hauteur 1790, base -1800; 1tEnoQ1T8hRnyhVV8_gFsV
+    mur MF-GE en MF, de E/2 à E/5, structure sur l'axe, hauteur 1790, base -1800; 0ABP$7faPz5rtO$ewqMJlc
+    mur MF-GN en MF, de E/5 à D/5, structure sur l'axe, hauteur 1790, base -1800; 2EB8lIwaB3LD7oFtPMSXw5
     dalle DS-1 en DS, contour A/1 décalé 251 est 251 nord, D/1 décalé 251 ouest 251 nord,
             D/5 décalé 251 ouest 251 sud et A/5 décalé 251 est 251 sud,
             dessus à 0; 2jxxt_bfbir2L4jF2bRmDU
@@ -419,12 +429,21 @@ au rdc
     dalle TE-1 en TE, contour B/1 décalé 400 est 3400 sud, D/1 décalé 200 ouest 3400 sud,
             D/1 décalé 200 ouest 120 sud et B/1 décalé 400 est 120 sud, dessus à -20,
             solives de 1 à 5; 0kK_pk7$66i5BmF48GZZfd
-    poteau PB-1 en PB, à B/1 décalé 700 est 1900 sud, hauteur 4326,
-            base -172; 0F_MyIGYr9nny1RIdCqz8D
-    poteau PB-2 en PB, à C/1 décalé 200 est 1900 sud, hauteur 4326,
-            base -172; 0cQ8A6tWggn5gQ81RuKqXA
-    poteau PB-3 en PB, à D/1 décalé 500 ouest 1900 sud, hauteur 4326,
-            base -172; 3Zliw2aSJWYvl$ZOIRRxse
+    poteau PI-1 en PI, à B/1 décalé 700 est 1900 sud, hauteur 1600, base -1950; 0ui1eTxdcn0pBho1JGP$AO
+    poteau PI-2 en PI, à C/1 décalé 200 est 1900 sud, hauteur 1600, base -1950; 22tYfMQtJ3AmKY9Uz9ubGR
+    poteau PI-3 en PI, à D/1 décalé 500 ouest 1900 sud, hauteur 1600, base -1950; 1m7Woqu_XAm$$6zBWmI4rJ
+    poteau PI-4 en PI, à B/1 décalé 550 est 3360 sud, hauteur 1714, base -1950; 1P7ndFs8ZiyGdOSY4Rv2Oq
+    poteau PI-5 en PI, à B/1 décalé 2575 est 3360 sud, hauteur 1714, base -1950; 3ggQZwlGsvqiKB6Q9rCjqD
+    poteau PI-6 en PI, à C/1 décalé 200 est 3360 sud, hauteur 1714, base -1950; 1ooKetwsPYBtv2o$FxSYI1
+    poteau PI-7 en PI, à D/1 décalé 2375 ouest 3360 sud, hauteur 1714, base -1950; 2yC8vr3A3TW03NcInwnbxc
+    poteau PI-8 en PI, à D/1 décalé 350 ouest 3360 sud, hauteur 1714, base -1950; 1LGwfCM0QODQPIE9eMoLVD
+    escalier EST-1 en EX, de D/1 décalé 1362 ouest 4240 sud à D/1 décalé 1362 ouest 3400 sud, hauteur 430, 3 marches, base -450; 3WTY499r6F3ebfCKL2SzqE
+    poteau PB-1 en PB, à B/1 décalé 700 est 1900 sud, hauteur 4504,
+            base -350; 0F_MyIGYr9nny1RIdCqz8D
+    poteau PB-2 en PB, à C/1 décalé 200 est 1900 sud, hauteur 4504,
+            base -350; 0cQ8A6tWggn5gQ81RuKqXA
+    poteau PB-3 en PB, à D/1 décalé 500 ouest 1900 sud, hauteur 4504,
+            base -350; 3Zliw2aSJWYvl$ZOIRRxse
     poutre PL-1 en PL, de B/1 décalé 400 est 1900 sud à D/1 décalé 200 ouest 1900 sud,
             dessus à 4496; 3J4NsDG4LZGIFZgSw7bJoJ
     dalle PV-1 en PV, contour C/5 décalé 2000 ouest 130 nord, C/5 décalé 130 nord,
@@ -440,16 +459,12 @@ au rdc
             E/5 décalé 120 ouest 120 sud, E/2 décalé 120 ouest 120 nord,
             D/2 décalé 120 ouest 120 nord,
             D/1 décalé 120 ouest 120 nord et A/1 décalé 120 est 120 nord; 2qPuz6MV8t0meHQ$CtCIcq
-        courbe à -210, par A/1 décalé 9000 ouest 11000 sud, E/1 décalé 7200 est 11000 sud,
-                E/5 décalé 7200 est 6000 nord,
-                A/5 décalé 9000 ouest 6000 nord et A/1 décalé 9000 ouest 11000 sud
-    dalle BP-1 en BP, contour A/1 décalé 500 ouest 500 sud, D/1 décalé 500 est 500 sud,
-            D/2 décalé 500 est 500 sud, E/2 décalé 500 est 500 sud,
-            E/5 décalé 500 est 500 nord et A/5 décalé 500 ouest 500 nord,
-            dessus à -130; 312c3qIYaUJhjWFnZLbqXq
-        trémie BP-1-T1, contour A/1 décalé 5 ouest 5 sud, D/1 décalé 5 est 5 sud,
-                D/2 décalé 5 est 5 sud, E/2 décalé 5 est 5 sud,
-                E/5 décalé 5 est 5 nord et A/5 décalé 5 ouest 5 nord; 0OvP$eKSQqV58HJnsJxn_F
+        courbe à -210, par A/1 décalé 9000 ouest 1200 nord, A/5 décalé 9000 ouest 6000 nord, E/5 décalé 7200 est 6000 nord et E/1 décalé 7200 est 1700 nord
+        courbe à -210, par A/1 décalé 700 ouest 1200 nord, A/5 décalé 700 ouest 700 nord, E/5 décalé 700 est 700 nord, E/2 décalé 700 est 700 sud et D/2 décalé 700 est 700 sud
+        courbe à -450, par A/1 décalé 700 ouest 600 sud, D/1 décalé 900 est 600 sud, D/1 décalé 900 est 4400 sud, A/1 décalé 700 ouest 4400 sud et A/1 décalé 700 ouest 600 sud
+        courbe à -600, par A/1 décalé 9000 ouest 11000 sud et E/1 décalé 7200 est 11000 sud
+    dalle BP-1 en BP, contour A/1 décalé 500 ouest 1000 nord, A/1 décalé 5 ouest 1000 nord, A/5 décalé 5 ouest 5 nord, E/5 décalé 5 est 5 nord, E/2 décalé 5 est 5 sud, D/2 décalé 5 est 5 sud, D/1 décalé 5 est 1400 nord, D/1 décalé 500 est 1400 nord, D/2 décalé 500 est 500 sud, E/2 décalé 500 est 500 sud, E/5 décalé 500 est 500 nord et A/5 décalé 500 ouest 500 nord, dessus à -130; 312c3qIYaUJhjWFnZLbqXq
+    dalle BP-2 en BP, contour A/1 décalé 500 ouest 500 sud, D/1 décalé 500 est 500 sud, D/1 décalé 500 est 5 sud et A/1 décalé 500 ouest 5 sud, dessus à -370; 0eKbJdRCkF7QVpLK_Uhq6u
     arbre AR-1, feuillu, à A/1 décalé 6000 ouest 4500 sud, hauteur 9 m; 1zJj4_CIpOcI1$FSdtvgAt
     arbre AR-2, conifère, à E/1 décalé 2700 est 4500 sud, hauteur 11 m; 3RSbpo0RuMaNFLiec1LjAm
     arbre AR-3, feuillu, à B/5 décalé 900 ouest 3400 nord, hauteur 7 m; 3kToL6A5NeUY3ig$Wc$3MC

@@ -34,6 +34,7 @@ import {
     raise,
     sweep,
     toScene,
+    turnTexture,
     withTextureInMetres,
     type Range,
 } from './Shapes'
@@ -130,8 +131,9 @@ export function addGlass(
     panes: [number, number],
     bar: Millimetres,
     materials: { bars: THREE.Material; glass: THREE.Material },
+    depth = bar,
 ): void {
-    const across: Range = [middle - bar / 2, middle + bar / 2]
+    const across: Range = [middle - depth / 2, middle + depth / 2]
     pieces.add(box(frame, along, [middle - 4, middle + 4], up), materials.glass)
     for (let index = 0; index <= panes[0]; index++) {
         const at = along[0] + (index / panes[0]) * (along[1] - along[0] - bar)
@@ -364,7 +366,16 @@ function buildSlab(
         pieces.add(raise(outline, holes, [under - thickness, under], rounding), material, layer)
         under -= thickness
     }
-    return pieces.build(object.name)
+    const slab = pieces.build(object.name)
+    // What lies on the joists, as the boards of a deck, runs across them.
+    if (!object.descent && joistsAlongX(drawing.project, object) === true) {
+        for (const part of slab.children as THREE.Mesh[]) {
+            if (!(part.userData.layer as Layer | undefined)?.studs) {
+                turnTexture(part.geometry)
+            }
+        }
+    }
+    return slab
 }
 
 // Whether the joists of a slab run east-west, as from one x grid towards another, or north-south; the

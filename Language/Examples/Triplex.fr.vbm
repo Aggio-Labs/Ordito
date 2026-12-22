@@ -45,11 +45,13 @@ matériaux
     email (Porcelaine émaillée) aspect uni, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
-    brique (Brique d'argile rouge) aspect pierre, couleur A9614A
+    brique (Brique d'argile rouge) aspect brique, couleur A9614A
     noir-air (Lame d'air) aspect uni, couleur 55524E
     bloc (Bloc de béton) aspect béton, couleur A7A39A
     corniche (Bois et tôle peints) aspect uni, couleur 2F4A43
     planche (Bois traité peint) aspect bois, couleur 9A8F80
+    fibre (Fibre de verre, fini antidérapant) aspect fibre de verre, couleur A9ABA6
+    lame-alu (Lames d'aluminium emboîtées, fini strié) aspect strié, couleur B4B8BB
     membrane-toit (Membrane blanche) aspect uni, couleur E4E4E0
 
 # Les murs, les planchers et le toit.
@@ -152,10 +154,16 @@ type dalle TT (Toit plat)
         235 structure (Solives 38x235) en epinette, solives 38 aux 400
             entre les solives, isolation (Laine minérale) en laine
 
-type dalle BL (Balcon)
+type dalle BL (Balcon de la rue, en fibre de verre)
     couches, de haut en bas
-        32 revêtement (Planches 32x140) en planche
-        140 structure (Solives traitées 38x140) en planche, solives 38 aux 400
+        7 revêtement (Fibre de verre stratifiée, fini antidérapant) en fibre
+        25 support (Contreplaqué traité) en planche
+        140 structure (Solives traitées 38x140) en planche, solives 38 aux 400, solive de rive 76
+
+type dalle BR (Balcon de la ruelle, en lames d'aluminium)
+    couches, de haut en bas
+        32 revêtement (Lames d'aluminium extrudé 32x152, sans joint) en lame-alu
+        140 structure (Solives traitées 38x140) en planche, solives 38 aux 400, solive de rive 76
 
 type lisse SR (Solive de rive 38x235)
     géométrie: 38 x 235
@@ -177,6 +185,10 @@ type poteau PM (Poteau d'acier des balcons)
     géométrie: 90 x 90
     matériau: acier
 
+type poteau PI (Pilier de béton coulé sous le gel, 250)
+    géométrie: rond 250
+    matériau: beton
+
 type poteau PT (Poteau d'acier réglable)
     géométrie: rond 89
     matériau: acier
@@ -190,12 +202,12 @@ type escalier EX (Escalier extérieur d'acier)
     matériau: planche et acier
 
 type porte P1 (Porte d'entrée vitrée)
-    géométrie: 914 x 2083, divisée en 1 x 2, cadre 110, embrasure 30, linteau 235, montants doublés
+    géométrie: 974 x 2083, divisée en 1 x 2, cadre 110, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: corniche et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
-type porte P2 (Porte-fenêtre du balcon)
-    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
+type porte P2 (Porte coulissante du balcon)
+    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés, coulissante, seuil 30
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -454,9 +466,33 @@ au rdc
             centré sur l'axe, hauteur 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
     escalier ES-A1 en EX, de A/1 décalé 320 est 2150 sud à C/1 décalé 700 est 2150 sud,
             hauteur 3840, 22 marches, base -900, garde-corps des deux côtés; 0B_RDFeJmk$RnC0LjpGzEE
-    dalle BL-R1 en BL, contour D/5 décalé 1500 nord, A/5 décalé 1500 nord,
+    dalle BL-R1 en BR, contour D/5 décalé 1500 nord, A/5 décalé 1500 nord,
             A/5 décalé 170 nord et D/5 décalé 170 nord, dessus à -60,
             solives de 1 à 5; 1nTfB8QIHg96XUPmK3nOFh
+    poteau PI-A1 en PI, à A/1 décalé 60 est 2640 sud, hauteur 1500, base -2400; 0U96BMo5fAC5A$0csOd_5Q
+    poteau PI-A2 en PI, à A/1 décalé 6260 est 2640 sud, hauteur 1500, base -2400; 1YtGWp6B9bgqlcHPO3x85y
+    poteau PI-A3 en PI, à A/1 décalé 7470 est 2640 sud, hauteur 1500, base -2400; 1KDVZ3YWGtbX5vL7NXOsDO
+    poteau PI-A4 en PI, à A/1 décalé 1545 est 2680 sud, hauteur 1500, base -2400; 1XR6K6DLkZ_MCfN5BgbHF8
+    poteau PI-A5 en PI, à A/1 décalé 1655 est 1555 sud, hauteur 1500, base -2400; 14Ou70sKrfGINGVUVwJG0r
+    poteau PI-A6 en PI, à A/1 décalé 3900 est 1555 sud, hauteur 1500, base -2400; 06tuLVFOWx1D8Nb8qF6tMn
+    poteau PI-A7 en PI, à A/1 décalé 60 est 1540 sud, hauteur 1500, base -2400; 1TtNqmkWkeM2tmySS0VDcU
+    poteau PI-A8 en PI, à A/1 décalé 5960 est 1440 sud, hauteur 1500, base -2400; 1IFv7lYiYpvvZTOjhIl0bx
+    poteau PI-A9 en PI, à A/1 décalé 7470 est 1440 sud, hauteur 1500, base -2400; 1In8bRPO3koLHcY$ljB_8A
+    poteau PI-R1 en PI, à A/5 décalé 7470 est 2640 nord, hauteur 1500, base -2400; 1ZvzFBP2bROOowuSpT0TIS
+    poteau PI-R2 en PI, à A/5 décalé 1340 est 2640 nord, hauteur 1500, base -2400; 3$SOEN2L9b5QAq4ewdVv4t
+    poteau PI-R3 en PI, à A/5 décalé 60 est 2640 nord, hauteur 1500, base -2400; 3PY14U11g9Ug8dG30_EN29
+    poteau PI-R4 en PI, à A/5 décalé 6055 est 2680 nord, hauteur 1500, base -2400; 1eut8m0yZGKMl8TPQ88UhM
+    poteau PI-R5 en PI, à A/5 décalé 5945 est 1555 nord, hauteur 1500, base -2400; 2GrOgTfonuwbNxswCjpl4X
+    poteau PI-R6 en PI, à A/5 décalé 3700 est 1555 nord, hauteur 1500, base -2400; 0ZW5AIKH0_tlUVqeWPil17
+    poteau PI-R7 en PI, à A/5 décalé 7470 est 1540 nord, hauteur 1500, base -2400; 3VN0Mx0E2VEeYd1tW5KTID
+    poteau PI-R8 en PI, à A/5 décalé 60 est 1440 nord, hauteur 1500, base -2400; 3xSj_cIOAQg7UipnB6_ngO
+    poteau PI-R9 en PI, à A/5 décalé 2600 est 1440 nord, hauteur 1500, base -2400; 0gU4fKsSL6Bj9yDplTp8KK
+    poteau PI-R10 en PI, à A/5 décalé 5100 est 1440 nord, hauteur 1500, base -2400; 0yNR$3UaZniv3j085x_t_x
+    poteau PM-A1-1 en PM, à A/1 décalé 5960 est 1440 sud, hauteur 668, base -900; 1jQuS1MMFSp_EdcO6Bx$js
+    poteau PM-A1-2 en PM, à A/1 décalé 7540 est 1440 sud, hauteur 668, base -900; 23dvwQQGTP47Fkw97asvcy
+    poteau PM-R1-1 en PM, à A/5 décalé 60 est 1440 nord, hauteur 668, base -900; 3hqmcg4XybA_W867XvcA1Y
+    poteau PM-R1-2 en PM, à A/5 décalé 2600 est 1440 nord, hauteur 668, base -900; 3TQTlSTYtAU5NaeJ5b2mKM
+    poteau PM-R1-3 en PM, à A/5 décalé 5100 est 1440 nord, hauteur 668, base -900; 1s1$OkzrV$CT5CqLgfe0Pp
     escalier ES-PR1 en EX, de A/5 décalé 590 est 2700 nord à A/5 décalé 590 est 1500 nord,
             hauteur 840, 5 marches, base -900, garde-corps des deux côtés; 1Tmm2L32bC0huxFa$pjVJv
     vitrage GC-R1 en GC, le long de A/5 décalé 40 est 170 nord et A/5 décalé 40 est 1460 nord,
@@ -612,7 +648,10 @@ au rdc
             base -3900; 1VLfxG9PZWYi0XohtUbmvx
     poteau PM-A2-3 en PM, à D/1 décalé 60 ouest 2640 sud, hauteur 3668,
             base -3900; 0SJRO9Hi45DQ_00BJdFzsu
-    dalle BL-R2 en BL, contour D/5 décalé 2700 nord, C/5 décalé 500 est 2700 nord,
+    poteau PM-A2-4 en PM, à A/1 décalé 1545 est 2680 sud, hauteur 3668, base -3900; 3ro2F6GpSbr47XphG4J7bS
+    poteau PM-A2-5 en PM, à A/1 décalé 1655 est 1555 sud, hauteur 3668, base -3900; 3dGmOICcwiJeC$jgiW3upr
+    poteau PM-A2-6 en PM, à A/1 décalé 3900 est 1555 sud, hauteur 3668, base -3900; 2iz6_E4tBQqIVL$oE7boxu
+    dalle BL-R2 en BR, contour D/5 décalé 2700 nord, C/5 décalé 500 est 2700 nord,
             C/5 décalé 500 est 1600 nord, A/5 décalé 1400 est 1600 nord,
             A/5 décalé 1400 est 2700 nord, A/5 décalé 2700 nord,
             A/5 décalé 170 nord et D/5 décalé 170 nord, dessus à -60,
@@ -633,6 +672,9 @@ au rdc
             base -3900; 1rTIgLx4mTYEFGFOkuh4X8
     poteau PM-R2-3 en PM, à A/5 décalé 60 est 2640 nord, hauteur 3668,
             base -3900; 0OnWUnVH$RFrNL31qsnkG8
+    poteau PM-R2-4 en PM, à A/5 décalé 6055 est 2680 nord, hauteur 3668, base -3900; 2XO6Tnm$Pv0XQ17RbLNWTp
+    poteau PM-R2-5 en PM, à A/5 décalé 5945 est 1555 nord, hauteur 3668, base -3900; 0jBGNm6WPEPhk3G$cJ3Bxo
+    poteau PM-R2-6 en PM, à A/5 décalé 3700 est 1555 nord, hauteur 3668, base -3900; 2b$0Li7p0WjBdGSJ2BFWn7
 
 à etage3
     # Le plancher et les murs.
@@ -747,7 +789,9 @@ au rdc
             base -3060; 21b2lQ6QOikDI4OoT23qDD
     poteau PM-A3-3 en PM, à D/1 décalé 60 ouest 2640 sud, hauteur 2828,
             base -3060; 1feUrDxLUDgNdl73nv8PLs
-    dalle BL-R3 en BL, contour D/5 décalé 1600 nord, A/5 décalé 1400 est 1600 nord,
+    poteau PM-A3-4 en PM, à A/1 décalé 1655 est 1555 sud, hauteur 2828, base -3060; 2FEWdVvYHU_JwtHXXk9i5c
+    poteau PM-A3-5 en PM, à A/1 décalé 3900 est 1555 sud, hauteur 2828, base -3060; 1UYNmbprqkOchPoBOfhh6N
+    dalle BL-R3 en BR, contour D/5 décalé 1600 nord, A/5 décalé 1400 est 1600 nord,
             A/5 décalé 1400 est 2700 nord, A/5 décalé 2700 nord,
             A/5 décalé 170 nord et D/5 décalé 170 nord, dessus à -60,
             solives de 1 à 5; 1NgXhtPDTlno1x2i2n_ECs
@@ -763,6 +807,8 @@ au rdc
             base -3060; 1bzMjFd0Ko9Z5$mKmDp5Ts
     poteau PM-R3-3 en PM, à A/5 décalé 60 est 2640 nord, hauteur 2828,
             base -3060; 2dhT5GcSjXHJIa_12jwGyl
+    poteau PM-R3-4 en PM, à A/5 décalé 5945 est 1555 nord, hauteur 2828, base -3060; 120H_g4j6$7gMBxglT81JG
+    poteau PM-R3-5 en PM, à A/5 décalé 3700 est 1555 nord, hauteur 2828, base -3060; 0sCUFFIA5RN6tKChxi1wEE
 
 au toiture
     # Le toit plat, son parapet et sa corniche.

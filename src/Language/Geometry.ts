@@ -5,7 +5,7 @@
 
 import * as THREE from 'three'
 import { cutAround, frameWall, type FramedHole, type Panel } from './Framing'
-import { cutColourOf, finishOf, Palette } from './Materials'
+import { cutColourOf, finishOf, materialOf, Palette } from './Materials'
 import {
     depthToStructure,
     pointOf,
@@ -27,7 +27,7 @@ import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
 import { buildReferences } from './References'
 import { buildRoof } from './Roofs'
 import { addUnderSlopes } from './Slopes'
-import { box, frameOf, Pieces, slopedBox, type Range } from './Shapes'
+import { box, frameOf, Pieces, push, slopedBox, type Range } from './Shapes'
 
 /** What a 3D object stands for, kept in its `userData.item`. */
 export type Item =
@@ -38,12 +38,17 @@ export type Item =
 
 /** The thickness of a door leaf, in millimetres. */
 const leafThickness = 45
+/** The room between the two tracks of a sliding door. */
+const trackGap = 4
+/** How far a threshold goes past the exterior face of its wall. */
+const thresholdNose = 30
 
 /**
  * Builds the 3D objects of a project: one object a wall, opening, roof and placed object, named
  * after it, the grid lines and the levels; what cannot be worked out (an unknown grid or type) is left out.
  * The object of an element holds what it stands for in `userData.item` (an Item), a part of a wall
- * or a slab its layer in `userData.layer`, a door that swings on its hinge `userData.door`, what
+ * or a slab its layer in `userData.layer`, a door that opens `userData.door`, and how far it slides, in
+ * metres along its wall, `userData.slide` when it does not swing on its hinge, what
  * the visitor goes through `userData.isPassable`, and what Display.ts draws in lines of its own
  * way `userData.isGround` or `userData.isRound`.
  *
@@ -278,12 +283,13 @@ export function squareEnds(length: number, across: Range, corners: [number, numb
 
 /**
  * The door or the window in a hole: a leaf, or glass with its bars when it has some, inside the
- * boards that line the hole. The boards stay in place when the door opens.
+ * boards that line the hole, over its threshold. The boards and the threshold stay in place when the
+ * door opens, and so do the fixed panels of a sliding door.
  */
 function buildFilling(palette: Palette, wall: Wall, frame: THREE.Matrix4, hole: Hole, across: Range): THREE.Object3D[] {
     const { opening, type } = hole
     const middle = (across[0] + across[1]) / 2
-    const item: Item = { kind: 'opening', wall, opening }
+    const item = { kind: 'opening', wall, opening } satisfies Item
     const objects: THREE.Object3D[] = []
     const lining = type.lining ?? 0
     const [along, up] = [hole.along, hole.up]
@@ -307,6 +313,20 @@ function buildFilling(palette: Palette, wall: Wall, frame: THREE.Matrix4, hole: 
         along: [along[0] + lining, along[1] - lining] as Range,
         up: [opening.kind === 'window' ? up[0] + lining : up[0], up[1] - lining] as Range,
     }
+    if (opening.kind === 'door' && type.threshold) {
+        const threshold = new Pieces()
+        threshold.add(
+            thresholdOf(frame, inside.along, across, inside.up[0], type.threshold),
+            materialOf('metal', 0xc3c7ca),
+        )
+        const laid = threshold.build(opening.name)
+        laid.userData.item = item
+        objects.push(laid)
+        inside.up[0] += type.threshold
+    }
+    if (opening.kind === 'door' && type.sliding) {
+        return [...objects, ...slidingPanels(palette, item, frame, type, inside, middle)]
+    }
 
     const pieces = new Pieces()
     if (opening.kind === 'door' && !type.second) {
@@ -329,6 +349,94 @@ function buildFilling(palette: Palette, wall: Wall, frame: THREE.Matrix4, hole: 
     }
     objects.push(object)
     return objects
+}
+
+/**
+ * The aluminium threshold of a door, from one face of its wall to the other: flat under the door, it
+ * slopes down to a nose past the exterior face, to shed the water, and to a thin lip inside.
+ */
+function thresholdOf(
+    frame: THREE.Matrix4,
+    along: Range,
+    across: Range,
+    bottom: Millimetres,
+    height: Millimetres,
+): THREE.BufferGeometry {
+    const [inner, outer] = [across[0], across[1] + thresholdNose]
+    const flat = (across[0] + across[1]) / 2 + 60
+    const profile: [Millimetres, Millimetres][] = [
+        [inner, 0],
+        [outer, 0],
+        [outer, height * 0.4],
+        [Math.min(flat, across[1]), height],
+        [inner + 20, height],
+        [inner, height * 0.4],
+    ]
+    const by = new THREE.Vector3((along[1] - along[0]) / 1000, 0, 0).applyMatrix4(
+        new THREE.Matrix4().extractRotation(frame),
+    )
+    return push(
+        profile.map(([z, y]) => new THREE.Vector3(along[0] / 1000, (bottom + y) / 1000, z / 1000).applyMatrix4(frame)),
+        by,
+    )
+}
+
+/**
+ * Which panels of a sliding door move, and towards which side: 0 for a fixed one, -1 towards the start
+ * of the wall, 1 towards its end. Of two panels, the second slides over the first; of three, the one in
+ * the middle; of four, the two in the middle part. A single one slides into the wall.
+ *
+ * @param count - The number of panels.
+ */
+export function slidesOf(count: number): (-1 | 0 | 1)[] {
+    if (count === 1) {
+        return [-1]
+    }
+    return Array.from({ length: count }, (_, index) =>
+        index % 4 === 1 ? -1 : index % 4 === 2 && index + 1 < count ? 1 : 0,
+    )
+}
+
+/**
+ * The panels of a sliding door, on two tracks: the fixed ones on the exterior one, those that move on the
+ * interior one. Where two panels meet, their frames lie one before the other.
+ */
+function slidingPanels(
+    palette: Palette,
+    item: Item & { kind: 'opening' },
+    frame: THREE.Matrix4,
+    type: ObjectType,
+    inside: { along: Range; up: Range },
+    middle: Millimetres,
+): THREE.Object3D[] {
+    const [count, rows] = type.division ?? [1, 1]
+    const bar = type.frame ?? usualFrame
+    const step = (inside.along[1] - inside.along[0] - bar) / count
+    return slidesOf(count).map((side, index) => {
+        const start = inside.along[0] + index * step
+        const along: Range = [start, start + step + bar]
+        // A single panel stays in the middle of the wall it slides into.
+        const track = count === 1 ? middle : middle + ((side === 0 ? 1 : -1) * (leafThickness + trackGap)) / 2
+        const pieces = new Pieces()
+        if (type.second) {
+            const materials = {
+                bars: palette.get(type.material, 'plain', 0xf5f5f4),
+                glass: palette.get(type.second, 'glass', 0x9cc8e8),
+            }
+            addGlass(pieces, frame, along, inside.up, track, [1, rows], bar, materials, leafThickness)
+        } else {
+            const leaf: Range = [track - leafThickness / 2, track + leafThickness / 2]
+            pieces.add(box(frame, along, leaf, inside.up), palette.get(type.material, 'wood', 0x8a5a33))
+        }
+        const panel = pieces.build(item.opening.name)
+        panel.userData.item = item
+        if (side !== 0) {
+            panel.userData.door = true
+            panel.userData.slide = (side * step) / 1000
+            hinge(panel, frame.clone().multiply(new THREE.Matrix4().makeTranslation(start / 1000, 0, track / 1000)))
+        }
+        return panel
+    })
 }
 
 /**

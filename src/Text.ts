@@ -32,6 +32,10 @@ interface DetailWords {
     sill: string
     lintel: string
     doubled: string
+    sliding: string
+    threshold: string
+    /** What a threshold is made of, after its height. */
+    aluminium: string
     pitch: string
     overhang: string
     ridge: string
@@ -709,6 +713,9 @@ const french: Words = {
         sill: 'Allège',
         lintel: 'Linteau',
         doubled: 'Montants doublés',
+        sliding: 'Coulissante',
+        threshold: 'Seuil',
+        aluminium: 'aluminium',
         pitch: 'Pente',
         overhang: 'Débord',
         ridge: 'Faîte',
@@ -1153,6 +1160,9 @@ const english: Words = {
         sill: 'Sill',
         lintel: 'Lintel',
         doubled: 'Doubled studs',
+        sliding: 'Sliding',
+        threshold: 'Threshold',
+        aluminium: 'aluminium',
         pitch: 'Pitch',
         overhang: 'Overhang',
         ridge: 'Ridge',

@@ -359,3 +359,105 @@ type roof TD (Slope on rafters)
   (between
     (role)
     (text)))
+
+================================================================================
+A sliding door on its threshold, and the looks of a balcony
+================================================================================
+
+matériaux
+    brique (Brique d'argile) aspect brique, couleur rouge
+    fibre (Fibre de verre) aspect fibre de verre, couleur gris
+type porte P2 (Porte patio)
+    géométrie: 1524 x 2083, coulissante, seuil 30
+type door P3 (Patio door)
+    geometry: 1524 x 2083, sliding, threshold 30
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    colour: (identifier))
+  (type
+    name: (identifier)
+    text: (text))
+  (geometry
+    (size
+      width: (length
+        (number))
+      height: (length
+        (number)))
+    (sliding)
+    (threshold
+      (length
+        (number))))
+  (type
+    name: (identifier)
+    text: (text))
+  (geometry
+    (size
+      width: (length
+        (number))
+      height: (length
+        (number)))
+    (sliding)
+    (threshold
+      (length
+        (number)))))
+
+================================================================================
+A deck closed by a rim joist, in French and in English
+================================================================================
+
+type dalle TE (Terrasse)
+    couches, de haut en bas
+        184 structure (Solives), solives 38 aux 400, solive de rive 76
+type slab TF (Deck)
+    layers, from the top down
+        184 structure (Joists), joists 38 every 400, rim joist 76
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text)
+    (studs
+      width: (length
+        (number))
+      spacing: (length
+        (number))
+      (rim
+        (length
+          (number)))))
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text)
+    (studs
+      width: (length
+        (number))
+      spacing: (length
+        (number))
+      (rim
+        (length
+          (number))))))

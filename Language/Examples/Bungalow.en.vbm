@@ -43,7 +43,9 @@ materials
     email (Enamelled porcelain) look plain, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
     comptoir-pierre (Quartz) look stone, colour E8E6E0
-    cedre (Oiled cedar siding) look wood, colour B47B4C
+    cedre (Oiled cedar) look wood, colour B47B4C
+    clin-cedre (Oiled cedar siding, laid horizontally) look siding, colour B47B4C
+    platelage (Cedar boards, gaps of 5 mm) look boards, colour B47B4C
     fibrociment (Fibre cement panels) look plain, colour 3F464C
     toile (Standing seam steel) look metal, colour 53585E
     poli (Polished concrete) look concrete, colour C9C5BC
@@ -52,7 +54,7 @@ materials
 
 type wall MC (Exterior wall, cedar)
     layers, from the outside in
-        19 cladding (Cedar siding) of cedre
+        19 cladding (Cedar siding, laid horizontally) of clin-cedre
         19 sheathing (Furring 19x64 and air space) of epinette, furring 64 every 400
         1 membrane (Air and weather barrier)
         38 insulation (Rigid mineral wool) of laine
@@ -111,8 +113,8 @@ type slab TG (Flat roof of the garage)
 
 type slab TE (Cedar deck)
     layers, from the top down
-        32 cladding (Cedar boards 32x140) of cedre
-        140 structure (Treated joists 38x140) of epinette, joists 38 every 400
+        32 cladding (Cedar boards 32x114, gaps of 5 mm) of platelage
+        184 structure (Treated joists 38x184) of epinette, joists 38 every 400, rim joist 76
 
 type slab BP (Strip of clean stone)
     geometry: thickness 200
@@ -151,6 +153,14 @@ type plate CO (Wall coping)
     geometry: 290 x 30
     material: toile
 
+type column PI (Concrete pier poured below the frost, 250)
+    geometry: round 250
+    material: beton
+
+type stair EX (Concrete steps)
+    geometry: width 1500
+    material: beton
+
 type column PB (Cedar post)
     geometry: 140 x 140
     material: cedre
@@ -160,12 +170,12 @@ type beam PL (Glued laminated beam)
     material: cedre
 
 type door P1 (Entrance door)
-    geometry: 965 x 2134, lining 30, lintel 235, doubled studs
+    geometry: 974 x 2134, lining 30, lintel 235, doubled studs, threshold 25
     material: cedre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type door P2 (Garden sliding door)
-    geometry: 3600 x 2400, divided in 3 x 1, frame 70, lining 30, lintel 286, doubled studs
+    geometry: 3600 x 2400, divided in 3 x 1, frame 70, lining 30, lintel 286, doubled studs, sliding, threshold 30
     material: acier and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -175,7 +185,7 @@ type door PG (Garage door)
     properties: exterior
 
 type door PX (Door from the garage)
-    geometry: 864 x 2032, lining 25
+    geometry: 964 x 2032, lining 25, threshold 25
     material: garniture
     properties: exterior, fire rating 20 min
 
@@ -313,17 +323,17 @@ on rdc
     footing SE-1 of SE, along A/1 offset 100 east 100 north, D/1 offset 100 west 100 north,
             D/5 offset 100 west 100 south,
             A/5 offset 100 east 100 south and A/1 offset 100 east 100 north, centred on the axis,
-            base -1700; 2EN30F5Xl1CK_1Oy9SShNd
+            base -2000; 2EN30F5Xl1CK_1Oy9SShNd
     footing SE-2 of SE, along D/2 offset 100 west 100 north, E/2 offset 100 west 100 north,
             E/5 offset 100 west 100 south and D/5 offset 100 west 100 south, centred on the axis,
-            base -1700; 2b39eXKUnbh6JXOydZZR5t
-    wall MF-S of MF, from A/1 to D/1, structure on the axis, height 1490, base -1500; 0TixD6k9ugOWggkvi$2Xus
-    wall MF-E of MF, from D/1 to D/5, structure on the axis, height 1490, base -1500; 3dJO8SU3rKmavcUyheU2NX
-    wall MF-N of MF, from D/5 to A/5, structure on the axis, height 1490, base -1500; 3YO5NtSUbYM5l2s2awikEX
-    wall MF-O of MF, from A/5 to A/1, structure on the axis, height 1490, base -1500; 3d6cGK521T4PDkG4HLRZv0
-    wall MF-GS of MF, from D/2 to E/2, structure on the axis, height 1490, base -1500; 1tEnoQ1T8hRnyhVV8_gFsV
-    wall MF-GE of MF, from E/2 to E/5, structure on the axis, height 1490, base -1500; 0ABP$7faPz5rtO$ewqMJlc
-    wall MF-GN of MF, from E/5 to D/5, structure on the axis, height 1490, base -1500; 2EB8lIwaB3LD7oFtPMSXw5
+            base -2000; 2b39eXKUnbh6JXOydZZR5t
+    wall MF-S of MF, from A/1 to D/1, structure on the axis, height 1790, base -1800; 0TixD6k9ugOWggkvi$2Xus
+    wall MF-E of MF, from D/1 to D/5, structure on the axis, height 1790, base -1800; 3dJO8SU3rKmavcUyheU2NX
+    wall MF-N of MF, from D/5 to A/5, structure on the axis, height 1790, base -1800; 3YO5NtSUbYM5l2s2awikEX
+    wall MF-O of MF, from A/5 to A/1, structure on the axis, height 1790, base -1800; 3d6cGK521T4PDkG4HLRZv0
+    wall MF-GS of MF, from D/2 to E/2, structure on the axis, height 1790, base -1800; 1tEnoQ1T8hRnyhVV8_gFsV
+    wall MF-GE of MF, from E/2 to E/5, structure on the axis, height 1790, base -1800; 0ABP$7faPz5rtO$ewqMJlc
+    wall MF-GN of MF, from E/5 to D/5, structure on the axis, height 1790, base -1800; 2EB8lIwaB3LD7oFtPMSXw5
     slab DS-1 of DS, outline A/1 offset 251 east 251 north, D/1 offset 251 west 251 north,
             D/5 offset 251 west 251 south and A/5 offset 251 east 251 south,
             top at 0; 2jxxt_bfbir2L4jF2bRmDU
@@ -419,12 +429,21 @@ on rdc
     slab TE-1 of TE, outline B/1 offset 400 east 3400 south, D/1 offset 200 west 3400 south,
             D/1 offset 200 west 120 south and B/1 offset 400 east 120 south, top at -20,
             joists from 1 to 5; 0kK_pk7$66i5BmF48GZZfd
-    column PB-1 of PB, at B/1 offset 700 east 1900 south, height 4326,
-            base -172; 0F_MyIGYr9nny1RIdCqz8D
-    column PB-2 of PB, at C/1 offset 200 east 1900 south, height 4326,
-            base -172; 0cQ8A6tWggn5gQ81RuKqXA
-    column PB-3 of PB, at D/1 offset 500 west 1900 south, height 4326,
-            base -172; 3Zliw2aSJWYvl$ZOIRRxse
+    column PI-1 of PI, at B/1 offset 700 east 1900 south, height 1600, base -1950; 0ui1eTxdcn0pBho1JGP$AO
+    column PI-2 of PI, at C/1 offset 200 east 1900 south, height 1600, base -1950; 22tYfMQtJ3AmKY9Uz9ubGR
+    column PI-3 of PI, at D/1 offset 500 west 1900 south, height 1600, base -1950; 1m7Woqu_XAm$$6zBWmI4rJ
+    column PI-4 of PI, at B/1 offset 550 east 3360 south, height 1714, base -1950; 1P7ndFs8ZiyGdOSY4Rv2Oq
+    column PI-5 of PI, at B/1 offset 2575 east 3360 south, height 1714, base -1950; 3ggQZwlGsvqiKB6Q9rCjqD
+    column PI-6 of PI, at C/1 offset 200 east 3360 south, height 1714, base -1950; 1ooKetwsPYBtv2o$FxSYI1
+    column PI-7 of PI, at D/1 offset 2375 west 3360 south, height 1714, base -1950; 2yC8vr3A3TW03NcInwnbxc
+    column PI-8 of PI, at D/1 offset 350 west 3360 south, height 1714, base -1950; 1LGwfCM0QODQPIE9eMoLVD
+    stair EST-1 of EX, from D/1 offset 1362 west 4240 south to D/1 offset 1362 west 3400 south, height 430, 3 steps, base -450; 3WTY499r6F3ebfCKL2SzqE
+    column PB-1 of PB, at B/1 offset 700 east 1900 south, height 4504,
+            base -350; 0F_MyIGYr9nny1RIdCqz8D
+    column PB-2 of PB, at C/1 offset 200 east 1900 south, height 4504,
+            base -350; 0cQ8A6tWggn5gQ81RuKqXA
+    column PB-3 of PB, at D/1 offset 500 west 1900 south, height 4504,
+            base -350; 3Zliw2aSJWYvl$ZOIRRxse
     beam PL-1 of PL, from B/1 offset 400 east 1900 south to D/1 offset 200 west 1900 south,
             top at 4496; 3J4NsDG4LZGIFZgSw7bJoJ
     slab PV-1 of PV, outline C/5 offset 2000 west 130 north, C/5 offset 130 north,
@@ -440,16 +459,12 @@ on rdc
             E/5 offset 120 west 120 south, E/2 offset 120 west 120 north,
             D/2 offset 120 west 120 north,
             D/1 offset 120 west 120 north and A/1 offset 120 east 120 north; 2qPuz6MV8t0meHQ$CtCIcq
-        contour at -210, through A/1 offset 9000 west 11000 south, E/1 offset 7200 east 11000 south,
-                E/5 offset 7200 east 6000 north,
-                A/5 offset 9000 west 6000 north and A/1 offset 9000 west 11000 south
-    slab BP-1 of BP, outline A/1 offset 500 west 500 south, D/1 offset 500 east 500 south,
-            D/2 offset 500 east 500 south, E/2 offset 500 east 500 south,
-            E/5 offset 500 east 500 north and A/5 offset 500 west 500 north,
-            top at -130; 312c3qIYaUJhjWFnZLbqXq
-        void BP-1-T1, outline A/1 offset 5 west 5 south, D/1 offset 5 east 5 south,
-                D/2 offset 5 east 5 south, E/2 offset 5 east 5 south,
-                E/5 offset 5 east 5 north and A/5 offset 5 west 5 north; 0OvP$eKSQqV58HJnsJxn_F
+        contour at -210, through A/1 offset 9000 west 1200 north, A/5 offset 9000 west 6000 north, E/5 offset 7200 east 6000 north and E/1 offset 7200 east 1700 north
+        contour at -210, through A/1 offset 700 west 1200 north, A/5 offset 700 west 700 north, E/5 offset 700 east 700 north, E/2 offset 700 east 700 south and D/2 offset 700 east 700 south
+        contour at -450, through A/1 offset 700 west 600 south, D/1 offset 900 east 600 south, D/1 offset 900 east 4400 south, A/1 offset 700 west 4400 south and A/1 offset 700 west 600 south
+        contour at -600, through A/1 offset 9000 west 11000 south and E/1 offset 7200 east 11000 south
+    slab BP-1 of BP, outline A/1 offset 500 west 1000 north, A/1 offset 5 west 1000 north, A/5 offset 5 west 5 north, E/5 offset 5 east 5 north, E/2 offset 5 east 5 south, D/2 offset 5 east 5 south, D/1 offset 5 east 1400 north, D/1 offset 500 east 1400 north, D/2 offset 500 east 500 south, E/2 offset 500 east 500 south, E/5 offset 500 east 500 north and A/5 offset 500 west 500 north, top at -130; 312c3qIYaUJhjWFnZLbqXq
+    slab BP-2 of BP, outline A/1 offset 500 west 500 south, D/1 offset 500 east 500 south, D/1 offset 500 east 5 south and A/1 offset 500 west 5 south, top at -370; 0eKbJdRCkF7QVpLK_Uhq6u
     tree AR-1, broadleaf, at A/1 offset 6000 west 4500 south, height 9 m; 1zJj4_CIpOcI1$FSdtvgAt
     tree AR-2, conifer, at E/1 offset 2700 east 4500 south, height 11 m; 3RSbpo0RuMaNFLiec1LjAm
     tree AR-3, broadleaf, at B/5 offset 900 west 3400 north, height 7 m; 3kToL6A5NeUY3ig$Wc$3MC

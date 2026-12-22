@@ -45,11 +45,13 @@ materials
     email (Enamelled porcelain) look plain, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
     comptoir-pierre (Quartz) look stone, colour E8E6E0
-    brique (Red clay brick) look stone, colour A9614A
+    brique (Red clay brick) look brick, colour A9614A
     noir-air (Air space) look plain, colour 55524E
     bloc (Concrete block) look concrete, colour A7A39A
     corniche (Painted wood and sheet metal) look plain, colour 2F4A43
     planche (Painted treated wood) look wood, colour 9A8F80
+    fibre (Fibreglass, slip resistant finish) look fibreglass, colour A9ABA6
+    lame-alu (Aluminium planks fitted together, ribbed finish) look ribbed, colour B4B8BB
     membrane-toit (White membrane) look plain, colour E4E4E0
 
 # The walls, the floors and the roof.
@@ -152,10 +154,16 @@ type slab TT (Flat roof)
         235 structure (Joists 38x235) of epinette, joists 38 every 400
             between the joists, insulation (Mineral wool) of laine
 
-type slab BL (Balcony)
+type slab BL (Street balcony, in fibreglass)
     layers, from the top down
-        32 cladding (Boards 32x140) of planche
-        140 structure (Treated joists 38x140) of planche, joists 38 every 400
+        7 cladding (Laminated fibreglass, slip resistant finish) of fibre
+        25 sheathing (Treated plywood) of planche
+        140 structure (Treated joists 38x140) of planche, joists 38 every 400, rim joist 76
+
+type slab BR (Lane balcony, in aluminium planks)
+    layers, from the top down
+        32 cladding (Extruded aluminium planks 32x152, no gap) of lame-alu
+        140 structure (Treated joists 38x140) of planche, joists 38 every 400, rim joist 76
 
 type plate SR (Rim joist 38x235)
     geometry: 38 x 235
@@ -177,6 +185,10 @@ type column PM (Steel post of the balconies)
     geometry: 90 x 90
     material: acier
 
+type column PI (Concrete pier poured below the frost, 250)
+    geometry: round 250
+    material: beton
+
 type column PT (Adjustable steel post)
     geometry: round 89
     material: acier
@@ -190,12 +202,12 @@ type stair EX (Outside steel stair)
     material: planche and acier
 
 type door P1 (Glazed entrance door)
-    geometry: 914 x 2083, divided in 1 x 2, frame 110, lining 30, lintel 235, doubled studs
+    geometry: 974 x 2083, divided in 1 x 2, frame 110, lining 30, lintel 235, doubled studs, threshold 25
     material: corniche and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
-type door P2 (Balcony door)
-    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs
+type door P2 (Balcony sliding door)
+    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs, sliding, threshold 30
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -454,9 +466,33 @@ on rdc
             centred on the axis, height 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
     stair ES-A1 of EX, from A/1 offset 320 east 2150 south to C/1 offset 700 east 2150 south,
             height 3840, 22 steps, base -900, guard on both sides; 0B_RDFeJmk$RnC0LjpGzEE
-    slab BL-R1 of BL, outline D/5 offset 1500 north, A/5 offset 1500 north,
+    slab BL-R1 of BR, outline D/5 offset 1500 north, A/5 offset 1500 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
             joists from 1 to 5; 1nTfB8QIHg96XUPmK3nOFh
+    column PI-A1 of PI, at A/1 offset 60 east 2640 south, height 1500, base -2400; 0U96BMo5fAC5A$0csOd_5Q
+    column PI-A2 of PI, at A/1 offset 6260 east 2640 south, height 1500, base -2400; 1YtGWp6B9bgqlcHPO3x85y
+    column PI-A3 of PI, at A/1 offset 7470 east 2640 south, height 1500, base -2400; 1KDVZ3YWGtbX5vL7NXOsDO
+    column PI-A4 of PI, at A/1 offset 1545 east 2680 south, height 1500, base -2400; 1XR6K6DLkZ_MCfN5BgbHF8
+    column PI-A5 of PI, at A/1 offset 1655 east 1555 south, height 1500, base -2400; 14Ou70sKrfGINGVUVwJG0r
+    column PI-A6 of PI, at A/1 offset 3900 east 1555 south, height 1500, base -2400; 06tuLVFOWx1D8Nb8qF6tMn
+    column PI-A7 of PI, at A/1 offset 60 east 1540 south, height 1500, base -2400; 1TtNqmkWkeM2tmySS0VDcU
+    column PI-A8 of PI, at A/1 offset 5960 east 1440 south, height 1500, base -2400; 1IFv7lYiYpvvZTOjhIl0bx
+    column PI-A9 of PI, at A/1 offset 7470 east 1440 south, height 1500, base -2400; 1In8bRPO3koLHcY$ljB_8A
+    column PI-R1 of PI, at A/5 offset 7470 east 2640 north, height 1500, base -2400; 1ZvzFBP2bROOowuSpT0TIS
+    column PI-R2 of PI, at A/5 offset 1340 east 2640 north, height 1500, base -2400; 3$SOEN2L9b5QAq4ewdVv4t
+    column PI-R3 of PI, at A/5 offset 60 east 2640 north, height 1500, base -2400; 3PY14U11g9Ug8dG30_EN29
+    column PI-R4 of PI, at A/5 offset 6055 east 2680 north, height 1500, base -2400; 1eut8m0yZGKMl8TPQ88UhM
+    column PI-R5 of PI, at A/5 offset 5945 east 1555 north, height 1500, base -2400; 2GrOgTfonuwbNxswCjpl4X
+    column PI-R6 of PI, at A/5 offset 3700 east 1555 north, height 1500, base -2400; 0ZW5AIKH0_tlUVqeWPil17
+    column PI-R7 of PI, at A/5 offset 7470 east 1540 north, height 1500, base -2400; 3VN0Mx0E2VEeYd1tW5KTID
+    column PI-R8 of PI, at A/5 offset 60 east 1440 north, height 1500, base -2400; 3xSj_cIOAQg7UipnB6_ngO
+    column PI-R9 of PI, at A/5 offset 2600 east 1440 north, height 1500, base -2400; 0gU4fKsSL6Bj9yDplTp8KK
+    column PI-R10 of PI, at A/5 offset 5100 east 1440 north, height 1500, base -2400; 0yNR$3UaZniv3j085x_t_x
+    column PM-A1-1 of PM, at A/1 offset 5960 east 1440 south, height 668, base -900; 1jQuS1MMFSp_EdcO6Bx$js
+    column PM-A1-2 of PM, at A/1 offset 7540 east 1440 south, height 668, base -900; 23dvwQQGTP47Fkw97asvcy
+    column PM-R1-1 of PM, at A/5 offset 60 east 1440 north, height 668, base -900; 3hqmcg4XybA_W867XvcA1Y
+    column PM-R1-2 of PM, at A/5 offset 2600 east 1440 north, height 668, base -900; 3TQTlSTYtAU5NaeJ5b2mKM
+    column PM-R1-3 of PM, at A/5 offset 5100 east 1440 north, height 668, base -900; 1s1$OkzrV$CT5CqLgfe0Pp
     stair ES-PR1 of EX, from A/5 offset 590 east 2700 north to A/5 offset 590 east 1500 north,
             height 840, 5 steps, base -900, guard on both sides; 1Tmm2L32bC0huxFa$pjVJv
     glazing GC-R1 of GC, along A/5 offset 40 east 170 north and A/5 offset 40 east 1460 north,
@@ -612,7 +648,10 @@ on etage2
             base -3900; 1VLfxG9PZWYi0XohtUbmvx
     column PM-A2-3 of PM, at D/1 offset 60 west 2640 south, height 3668,
             base -3900; 0SJRO9Hi45DQ_00BJdFzsu
-    slab BL-R2 of BL, outline D/5 offset 2700 north, C/5 offset 500 east 2700 north,
+    column PM-A2-4 of PM, at A/1 offset 1545 east 2680 south, height 3668, base -3900; 3ro2F6GpSbr47XphG4J7bS
+    column PM-A2-5 of PM, at A/1 offset 1655 east 1555 south, height 3668, base -3900; 3dGmOICcwiJeC$jgiW3upr
+    column PM-A2-6 of PM, at A/1 offset 3900 east 1555 south, height 3668, base -3900; 2iz6_E4tBQqIVL$oE7boxu
+    slab BL-R2 of BR, outline D/5 offset 2700 north, C/5 offset 500 east 2700 north,
             C/5 offset 500 east 1600 north, A/5 offset 1400 east 1600 north,
             A/5 offset 1400 east 2700 north, A/5 offset 2700 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
@@ -633,6 +672,9 @@ on etage2
             base -3900; 1rTIgLx4mTYEFGFOkuh4X8
     column PM-R2-3 of PM, at A/5 offset 60 east 2640 north, height 3668,
             base -3900; 0OnWUnVH$RFrNL31qsnkG8
+    column PM-R2-4 of PM, at A/5 offset 6055 east 2680 north, height 3668, base -3900; 2XO6Tnm$Pv0XQ17RbLNWTp
+    column PM-R2-5 of PM, at A/5 offset 5945 east 1555 north, height 3668, base -3900; 0jBGNm6WPEPhk3G$cJ3Bxo
+    column PM-R2-6 of PM, at A/5 offset 3700 east 1555 north, height 3668, base -3900; 2b$0Li7p0WjBdGSJ2BFWn7
 
 on etage3
     # The floor and the walls.
@@ -747,7 +789,9 @@ on etage3
             base -3060; 21b2lQ6QOikDI4OoT23qDD
     column PM-A3-3 of PM, at D/1 offset 60 west 2640 south, height 2828,
             base -3060; 1feUrDxLUDgNdl73nv8PLs
-    slab BL-R3 of BL, outline D/5 offset 1600 north, A/5 offset 1400 east 1600 north,
+    column PM-A3-4 of PM, at A/1 offset 1655 east 1555 south, height 2828, base -3060; 2FEWdVvYHU_JwtHXXk9i5c
+    column PM-A3-5 of PM, at A/1 offset 3900 east 1555 south, height 2828, base -3060; 1UYNmbprqkOchPoBOfhh6N
+    slab BL-R3 of BR, outline D/5 offset 1600 north, A/5 offset 1400 east 1600 north,
             A/5 offset 1400 east 2700 north, A/5 offset 2700 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
             joists from 1 to 5; 1NgXhtPDTlno1x2i2n_ECs
@@ -763,6 +807,8 @@ on etage3
             base -3060; 1bzMjFd0Ko9Z5$mKmDp5Ts
     column PM-R3-3 of PM, at A/5 offset 60 east 2640 north, height 2828,
             base -3060; 2dhT5GcSjXHJIa_12jwGyl
+    column PM-R3-4 of PM, at A/5 offset 5945 east 1555 north, height 2828, base -3060; 120H_g4j6$7gMBxglT81JG
+    column PM-R3-5 of PM, at A/5 offset 3700 east 1555 north, height 2828, base -3060; 0sCUFFIA5RN6tKChxi1wEE
 
 on toiture
     # The flat roof, its parapet and its cornice.

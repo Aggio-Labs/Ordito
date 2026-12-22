@@ -47,13 +47,14 @@ matériaux
     email (Porcelaine émaillée) aspect uni, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
-    brique-grise (Brique d'argile grise) aspect pierre, couleur 9A958D
-    brique-rouge (Brique d'argile brune) aspect pierre, couleur 8E6350
-    clin-blanc (Clin de fibrociment blanc) aspect bois, couleur E9E7E0
-    clin-bleu (Clin de fibrociment bleu) aspect bois, couleur 5A6E7F
+    brique-grise (Brique d'argile grise) aspect brique, couleur 9A958D
+    brique-rouge (Brique d'argile brune) aspect brique, couleur 8E6350
+    clin-blanc (Clin de fibrociment blanc) aspect clin, couleur E9E7E0
+    clin-bleu (Clin de fibrociment bleu) aspect clin, couleur 5A6E7F
     noir-air (Lame d'air) aspect uni, couleur 55524E
     bardeau (Bardeaux d'asphalte) aspect gravier, couleur 4B4C50
     cedre (Cèdre) aspect bois, couleur B08457
+    platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B08457
 
 # Les murs, les planchers et les toits.
 
@@ -228,8 +229,8 @@ type dalle IC (Plafond isolé sous le comble)
 
 type dalle TE (Terrasse de cèdre)
     couches, de haut en bas
-        32 revêtement (Planches 32x140) en cedre
-        140 structure (Solives traitées 38x140) en cedre, solives 38 aux 400
+        32 revêtement (Planches 32x114, joints de 5 mm) en platelage
+        184 structure (Solives traitées 38x184) en cedre, solives 38 aux 400, solive de rive 76
 
 type dalle PB (Perron de béton)
     géométrie: épaisseur 200
@@ -266,6 +267,10 @@ type poutre PL (Poutre 3 LVL 45x235)
     géométrie: 134 x 235
     matériau: epinette
 
+type poteau PI (Pilier de béton coulé sous le gel, 250)
+    géométrie: rond 250
+    matériau: beton
+
 type poteau PT (Poteau d'acier réglable)
     géométrie: rond 89
     matériau: acier
@@ -276,7 +281,7 @@ type parapet GC (Garde-corps)
 
 type parapet CL (Clôture de cèdre)
     géométrie: 40 x 1800
-    matériau: cedre
+    matériau: platelage
 
 type escalier EI (Escalier intérieur)
     géométrie: largeur 915, épaisseur 32, limons crantés 38, garde-corps 920 en chene
@@ -286,17 +291,17 @@ type escalier EX (Marches de béton)
     géométrie: largeur 1500
     matériau: beton
 
-type escalier ET1 (Marches de la terrasse)
+type escalier ET1 (Marches de béton de la terrasse)
     géométrie: largeur 1500
-    matériau: cedre
+    matériau: beton
 
 type porte P1 (Porte d'entrée)
-    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés
+    géométrie: 974 x 2083, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: cedre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type porte P2 (Porte coulissante du jardin)
-    géométrie: 2400 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
+    géométrie: 2400 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés, coulissante, seuil 30
     matériau: acier et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -690,9 +695,12 @@ au rdc
             dessus à -385; 0LskznWQEEMEyuU_X9izGl
     dalle TE-a en TE, contour A/5 décalé 300 est 130 nord, B/5 décalé 1700 ouest 130 nord,
             B/5 décalé 1700 ouest 3300 nord et A/5 décalé 300 est 3300 nord, dessus à -40,
-            solives de A à F; 0Nv1GNw43QpAcpiBybbgQT
-    escalier EST-a en ET1, de A/5 décalé 2300 est 3900 nord à A/5 décalé 2300 est 3300 nord,
-            hauteur 390, 2 marches, base -450; 2QOky$re3vCFlrAKindY6U
+            solives de 1 à 5; 0Nv1GNw43QpAcpiBybbgQT
+    poteau PI-a1 en PI, à A/5 décalé 450 est 3260 nord, hauteur 1754, base -2010; 0W3oCJSEKeNm0WYaulcQbq
+    poteau PI-a2 en PI, à A/5 décalé 2300 est 3260 nord, hauteur 1754, base -2010; 08rpdgPYBGDNUGXKhJOQlW
+    poteau PI-a3 en PI, à B/5 décalé 1850 ouest 3260 nord, hauteur 1754, base -2010; 24Iue54HfrTG$5VUzdsREh
+    escalier EST-a en ET1, de A/5 décalé 1375 est 4140 nord à A/5 décalé 1375 est 3300 nord,
+            hauteur 470, 3 marches, base -510; 2QOky$re3vCFlrAKindY6U
     parapet CL-a en CL, le long de B/5 décalé 1070 nord et B/5 décalé 9500 nord, centré sur l'axe,
             base -450; 0F0naB_wwEsLnBSbXKT8uR
     # La maison b.
@@ -790,9 +798,12 @@ au rdc
             dessus à -385; 18rt2jVqG8yRWKERqiM1_K
     dalle TE-b en TE, contour B/5 décalé 300 est 1030 nord, C/5 décalé 1700 ouest 1030 nord,
             C/5 décalé 1700 ouest 4200 nord et B/5 décalé 300 est 4200 nord, dessus à -40,
-            solives de A à F; 3JoRtIP9NSrYGs5SUEKXLg
-    escalier EST-b en ET1, de B/5 décalé 2300 est 4800 nord à B/5 décalé 2300 est 4200 nord,
-            hauteur 390, 2 marches, base -450; 2N3Dv030ieQSc34LluKtn1
+            solives de 1 à 5; 3JoRtIP9NSrYGs5SUEKXLg
+    poteau PI-b1 en PI, à B/5 décalé 450 est 4160 nord, hauteur 1754, base -2010; 0PWxRYD7gBL4eEcEpFtCXt
+    poteau PI-b2 en PI, à B/5 décalé 2300 est 4160 nord, hauteur 1754, base -2010; 0sObmGNjob3oeswXDPELNs
+    poteau PI-b3 en PI, à C/5 décalé 1850 ouest 4160 nord, hauteur 1754, base -2010; 2c6zfEFH$Ex4OVygmV8nwf
+    escalier EST-b en ET1, de B/5 décalé 1375 est 5040 nord à B/5 décalé 1375 est 4200 nord,
+            hauteur 470, 3 marches, base -510; 2N3Dv030ieQSc34LluKtn1
     parapet CL-b en CL, le long de C/5 décalé 1070 nord et C/5 décalé 9500 nord, centré sur l'axe,
             base -450; 1Ug9AogbZwzcc9kTMXWQ_i
     # La maison c.
@@ -890,9 +901,12 @@ au rdc
             dessus à -385; 3GxqOzV26QJvsrqvIadTd2
     dalle TE-c en TE, contour C/5 décalé 300 est 130 nord, D/5 décalé 1700 ouest 130 nord,
             D/5 décalé 1700 ouest 3300 nord et C/5 décalé 300 est 3300 nord, dessus à -40,
-            solives de A à F; 23QhaWZ1w2exT0Tb1kCL9H
-    escalier EST-c en ET1, de C/5 décalé 2300 est 3900 nord à C/5 décalé 2300 est 3300 nord,
-            hauteur 390, 2 marches, base -450; 0agK2ECn4qDo$f5BmwEO9X
+            solives de 1 à 5; 23QhaWZ1w2exT0Tb1kCL9H
+    poteau PI-c1 en PI, à C/5 décalé 450 est 3260 nord, hauteur 1754, base -2010; 1HpxCgwRoETZk7BliOoWSo
+    poteau PI-c2 en PI, à C/5 décalé 2300 est 3260 nord, hauteur 1754, base -2010; 1EZV_3MMyOLtXsi_WkYFiM
+    poteau PI-c3 en PI, à D/5 décalé 1850 ouest 3260 nord, hauteur 1754, base -2010; 3UxXAbLmyYujZqY8KtMPNd
+    escalier EST-c en ET1, de C/5 décalé 1375 est 4140 nord à C/5 décalé 1375 est 3300 nord,
+            hauteur 470, 3 marches, base -510; 0agK2ECn4qDo$f5BmwEO9X
     parapet CL-c en CL, le long de D/5 décalé 1070 nord et D/5 décalé 9500 nord, centré sur l'axe,
             base -450; 3zty7koLAXl5CU$PZqODU5
     # La maison d.
@@ -990,9 +1004,12 @@ au rdc
             dessus à -385; 2_9QKRj96IAyQ$DC9yGaC0
     dalle TE-d en TE, contour D/5 décalé 300 est 1030 nord, E/5 décalé 1700 ouest 1030 nord,
             E/5 décalé 1700 ouest 4200 nord et D/5 décalé 300 est 4200 nord, dessus à -40,
-            solives de A à F; 27UJQSaSOGR49gQVnOn6RB
-    escalier EST-d en ET1, de D/5 décalé 2300 est 4800 nord à D/5 décalé 2300 est 4200 nord,
-            hauteur 390, 2 marches, base -450; 3RTTnG7mcxmeBZc1ejeC0K
+            solives de 1 à 5; 27UJQSaSOGR49gQVnOn6RB
+    poteau PI-d1 en PI, à D/5 décalé 450 est 4160 nord, hauteur 1754, base -2010; 2_FVc2bpYVxtZaViX7TXYv
+    poteau PI-d2 en PI, à D/5 décalé 2300 est 4160 nord, hauteur 1754, base -2010; 2sTPwzOvRfKAcbtHgltrky
+    poteau PI-d3 en PI, à E/5 décalé 1850 ouest 4160 nord, hauteur 1754, base -2010; 0PmJUqBDRPqjTeeWuklpRa
+    escalier EST-d en ET1, de D/5 décalé 1375 est 5040 nord à D/5 décalé 1375 est 4200 nord,
+            hauteur 470, 3 marches, base -510; 3RTTnG7mcxmeBZc1ejeC0K
     parapet CL-d en CL, le long de E/5 décalé 1070 nord et E/5 décalé 9500 nord, centré sur l'axe,
             base -450; 0zQCnmvf1ST7omZd79VH20
     # La maison e.
@@ -1089,9 +1106,12 @@ au rdc
             dessus à -385; 1dgskY2NQh8pkBZGhUyGSn
     dalle TE-e en TE, contour E/5 décalé 300 est 130 nord, F/5 décalé 1700 ouest 130 nord,
             F/5 décalé 1700 ouest 3300 nord et E/5 décalé 300 est 3300 nord, dessus à -40,
-            solives de A à F; 2xnHTsrCOgRwQC$MYmLNXK
-    escalier EST-e en ET1, de E/5 décalé 2300 est 3900 nord à E/5 décalé 2300 est 3300 nord,
-            hauteur 390, 2 marches, base -450; 34Q4DtzH5OQaxBtKr8n40A
+            solives de 1 à 5; 2xnHTsrCOgRwQC$MYmLNXK
+    poteau PI-e1 en PI, à E/5 décalé 450 est 3260 nord, hauteur 1754, base -2010; 0GXHZepdY84EY4BFjEaq0A
+    poteau PI-e2 en PI, à E/5 décalé 2300 est 3260 nord, hauteur 1754, base -2010; 2uyGGWX5HJQmigfdh0E_yJ
+    poteau PI-e3 en PI, à F/5 décalé 1850 ouest 3260 nord, hauteur 1754, base -2010; 3T4EcSwh6AdmWWkCXwVx95
+    escalier EST-e en ET1, de E/5 décalé 1375 est 4140 nord à E/5 décalé 1375 est 3300 nord,
+            hauteur 470, 3 marches, base -510; 34Q4DtzH5OQaxBtKr8n40A
 
 à etage
     # La maison a.

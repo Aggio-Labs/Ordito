@@ -36,11 +36,11 @@ type mur M1 (Mur extérieur 2x6)
             transmission thermique 0.28 W/m²K
 
 type porte P1 (Porte d'entrée)
-    géométrie: 914 x 2032
+    géométrie: 914 x 2032, seuil 25
     propriétés: extérieure, transmission thermique 1.8 W/m²K
 
 type porte P2 (Porte arrière)
-    géométrie: 864 x 2032
+    géométrie: 914 x 2032, seuil 25
     propriétés: extérieure, transmission thermique 1.8 W/m²K
 
 type fenêtre F1 (Fenêtre du salon)

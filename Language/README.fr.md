@@ -226,8 +226,18 @@ une fois, puis nommé partout : dans une couche (`en gres`, à la fin de la
 ligne), sur la ligne `matériau:` d'un type, ou directement sur un objet du site.
 
 - **L'aspect** donne la texture et le relief : `uni`, `béton`, `pierre`,
-  `dallage`, `roche`, `bois`, `métal`, `verre`, `tissu`, `gravier`, `herbe` ou
-  `eau`.
+  `brique`, `dallage`, `roche`, `bois`, `clin`, `planches`, `fibre de verre`,
+  `strié`, `métal`, `verre`, `tissu`, `gravier`, `herbe` ou `eau`.
+    - `pierre` est posée en lits inégaux ; `brique` est la brique modulaire (194
+      x 57 mm, joints de 9.5 mm) posée en panneresse, chaque rang décalé d'une
+      demi-brique.
+    - `clin` est un parement horizontal : des planches de 125 mm apparents,
+      chacune sur le bord de celle du dessous.
+    - Pour un patio ou un balcon : `planches`, des planches de bois de 114 mm
+      (4.5 po), longues de 4.8 m au plus, à joints ouverts de 5 mm ; `fibre de
+      verre`, un panneau sans joint au fini antidérapant ; `strié`, des lames
+      d'aluminium emboîtées, sans joint ouvert. Les planches et les lames vont
+      en travers des solives de la dalle.
 - **La couleur** se dit par son nom, suivi de `clair` ou de `foncé` au besoin :
   `blanc`, `noir`, `gris`, `beige`, `ocre`, `crème`, `brun`, `noyer`, `rouge`,
   `cherokee`, `orange`, `jaune`, `vert`, `bleu`. Six chiffres et lettres,
@@ -286,6 +296,13 @@ type fenêtre F1 (Fenêtre du salon)
   mur à montants. Sans lui, le linteau est dessiné de l'épaisseur d'un montant.
 - `montants doublés` met deux montants de chaque côté de l'ouverture : celui qui
   la touche porte le linteau, l'autre monte jusqu'à la sablière.
+- `coulissante` fait glisser les panneaux d'une porte au lieu de les faire
+  tourner. `divisée en 2 x 1` en donne le nombre : de deux, le second glisse
+  devant le premier ; de trois, celui du milieu ; de quatre, les deux du milieu
+  s'écartent. Un panneau seul, comme la porte d'un ascenseur, entre dans le mur,
+  vers son début.
+- `seuil 30` pose sous une porte un seuil d'aluminium de 30 mm de haut, sur toute
+  l'épaisseur du mur.
 
 ### Un type de toit et un type de dalle
 
@@ -307,6 +324,11 @@ type dalle PB (Plancher sur solives)
             entre les solives, isolation (Laine minérale)
         19 structure (Fourrures 1x3), fourrures 64 aux 600
 
+type dalle TE (Terrasse de cèdre)
+    couches, de haut en bas
+        32 revêtement (Planches de cèdre)
+        184 structure (Solives 2x8), solives 38 aux 400, solive de rive 76
+
 type toit TC (Versant à chevrons)
     couches, de haut en bas
         6 revêtement (Bardeaux d'asphalte)
@@ -318,6 +340,11 @@ type toit TC (Versant à chevrons)
 `talon` est la hauteur des fermes à la face des murs : il laisse la place de
 l'isolant au-dessus d'eux. Les fermes portent un toit à deux versants ; les
 chevrons, un versant.
+
+`solive de rive 76` ferme une dalle au bout de ses solives, par une pièce de
+76 mm (deux de 38 mm) ; une solive longe aussi chacun de ses autres côtés. Elle
+va dans une terrasse ou un balcon ; dans un plancher, une `lisse` le long des
+murs en tient lieu.
 
 ### Les autres types
 
@@ -338,7 +365,7 @@ type meuble TC (Tabouret à trois pieds)
 
 | Type | Ce que dit `géométrie:` | `matériau:` |
 | --- | --- | --- |
-| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `embrasure`, `divisée en 2 x 4`, `cadre`, et pour une porte `coulissante`, `seuil` | le cadre, puis le verre |
 | `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
 | `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
@@ -698,6 +725,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `montants 38 aux 400` | `studs 38 every 400` |
 | `entre les montants` | `between the studs` |
 | `solives`, `entre les solives` | `joists`, `between the joists` |
+| `solive de rive` | `rim joist` |
 | `fermes`, `fourrures` | `trusses`, `furring` |
 | `chevrons`, `entre les chevrons` | `rafters`, `between the rafters` |
 | `talon`, `embrasure`, `limons` | `heel`, `lining`, `stringers` |
@@ -711,6 +739,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `tuyau`, `conduit`, `câble`, `appareil` | `pipe`, `duct`, `cable`, `device` |
 | `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
 | `montants doublés` | `doubled studs` |
+| `coulissante`, `seuil` | `sliding`, `threshold` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
 | `résistance au feu` | `fire rating` |
