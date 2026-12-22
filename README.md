@@ -64,8 +64,9 @@ view, brings the camera to it. The *Text* tab beside it holds the text of the
 project in [Voice Building Modeling](Language/README.md): each change shows in
 3D, and the problems found are listed under it. *Examples* also holds a
 wood-frame house, detailed from its footings to its electrical circuits, and
-Fallingwater by Frank Lloyd Wright, with its site and its furniture; the list
-beside it cuts the house at a level, or from top to bottom to show its joints.
+Fallingwater by Frank Lloyd Wright, with its site, its furniture, its concrete
+structure and its pipes and wiring, partly assumed; the list beside it cuts the
+house at a level, or from top to bottom to show its joints.
 *Open* takes a `.vbm` project or an IFC model, *Save* downloads the text of one
 kept on the device, *Export* gives the project as an IFC model for another BIM
 tool, and *Claude* lets [Claude change the
