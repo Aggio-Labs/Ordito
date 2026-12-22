@@ -1,5 +1,6 @@
 // Language/Framing.ts - cuts a wall of Voice Building Modeling around its openings, and works out the
-// studs, the plates and the lintels of a framed layer, with what fills the room between them
+// studs, the plates and the lintels of a framed layer, with what fills the room between them, and the
+// boards that trim the openings
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { Millimetres, Studs } from './Model'
@@ -152,4 +153,76 @@ export function frameWall(face: Panel, holes: FramedHole[], studs: Studs): Frami
     ;[...plates, ...around, ...carrying, ...upright.map(standing)].forEach((piece) => lay(piece, members))
     steps.map(standing).forEach((piece) => lay(piece, stepped))
     return { members, studs: stepped, between: cutAround(face, [...holes, ...members, ...stepped]) }
+}
+
+/** The hole of an opening, with the width of its casing and the thickness of its lining when it has some. */
+export interface TrimmedHole extends Panel {
+    casing?: Millimetres
+    lining?: Millimetres
+}
+
+/** The boards that trim an opening. */
+export interface Trim {
+    /** Those around it, on the face of the wall. */
+    casing: Panel[]
+    /** Those against its edges, in the wall. */
+    lining: Panel[]
+}
+
+/**
+ * Works out the boards that trim each opening of a wall. Openings that touch are trimmed as one: no
+ * board goes over another opening, nor between two of them. An opening down to the bottom of the
+ * wall, a door, has none under it.
+ *
+ * @param face - The whole face of the wall.
+ * @param holes - The holes of the openings.
+ */
+export function trimOpenings(face: Panel, holes: TrimmedHole[]): Trim[] {
+    const laid: Panel[] = []
+    return holes.map((hole) => {
+        const [left, right] = hole.along
+        const [bottom, top] = hole.up
+        const isRaised = bottom > face.up[0]
+        const trim: Trim = { casing: [], lining: [] }
+
+        const wide = hole.casing ?? 0
+        const foot = isRaised ? bottom - wide : bottom
+        const boards: Panel[] = [
+            { along: [left - wide, left], up: [foot, top + wide] },
+            { along: [right, right + wide], up: [foot, top + wide] },
+            { along: [left, right], up: [top, top + wide] },
+            ...(isRaised ? [{ along: [left, right] as Range, up: [foot, bottom] as Range }] : []),
+        ]
+        for (const { along, up } of wide > 0 ? boards : []) {
+            const held: Panel = {
+                along: [Math.max(face.along[0], along[0]), Math.min(face.along[1], along[1])],
+                up: [Math.max(face.up[0], up[0]), Math.min(face.up[1], up[1])],
+            }
+            if (held.along[1] > held.along[0] && held.up[1] > held.up[0]) {
+                const cut = cutAround(held, [...holes, ...laid])
+                trim.casing.push(...cut)
+                laid.push(...cut)
+            }
+        }
+
+        // A board stops where another opening is on the other side of the edge it lines.
+        const thick = Math.min(hole.lining ?? 0, (right - left) / 2, (top - bottom) / 2)
+        const others = holes.filter((other) => other !== hole)
+        const line = (board: Panel, across: Millimetres, upwards: Millimetres): void => {
+            const beyond = others.map(({ along, up }): Panel => ({
+                along: [along[0] + across, along[1] + across],
+                up: [up[0] + upwards, up[1] + upwards],
+            }))
+            trim.lining.push(...cutAround(board, [...beyond, ...trim.lining]))
+        }
+        if (thick > 0) {
+            line({ along: [left, left + thick], up: [bottom, top] }, thick, 0)
+            line({ along: [right - thick, right], up: [bottom, top] }, -thick, 0)
+            line({ along: [left, right], up: [top - thick, top] }, 0, -thick)
+            if (isRaised) {
+                line({ along: [left, right], up: [bottom, bottom + thick] }, 0, thick)
+            }
+        }
+        return trim
+    })
 }

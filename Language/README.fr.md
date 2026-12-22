@@ -254,6 +254,15 @@ type fenêtre F1 (Fenêtre du salon)
   mur à montants. Sans lui, le linteau est dessiné de l'épaisseur d'un montant.
 - `montants doublés` met deux montants de chaque côté de l'ouverture : celui qui
   la touche porte le linteau, l'autre monte jusqu'à la sablière.
+- `encadrement 19 x 89 en pin` pose des planches autour de l'ouverture, sur la
+  face intérieure du mur : leur épaisseur, leur largeur, et leur matériau au
+  besoin.
+- `soufflage 19 en pin` habille l'ouverture de planches, de son cadre jusqu'à la
+  face intérieure du mur.
+
+Des ouvertures qui se touchent, comme une porte, la fenêtre à côté et l'imposte
+au-dessus, sont habillées d'un seul tenant, sans rien entre elles. Une porte n'a
+pas de planche dessous. Sans matériau, les planches sont blanches.
 
 ### Les autres types
 
@@ -274,7 +283,7 @@ type meuble TC (Tabouret à trois pieds)
 
 | Type | Ce que dit `géométrie:` | `matériau:` |
 | --- | --- | --- |
-| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `encadrement`, `soufflage`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
 | `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
 | `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
@@ -488,6 +497,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `entre les montants` | `between the studs` |
 | `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
 | `montants doublés` | `doubled studs` |
+| `encadrement`, `soufflage` | `casing`, `jamb extension` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
 | `résistance au feu` | `fire rating` |

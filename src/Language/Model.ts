@@ -126,6 +126,10 @@ export interface ObjectType {
     lintel?: Millimetres
     /** Two studs on each side of a door or a window: one that carries its lintel, one beside it. */
     doubled?: boolean
+    /** The boards around a door or a window, on the interior face of its wall. */
+    casing?: { thickness: Millimetres; width: Millimetres; material?: string }
+    /** The boards that line it, from its frame to the interior face of its wall. */
+    lining?: { thickness: Millimetres; material?: string }
     /** The third measure of a size: the height of a piece of furniture. */
     third?: Millimetres
     /** The diameter of a round column. */
@@ -808,6 +812,16 @@ function readTypeGeometry(node: Node, type: ObjectType): void {
             case 'doubled':
                 type.doubled = true
                 break
+            case 'casing':
+                type.casing = {
+                    thickness: lengthOf(field('thickness')),
+                    width: lengthOf(field('width')),
+                    material: field('material')?.text,
+                }
+                break
+            case 'lining':
+                type.lining = { thickness: lengthOf(field('thickness')), material: field('material')?.text }
+                break
             case 'round':
                 type.round = value
                 break
@@ -954,6 +968,8 @@ function checkReferences(
     for (const type of project.types) {
         material(type.material, type.line)
         material(type.second, type.line)
+        material(type.casing?.material, type.line)
+        material(type.lining?.material, type.line)
         for (const layer of type.layers) {
             material(layer.material, type.line)
             material(layer.between?.material, type.line)

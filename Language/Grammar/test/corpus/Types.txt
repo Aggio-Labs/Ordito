@@ -124,3 +124,53 @@ type mur M2 (Mur à montants)
   (between
     role: (role)
     text: (text)))
+
+================================================================================
+The casing and the lining of a type, in French and in English
+================================================================================
+
+type fenêtre F2 (Imposte)
+    géométrie: 2114 x 400, encadrement 19 x 89 en pin, soufflage 19 en pin
+type window F3 (Transom)
+    geometry: 2114 x 400, casing 19 x 89, jamb extension 19 of pine
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text))
+  (geometry
+    (size
+      width: (length
+        (number))
+      height: (length
+        (number)))
+    (casing
+      thickness: (length
+        (number))
+      width: (length
+        (number))
+      material: (identifier))
+    (lining
+      thickness: (length
+        (number))
+      material: (identifier)))
+  (type
+    name: (identifier)
+    text: (text))
+  (geometry
+    (size
+      width: (length
+        (number))
+      height: (length
+        (number)))
+    (casing
+      thickness: (length
+        (number))
+      width: (length
+        (number)))
+    (lining
+      thickness: (length
+        (number))
+      material: (identifier))))

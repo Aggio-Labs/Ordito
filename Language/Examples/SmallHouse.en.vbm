@@ -50,7 +50,7 @@ type window F1 (Living room window)
     properties: exterior, thermal transmittance 1.22 W/m²K
 
 type window F2 (Kitchen window)
-    geometry: 1200 x 1000, sill 1000
+    geometry: 1200 x 1000, sill 1000, casing 19 x 89, jamb extension 19
     properties: exterior, thermal transmittance 1.22 W/m²K
 
 type window F3 (Bedroom window)
