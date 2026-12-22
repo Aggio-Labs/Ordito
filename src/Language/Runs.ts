@@ -113,12 +113,15 @@ function addNetwork(pieces: Pieces, type: ObjectType, points: RunPoint[], materi
         }
         way.normalize()
         if (radius > 0) {
-            const pipe = new THREE.CylinderGeometry(radius, radius, length, radius < 0.02 ? 8 : 20)
+            // A building has thousands of elbows of cable: the small ones are drawn with few faces.
+            const [around, along] = radius < 0.01 ? [6, 3] : radius < 0.02 ? [8, 4] : [20, 10]
+            const pipe = new THREE.CylinderGeometry(radius, radius, length, around)
             pipe.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(upwards, way))
             pipe.translate(...from.clone().add(to).multiplyScalar(0.5).toArray())
             pieces.add(pipe, material)
             if (index > 0) {
-                pieces.add(new THREE.SphereGeometry(radius, 16, 10).translate(...from.toArray()), material)
+                const elbow = new THREE.SphereGeometry(radius, Math.min(around, 16), along)
+                pieces.add(elbow.translate(...from.toArray()), material)
             }
             continue
         }
