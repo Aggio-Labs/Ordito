@@ -46,6 +46,7 @@
 (wall type: (identifier) @reference)
 (opening type: (identifier) @reference)
 (top level: (identifier) @reference)
+(top under: (identifier) @reference)
 (roof walls: (identifier) @reference)
 (roof type: (identifier) @reference)
 (roof gables: (identifier) @reference)
@@ -73,6 +74,7 @@
 (shape_name) @value
 (species) @value
 (offset towards: _ @value)
+(descent towards: _ @value)
 
 ; The rest of each line, in grey, so it reads as a sentence: the linking words.
 [

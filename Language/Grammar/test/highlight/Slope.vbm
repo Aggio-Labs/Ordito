@@ -1,0 +1,12 @@
+# Slope.vbm - the colours of a slope of a roof, and of a wall that goes up to it.
+au rdc
+    versant V-1 en TC, contour A/1, B/1 et B/2, pente 4/12 vers le nord, pied à 2600
+#   ^ kind
+#           ^ name
+#                  ^ reference
+#                                                     ^ value
+#                                                                  ^ value
+#                                                                                ^ value
+    mur M-1 en ME, de A/1 à B/1, sous V-1 et V-2
+#                                     ^ reference
+#                                             ^ reference

@@ -116,3 +116,147 @@ on toit
     walls: (identifier)
     from: (identifier)
     to: (identifier)))
+
+================================================================================
+A slope of a roof with its hole, and a wall under two slopes, in French
+================================================================================
+
+au rdc
+    versant V-1 en TC, contour A/1, B/1 et B/2, pente 4/12 vers le nord, pied à 2600
+        trémie T-1, contour A/1, B/1 et B/2
+    mur est en M1, de B/1 à B/2, structure sur l'axe, sous V-1 et V-2, base 200
+    mur nord en M1, de A/1 à B/1, sous V-1; 2kpPpPcIPlgTuq4t_87FQb
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (outline
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (descent
+      (slope))
+    (foot
+      (length
+        (number))))
+  (void
+    (identifier)
+    (outline
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))))
+  (wall
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (justify)
+    (top
+      (identifier)
+      (identifier))
+    (base
+      (length
+        (number))))
+  (wall
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (top
+      (identifier))
+    (guid
+      (guid_value))))
+
+================================================================================
+Slopes down to each side, in English and in French
+================================================================================
+
+on rdc
+    slope V-1 of TC, outline A/1, B/1 and B/2, pitch 9.5/12 down to the south, foot at -260
+    wall est of M1, from B/1 to B/2, under V-1 and V-2
+    versant V-2 en TC, contour A/1, B/1 et B/2, pente 4/12 vers l'ouest, pied à 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (outline
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (descent
+      (slope))
+    (foot
+      (length
+        (number))))
+  (wall
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (top
+      (identifier)
+      (identifier)))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (outline
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (descent
+      (slope))
+    (foot
+      (length
+        (number)))))
