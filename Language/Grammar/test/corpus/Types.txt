@@ -461,3 +461,150 @@ type slab TF (Deck)
       (rim
         (length
           (number))))))
+
+================================================================================
+A material has a finish, and two colours laid as a chessboard
+================================================================================
+
+matériaux
+    p (Porte) aspect chêne blanc, verni
+    t (Tiles) look small tile 100, matte, in hexagons, chequered dark grey, colour white
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (finish))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number)))
+    (finish)
+    (laying)
+    (checks
+      shade: (shade)
+      colour: (identifier))
+    colour: (identifier)))
+
+================================================================================
+A material laid in a way of its own, and one of a look alone
+================================================================================
+
+matériaux
+    c (Carreaux) aspect céramique 600 x 300, joint 3 gris foncé, joints au tiers, vertical, couleur blanc
+    t (Tiles) look tile 600 x 300, joint 3 dark grey, joints at a third, vertical, colour white
+    b (Bardeaux) aspect bardeau d'asphalte
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number))
+      height: (length
+        (number)))
+    (joint
+      width: (length
+        (number))
+      colour: (identifier)
+      shade: (shade))
+    (laying)
+    (direction)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number))
+      height: (length
+        (number)))
+    (joint
+      width: (length
+        (number))
+      shade: (shade)
+      colour: (identifier))
+    (laying)
+    (direction)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)))
+
+================================================================================
+The types of a street
+================================================================================
+
+type bordure BO (Bordure)
+    géométrie: 150 x 450
+
+type marking CA (Lines of the stalls)
+    geometry: 100 x 5500
+
+type appareil BI (Borne)
+    géométrie: forme borne d'incendie, 400 x 400 x 900
+
+type device PR (Reserved stall)
+    geometry: shape reserved parking sign, 300 x 60 x 2400
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (shape
+      (shape_name))
+    (size
+      (length
+        (number))
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (shape
+      (shape_name))
+    (size
+      (length
+        (number))
+      (length
+        (number))
+      (length
+        (number)))))

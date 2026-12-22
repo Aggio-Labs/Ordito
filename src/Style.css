@@ -1163,6 +1163,150 @@ select.button {
     accent-color: var(--accent);
 }
 
+/* The window of the materials: a picture beside each name, as high as a finger */
+.materials {
+    display: grid;
+    clear: both;
+    gap: 0.6rem;
+    padding-top: 0.6rem;
+}
+
+.materials > .button {
+    justify-self: start;
+}
+
+.materials .field {
+    width: 100%;
+
+    /* Smaller, the tablet would zoom in on the field */
+    font-size: 1rem;
+}
+
+.material-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.material-list li + li {
+    margin-top: 0.4rem;
+}
+
+.material-list .button,
+.material-look {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: 0.35rem;
+    line-height: 1.3;
+    text-align: left;
+    white-space: normal;
+}
+
+.materials small {
+    display: block;
+    font-weight: 400;
+    color: var(--ink-soft);
+}
+
+.material-swatch {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.35rem;
+}
+
+.material-form {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.material-form details > * + * {
+    margin-top: 0.6rem;
+}
+
+.material-places ul {
+    margin: 0 0 0.6rem;
+    padding-left: 1.1rem;
+}
+
+.material-places p {
+    margin-bottom: 0.6rem;
+}
+
+.material-places.is-used + .note-buttons .material-remove {
+    display: none;
+}
+
+.material-form summary {
+    padding: 0.7rem 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.material-field {
+    display: grid;
+    gap: 0.2rem;
+    align-content: end;
+}
+
+.material-field > span {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+}
+
+.material-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.material-colour {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+    gap: 0.4rem;
+}
+
+.material-colour input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.75rem;
+    padding: 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+}
+
+.material-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.material-grid .button {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+    height: auto;
+    min-height: 7.6rem;
+    padding: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.material-grid .material-swatch {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    background: var(--line);
+}
+
 /* The ways the models are drawn, two by two */
 .modes {
     display: grid;

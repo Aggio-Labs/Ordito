@@ -44,18 +44,18 @@ matériaux
     acier (Acier galvanisé) aspect métal, couleur gris
     clin (Clin de bois peint) aspect clin, couleur 5F7480
     platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B08457
-    garniture (Bois peint blanc) aspect uni, couleur blanc
+    garniture (Bois peint blanc) aspect bois, peint, couleur blanc
     epinette (Épinette-pin-sapin, no 2 ou mieux) aspect bois, couleur E3C08A
-    lvl (Bois de placage stratifié (LVL)) aspect bois, couleur C99A5B
-    bardeau (Bardeaux d'asphalte) aspect gravier, couleur gris foncé
-    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    lvl (Bois de placage stratifié (LVL)) aspect bois lamellé, couleur C99A5B
+    bardeau (Bardeaux d'asphalte) aspect bardeau d'asphalte, couleur gris foncé
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
     erable (Lames d'érable) aspect bois, couleur D9B27C
-    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
-    laine (Laine minérale) aspect tissu, couleur EAA9B4
-    rigide (Laine minérale rigide) aspect tissu, couleur C9B36A
-    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
-    urethane (Uréthane giclé, 32 kg/m³) aspect uni, couleur E9D9A0
-    cellulose (Cellulose soufflée) aspect tissu, couleur B9B4A8
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    rigide (Laine minérale rigide) aspect laine, couleur C9B36A
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
+    urethane (Uréthane giclé, 32 kg/m³) aspect mousse, couleur E9D9A0
+    cellulose (Cellulose soufflée) aspect laine, couleur B9B4A8
     caillou (Pierre nette 20 mm) aspect gravier, couleur gris
     gazon (Terre végétale et gazon) aspect herbe, couleur vert
     remblai (Remblai drainant) aspect gravier, couleur brun clair
@@ -69,8 +69,24 @@ matériaux
     nmd-240 (Câble NMD90 pour 240 V) aspect uni, couleur rouge
     plastique (Plastique blanc) aspect uni, couleur F4F4F0
     coffret (Coffret d'acier peint) aspect métal, couleur gris foncé
-    email (Porcelaine émaillée) aspect uni, couleur blanc
+    email (Porcelaine émaillée) aspect uni, lustré, couleur blanc
     etoffe (Tissu gris) aspect tissu, couleur gris
+    parquet-erable (Lames d'érable clouées) aspect parquet, couleur D9B27C
+    beton-trottoir (Béton de trottoir, balayé) aspect béton 1500 x 1500, joint 6 gris, joints alignés, couleur C9C6BD
+    beton-bordure (Béton de bordure) aspect bordure de béton
+    jaune-route (Peinture jaune de marquage) aspect peinture au sol, couleur E9B824
+    fonte (Fonte) aspect métal, couleur 4B4A48
+    acier-mobilier (Acier galvanisé peint gris) aspect métal, couleur 6B7176
+    rouge-borne (Fonte peinte rouge) aspect métal, couleur C2281D
+    blanc-borne (Fonte peinte blanche) aspect métal, couleur EDEDEA
+    pin-traite (Pin rouge traité) aspect bois, vertical, couleur 7A6248
+    tuyau-bleu (PVC bleu, aqueduc) aspect uni, couleur 2F6FC4
+    tuyau-vert (PVC vert, égout sanitaire) aspect uni, couleur 4E8A4A
+    tuyau-gris (PVC et béton, égout pluvial) aspect uni, couleur A6A8A8
+    tuyau-jaune (Polyéthylène jaune, gaz) aspect uni, couleur F0B81E
+    fil (Conducteur aérien) aspect uni, couleur 26282B
+    asphalte (Asphalte) aspect asphalte, couleur 45474A
+    pave (Pavé de béton) aspect pavé, couleur B7B2A8
 
 # Les murs. Les couches se suivent d'un mur à la rive du plancher, pour que l'isolant et le pare-air ne s'arrêtent pas.
 
@@ -156,7 +172,7 @@ type dalle SP (Support de plancher)
 
 type dalle FE (Plancher d'érable)
     couches, de haut en bas
-        19 finition (Lames d'érable clouées) en erable
+        19 finition (Lames d'érable clouées) en parquet-erable
 
 type dalle FC (Plancher de céramique)
     couches, de haut en bas
@@ -501,6 +517,112 @@ type meuble SE1 (Laveuse ou sécheuse)
 type meuble TP (Tapis)
     géométrie: forme tapis, 2400 x 1700 x 10
     matériau: etoffe
+
+# Les types du site : la rue, le stationnement, les plantations et les réseaux enfouis.
+
+type dalle TRO (Trottoir de béton)
+    géométrie: épaisseur 150
+    matériau: beton-trottoir
+
+type dalle GAZ (Bande gazonnée)
+    géométrie: épaisseur 300
+    matériau: gazon
+
+type toit ABT (Abaissé de trottoir en béton)
+    couches, de haut en bas
+        150 revêtement (Abaissé de trottoir en béton) en beton-trottoir
+
+type bordure BDR (Bordure de béton)
+    géométrie: 150 x 450
+    matériau: beton-bordure
+
+type dalle AST (Asphalte)
+    géométrie: épaisseur 160
+    matériau: asphalte
+
+type marquage TIR (Ligne axiale, tirets de 3 m)
+    géométrie: 3000 x 100
+    matériau: jaune-route
+
+type appareil LMP (Lampadaire de rue, 8 m)
+    géométrie: forme lampadaire, 180 x 1900 x 8000
+    matériau: acier-mobilier
+
+type appareil INC (Borne d'incendie)
+    géométrie: forme borne d'incendie, 400 x 400 x 900
+    matériau: rouge-borne et blanc-borne
+
+type appareil PNO (Stationnement interdit, borne)
+    géométrie: forme panneau d'interdiction, 300 x 60 x 2600
+    matériau: acier-mobilier
+
+type tuyau AQ2 (Conduite d'aqueduc 200)
+    géométrie: rond 220
+    matériau: tuyau-bleu
+
+type tuyau PL4 (Égout pluvial 450)
+    géométrie: rond 540
+    matériau: tuyau-gris
+
+type tuyau SA3 (Égout sanitaire 300)
+    géométrie: rond 325
+    matériau: tuyau-vert
+
+type tuyau GZ1 (Conduite de gaz 60)
+    géométrie: rond 60
+    matériau: tuyau-jaune
+
+type appareil REG69 (Regard d'égout de 3.45 m)
+    géométrie: forme regard, 1200 x 1200 x 3450
+    matériau: beton-bordure et fonte
+
+type appareil REG77 (Regard d'égout de 3.85 m)
+    géométrie: forme regard, 1200 x 1200 x 3850
+    matériau: beton-bordure et fonte
+
+type appareil PUI36 (Puisard de 1.8 m)
+    géométrie: forme puisard, 600 x 600 x 1800
+    matériau: beton-bordure et fonte
+
+type tuyau PL2 (Conduite pluviale 250)
+    géométrie: rond 270
+    matériau: tuyau-gris
+
+type tuyau AQ1 (Branchement d'eau 150)
+    géométrie: rond 170
+    matériau: tuyau-bleu
+
+type appareil POT (Poteau électrique et transformateur)
+    géométrie: forme poteau électrique, 2400 x 300 x 10500
+    matériau: pin-traite et acier-mobilier
+
+type appareil POE (Poteau électrique de bois, 10.5 m)
+    géométrie: forme poteau électrique, 2400 x 300 x 10500
+    matériau: pin-traite
+
+type câble FIL (Ligne aérienne)
+    géométrie: rond 20
+    matériau: fil
+
+type dalle BNP (Bande pavée)
+    géométrie: épaisseur 160
+    matériau: pave
+
+type tuyau SA1 (Branchement sanitaire 135)
+    géométrie: rond 140
+    matériau: tuyau-vert
+
+type tuyau AQ0 (Branchement d'eau 25)
+    géométrie: rond 40
+    matériau: tuyau-bleu
+
+type tuyau PL1 (Branchement pluvial 150)
+    géométrie: rond 160
+    matériau: tuyau-gris
+
+type câble FBT (Branchement aérien)
+    géométrie: rond 26
+    matériau: fil
 
 au sous-sol
     # La fondation : semelle sous le gel, mur de 200 mm, dalle flottante isolée dessous.
@@ -1094,6 +1216,114 @@ au toit
 
 au rdc
     # Le sol autour : cacher « SO-1 » pour voir la fondation et le drain.
+    # Le terrain et la rue au sud. Le sol de la fosse d'excavation est « SO-1 ».
+    terrain TER en gazon, contour A/1 décalé 13000 ouest 22500 sud,
+            E/1 décalé 13400 est 22500 sud, E/3 décalé 13400 est 9900 nord,
+            A/3 décalé 13000 ouest 9900 nord, A/1 décalé 13000 ouest 22500 sud,
+            A/1 décalé 3500 ouest 3500 sud, A/3 décalé 3500 ouest 3500 nord,
+            E/3 décalé 3500 est 3500 nord,
+            E/1 décalé 3500 est 3500 sud et A/1 décalé 3500 ouest 3500 sud; 1uC$8GgeLmviJE5keHN5eT
+        courbe à -500, par A/1 décalé 13000 ouest 22500 sud,
+                E/1 décalé 13400 est 22500 sud, E/3 décalé 13400 est 9900 nord,
+                A/3 décalé 13000 ouest 9900 nord et A/1 décalé 13000 ouest 22500 sud
+    # La rue : le trottoir de 1.8 m, la bande des arbres et des équipements, les bordures, la chaussée.
+    dalle TRO-1 en TRO, contour A/1 décalé 13000 ouest 8800 sud, E/1 décalé 13400 est 8800 sud,
+            E/1 décalé 13400 est 7000 sud et A/1 décalé 13000 ouest 7000 sud, dessus à -480; 0K52dRukEaOa8vpsW5TPBs
+    dalle GAZ-1 en GAZ, contour A/1 décalé 13000 ouest 10300 sud, E/1 décalé 5400 est 10300 sud,
+            E/1 décalé 5400 est 8800 sud et A/1 décalé 13000 ouest 8800 sud, dessus à -495; 2TIL_mSm7MMHJ1m$AIc0YQ
+    dalle GAZ-2 en GAZ, contour E/1 décalé 8400 est 10300 sud, E/1 décalé 13400 est 10300 sud,
+            E/1 décalé 13400 est 8800 sud et E/1 décalé 8400 est 8800 sud, dessus à -495; 08feCCMlCtbtgi1fuNf7ym
+    versant ABT-1 en ABT, contour E/1 décalé 5400 est 10300 sud, E/1 décalé 8400 est 10300 sud,
+            E/1 décalé 8400 est 8800 sud et E/1 décalé 5400 est 8800 sud,
+            pente 1.04/12 vers le sud, pied à -760.6; 0fyz18t5xiSBTqPZ1gbTwQ
+    bordure BDR-1 en BDR,
+            le long de A/1 décalé 13000 ouest 10375 sud et E/1 décalé 5400 est 10375 sud,
+            centrée sur l'axe, dessus à -480; 1KrmHtYepTc2cTFJSney9L
+    bordure BDR-2 en BDR, le long de E/1 décalé 5400 est 10375 sud et E/1 décalé 8400 est 10375 sud,
+            centrée sur l'axe, dessus à -610; 0p8J$fLfi6khcDa7_E4P5p
+    bordure BDR-3 en BDR, le long de E/1 décalé 8400 est 10375 sud et E/1 décalé 13400 est 10375 sud,
+            centrée sur l'axe, dessus à -480; 2YTTztAl3FYMIvY0SW8$Oa
+    dalle AST-1 en AST, contour A/1 décalé 13000 ouest 18450 sud, E/1 décalé 13400 est 18450 sud,
+            E/1 décalé 13400 est 10450 sud et A/1 décalé 13000 ouest 10450 sud, dessus à -630; 2czzgnCmEIITRDfGjPx9jb
+    bordure BDR-4 en BDR,
+            le long de A/1 décalé 13000 ouest 18525 sud et E/1 décalé 13400 est 18525 sud,
+            centrée sur l'axe, dessus à -480; 23NqqsyXhUACzY7JHCK9bn
+    dalle TRO-2 en TRO, contour A/1 décalé 13000 ouest 20400 sud, E/1 décalé 13400 est 20400 sud,
+            E/1 décalé 13400 est 18600 sud et A/1 décalé 13000 ouest 18600 sud, dessus à -480; 15FpuC99eb$UQKsXESlAJV
+    marquage TIR-1 en TIR,
+            le long de A/1 décalé 11500 ouest 14450 sud et E/1 décalé 11900 est 14450 sud, base -630,
+            aux 9000; 1OSPeYsMUv69zP61acZTIH
+    appareil LMP-1 en LMP, à A/1 décalé 6000 ouest 9900 sud, base -495; 2vHdDaKt2bThpxdXLwdNJl
+    appareil LMP-2 en LMP, à E/1 décalé 10900 est 9900 sud, base -495; 0PJg_b8bZtKaC1H3rfYp8C
+    appareil INC-1 en INC, à E/1 décalé 2900 est 9400 sud, base -495; 0vmnvdHaiv9KjIaJTA3Htu
+    appareil PNO-1 en PNO, à E/1 décalé 4400 est 9400 sud, base -495; 3VpMt2_SEc3VGycGp9q8Qn
+    # Sous la rue : l'aqueduc sous 2.3 m de sol contre le gel, l'égout pluvial, l'égout sanitaire plus bas, le gaz sous le trottoir.
+    tuyau AQ2-1 en AQ2,
+            le long de A/1 décalé 13000 ouest 12250 sud -3080 haut et E/1 décalé 13400 est 12250 sud -3080 haut; 2YU0Imkkx92VDvokg19Ox8
+    tuyau PL4-1 en PL4,
+            le long de A/1 décalé 13000 ouest 14150 sud -3630 haut et E/1 décalé 13400 est 14150 sud -3630 haut; 0RK1xZ9YidQTCXIoM8t0tK
+    tuyau SA3-1 en SA3,
+            le long de A/1 décalé 13000 ouest 15950 sud -4130 haut et E/1 décalé 13400 est 15950 sud -4130 haut; 1CDZ4oT5rnuo4zPSy$NBjp
+    tuyau GZ1-1 en GZ1,
+            le long de A/1 décalé 13000 ouest 7900 sud -1380 haut et E/1 décalé 13400 est 7900 sud -1380 haut; 3riw9yE6XldKYVj7uxCZz_
+    appareil REG-1 en REG69, à A/1 décalé 2000 est 14150 sud, base -4076; 1FwSjw29UHGUHiUcFm4kEA
+    appareil REG-2 en REG77, à B/1 décalé 300 est 15950 sud, base -4476; 3FgtjjCdv_qrH9P61rZqm$
+    appareil PUI-1 en PUI36, à A/1 décalé 8000 ouest 10780 sud, base -2426; 2kSch8yHswGrDfk19L$lp1
+    tuyau PL2-1 en PL2,
+            le long de A/1 décalé 8000 ouest 10780 sud -1880 haut et A/1 décalé 8000 ouest 14150 sud -3530 haut; 0G7jBhwnfLTp3WNMhpgwZm
+    appareil PUI-2 en PUI36, à A/1 décalé 8000 ouest 18120 sud, base -2426; 0uIA81j$TddnZUOn5WrzE5
+    tuyau PL2-2 en PL2,
+            le long de A/1 décalé 8000 ouest 18120 sud -1880 haut et A/1 décalé 8000 ouest 14150 sud -3530 haut; 1lKQMwPabBkCdfRKzj7A6r
+    tuyau AQ1-1 en AQ1, le long de E/1 décalé 2900 est 12250 sud -3080 haut,
+            E/1 décalé 2900 est 9400 sud -3080 haut et E/1 décalé 2900 est 9400 sud -495 haut; 33d_nuRMt1gkuCBX0s9cpF
+    # Le réseau aérien : les poteaux, trois conducteurs, le neutre et les télécommunications.
+    appareil POT-1 en POT, à A/1 décalé 11500 ouest 20750 sud, base -540, tourné 90; 3uJ6P8Q05aat0lS09YkjI8
+    appareil POE-1 en POE, à E/1 décalé 10400 est 20750 sud, base -540, tourné 90; 2urfsR2cOBJtzmlpRz3JUb
+    câble FIL-1 en FIL, le long de A/1 décalé 11360 ouest 19670 sud 9720 haut,
+            A/1 décalé 6110 ouest 19670 sud 9416.8 haut, A/1 décalé 860 ouest 19670 sud 9234.9 haut,
+            B/1 décalé 190 est 19670 sud 9174.3 haut, E/1 décalé 40 est 19670 sud 9234.9 haut,
+            E/1 décalé 5290 est 19670 sud 9416.8 haut et E/1 décalé 10540 est 19670 sud 9720 haut; 30LfpD9Lh3ASmm1_XlIMQe
+    câble FIL-2 en FIL, le long de A/1 décalé 11360 ouest 20318 sud 9720 haut,
+            A/1 décalé 6110 ouest 20318 sud 9416.8 haut, A/1 décalé 860 ouest 20318 sud 9234.9 haut,
+            B/1 décalé 190 est 20318 sud 9174.3 haut, E/1 décalé 40 est 20318 sud 9234.9 haut,
+            E/1 décalé 5290 est 20318 sud 9416.8 haut et E/1 décalé 10540 est 20318 sud 9720 haut; 1iYyFrFSuCBipTDIaUOvb0
+    câble FIL-3 en FIL, le long de A/1 décalé 11360 ouest 21830 sud 9720 haut,
+            A/1 décalé 6110 ouest 21830 sud 9416.8 haut, A/1 décalé 860 ouest 21830 sud 9234.9 haut,
+            B/1 décalé 190 est 21830 sud 9174.3 haut, E/1 décalé 40 est 21830 sud 9234.9 haut,
+            E/1 décalé 5290 est 21830 sud 9416.8 haut et E/1 décalé 10540 est 21830 sud 9720 haut; 0LlAlcq1YbULbv7khL0CIx
+    câble FIL-4 en FIL, le long de A/1 décalé 11360 ouest 20750 sud 7960 haut,
+            A/1 décalé 6110 ouest 20750 sud 7656.8 haut, A/1 décalé 860 ouest 20750 sud 7474.9 haut,
+            B/1 décalé 190 est 20750 sud 7414.3 haut, E/1 décalé 40 est 20750 sud 7474.9 haut,
+            E/1 décalé 5290 est 20750 sud 7656.8 haut et E/1 décalé 10540 est 20750 sud 7960 haut; 0Hnv5EJyDBFACkzCG4GPSP
+    câble FIL-5 en FIL, le long de A/1 décalé 11360 ouest 20750 sud 6360 haut,
+            A/1 décalé 6110 ouest 20750 sud 6056.8 haut, A/1 décalé 860 ouest 20750 sud 5874.9 haut,
+            B/1 décalé 190 est 20750 sud 5814.3 haut, E/1 décalé 40 est 20750 sud 5874.9 haut,
+            E/1 décalé 5290 est 20750 sud 6056.8 haut et E/1 décalé 10540 est 20750 sud 6360 haut; 1W8HivTggyovzB3lt5paHe
+    arbre AR-1, feuillu, à A/1 décalé 2500 ouest 9550 sud, hauteur 5 m; 2bjLiejihuoNcrGZWfH6Rh
+    arbre AR-2, feuillu, à E/1 décalé 600 ouest 9550 sud, hauteur 5 m; 01tBbtqxDvf17SHP_PNnec
+    # L'allée des piétons, l'entrée des autos à côté de la maison, les arbres.
+    dalle BNP-1 en BNP, contour B/1 décalé 200 ouest 7000 sud, C/1 décalé 200 est 7000 sud,
+            C/1 décalé 200 est 1250 sud et B/1 décalé 200 ouest 1250 sud, dessus à -480; 3fmTjdtDk_2JyLXjzuW4Lv
+    dalle AST-2 en AST, contour E/1 décalé 5400 est 7000 sud, E/1 décalé 8400 est 7000 sud,
+            E/2 décalé 8400 est 1100 nord et E/2 décalé 5400 est 1100 nord, dessus à -480; 37tH31rHMJ6DoxZzXBK8Gf
+    arbre AR-3, feuillu, à A/1 décalé 8000 ouest 2500 sud, hauteur 7 m; 0m18XlJLQbLunuG1jAYCaA
+    arbre AR-4, conifère, à A/3 décalé 7500 ouest 900 nord, hauteur 9 m; 1eMywjuz$bqWJppK18lEKw
+    arbre AR-5, feuillu, à B/3 décalé 1200 ouest 6900 nord, hauteur 8 m; 0nLCoPoe5HjNnKkYuEHekv
+    arbre AR-6, feuillu, à E/3 décalé 7900 est 2900 nord, hauteur 7 m; 3Dh2zRDiOuhYOWemQfKESC
+    # Les branchements : ils prolongent jusqu'à la rue l'égout et l'eau froide du sous-sol.
+    tuyau SA1-1 en SA1,
+            le long de D/1 décalé 528 est 2500 sud -3140 haut et D/1 décalé 528 est 15950 sud -4130 haut; 2cRlG0u8BLpbjNJZWluk7z
+    tuyau AQ0-1 en AQ0,
+            le long de E/1 décalé 1600 ouest 2500 sud -3140 haut et E/1 décalé 1600 ouest 12250 sud -3080 haut; 3IdaNbJqymM9B8C1ozDHZB
+    tuyau PL1-1 en PL1,
+            le long de A/1 décalé 900 ouest 900 sud -2900 haut et A/1 décalé 900 ouest 14150 sud -3630 haut; 384OejKVLtt9gEnRGiuKzp
+    câble FBT-1 en FBT, le long de A/1 décalé 11500 ouest 20750 sud 6160 haut,
+            A/1 décalé 9611.7 ouest 17175 sud 5722.2 haut,
+            A/1 décalé 7723.3 ouest 13600 sud 5362.2 haut, A/1 décalé 5835 ouest 10025 sud 5080 haut,
+            A/1 décalé 3946.7 ouest 6450 sud 4875.6 haut,
+            A/1 décalé 2058.3 ouest 2875 sud 4748.9 haut et A/1 décalé 170 ouest 700 nord 4700 haut; 1yfn7BwgqpFvyOQtqsIghY
+    câble FBT-2 en FBT,
+            le long de A/1 décalé 170 ouest 700 nord 4700 haut et A/1 décalé 170 ouest 700 nord 1200 haut; 1PcCAby0q4PftRMjX6aC$8
     dalle SO-1 en SO, contour A/1 décalé 3500 ouest 3500 sud, E/1 décalé 3500 est 3500 sud,
             E/3 décalé 3500 est 3500 nord et A/3 décalé 3500 ouest 3500 nord, dessus à -500; 0gi1X3hhm3YgLjaq2Gu6wg
         trémie SO-T, contour A/1 décalé 2 ouest 2 sud, E/1 décalé 2 est 2 sud,

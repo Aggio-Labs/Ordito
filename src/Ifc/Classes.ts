@@ -3,7 +3,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import { windAngle, type Location } from '../Language/Location'
-import type { FurnitureShape, ObjectKind, Property } from '../Language/Model'
+import type { FurnitureShape, ObjectKind, Property, StreetShape } from '../Language/Model'
 
 /** A class of IFC, and which one of its class an object is (its `PredefinedType`). */
 export interface IfcClass {
@@ -32,6 +32,8 @@ export const classes: Record<ObjectKind, IfcClass> = {
     duct: { name: 'IfcDuctSegment', predefined: 'RIGIDSEGMENT' },
     cable: { name: 'IfcCableSegment', predefined: 'CABLESEGMENT' },
     device: { name: 'IfcDistributionElement' },
+    curb: { name: 'IfcBuildingElementProxy', predefined: 'KERB', isOwn: true },
+    marking: { name: 'IfcBuildingElementProxy', predefined: 'MARKING', isOwn: true },
     terrain: { name: 'IfcGeographicElement', predefined: 'TERRAIN' },
     water: { name: 'IfcGeographicElement', predefined: 'WATER', isOwn: true },
     waterfall: { name: 'IfcGeographicElement', predefined: 'WATERFALL', isOwn: true },
@@ -50,6 +52,22 @@ export const furniture: Partial<Record<FurnitureShape, string>> = {
     bench: 'SOFA',
     bed: 'BED',
     shelf: 'SHELF',
+}
+
+/** What the things of a street are, by their shape: IFC4 has a class for some of them. */
+export const street: Record<StreetShape, IfcClass> = {
+    streetLight: { name: 'IfcLightFixture', predefined: 'POINTSOURCE' },
+    hydrant: { name: 'IfcFireSuppressionTerminal', predefined: 'FIREHYDRANT' },
+    manhole: { name: 'IfcDistributionChamberElement', predefined: 'MANHOLE' },
+    catchBasin: { name: 'IfcDistributionChamberElement', predefined: 'SUMP' },
+    utilityPole: { name: 'IfcBuildingElementProxy', predefined: 'UTILITYPOLE', isOwn: true },
+    sign: { name: 'IfcBuildingElementProxy', predefined: 'SIGN', isOwn: true },
+    stopSign: { name: 'IfcBuildingElementProxy', predefined: 'SIGN', isOwn: true },
+    reservedSign: { name: 'IfcBuildingElementProxy', predefined: 'SIGN', isOwn: true },
+    noParkingSign: { name: 'IfcBuildingElementProxy', predefined: 'SIGN', isOwn: true },
+    treeGrate: { name: 'IfcBuildingElementProxy', predefined: 'TREEGRATE', isOwn: true },
+    parkBench: { name: 'IfcFurniture', predefined: 'NOTDEFINED' },
+    bikeRack: { name: 'IfcFurniture', predefined: 'NOTDEFINED' },
 }
 
 /** The classes a line may ask for with `IFC class`: those written with the attributes of any
@@ -81,6 +99,7 @@ const askable = new Set([
     'IfcCableCarrierSegment',
     'IfcCableSegment',
     'IfcCommunicationsAppliance',
+    'IfcDistributionChamberElement',
     'IfcDuctSegment',
     'IfcElectricAppliance',
     'IfcElectricDistributionBoard',
@@ -101,6 +120,7 @@ const askable = new Set([
     'IfcSpaceHeater',
     'IfcSwitchingDevice',
     'IfcTank',
+    'IfcTransformer',
     'IfcUnitaryControlElement',
     'IfcUnitaryEquipment',
     'IfcValve',

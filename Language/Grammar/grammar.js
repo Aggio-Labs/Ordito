@@ -286,37 +286,62 @@ export default grammar({
                 field('text', $.text),
                 word('aspect', 'look'),
                 field('look', $.look),
-                ',',
-                word('couleur', 'colour'),
-                choice(
-                    seq(
-                        field('colour', $.identifier),
-                        optional(field('shade', alias(choice('clair', 'foncé'), $.shade))),
-                    ),
-                    seq(field('shade', alias(choice('light', 'dark'), $.shade)), field('colour', $.identifier)),
-                ),
+                optional($.piece),
+                repeat(seq(',', choice($.finish, $.joint, $.laying, $.checks, $.direction))),
+                optional(seq(',', word('couleur', 'colour'), $._colour)),
             ),
 
-        look: (_) =>
-            words(
-                ['uni', 'plain'],
-                ['béton', 'concrete'],
-                ['pierre', 'stone'],
-                ['brique', 'brick'],
-                ['dallage', 'paving'],
-                ['roche', 'rock'],
-                ['bois', 'wood'],
-                ['planches', 'boards'],
-                ['clin', 'siding'],
-                ['fibre de verre', 'fibreglass'],
-                ['strié', 'ribbed'],
-                ['métal', 'metal'],
-                ['verre', 'glass'],
-                ['tissu', 'fabric'],
-                ['gravier', 'gravel'],
-                ['herbe', 'grass'],
-                ['eau', 'water'],
+        // A colour by its name, light or dark, or by its six digits.
+        _colour: ($) =>
+            choice(
+                seq(field('colour', $.identifier), optional(field('shade', alias(choice('clair', 'foncé'), $.shade)))),
+                seq(field('shade', alias(choice('light', 'dark'), $.shade)), field('colour', $.identifier)),
             ),
+
+        // How its pieces are laid: `600 x 300, joint 3 gris, joints décalés`. One number is the height
+        // of a course.
+        piece: ($) => seq(field('size', $.length), optional(seq('x', field('height', $.length)))),
+
+        joint: ($) => seq('joint', field('width', $.length), optional($._colour)),
+
+        laying: (_) =>
+            words(
+                ['joints alignés', 'aligned joints'],
+                ['joints décalés', 'staggered joints'],
+                ['joints au tiers', 'joints at a third'],
+                ['joints au hasard', 'random joints'],
+                ['en bâtons rompus', 'in herringbone'],
+                ['en chevrons', 'in chevrons'],
+                ['en panier', 'in basket weave'],
+                ['en hexagones', 'in hexagons'],
+                ['en pastilles', 'in rounds'],
+                ['en écailles', 'in scales'],
+            ),
+
+        direction: (_) => choice('vertical', 'horizontal'),
+
+        // Every other piece takes a second colour.
+        checks: ($) => seq(word('damier', 'chequered'), $._colour),
+
+        // What is done to the surface, as in src/Language/Catalogue.ts.
+        finish: (_) =>
+            words(
+                ['brut', 'raw'],
+                ['mat', 'matte'],
+                ['satiné', 'satin'],
+                ['lustré', 'glossy'],
+                ['poli', 'polished'],
+                ['huilé', 'oiled'],
+                ['teint', 'stained'],
+                ['verni', 'varnished'],
+                ['peint', 'painted'],
+                ['laqué', 'lacquered'],
+                ['vieilli', 'weathered'],
+            ),
+
+        // A standard material, by one word or more: src/Language/Library.ts has their names, and the
+        // check says when there is none of that name.
+        look: (_) => /[\p{L}][\p{L}'’-]*( +[\p{L}][\p{L}'’-]*)*/u,
 
         // Types.
 
@@ -346,6 +371,8 @@ export default grammar({
                             ['conduit', 'duct'],
                             ['câble', 'cable'],
                             ['appareil', 'device'],
+                            ['bordure', 'curb'],
+                            ['marquage', 'marking'],
                         ),
                     ),
                 ),
@@ -514,6 +541,18 @@ export default grammar({
                 ['baignoire', 'bathtub'],
                 ['toilette', 'toilet'],
                 ['lavabo', 'sink'],
+                ['lampadaire', 'street light'],
+                ["borne d'incendie", 'fire hydrant'],
+                ['regard', 'manhole'],
+                ['puisard', 'catch basin'],
+                ['poteau électrique', 'utility pole'],
+                ['panneau', 'sign'],
+                ["panneau d'arrêt", 'stop sign'],
+                ['panneau réservé', 'reserved parking sign'],
+                ["panneau d'interdiction", 'no parking sign'],
+                ["grille d'arbre", 'tree grate'],
+                ['banc', 'park bench'],
+                ['support à vélos', 'bike rack'],
             ),
 
         // What an object without layers is made of; the second material is the one of its cushions,
@@ -685,6 +724,8 @@ export default grammar({
                 ['conduit', 'duct'],
                 ['câble', 'cable'],
                 ['appareil', 'device'],
+                ['bordure', 'curb'],
+                ['marquage', 'marking'],
             ),
 
         _part: ($) =>

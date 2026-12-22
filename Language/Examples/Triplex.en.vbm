@@ -42,31 +42,49 @@ levels
 materials
     beton (Concrete) look concrete, colour light grey
     acier (Painted steel) look metal, colour 4A4F55
-    inox (Stainless steel) look metal, colour C4C8CB
-    garniture (Wood painted white) look plain, colour F4F3EF
+    inox (Stainless steel) look brushed metal, colour C4C8CB
+    garniture (Wood painted white) look wood, painted, colour F4F3EF
     epinette (Spruce-pine-fir) look wood, colour E3C08A
-    gypse (Painted gypsum board) look plain, colour F1EEE6
+    gypse (Painted gypsum board) look matte paint, colour F1EEE6
     chene (Oak) look wood, colour C79A63
     noyer-fonce (Walnut) look wood, colour 6E4A33
-    carreau (Ceramic tiles) look paving, colour light grey
-    laine (Mineral wool) look fabric, colour EAA9B4
-    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    carreau (Ceramic tiles) look tile, colour light grey
+    laine (Mineral wool) look wool, colour EAA9B4
+    xps (Extruded polystyrene) look foam, colour 8FB6D9
     caillou (Compacted clean stone) look gravel, colour grey
     gazon (Topsoil and grass) look grass, colour green
-    asphalte (Asphalt) look gravel, colour 45474A
-    pave (Concrete pavers) look paving, colour B7B2A8
+    asphalte (Asphalt) look asphalt, colour 45474A
+    pave (Concrete pavers) look paver, colour B7B2A8
     vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
-    email (Enamelled porcelain) look plain, colour FAFAF8
+    email (Enamelled porcelain) look plain, glossy, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
-    comptoir-pierre (Quartz) look stone, colour E8E6E0
+    comptoir-pierre (Quartz) look terrazzo, colour E8E6E0
     brique (Red clay brick) look brick, colour A9614A
     noir-air (Air space) look plain, colour 55524E
-    bloc (Concrete block) look concrete, colour A7A39A
+    bloc (Concrete block) look concrete block, colour A7A39A
     corniche (Painted wood and sheet metal) look plain, colour 2F4A43
     planche (Painted treated wood) look wood, colour 9A8F80
     fibre (Fibreglass, slip resistant finish) look fibreglass, colour A9ABA6
     lame-alu (Aluminium planks fitted together, ribbed finish) look ribbed, colour B4B8BB
-    membrane-toit (White membrane) look plain, colour E4E4E0
+    membrane-toit (White membrane) look roof membrane, colour E4E4E0
+    parquet-chene (Oak strips) look strip flooring, colour C79A63
+    beton-trottoir (Sidewalk concrete, broomed) look concrete 1500 x 1500, joint 6 grey, aligned joints, colour C9C6BD
+    beton-bordure (Curb concrete) look concrete kerb
+    jaune-route (Yellow road paint) look floor paint, colour E9B824
+    fonte (Cast iron) look metal, colour 4B4A48
+    acier-mobilier (Galvanized steel, painted grey) look metal, colour 6B7176
+    rouge-borne (Cast iron, painted red) look metal, colour C2281D
+    blanc-borne (Cast iron, painted white) look metal, colour EDEDEA
+    rocaille (River stones) look river gravel
+    pierre-rocaille (Field stone) look rock, colour 8F8A80
+    pin-traite (Treated red pine) look wood, vertical, colour 7A6248
+    bois-banc (Heat-treated ash) look wood, colour 9A6B42
+    tuyau-bleu (Blue PVC, water main) look plain, colour 2F6FC4
+    tuyau-vert (Green PVC, sanitary sewer) look plain, colour 4E8A4A
+    tuyau-gris (PVC and concrete, storm sewer) look plain, colour A6A8A8
+    tuyau-jaune (Yellow polyethylene, gas) look plain, colour F0B81E
+    fil (Overhead conductor) look plain, colour 26282B
+    cedre-cloture (White cedar) look tongue and groove 140, vertical, colour B99468
 
 # The walls, the floors and the roof.
 
@@ -129,7 +147,7 @@ type slab PS (Floor on joists)
 
 type slab FE (Oak floor)
     layers, from the top down
-        19 finish (Oak strips) of chene
+        19 finish (Oak strips) of parquet-chene
 
 type slab FC (Ceramic floor)
     layers, from the top down
@@ -336,6 +354,124 @@ type device CE (Water heater 180 L)
     geometry: shape cylinder, 530 x 530 x 1500
     material: email
 
+# The types of the site: the street, the parking lot, the planting and the buried networks.
+
+type slab TRO (Concrete sidewalk)
+    geometry: thickness 150
+    material: beton-trottoir
+
+type curb BDR (Concrete curb)
+    geometry: 150 x 450
+    material: beton-bordure
+
+type slab AST (Asphalt)
+    geometry: thickness 160
+    material: asphalte
+
+type marking TIR (Centre line, 3 m dashes)
+    geometry: 3000 x 100
+    material: jaune-route
+
+type device LMP (Street light, 8 m)
+    geometry: shape street light, 180 x 1900 x 8000
+    material: acier-mobilier
+
+type device INC (Fire hydrant)
+    geometry: shape fire hydrant, 400 x 400 x 900
+    material: rouge-borne and blanc-borne
+
+type device PNO (No parking, hydrant)
+    geometry: shape no parking sign, 300 x 60 x 2600
+    material: acier-mobilier
+
+type pipe AQ2 (Water main, 200)
+    geometry: round 220
+    material: tuyau-bleu
+
+type pipe PL4 (Storm sewer, 450)
+    geometry: round 540
+    material: tuyau-gris
+
+type pipe SA3 (Sanitary sewer, 300)
+    geometry: round 325
+    material: tuyau-vert
+
+type pipe GZ1 (Gas main, 60)
+    geometry: round 60
+    material: tuyau-jaune
+
+type device REG69 (Sewer manhole, 3.45 m)
+    geometry: shape manhole, 1200 x 1200 x 3450
+    material: beton-bordure and fonte
+
+type device REG77 (Sewer manhole, 3.85 m)
+    geometry: shape manhole, 1200 x 1200 x 3850
+    material: beton-bordure and fonte
+
+type device PUI36 (Catch basin, 1.8 m)
+    geometry: shape catch basin, 600 x 600 x 1800
+    material: beton-bordure and fonte
+
+type pipe PL2 (Storm pipe, 250)
+    geometry: round 270
+    material: tuyau-gris
+
+type pipe AQ1 (Water service, 150)
+    geometry: round 170
+    material: tuyau-bleu
+
+type slab ROC (Tree pit in a rockery)
+    geometry: thickness 1000
+    material: rocaille
+
+type parapet CLO (Cedar fence, 1.8 m)
+    geometry: 40 x 1800
+    material: cedre-cloture
+
+type furniture BNC (Park bench)
+    geometry: shape park bench, 1800 x 600 x 850
+    material: bois-banc and acier-mobilier
+
+type device POT (Utility pole and transformer)
+    geometry: shape utility pole, 2400 x 300 x 10500
+    material: pin-traite and acier-mobilier
+
+type device POE (Wood utility pole, 10.5 m)
+    geometry: shape utility pole, 2400 x 300 x 10500
+    material: pin-traite
+
+type cable FIL (Overhead line)
+    geometry: round 20
+    material: fil
+
+type cable FBT (Overhead service)
+    geometry: round 26
+    material: fil
+
+type pipe AQ0 (Water service, 25)
+    geometry: round 40
+    material: tuyau-bleu
+
+type device CEA (Water entry: valve and meter) IFC class IfcFlowMeter
+    geometry: shape box, 500 x 200 x 250
+    material: fonte
+
+type pipe SA1 (Sanitary service, 135)
+    geometry: round 140
+    material: tuyau-vert
+
+type pipe PL1 (Storm service, 150)
+    geometry: round 160
+    material: tuyau-gris
+
+type pipe GZ0 (Gas service, 26)
+    geometry: round 34
+    material: tuyau-jaune
+
+type device CGA (Gas meter) IFC class IfcFlowMeter
+    geometry: shape box, 450 x 300 x 600
+    material: acier-mobilier
+
 on vide
     # The foundation, under the frost, and its slab.
     footing SE-1 of SE, along A/1 offset 20 east 20 north, D/1 offset 185 west 20 north,
@@ -517,29 +653,164 @@ on rdc
     stair ES-R1 of EX, from D/5 offset 320 west 2150 north to A/5 offset 1400 east 2150 north,
             height 3840, 22 steps, base -900, guard on both sides; 3dBKnHtGoAfrl3LWsCexmr
     # The grounds.
-    terrain TER of gazon, outline A/1 offset 4000 west 7500 south, D/1 offset 7500 south,
-            D/5 offset 7200 north, A/5 offset 4000 west 7200 north, A/1 offset 4000 west 7500 south,
+    # The street: the 1.8 m sidewalk, the strip of the trees and the equipment, the curbs, the roadway.
+    slab TRO-1 of TRO, outline A/1 offset 10000 west 9300 south, D/1 offset 10000 east 9300 south,
+            D/1 offset 10000 east 7500 south and A/1 offset 10000 west 7500 south, top at -850; 3Sn1Kfk6FZo3LV6E_OkcDs
+    slab TRO-2 of TRO, outline A/1 offset 10000 west 10800 south, D/1 offset 10000 east 10800 south,
+            D/1 offset 10000 east 9300 south and A/1 offset 10000 west 9300 south, top at -850; 3TuiKOO7Lv2cefy5dQ4Zid
+        void TRO-2-T1, outline A/1 offset 7100 west 10650 south, A/1 offset 5900 west 10650 south,
+                A/1 offset 5900 west 9450 south and A/1 offset 7100 west 9450 south; 26xkTF0kROsypkENcpLLM4
+        void TRO-2-T2, outline A/1 offset 900 east 10650 south, A/1 offset 2100 east 10650 south,
+                A/1 offset 2100 east 9450 south and A/1 offset 900 east 9450 south; 3quaVBEQRQkcbXMRRD30vy
+        void TRO-2-T3, outline D/1 offset 4300 east 10650 south, D/1 offset 5500 east 10650 south,
+                D/1 offset 5500 east 9450 south and D/1 offset 4300 east 9450 south; 0F7jUXviKnYYP_obmsmP$l
+    curb BDR-1 of BDR,
+            along A/1 offset 10000 west 10875 south and D/1 offset 10000 east 10875 south,
+            centred on the axis, top at -850; 1eACpk98wCFPhseqaqsjwB
+    slab AST-1 of AST, outline A/1 offset 10000 west 19950 south, D/1 offset 10000 east 19950 south,
+            D/1 offset 10000 east 10950 south and A/1 offset 10000 west 10950 south, top at -1000; 3WxKNAC6GamjfpJWEiB4oP
+    curb BDR-2 of BDR,
+            along A/1 offset 10000 west 20025 south and D/1 offset 10000 east 20025 south,
+            centred on the axis, top at -850; 08YHLV$ztKQVcfBFhg0LJd
+    slab TRO-3 of TRO, outline A/1 offset 10000 west 21900 south, D/1 offset 10000 east 21900 south,
+            D/1 offset 10000 east 20100 south and A/1 offset 10000 west 20100 south, top at -850; 0HOijWxaVStA7KHWwWuEfX
+    marking TIR-1 of TIR,
+            along A/1 offset 8500 west 15450 south and D/1 offset 8500 east 15450 south, base -1000,
+            every 9000; 1$m0789Y7Aukm_2dx2qydW
+    device LMP-1 of LMP, at A/1 offset 2500 west 10400 south, base -865; 02awq01H9h1qYtZlKOAjSK
+    device LMP-2 of LMP, at D/1 offset 8400 east 10400 south, base -865; 1c0rmVT_Fj6gKnv$A3BLbb
+    device INC-1 of INC, at D/1 offset 1900 east 9900 south, base -865; 0_jXb_HFBAXYL9Is_CWvEG
+    device PNO-1 of PNO, at D/1 offset 3400 east 9900 south, base -865; 2H2I0a1pjpB93V8wXktbto
+    # Under the street: the water main under 2.3 m of soil against frost, the storm sewer, the sanitary sewer lower, the gas under the sidewalk.
+    pipe AQ2-1 of AQ2,
+            along A/1 offset 10000 west 12750 south -3450 up and D/1 offset 10000 east 12750 south -3450 up; 3GojJLQMuhWWFfetGrY4z0
+    pipe PL4-1 of PL4,
+            along A/1 offset 10000 west 15150 south -4000 up and D/1 offset 10000 east 15150 south -4000 up; 1ddTWBvoEUPUiQkrtYdBRu
+    pipe SA3-1 of SA3,
+            along A/1 offset 10000 west 16950 south -4500 up and D/1 offset 10000 east 16950 south -4500 up; 3Fo_kwV_x2eAC$Ajon1oUI
+    pipe GZ1-1 of GZ1,
+            along A/1 offset 10000 west 8400 south -1750 up and D/1 offset 10000 east 8400 south -1750 up; 2kSpnF7BMRnnRX1IM$I$Sb
+    device REG-1 of REG69, at D/1 offset 900 east 15150 south, base -4446; 2lB9_8A7oS3yGYxiEvBYzP
+    device REG-2 of REG77, at D/1 offset 3400 east 16950 south, base -4846; 2i5uNQmq$Lh818BEFY_Gpn
+    device PUI-1 of PUI36, at A/1 offset 3500 west 11280 south, base -2796; 1pzUA35IC3pgFo3IEuAA2g
+    pipe PL2-1 of PL2,
+            along A/1 offset 3500 west 11280 south -2250 up and A/1 offset 3500 west 15150 south -3900 up; 2ySbzEg9WG5QAbO7g2Tr5t
+    device PUI-2 of PUI36, at A/1 offset 3500 west 19620 south, base -2796; 0Zy$pTcLhZluNO7iWwQSFZ
+    pipe PL2-2 of PL2,
+            along A/1 offset 3500 west 19620 south -2250 up and A/1 offset 3500 west 15150 south -3900 up; 3rKGScEHVgUOSjwlFRnx5W
+    pipe AQ1-1 of AQ1, along D/1 offset 1900 east 12750 south -3450 up,
+            D/1 offset 1900 east 9900 south -3450 up and D/1 offset 1900 east 9900 south -865 up; 1jUy1dsYGKKeyRafAJl_Zq
+    # The tree squares of the sidewalk, as rockeries.
+    slab ROC-1 of ROC, outline A/1 offset 7100 west 10650 south, A/1 offset 5900 west 10650 south,
+            A/1 offset 5900 west 9450 south and A/1 offset 7100 west 9450 south, top at -890; 1xwXILu2ySKedMskc5PCfD
+    tree AR-7, broadleaf, at A/1 offset 6500 west 10050 south, height 6 m, base -910; 2aCvsJjoiTTe9K9lhtGBCY
+    rock RC-1 of pierre-rocaille, at A/1 offset 6844 west 10354 south, 520 x 420 x 380, base -940,
+            turned 20; 1zCWaL7CZEQ$DNmud4qGMK
+    rock RC-2 of pierre-rocaille, at A/1 offset 6164 west 10290 south, 400 x 460 x 300, base -940,
+            turned 70; 0W02YC0Ye3Ql3Zi8jL5y1M
+    rock RC-3 of pierre-rocaille, at A/1 offset 6236 west 9690 south, 560 x 380 x 340, base -940,
+            turned 140; 0ZxBXSMRM7kefFvo5dMMLZ
+    slab ROC-2 of ROC, outline A/1 offset 900 east 10650 south, A/1 offset 2100 east 10650 south,
+            A/1 offset 2100 east 9450 south and A/1 offset 900 east 9450 south, top at -890; 2R7sipppJgMuLhqLhHOvwx
+    tree AR-8, broadleaf, at A/1 offset 1500 east 10050 south, height 6 m, base -910; 21fe4zTayAyC6YNkG8ta$K
+    rock RC-4 of pierre-rocaille, at A/1 offset 1156 east 10354 south, 520 x 420 x 380, base -940,
+            turned 20; 3WDamtCK8ubKgMgDhuA_5g
+    rock RC-5 of pierre-rocaille, at A/1 offset 1836 east 10290 south, 400 x 460 x 300, base -940,
+            turned 70; 0bNPZFsNGoC1gHRQKFI5E6
+    rock RC-6 of pierre-rocaille, at A/1 offset 1764 east 9690 south, 560 x 380 x 340, base -940,
+            turned 140; 2YW8ag$GnOtlHf$gQKVs8n
+    slab ROC-3 of ROC, outline D/1 offset 4300 east 10650 south, D/1 offset 5500 east 10650 south,
+            D/1 offset 5500 east 9450 south and D/1 offset 4300 east 9450 south, top at -890; 0dCIC2c9wMZcAAW3Kq4mL1
+    tree AR-9, broadleaf, at D/1 offset 4900 east 10050 south, height 6 m, base -910; 01UkWoUPxfbVYVuNP$MKKl
+    rock RC-7 of pierre-rocaille, at D/1 offset 4556 east 10354 south, 520 x 420 x 380, base -940,
+            turned 20; 2ofnn79YHy_WAQB4fFyuQ0
+    rock RC-8 of pierre-rocaille, at D/1 offset 5236 east 10290 south, 400 x 460 x 300, base -940,
+            turned 70; 0a7Q4odTqAssR3LeZB9Ypl
+    rock RC-9 of pierre-rocaille, at D/1 offset 5164 east 9690 south, 560 x 380 x 340, base -940,
+            turned 140; 1gCIZh4gM3hgB02JxidZhv
+    # The entrance, the garden and the asphalt lane behind its fence.
+    slab PV-1 of PV, outline C/1 offset 600 east 7500 south, D/1 offset 50 west 7500 south,
+            D/1 offset 50 west 2600 south and C/1 offset 600 east 2600 south, top at -835; 3RlVWiFl_xAvsJj1bCuTNU
+    slab PV-2 of PV, outline A/5 offset 300 west 2600 north, A/5 offset 1500 east 2600 north,
+            A/5 offset 1500 east 7100 north and A/5 offset 300 west 7100 north, top at -835; 1EmcPn0OeCRG9FAJiYvnpA
+    parapet CLO-1 of CLO, along A/5 offset 4000 west 165 north,
+            A/5 offset 4000 west 7050 north and A/5 offset 300 west 7050 north, centred on the axis,
+            base -900; 3IWkZpo$2TKgTEgJpK_mPk
+    parapet CLO-2 of CLO, along A/5 offset 1500 east 7050 north,
+            D/5 offset 7050 north and D/5 offset 2800 north, centred on the axis, base -900; 0ByikVqR6uuw4$Q2OG6fty
+    slab AST-2 of AST, outline A/5 offset 10000 west 7200 north, D/5 offset 10000 east 7200 north,
+            D/5 offset 10000 east 11700 north and A/5 offset 10000 west 11700 north, top at -930; 3IPDdh1BeWPSk7C5$v1Bu5
+    tree AR-10, broadleaf, at B/5 offset 300 east 5100 north, height 7 m; 1cyV0aCmxnrczdV12LX2LV
+    furniture BNC-1 of BNC, at B/5 offset 300 east 3200 north, base -890; 09cce2xUbukiiJHUaswa6N
+    # The drainage of the lane, in its middle.
+    device PUI-3 of PUI36, at B/5 offset 300 west 9450 north, base -2726; 36zZRczTUVbJut8HsSkluL
+    pipe PL2-3 of PL2,
+            along B/5 offset 300 west 9450 north -2180 up and D/5 offset 10000 east 9450 north -2350 up; 1jgut_8GdEoPd8_A72J8g8
+    # The overhead network: the poles, three conductors, the neutral and the telecommunications.
+    device POT-1 of POT, at A/5 offset 8500 west 12500 north, base -900, turned 90; 3NjB8wvNmY5BtycJdw1LfP
+    device POE-1 of POE, at D/5 offset 6900 east 12500 north, base -900, turned 90; 0N__cVA3n1HfBuEZTQ5DDL
+    cable FIL-1 of FIL, along A/5 offset 8360 west 13580 north 9360 up,
+            A/5 offset 4526.7 west 13580 north 9198.4 up,
+            A/5 offset 693.3 west 13580 north 9101.4 up,
+            B/5 offset 1160 west 13580 north 9069 up,
+            D/5 offset 626.7 west 13580 north 9101.4 up,
+            D/5 offset 3206.7 east 13580 north 9198.4 up and D/5 offset 7040 east 13580 north 9360 up; 2ndKiZxI9cP1DvDXk1tfGW
+    cable FIL-2 of FIL, along A/5 offset 8360 west 12932 north 9360 up,
+            A/5 offset 4526.7 west 12932 north 9198.4 up,
+            A/5 offset 693.3 west 12932 north 9101.4 up,
+            B/5 offset 1160 west 12932 north 9069 up,
+            D/5 offset 626.7 west 12932 north 9101.4 up,
+            D/5 offset 3206.7 east 12932 north 9198.4 up and D/5 offset 7040 east 12932 north 9360 up; 33XRaTKv2GSH0XxhW6KBph
+    cable FIL-3 of FIL, along A/5 offset 8360 west 11420 north 9360 up,
+            A/5 offset 4526.7 west 11420 north 9198.4 up,
+            A/5 offset 693.3 west 11420 north 9101.4 up,
+            B/5 offset 1160 west 11420 north 9069 up,
+            D/5 offset 626.7 west 11420 north 9101.4 up,
+            D/5 offset 3206.7 east 11420 north 9198.4 up and D/5 offset 7040 east 11420 north 9360 up; 1ukwaTVxTPsHSbiecSrN48
+    cable FIL-4 of FIL, along A/5 offset 8360 west 12500 north 7600 up,
+            A/5 offset 4526.7 west 12500 north 7438.4 up,
+            A/5 offset 693.3 west 12500 north 7341.4 up,
+            B/5 offset 1160 west 12500 north 7309.1 up,
+            D/5 offset 626.7 west 12500 north 7341.4 up,
+            D/5 offset 3206.7 east 12500 north 7438.4 up and D/5 offset 7040 east 12500 north 7600 up; 1t3hSMgXDb3Wt_4g9iMDDp
+    cable FIL-5 of FIL, along A/5 offset 8360 west 12500 north 6000 up,
+            A/5 offset 4526.7 west 12500 north 5838.4 up,
+            A/5 offset 693.3 west 12500 north 5741.4 up,
+            B/5 offset 1160 west 12500 north 5709.1 up,
+            D/5 offset 626.7 west 12500 north 5741.4 up,
+            D/5 offset 3206.7 east 12500 north 5838.4 up and D/5 offset 7040 east 12500 north 6000 up; 1nkTTzzAj$YKq2fU9IMBOI
+    cable FBT-1 of FBT, along D/5 offset 6700 east 12500 north 5900 up,
+            D/5 offset 5533.3 east 10444.2 north 6138.9 up,
+            D/5 offset 4366.7 east 8388.3 north 6455.6 up, D/5 offset 3200 east 6332.5 north 6850 up,
+            D/5 offset 2033.3 east 4276.7 north 7322.2 up,
+            D/5 offset 866.7 east 2220.8 north 7872.2 up and D/5 offset 300 west 165 north 8500 up; 0CQ7d0m8rBcw7Oom3rV$gV
+    # The services come into the crawl space, under the footings: the water, the sewers, the gas.
+    pipe AQ0-1 of AQ0, along B/1 offset 1000 west 12750 south -3450 up,
+            B/1 offset 1000 west 900 north -3450 up and B/1 offset 1000 west 900 north -1300 up; 06zcLO4G4Ozj9wWQKa28QP
+    device CEA-1 of CEA, at B/1 offset 1000 west 900 north, base -1300; 2LYh$v8B$_x9CJa8ltFAZX
+    pipe SA1-1 of SA1, along B/1 offset 300 east 16950 south -4500 up,
+            B/1 offset 300 east 900 north -3900 up and B/1 offset 300 east 900 north -1500 up; 13B10$mwK1WwH6JzTWgC75
+    pipe PL1-1 of PL1, along C/1 offset 200 west 15150 south -4000 up,
+            C/1 offset 200 west 900 north -3400 up and C/1 offset 200 west 900 north -1500 up; 07QBbO_EysBRYz3yq2ehhs
+    pipe GZ0-1 of GZ0, along C/1 offset 400 east 8400 south -1750 up,
+            C/1 offset 400 east 420 south -1750 up and C/1 offset 400 east 420 south -500 up; 1gzOaZZ8O9UcJ3hQnC3FM_
+    device CGA-1 of CGA, at C/1 offset 400 east 350 south, base -650; 3jVhrkH0tPFuOeKo_aRubN
+    terrain TER of gazon, outline A/1 offset 10000 west 22600 south,
+            D/1 offset 10000 east 22600 south, D/5 offset 10000 east 13700 north,
+            A/5 offset 10000 west 13700 north, A/1 offset 10000 west 22600 south,
             A/1 offset 45 west 45 south, A/5 offset 45 west 45 north, D/5 offset 120 west 45 north,
             D/1 offset 120 west 45 south and A/1 offset 45 west 45 south; 1saxaXnjCCUFfF3CoO3JnX
-        contour at -960, through A/1 offset 4000 west 7500 south, D/1 offset 7500 south,
-                D/5 offset 7200 north,
-                A/5 offset 4000 west 7200 north and A/1 offset 4000 west 7500 south
+        contour at -900, through A/1 offset 10000 west 22600 south,
+                D/1 offset 10000 east 22600 south, D/5 offset 10000 east 13700 north,
+                A/5 offset 10000 west 13700 north and A/1 offset 10000 west 22600 south
     slab BP-1 of BP, outline A/1 offset 665 west 665 south, D/1 offset 500 east 665 south,
             D/5 offset 500 east 665 north and A/5 offset 665 west 665 north,
             top at -880; 1C$MwFSEaa2uiE0H5unYJ1
         void BP-1-T1, outline A/1 offset 170 west 170 south, D/1 offset 5 east 170 south,
                 D/5 offset 5 east 170 north and A/5 offset 170 west 170 north; 1tJNc$gBJz77UpSL9Zrmog
-    slab PV-1 of PV, outline C/1 offset 600 east 7500 south, D/1 offset 50 west 7500 south,
-            D/1 offset 50 west 2600 south and C/1 offset 600 east 2600 south,
-            top at -835; 3RlVWiFl_xAvsJj1bCuTNU
-    slab PV-2 of PV, outline A/5 offset 300 west 2600 north, A/5 offset 1500 east 2600 north,
-            A/5 offset 1500 east 7200 north and A/5 offset 300 west 7200 north,
-            top at -835; 1EmcPn0OeCRG9FAJiYvnpA
     slab PV-3 of PV, outline A/1 offset 200 west 2700 south, A/1 offset 1200 east 2700 south,
             A/1 offset 1200 east 1500 south and A/1 offset 200 west 1500 south,
             top at -835; 1eLBAUCkP$sPK9TDls34Fx
-    tree AR-1, broadleaf, at A/1 offset 2300 west 5600 south, height 4.5 m; 2ukKpJUs_QfALAqh7ZlLA5
-    tree AR-2, broadleaf, at B/5 offset 300 east 5200 north, height 7 m; 2daHX5RH5gRyRUvSKhL4zm
     tree AR-3, broadleaf, at A/5 offset 2600 west 4700 north, height 5 m; 0LP_6OHN2Ivgs0QJEm7w_T
     tree AR-4, shrub, at A/1 offset 1700 east 900 south, height 1 m; 3wuyfiAPoJmLNEdMPhNZz5
     tree AR-5, shrub, at B/1 offset 1400 west 900 south, height 1 m; 3i8NAZHQsD2hNZDBVlZG7W

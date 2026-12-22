@@ -260,31 +260,102 @@ Chaque niveau a un identifiant, un nom entre parenthèses et une élévation.
 ```text
 matériaux
     gres (Grès de Pottsville, posé en lits inégaux) aspect pierre, couleur beige
-    beton (Béton peint, ocre clair) aspect béton, couleur ocre clair
-    vitre (Verre clair) aspect verre, couleur A9CFD6
+    clin (Clin de cèdre) aspect clin, couleur cèdre
+    brique (Brique d'argile) aspect brique
+    carreau (Carreaux) aspect céramique 600 x 600, joint 3 gris, couleur ivoire
 ```
 
 Un matériau a un nom, une description, un aspect et une couleur. Il est écrit
 une fois, puis nommé partout : dans une couche (`en gres`, à la fin de la
 ligne), sur la ligne `matériau:` d'un type, ou directement sur un objet du site.
 
-- **L'aspect** donne la texture et le relief : `uni`, `béton`, `pierre`,
-  `brique`, `dallage`, `roche`, `bois`, `clin`, `planches`, `fibre de verre`,
-  `strié`, `métal`, `verre`, `tissu`, `gravier`, `herbe` ou `eau`.
-    - `pierre` est posée en lits inégaux ; `brique` est la brique modulaire (194
-      x 57 mm, joints de 9.5 mm) posée en panneresse, chaque rang décalé d'une
-      demi-brique.
-    - `clin` est un parement horizontal : des planches de 125 mm apparents,
-      chacune sur le bord de celle du dessous.
-    - Pour un patio ou un balcon : `planches`, des planches de bois de 114 mm
-      (4.5 po), longues de 4.8 m au plus, à joints ouverts de 5 mm ; `fibre de
-      verre`, un panneau sans joint au fini antidérapant ; `strié`, des lames
-      d'aluminium emboîtées, sans joint ouvert. Les planches et les lames vont
-      en travers des solives de la dalle.
-- **La couleur** se dit par son nom, suivi de `clair` ou de `foncé` au besoin :
-  `blanc`, `noir`, `gris`, `beige`, `ocre`, `crème`, `brun`, `noyer`, `rouge`,
-  `cherokee`, `orange`, `jaune`, `vert`, `bleu`. Six chiffres et lettres,
-  `A9CFD6`, donnent une teinte exacte.
+L'aspect nomme un des [matériaux de base](Materials.fr.md), près de 500 : il
+donne la texture, le relief et les vraies dimensions des morceaux. `brique` est
+la brique modulaire, 194 x 57 mm à joints de 9.5 mm, posée en panneresse. Sans
+couleur, un matériau prend celle, habituelle, de son aspect.
+
+| Famille | Par exemple |
+| --- | --- |
+| Briques et blocs | `brique`, `brique charbon`, `brique romaine`, `bloc de béton` |
+| Pierres | `pierre`, `granit gris`, `marbre de Carrare`, `quartz blanc`, `ardoise` |
+| Bétons et enduits | `béton`, `béton brut`, `béton poli`, `béton de comptoir`, `crépi` |
+| Parements | `clin`, `clin de cèdre`, `claire-voie`, `bardeau`, `panneau de façade` |
+| Toits | `bardeau d'asphalte`, `joint debout`, `membrane de toit` |
+| Métaux | `métal`, `acier inoxydable brossé`, `laiton poli`, `acier corten` |
+| Bois | `bois`, `chêne blanc`, `noyer`, `contreplaqué`, `bois lamellé` |
+| Planchers | `parquet`, `bâtons rompus`, `linoléum`, `moquette`, `planches` |
+| Céramiques | `céramique`, `faïence`, `petite céramique`, `mosaïque ronde`, `zellige` |
+| Verres | `verre`, `verre extra-clair`, `verre teinté`, `verre réfléchissant` |
+| Tissus | `tissu`, `lin`, `velours`, `tissu écossais`, `cuir` |
+| Isolants | `laine`, `mousse`, `cellulose`, `polyisocyanurate` |
+| Site | `pavé`, `asphalte`, `gravier`, `herbe`, `eau` |
+
+### Le fini
+
+Un fini peut suivre l'aspect, après une virgule. Il change le lustre, la force
+du grain et le relief, pas la couleur nommée.
+
+```text
+matériaux
+    porte (Porte de chêne) aspect chêne blanc, verni
+    armoire (Armoires) aspect érable, peint, couleur sauge
+    comptoir (Comptoir) aspect béton de comptoir, poli
+```
+
+`brut`, `mat`, `satiné`, `lustré`, `poli`, `huilé`, `teint`, `verni`, `peint`,
+`laqué`, `vieilli`.
+
+### Un motif propre au projet
+
+Après l'aspect, un matériau peut dire comment il est posé. Ce qu'il ne dit pas
+reste comme son aspect le veut d'habitude.
+
+```text
+matériaux
+    clin-large (Clin large, debout) aspect clin 200, vertical, couleur marine
+    longue (Brique) aspect brique 295 x 57, joint 10 gris foncé, joints au tiers
+    plancher (Noyer) aspect bois 900 x 150, en bâtons rompus, couleur noyer
+    dalles (Panneaux de béton) aspect béton 1500 x 1500, joint 12, joints alignés
+```
+
+| Écrit | Ce que ça dit |
+| --- | --- |
+| `600 x 300` | la longueur d'un morceau par la hauteur d'un rang |
+| `200` | la hauteur d'un rang seule ; un morceau carré reste carré |
+| `joint 3` | la largeur des joints ; une couleur peut suivre |
+| `joints alignés` | les joints sont l'un au-dessus de l'autre |
+| `joints décalés` | chaque rang avance d'un demi-morceau sur celui du dessous |
+| `joints au tiers` | chaque rang avance d'un tiers de morceau |
+| `joints au hasard` | les joints tombent n'importe où |
+| `en bâtons rompus` | les morceaux sont d'équerre l'un avec l'autre |
+| `en chevrons` | les morceaux, coupés à 45°, se rejoignent en pointe |
+| `en panier` | des carrés de morceaux, en travers l'un de l'autre |
+| `en hexagones` | des morceaux à six côtés, de la largeur du rang |
+| `en pastilles` | des morceaux ronds |
+| `en écailles` | des morceaux arrondis qui se couvrent |
+| `damier noir` | un morceau sur deux prend cette couleur |
+| `vertical`, `horizontal` | le sens des rangs ; nord-sud ou est-ouest au sol |
+
+Tout aspect se pose ainsi, même celui qui n'a pas de morceaux, comme `béton` ou
+`bois`. Sur une terrasse ou un plancher à solives, les morceaux vont en travers
+des solives ; sur un toit, les rangs sont de niveau et les joints debout
+descendent la pente.
+
+### Les couleurs
+
+Une couleur se dit par son nom, suivi de `clair` ou de `foncé` au besoin ; six
+chiffres et lettres, `A9CFD6`, donnent une teinte exacte.
+
+`blanc`, `ivoire`, `crème`, `beige`, `sable`, `taupe`, `gris`, `charbon`,
+`anthracite`, `noir`, `brun`, `ocre`, `rouge`, `bourgogne`, `cherokee`,
+`terracotta`, `orange`, `jaune`, `or`, `olive`, `vert`, `sauge`, `turquoise`,
+`bleu`, `marine`, `violet`, `rose`, `cèdre`, `épinette`, `pin`, `pruche`,
+`chêne`, `érable`, `bouleau`, `frêne`, `cerisier`, `noyer`, `teck`, `ipé`,
+`argile`, `calcaire`, `grès`, `ardoise`, `acier`, `galvanisé`, `aluminium`,
+`cuivre`, `laiton`, `bronze`, `perle`, `écru`, `graphite`, `argent`, `ciel`,
+`cobalt`, `pétrole`, `émeraude`, `menthe`, `kaki`, `moutarde`, `corail`,
+`saumon`, `pêche`, `lavande`, `prune`, `rouille`, `chocolat`, `hêtre`, `mélèze`,
+`acajou`, `wengé`.
 
 &nbsp;
 
@@ -420,13 +491,21 @@ type meuble TC (Tabouret à trois pieds)
 | `ancrage` | diamètre x longueur | le boulon |
 | `tuyau`, `câble` | `rond` et son diamètre | le tuyau, le câble |
 | `conduit` | `rond` et son diamètre, ou largeur x hauteur | le conduit |
-| `appareil` | `forme`, puis largeur x profondeur x hauteur | l'appareil |
+| `appareil` | `forme`, puis largeur x profondeur x hauteur | l'appareil, puis sa seconde partie |
+| `bordure` | largeur x hauteur | la bordure |
+| `marquage` | `largeur` pour une ligne ; longueur x largeur pour des traits | la peinture |
 | `meuble` | `forme`, puis largeur x profondeur x hauteur | le meuble, puis ses coussins, son dessus ou son abat-jour |
 
 On dit la forme d'un meuble, et Ordito en dessine les pièces : `table`,
 `bureau`, `chaise`, `tabouret`, `fauteuil`, `banquette`, `lit`, `étagère`,
 `armoire`, `comptoir`, `lampe`, `tapis`, `baignoire`, `toilette`, `lavabo`, ou
 simplement `boîte`, `cylindre` et `sphère`.
+
+La rue a ses formes aussi, pour un appareil ou un meuble : `lampadaire`,
+`borne d'incendie`, `regard`, `puisard`, `poteau électrique`, `panneau`,
+`panneau d'arrêt`, `panneau réservé`, `panneau d'interdiction`,
+`grille d'arbre`, `banc` et `support à vélos`. La hauteur d'un regard ou d'un
+puisard est sa profondeur : son `base` est son fond.
 
 ### La géométrie et les propriétés
 
@@ -622,7 +701,9 @@ au rdc
 | `solin` | `le long de`, `base` | une tôle en L : une aile monte sur le tracé, l'autre sort à sa droite |
 | `ancrage` | `le long de`, `aux`, `base` | des boulons debout sur le tracé, d'un bout à l'autre |
 | `tuyau`, `conduit`, `câble` | `le long de`, `base` | une pièce droite d'un point au suivant |
-| `appareil` | `à`, `tourné`, `base` | une prise, un interrupteur, un luminaire, un panneau, un chauffe-eau |
+| `appareil` | `à`, `tourné`, `base` | une prise, un interrupteur, un luminaire, un panneau, un chauffe-eau, une borne d'incendie |
+| `bordure` | `le long de`, position sur le tracé, `dessus à` ou `base` | une bordure de béton entre un trottoir et une chaussée |
+| `marquage` | `le long de`, `aux`, `base` | de la peinture au sol : une ligne, ou des traits à un pas donné |
 
 ### Le site
 
@@ -643,11 +724,40 @@ au rdc
   falaise.
 - **Un plan d'eau** est une surface à niveau : le terrain qui la dépasse en
   dessine les rives.
+- **Le sol est creusé** sous les dalles, les versants et les bordures posés
+  dessus : le gazon s'arrête net au bord d'un trottoir. Son dessin descend
+  jusque sous le regard le plus profond.
 - **Une chute d'eau** tombe à droite de son tracé.
 - **Un rocher, un arbre et un boisé** se posent d'eux-mêmes sur le terrain. Un
   boisé plante ses arbres au hasard dans son contour, toujours aux mêmes
   places, loin des dalles, des massifs et de l'eau. Un arbre est `feuillu`,
   `conifère` ou `arbuste` ; `en` et un matériau donnent la couleur des feuilles.
+
+Une rue se décrit avec les mêmes mots. Un `marquage` sans `aux` est une ligne le
+long du tracé ; avec `aux`, c'est un trait à chaque pas, dont le type donne la
+longueur le long du tracé, puis la largeur en travers :
+
+```text
+type bordure BO (Bordure de béton)
+    géométrie: 150 x 450
+    matériau: beton
+
+type marquage CA (Lignes des cases de stationnement)
+    géométrie: 100 x 5500
+    matériau: peinture
+
+type appareil BI (Borne d'incendie)
+    géométrie: forme borne d'incendie, 400 x 400 x 900
+    matériau: rouge et blanc
+
+au rdc
+    bordure BO-1 en BO, le long de A/1 et D/1, centrée sur l'axe, dessus à -20
+    marquage CA-1 en CA, le long de A/2 et D/2, base -170, aux 2600
+    appareil BI-1 en BI, à B/1 décalé 900 nord, base -20
+```
+
+Un arbre ne pousse pas dans un pavage : une `trémie` ouvre la dalle, une autre
+dalle de terre remplit la fosse, et une `grille d'arbre` la couvre.
 
 ### Les notes
 
@@ -721,6 +831,11 @@ autre, on l'ajoute à la fin de la ligne, avant le guid :
 | `conduit` | `IfcDuctSegment` | `IfcDuctSegmentType` |
 | `câble` | `IfcCableSegment` | `IfcCableSegmentType` |
 | `appareil` | `IfcDistributionElement` | `IfcDistributionElementType` |
+| `lampadaire` | `IfcLightFixture` | `IfcLightFixtureType` |
+| `borne d'incendie` | `IfcFireSuppressionTerminal`, `FIREHYDRANT` | `IfcFireSuppressionTerminalType` |
+| `regard`, `puisard` | `IfcDistributionChamberElement`, `MANHOLE` ou `SUMP` | `IfcDistributionChamberElementType` |
+| `panneau`, `poteau électrique`, `grille d'arbre` | `IfcBuildingElementProxy` | `IfcBuildingElementProxyType` |
+| `bordure`, `marquage` | `IfcBuildingElementProxy` | `IfcBuildingElementProxyType` |
 | `terrain` | `IfcGeographicElement` | |
 | `plan d'eau`, `chute d'eau` | `IfcGeographicElement` | |
 | `rocher`, `arbre`, `boisé` | `IfcGeographicElement` | |
@@ -789,6 +904,12 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `semelle`, `lisse`, `solin` | `footing`, `plate`, `flashing` |
 | `ancrage`, `aux` | `anchor`, `every` |
 | `tuyau`, `conduit`, `câble`, `appareil` | `pipe`, `duct`, `cable`, `device` |
+| `bordure`, `marquage` | `curb`, `marking` |
+| `lampadaire`, `borne d'incendie` | `street light`, `fire hydrant` |
+| `regard`, `puisard`, `poteau électrique` | `manhole`, `catch basin`, `utility pole` |
+| `panneau`, `panneau d'arrêt` | `sign`, `stop sign` |
+| `panneau réservé`, `panneau d'interdiction` | `reserved parking sign`, `no parking sign` |
+| `grille d'arbre`, `banc`, `support à vélos` | `tree grate`, `park bench`, `bike rack` |
 | `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
 | `montants doublés` | `doubled studs` |
 | `coulissante`, `seuil` | `sliding`, `threshold` |

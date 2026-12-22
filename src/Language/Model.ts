@@ -5,7 +5,9 @@
 
 import type { Node, Tree } from 'web-tree-sitter'
 import { isAskable } from '../Ifc/Classes'
+import { finishNamed, layingOf, type AskedLaying, type Courses, type Finish, type Laying, type Look } from './Catalogue'
 import { colourOf, type Shade } from './Colours'
+import { standingOf, type Standing } from './Library'
 import { readLocation, type Location } from './Location'
 
 /** A length, in millimetres. */
@@ -43,31 +45,14 @@ export interface Level {
     guid?: string
 }
 
-/** What a surface may look like. */
-export type Look =
-    | 'plain'
-    | 'concrete'
-    | 'stone'
-    | 'brick'
-    | 'paving'
-    | 'rock'
-    | 'wood'
-    | 'boards'
-    | 'siding'
-    | 'fibreglass'
-    | 'ribbed'
-    | 'metal'
-    | 'glass'
-    | 'fabric'
-    | 'gravel'
-    | 'grass'
-    | 'water'
-
-/** A material: its look and its colour. */
+/** A material: its look, the way it is laid and its colour. */
 export interface Material {
     name: string
     text: string
     look: Look
+    /** How its pieces are laid, when it has any. */
+    laying?: Laying
+    finish?: Finish
     colour: number
     line: number
 }
@@ -120,8 +105,24 @@ export type TypeKind =
     | RunKind
     | 'device'
 
-/** The kinds of objects laid along a path: those of the structure and of the joints, then those of the networks. */
-export type RunKind = 'footing' | 'plate' | 'flashing' | 'anchor' | 'pipe' | 'duct' | 'cable'
+/** The kinds of objects laid along a path: those of the structure and of the joints, those of the networks,
+ * then those of the street. */
+export type RunKind = 'footing' | 'plate' | 'flashing' | 'anchor' | 'pipe' | 'duct' | 'cable' | 'curb' | 'marking'
+
+/** The shapes of what stands along a street or in a parking lot, drawn by Street.ts. */
+export type StreetShape =
+    | 'streetLight'
+    | 'hydrant'
+    | 'manhole'
+    | 'catchBasin'
+    | 'utilityPole'
+    | 'sign'
+    | 'stopSign'
+    | 'reservedSign'
+    | 'noParkingSign'
+    | 'treeGrate'
+    | 'parkBench'
+    | 'bikeRack'
 
 /** The shapes of furniture Ordito draws. */
 export type FurnitureShape =
@@ -143,6 +144,7 @@ export type FurnitureShape =
     | 'bathtub'
     | 'toilet'
     | 'sink'
+    | StreetShape
 
 /** A type of object: its layers, or its measures and what it is made of. */
 export interface ObjectType {
@@ -400,6 +402,7 @@ export type ProblemCode =
     | 'noSize'
     | 'unknownMaterial'
     | 'unknownColour'
+    | 'unknownLook'
     | 'missingPart'
     | 'noContours'
     | 'studsTooClose'
@@ -440,6 +443,10 @@ const laidKinds: Record<string, RunKind | 'device'> = {
     cable: 'cable',
     appareil: 'device',
     device: 'device',
+    bordure: 'curb',
+    curb: 'curb',
+    marquage: 'marking',
+    marking: 'marking',
 }
 
 /** The word of the pieces of a framed layer, by the kind of type it is in. */
@@ -548,6 +555,8 @@ const neededParts: Record<
     duct: ['type', 'along'],
     cable: ['type', 'along'],
     device: ['type', 'place'],
+    curb: ['type', 'along'],
+    marking: ['type', 'along'],
 }
 
 /** The kinds that name a type; the others name a material. */
@@ -572,48 +581,12 @@ const runSizes: Record<RunKind, ('width' | 'round')[]> = {
     pipe: ['round'],
     duct: ['width', 'round'],
     cable: ['round'],
+    curb: ['width'],
+    marking: ['width'],
 }
 
 /** The kinds that run from one height to another. */
 const risingKinds = new Set<ObjectKind>(['pipe', 'duct', 'cable'])
-
-/** The looks of a material, by their words in either language. */
-const looks: Record<string, Look> = {
-    uni: 'plain',
-    plain: 'plain',
-    béton: 'concrete',
-    concrete: 'concrete',
-    pierre: 'stone',
-    stone: 'stone',
-    brique: 'brick',
-    brick: 'brick',
-    dallage: 'paving',
-    paving: 'paving',
-    roche: 'rock',
-    rock: 'rock',
-    bois: 'wood',
-    wood: 'wood',
-    planches: 'boards',
-    boards: 'boards',
-    clin: 'siding',
-    siding: 'siding',
-    'fibre de verre': 'fibreglass',
-    fibreglass: 'fibreglass',
-    strié: 'ribbed',
-    ribbed: 'ribbed',
-    métal: 'metal',
-    metal: 'metal',
-    verre: 'glass',
-    glass: 'glass',
-    tissu: 'fabric',
-    fabric: 'fabric',
-    gravier: 'gravel',
-    gravel: 'gravel',
-    herbe: 'grass',
-    grass: 'grass',
-    eau: 'water',
-    water: 'water',
-}
 
 /** The shapes of furniture, by their words in either language. */
 const shapes: Record<string, FurnitureShape> = {
@@ -652,6 +625,30 @@ const shapes: Record<string, FurnitureShape> = {
     toilet: 'toilet',
     lavabo: 'sink',
     sink: 'sink',
+    lampadaire: 'streetLight',
+    'street light': 'streetLight',
+    "borne d'incendie": 'hydrant',
+    'fire hydrant': 'hydrant',
+    regard: 'manhole',
+    manhole: 'manhole',
+    puisard: 'catchBasin',
+    'catch basin': 'catchBasin',
+    'poteau électrique': 'utilityPole',
+    'utility pole': 'utilityPole',
+    panneau: 'sign',
+    sign: 'sign',
+    "panneau d'arrêt": 'stopSign',
+    'stop sign': 'stopSign',
+    'panneau réservé': 'reservedSign',
+    'reserved parking sign': 'reservedSign',
+    "panneau d'interdiction": 'noParkingSign',
+    'no parking sign': 'noParkingSign',
+    "grille d'arbre": 'treeGrate',
+    'tree grate': 'treeGrate',
+    banc: 'parkBench',
+    'park bench': 'parkBench',
+    'support à vélos': 'bikeRack',
+    'bike rack': 'bikeRack',
 }
 
 /** The species of trees, by their words in either language. */
@@ -786,20 +783,20 @@ function readStatement(
             })
             return undefined
         case 'material': {
-            const colour = field('colour')
-            const shade = field('shade')?.text
-            const value = colourOf(
-                colour?.text ?? '',
-                shade === undefined ? undefined : /clair|light/.test(shade) ? 'light' : ('dark' satisfies Shade),
-            )
-            if (value === undefined && colour) {
-                report('unknownColour', colour, colour.text)
+            const look = field('look')
+            const standing = standingOf(look?.text.replaceAll('’', "'").replace(/\s+/g, ' ') ?? '')
+            if (look && !standing) {
+                report('unknownLook', look, look.text)
             }
+            const { look: base, laying, finish, colour } = standing ?? plain
+            const asked = node.namedChildren.find((child) => child.type === 'finish')?.text
             project.materials.push({
                 name: field('name')?.text ?? '',
                 text: textOf(field('text')),
-                look: looks[field('look')?.text ?? ''] ?? 'plain',
-                colour: value ?? 0xcccccc,
+                look: base,
+                laying: layingOf(laying, askedLayingOf(node, report)),
+                finish: finishNamed(asked ?? '') ?? finish,
+                colour: writtenColour(node, report) ?? colour,
                 line: node.startPosition.row,
             })
             return undefined
@@ -1749,6 +1746,70 @@ function justifyOf(text: string): Justify {
           : /intérieure|interior/.test(text)
             ? 'interior'
             : 'centre'
+}
+
+/** What a material whose look is not known is drawn as. */
+const plain: Standing = { french: 'uni', english: 'plain', group: 'paint', look: 'plain', colour: 0xcccccc }
+
+/** The layings of a material, by their words in either language. */
+const courses: Record<string, Courses> = {
+    'joints alignés': 'aligned',
+    'aligned joints': 'aligned',
+    'joints décalés': 'half',
+    'staggered joints': 'half',
+    'joints au tiers': 'third',
+    'joints at a third': 'third',
+    'joints au hasard': 'random',
+    'random joints': 'random',
+    'en bâtons rompus': 'herringbone',
+    'in herringbone': 'herringbone',
+    'en chevrons': 'chevron',
+    'in chevrons': 'chevron',
+    'en panier': 'basket',
+    'in basket weave': 'basket',
+    'en hexagones': 'hexagon',
+    'in hexagons': 'hexagon',
+    'en pastilles': 'round',
+    'in rounds': 'round',
+    'en écailles': 'scale',
+    'in scales': 'scale',
+}
+
+/** The colour written on a line, reported when the language has none of that name; undefined when it says none. */
+function writtenColour(
+    node: Node,
+    report: (code: ProblemCode, node: Node, ...words: string[]) => void,
+): number | undefined {
+    const colour = node.childForFieldName('colour')
+    if (!colour) {
+        return undefined
+    }
+    const shade = node.childForFieldName('shade')?.text
+    const value = colourOf(
+        colour.text,
+        shade === undefined ? undefined : /clair|light/.test(shade) ? 'light' : ('dark' satisfies Shade),
+    )
+    if (value === undefined) {
+        report('unknownColour', colour, colour.text)
+    }
+    return value ?? 0xcccccc
+}
+
+/** What the line of a material says of the way it is laid. */
+function askedLayingOf(node: Node, report: (code: ProblemCode, node: Node, ...words: string[]) => void): AskedLaying {
+    const find = (type: string): Node | undefined => node.namedChildren.find((child) => child.type === type)
+    const [piece, joint, direction] = [find('piece'), find('joint'), find('direction')]
+    const checks = find('checks')
+    const [size, height] = [piece?.childForFieldName('size'), piece?.childForFieldName('height')]
+    return {
+        length: size && height ? lengthOf(size) : undefined,
+        height: height ? lengthOf(height) : size ? lengthOf(size) : undefined,
+        joint: joint && lengthOf(joint.childForFieldName('width')),
+        jointColour: joint && writtenColour(joint, report),
+        otherColour: checks && writtenColour(checks, report),
+        courses: courses[find('laying')?.text ?? ''],
+        isVertical: direction && direction.text === 'vertical',
+    }
 }
 
 /** The text between the parentheses of a free text. */

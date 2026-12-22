@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { buildFurniture } from './Furniture'
 import type { Item } from './Geometry'
 import { layJoists, type Strip } from './Joists'
+import type { Look } from './Catalogue'
 import { cutColourOf, finishOf, type Palette } from './Materials'
 import {
     pointOf,
@@ -14,7 +15,6 @@ import {
     uprightOf,
     type Justify,
     type Layer,
-    type Look,
     type Millimetres,
     type ObjectType,
     type Place,
@@ -29,6 +29,7 @@ import {
     box,
     frameOf,
     isInside,
+    layDownSlope,
     parapetProfile,
     Pieces,
     raise,
@@ -39,7 +40,7 @@ import {
     type Range,
 } from './Shapes'
 import { addStair } from './Stairs'
-import { buildRock, buildTrees, buildWaterfall, Ground, type Planting } from './Site'
+import { buildRock, buildTrees, buildWaterfall, Ground, type Dig, type Planting } from './Site'
 
 /** The size of the bars of a window when its type gives none. */
 export const usualFrame = 50
@@ -53,6 +54,8 @@ const runFinishes: Record<RunKind, [Look, number]> = {
     pipe: ['plain', 0xf0f0ec],
     duct: ['metal', 0xb9bfc4],
     cable: ['plain', 0xf4e04d],
+    curb: ['concrete', 0xb9b6ae],
+    marking: ['plain', 0xf2f2ee],
 }
 
 /** What the objects of a project share while they are drawn. */
@@ -239,11 +242,15 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
         case 'anchor':
         case 'pipe':
         case 'duct':
-        case 'cable': {
+        case 'cable':
+        case 'curb':
+        case 'marking': {
             if (!along || along.length < 2 || !type) {
                 return undefined
             }
-            const points = along.map((point, index) => ({ ...point, z: base + (object.along?.[index].up ?? 0) }))
+            // A curb is laid by its top, level with the sidewalk it holds.
+            const foot = object.raised === undefined ? base : raised - (type.height ?? 0)
+            const points = along.map((point, index) => ({ ...point, z: foot + (object.along?.[index].up ?? 0) }))
             const across = acrossOf(object.justify, type.width ?? 0)
             const [look, colour] = runFinishes[object.kind]
             const material = palette.get(type.material, look, colour)
@@ -263,7 +270,8 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
             })
             const ground = Ground.of(outline, lines)
             drawing.grounds.push(ground)
-            return ground.draw(palette.get(object.type, 'grass', 0x6f7f4a))
+            const digs = digsOf(project, drawing.types)
+            return ground.draw(palette.get(object.type, 'grass', 0x6f7f4a), digs, deepestOf(project, drawing.types))
         }
         case 'water': {
             if (!outline) {
@@ -301,6 +309,74 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
                 : undefined
     }
     return pieces.build(object.name)
+}
+
+// Where the ground is dug for what is laid on it: its slabs, its slopes and its curbs.
+function digsOf(project: Project, types: Map<string, ObjectType>): Dig[] {
+    return project.objects.flatMap((object): Dig[] => {
+        const level = project.levels.find((candidate) => candidate.name === object.level)
+        const type = types.get(`${object.kind === 'slope' ? 'roof' : object.kind} ${object.type}`)
+        if (!level || !type || (object.kind !== 'slab' && object.kind !== 'slope' && object.kind !== 'curb')) {
+            return []
+        }
+        if (object.kind === 'curb') {
+            const height = type.height ?? 0
+            const bottom = level.elevation + (object.raised === undefined ? (object.base ?? 0) : object.raised - height)
+            const along = pointsOf(project, object.along) ?? []
+            const across = acrossOf(object.justify, type.width ?? 0)
+            return stripsOf(along, across).map((outline) => ({
+                outline,
+                holes: [],
+                thickness: height,
+                undersideAt: () => bottom,
+            }))
+        }
+        const thickness = thicknessOf(type)
+        if (object.kind === 'slope') {
+            const underside = undersideOf(project, object)
+            const upright = object.descent ? thickness * uprightOf(object.descent.pitch) : thickness
+            return underside
+                ? [{ outline: underside.outline, holes: [], thickness: upright, undersideAt: underside.elevationAt }]
+                : []
+        }
+        const outline = pointsOf(project, object.outline)
+        const holes = object.voids.flatMap((hole) => {
+            const points = pointsOf(project, hole.outline)
+            return points ? [points] : []
+        })
+        const bottom = level.elevation + (object.raised ?? 0) - thickness
+        return outline ? [{ outline, holes, thickness, undersideAt: () => bottom }] : []
+    })
+}
+
+// What each straight part of a path covers in plan, drawn out at the corners so that they are covered too.
+function stripsOf(along: Point[], [inner, outer]: Range): Point[][] {
+    const reach = Math.max(Math.abs(inner), Math.abs(outer))
+    return along.slice(1).flatMap((to, index) => {
+        const from = along[index]
+        const length = Math.hypot(to.x - from.x, to.y - from.y)
+        if (length === 0) {
+            return []
+        }
+        const [x, y] = [(to.x - from.x) / length, (to.y - from.y) / length]
+        const start = index > 0 ? -reach : 0
+        const end = length + (index + 2 < along.length ? reach : 0)
+        const at = (forward: Millimetres, aside: Millimetres): Point => ({
+            x: from.x + x * forward - y * aside,
+            y: from.y + y * forward + x * aside,
+        })
+        return [[at(start, inner), at(end, inner), at(end, outer), at(start, outer)]]
+    })
+}
+
+// The bottom of the deepest manhole or catch basin, which the ground is drawn down to.
+function deepestOf(project: Project, types: Map<string, ObjectType>): Millimetres {
+    const bottoms = project.objects.flatMap((object) => {
+        const shape = types.get(`${object.kind} ${object.type}`)?.shape
+        const level = project.levels.find((candidate) => candidate.name === object.level)
+        return level && (shape === 'manhole' || shape === 'catchBasin') ? [level.elevation + (object.base ?? 0)] : []
+    })
+    return Math.min(...bottoms)
 }
 
 /**
@@ -396,7 +472,7 @@ function tilt(slab: THREE.Object3D, elevationAt: (point: Point) => Millimetres):
             position.setY(index, position.getY(index) + elevationAt(place) / 1000)
         }
         part.geometry.computeVertexNormals()
-        withTextureInMetres(part.geometry)
+        layDownSlope(withTextureInMetres(part.geometry))
     }
 }
 

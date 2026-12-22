@@ -2,11 +2,35 @@
 // from which a text is written again in one language or the other
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
+import { finishNames } from './Catalogue.ts'
+import { colourNames } from './Colours.ts'
+import { library } from './Library.ts'
+
 /** A language a project is written in. */
 export type Language = 'fr' | 'en'
 
 /** A word or a phrase of the language, in French then in English. */
 type Pair = readonly [french: string, english: string]
+
+/** How the joints of a material fall. */
+export const layingNames: Pair[] = [
+    ['joints alignés', 'aligned joints'],
+    ['joints décalés', 'staggered joints'],
+    ['joints au tiers', 'joints at a third'],
+    ['joints au hasard', 'random joints'],
+    ['en bâtons rompus', 'in herringbone'],
+    ['en chevrons', 'in chevrons'],
+    ['en panier', 'in basket weave'],
+    ['en hexagones', 'in hexagons'],
+    ['en pastilles', 'in rounds'],
+    ['en écailles', 'in scales'],
+]
+
+/** The way the courses of a material run. */
+export const directionNames: Pair[] = [
+    ['vertical', 'vertical'],
+    ['horizontal', 'horizontal'],
+]
 
 /**
  * The words that mean one thing wherever they are. Of the masculine and the feminine, the masculine
@@ -83,22 +107,11 @@ const everywhere: Pair[] = [
     ['couleur', 'colour'],
     ['clair', 'light'],
     ['foncé', 'dark'],
-    // The looks.
-    ['uni', 'plain'],
-    ['béton', 'concrete'],
-    ['pierre', 'stone'],
-    ['brique', 'brick'],
-    ['dallage', 'paving'],
-    ['bois', 'wood'],
-    ['planches', 'boards'],
-    ['clin', 'siding'],
-    ['fibre de verre', 'fibreglass'],
-    ['strié', 'ribbed'],
-    ['métal', 'metal'],
-    ['verre', 'glass'],
-    ['tissu', 'fabric'],
-    ['gravier', 'gravel'],
-    ['herbe', 'grass'],
+    // How a material is laid.
+    ['joint', 'joint'],
+    ...layingNames,
+    ['damier', 'chequered'],
+    ...directionNames,
     // The kinds.
     ['type', 'type'],
     ['mur', 'wall'],
@@ -127,6 +140,8 @@ const everywhere: Pair[] = [
     ['conduit', 'duct'],
     ['câble', 'cable'],
     ['appareil', 'device'],
+    ['bordure', 'curb'],
+    ['marquage', 'marking'],
     ['note', 'note'],
     // The layers.
     ['couches', 'layers'],
@@ -189,6 +204,18 @@ const everywhere: Pair[] = [
     ['baignoire', 'bathtub'],
     ['toilette', 'toilet'],
     ['lavabo', 'sink'],
+    ['lampadaire', 'street light'],
+    ["borne d'incendie", 'fire hydrant'],
+    ['regard', 'manhole'],
+    ['puisard', 'catch basin'],
+    ['poteau électrique', 'utility pole'],
+    ['panneau', 'sign'],
+    ["panneau d'arrêt", 'stop sign'],
+    ['panneau réservé', 'reserved parking sign'],
+    ["panneau d'interdiction", 'no parking sign'],
+    ["grille d'arbre", 'tree grate'],
+    ['banc', 'park bench'],
+    ['support à vélos', 'bike rack'],
     // The properties.
     ['propriétés:', 'properties:'],
     ['résistance au feu', 'fire rating'],
@@ -242,10 +269,8 @@ const everywhere: Pair[] = [
 
 /** The words that mean one thing or another by the rule of the grammar they are in. */
 const byRule: Record<string, Pair[]> = {
-    look: [
-        ['roche', 'rock'],
-        ['eau', 'water'],
-    ],
+    look: library.map(({ french, english }) => [french, english]),
+    finish: [...finishNames],
     object_kind: [
         ['rocher', 'rock'],
         ["plan d'eau", 'water'],
@@ -265,22 +290,7 @@ const byRule: Record<string, Pair[]> = {
         ['à', 'at'],
     ],
     placement: [['au', 'on']],
-    colour: [
-        ['blanc', 'white'],
-        ['noir', 'black'],
-        ['gris', 'grey'],
-        ['beige', 'beige'],
-        ['ocre', 'ochre'],
-        ['crème', 'cream'],
-        ['brun', 'brown'],
-        ['noyer', 'walnut'],
-        ['rouge', 'red'],
-        ['cherokee', 'cherokee'],
-        ['orange', 'orange'],
-        ['jaune', 'yellow'],
-        ['vert', 'green'],
-        ['bleu', 'blue'],
-    ],
+    colour: colourNames.map(([french, english]) => [french, english]),
 }
 
 /** The other ways the grammar takes to write some words, and the one of the lists above. */
@@ -295,10 +305,21 @@ const variants: Record<string, string> = {
     intérieure: 'intérieur',
     porteuse: 'porteur',
     gray: 'grey',
+    aluminum: 'aluminium',
 }
 
 /** The kinds that are feminine in French. */
-const feminine = new Set(['porte', 'fenêtre', 'dalle', 'poutre', 'semelle', 'lisse', 'trémie', "chute d'eau"])
+const feminine = new Set([
+    'porte',
+    'fenêtre',
+    'dalle',
+    'poutre',
+    'semelle',
+    'lisse',
+    'bordure',
+    'trémie',
+    "chute d'eau",
+])
 
 /** The number of words of the longest phrase. */
 export const longestPhrase = 5

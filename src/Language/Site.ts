@@ -15,6 +15,15 @@ export interface HeightLine {
     points: Point[]
 }
 
+/** Where the ground is dug to lay something: what is laid, seen in plan, and its thickness. */
+export interface Dig {
+    outline: Point[]
+    holes: Point[][]
+    thickness: Millimetres
+    /** The elevation of its underside at a point. */
+    undersideAt: (point: Point) => Millimetres
+}
+
 /** A tree to plant: its foot and its height. */
 export interface Planting {
     at: Point
@@ -24,6 +33,12 @@ export interface Planting {
 
 /** The most squares the ground is cut in along its longest side. */
 const squaresAcross = 150
+
+/** How far under the ground the top of something may be for the ground over it to be taken away. */
+const deepestDig = 600
+
+/** How far from the edge of what is laid its neighbour is looked for. */
+const nudge = 5
 
 /** The colours of the leaves when no material is named. */
 const usualLeaves: Record<Species, number> = { broadleaf: 0x6d8240, conifer: 0x35523a, shrub: 0x55753a }
@@ -103,11 +118,13 @@ export class Ground {
 
     /**
      * Draws the ground as a model cut in its site: its surface, rock where it is steep, and its
-     * sides down to a flat bottom.
+     * sides down to a flat bottom. It is dug under the pavings, so that a lawn stops at their edges.
      *
      * @param material - What the ground is made of.
+     * @param digs - What is laid on it.
+     * @param deepest - The elevation its bottom goes down to, when it is lower than usual.
      */
-    draw(material: THREE.MeshStandardMaterial): THREE.Object3D {
+    draw(material: THREE.MeshStandardMaterial, digs: Dig[] = [], deepest: Millimetres = Infinity): THREE.Object3D {
         const { columns, rows, heights } = this
         const corner = (column: number, row: number): THREE.Vector3 =>
             toScene(this.west + column * this.step, this.south + row * this.step, heights[row * columns + column])
@@ -128,7 +145,9 @@ export class Ground {
                 positions.push(...corner(column, row).toArray())
             }
         }
-        const bottom = heights.reduce((lowest, height) => Math.min(lowest, height), Infinity) / 1000 - 1.5
+        const lowest = heights.reduce((least, height) => Math.min(least, height), Infinity) - 1500
+        const bottom = Math.min(lowest, deepest - 300) / 1000
+        const dug = digs.flatMap(trianglesOf)
         const sides: number[] = []
         const side = (a: THREE.Vector3, b: THREE.Vector3): void => {
             const [c, d] = [b.clone().setY(bottom), a.clone().setY(bottom)]
@@ -142,7 +161,38 @@ export class Ground {
                     continue
                 }
                 const first = row * columns + column
-                indices.push(first, first + 1, first + columns + 1, first, first + columns + 1, first + columns)
+                const faces = [
+                    [first, first + 1, first + columns + 1],
+                    [first, first + columns + 1, first + columns],
+                ]
+                const near = dug.filter(({ west, east, south, north }) => {
+                    const [x, y] = [this.west + column * this.step, this.south + row * this.step]
+                    const margin = 2 * nudge
+                    return (
+                        west < x + this.step + margin &&
+                        east > x - margin &&
+                        south < y + this.step + margin &&
+                        north > y - margin
+                    )
+                })
+                for (const face of faces) {
+                    if (near.length === 0) {
+                        indices.push(...face)
+                        continue
+                    }
+                    const corners = face.map((index) => ({
+                        x: this.west + (index % columns) * this.step,
+                        y: this.south + Math.floor(index / columns) * this.step,
+                        z: heights[index],
+                    }))
+                    for (const part of digOut(corners, near)) {
+                        const start = positions.length / 3
+                        part.forEach(({ x, y, z }) => positions.push(...toScene(x, y, z).toArray()))
+                        for (let index = 2; index < part.length; index++) {
+                            indices.push(start, start + index - 1, start + index)
+                        }
+                    }
+                }
                 if (!kept(column, row - 1)) {
                     side(corner(column, row), corner(column + 1, row))
                 }
@@ -181,7 +231,7 @@ export class Ground {
         top.userData.isGround = true
         const edge = new THREE.BufferGeometry()
         edge.setAttribute('position', new THREE.Float32BufferAttribute(sides, 3))
-        group.add(top, new THREE.Mesh(withTextureInMetres(edge), materialOf('rock', 0x75695c, 0x4a3d30)))
+        group.add(top, new THREE.Mesh(withTextureInMetres(edge), materialOf('rock', 0x75695c, { cutColor: 0x4a3d30 })))
         return group
     }
 
@@ -247,10 +297,12 @@ export class Ground {
             }
         }
 
-        // A ground is never smooth: a few centimetres up and down.
+        // A ground is never smooth: a few centimetres up and down, less for a lot levelled at one height.
+        const isLevelled = new Set(lines.map((line) => line.elevation)).size === 1
+        const most = isLevelled ? 40 : 140
         const random = randomFrom('ground')
         for (let index = 0; index < count; index++) {
-            heights[index] += (random() - 0.5) * Math.min(140, step * 0.35)
+            heights[index] += (random() - 0.5) * Math.min(most, step * 0.35)
         }
         return heights
     }
@@ -266,6 +318,135 @@ export class Ground {
             ...(index < columns * (rows - 1) ? [index + columns] : []),
         ]
     }
+}
+
+/** A point of the ground and its elevation. */
+interface GroundPoint extends Point {
+    z: Millimetres
+}
+
+/** A triangle of what is laid on the ground, its corners counterclockwise, and the box around it. */
+interface DigPart {
+    dig: Dig
+    corners: Point[]
+    west: Millimetres
+    east: Millimetres
+    south: Millimetres
+    north: Millimetres
+}
+
+// What is laid on the ground cut in triangles, its holes left out.
+function trianglesOf(dig: Dig): DigPart[] {
+    const flat = (points: Point[], isClockwise: boolean): THREE.Vector2[] => {
+        const path = points.map(({ x, y }) => new THREE.Vector2(x, y))
+        return THREE.ShapeUtils.isClockWise(path) === isClockwise ? path : path.reverse()
+    }
+    const outline = flat(dig.outline, false)
+    const holes = dig.holes.map((hole) => flat(hole, true))
+    const all = [outline, ...holes].flat()
+    return THREE.ShapeUtils.triangulateShape(outline, holes).map((face) => {
+        const path = face.map((index) => all[index])
+        const corners = THREE.ShapeUtils.isClockWise(path) ? path.reverse() : path
+        const [xs, ys] = [corners.map(({ x }) => x), corners.map(({ y }) => y)]
+        return {
+            dig,
+            corners,
+            west: Math.min(...xs),
+            east: Math.max(...xs),
+            south: Math.min(...ys),
+            north: Math.max(...ys),
+        }
+    })
+}
+
+// A face of the ground cut by what is laid on it: the part under each paving goes down to its
+// underside, the rest stays.
+function digOut(face: GroundPoint[], parts: DigPart[]): GroundPoint[][] {
+    const done: GroundPoint[][] = []
+    let left = [face]
+    for (const { dig, corners } of parts) {
+        const next: GroundPoint[][] = []
+        for (const piece of left) {
+            let inside = piece
+            for (let index = 0; index < 3 && inside.length > 0; index++) {
+                const [kept, away] = splitBy(inside, corners[index], corners[(index + 1) % 3])
+                if (away.length > 0) {
+                    next.push(away)
+                }
+                inside = kept
+            }
+            if (inside.length === 0) {
+                continue
+            }
+            const isDug = inside.some((point) => {
+                const underside = dig.undersideAt(point)
+                return underside < point.z && underside + dig.thickness > point.z - deepestDig
+            })
+            if (isDug) {
+                const floor = inside.map((point) => ({ ...point, z: Math.min(point.z, dig.undersideAt(point)) }))
+                done.push(floor, ...bankOf(inside, floor, parts))
+            } else {
+                next.push(inside)
+            }
+        }
+        left = next
+    }
+    return [...done, ...left]
+}
+
+// The bank around a face that was dug: the ground seen on its side, where nothing else is laid beyond.
+function bankOf(face: GroundPoint[], floor: GroundPoint[], parts: DigPart[]): GroundPoint[][] {
+    return face.flatMap((from, index) => {
+        const next = (index + 1) % face.length
+        const to = face[next]
+        const length = Math.hypot(to.x - from.x, to.y - from.y)
+        if (length < 1) {
+            return []
+        }
+        const beyond = {
+            x: (from.x + to.x) / 2 + ((to.y - from.y) / length) * nudge,
+            y: (from.y + to.y) / 2 - ((to.x - from.x) / length) * nudge,
+        }
+        return parts.some((part) => holds(part, beyond)) ? [] : [[floor[index], from, to, floor[next]]]
+    })
+}
+
+// Whether a point is in a triangle of what is laid on the ground.
+function holds({ corners }: DigPart, { x, y }: Point): boolean {
+    return corners.every((from, index) => {
+        const to = corners[(index + 1) % corners.length]
+        return (to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x) >= 0
+    })
+}
+
+// Cuts a convex face along a line: what is on its left, then what is on its right.
+function splitBy(face: GroundPoint[], from: Point, to: Point): [GroundPoint[], GroundPoint[]] {
+    const length = Math.hypot(to.x - from.x, to.y - from.y)
+    const sideOf = (point: Point): number =>
+        ((to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x)) / length
+    const [left, right]: [GroundPoint[], GroundPoint[]] = [[], []]
+    face.forEach((point, index) => {
+        const next = face[(index + 1) % face.length]
+        const [here, there] = [sideOf(point), sideOf(next)]
+        if (here >= 0) {
+            left.push(point)
+        }
+        if (here <= 0) {
+            right.push(point)
+        }
+        if (here * there < 0) {
+            const share = here / (here - there)
+            const cut = {
+                x: point.x + (next.x - point.x) * share,
+                y: point.y + (next.y - point.y) * share,
+                z: point.z + (next.z - point.z) * share,
+            }
+            left.push(cut)
+            right.push(cut)
+        }
+    })
+    // A face that only touches the line has nothing on its other side.
+    return [left.length > 2 ? left : [], right.length > 2 ? right : []]
 }
 
 /** The grounds painted by their corners, made once for each material. */

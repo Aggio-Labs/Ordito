@@ -258,31 +258,100 @@ Each level has an id, a name between parentheses and an elevation.
 ```text
 materials
     gres (Pottsville sandstone, laid in uneven courses) look stone, colour beige
-    beton (Painted concrete, light ochre) look concrete, colour light ochre
-    vitre (Clear glass) look glass, colour A9CFD6
+    clin (Cedar siding) look siding, colour cedar
+    brique (Clay brick) look brick
+    carreau (Large tiles) look tile 600 x 600, joint 3 dark grey, colour ivory
 ```
 
 A material has a name, a description, a look and a colour. It is written once,
 then named everywhere: in a layer (`of gres`, at the end of the line), on the
 `material:` line of a type, or right on an object of the site.
 
-- **The look** gives the texture and the relief: `plain`, `concrete`, `stone`,
-  `brick`, `paving`, `rock`, `wood`, `siding`, `boards`, `fibreglass`, `ribbed`,
-  `metal`, `glass`, `fabric`, `gravel`, `grass` or `water`.
-    - `stone` is laid in uneven courses; `brick` is the modular brick (194 x 57
-      mm, joints of 9.5 mm) in running bond, each course half a brick past the
-      one under it.
-    - `siding` is laid level: boards that show 125 mm, each over the edge of the
-      one under it.
-    - For a patio or a balcony: `boards`, wood boards of 114 mm (4.5 in), 4.8 m
-      long at most, with open gaps of 5 mm; `fibreglass`, a sheet without a
-      joint, its finish slip resistant; `ribbed`, planks of aluminium fitted one
-      in the other, without an open gap. The boards and the planks run across
-      the joists of the slab.
-- **The colour** is said by its name, after `light` or `dark` when needed:
-  `white`, `black`, `grey`, `beige`, `ochre`, `cream`, `brown`, `walnut`, `red`,
-  `cherokee`, `orange`, `yellow`, `green`, `blue`. Six digits and letters,
-  `A9CFD6`, give an exact shade.
+The look names one of the [standard materials](Materials.md), close to 500: it
+gives the texture, the relief and the real sizes of the pieces. `brick` is the
+modular brick, 194 x 57 mm with joints of 9.5 mm, in running bond. Without a
+colour, a material takes the usual one of its look.
+
+| Family | For example |
+| --- | --- |
+| Bricks and blocks | `brick`, `charcoal brick`, `Roman brick`, `concrete block` |
+| Stones | `stone`, `grey granite`, `Carrara marble`, `white quartz`, `slate` |
+| Concretes and plasters | `concrete`, `raw concrete`, `polished concrete`, `countertop concrete`, `stucco` |
+| Sidings | `siding`, `cedar siding`, `open siding`, `shingle`, `cladding panel` |
+| Roofs | `asphalt shingle`, `standing seam`, `roof membrane` |
+| Metals | `metal`, `brushed stainless steel`, `polished brass`, `weathering steel` |
+| Woods | `wood`, `white oak`, `walnut`, `plywood`, `laminated wood` |
+| Floors | `strip flooring`, `herringbone`, `linoleum`, `carpet`, `boards` |
+| Tiles | `tile`, `wall tile`, `small tile`, `penny mosaic`, `handmade tile` |
+| Glasses | `glass`, `extra-clear glass`, `tinted glass`, `mirrored glass` |
+| Fabrics | `fabric`, `linen`, `velvet`, `plaid fabric`, `leather` |
+| Insulations | `wool`, `foam`, `cellulose`, `polyisocyanurate` |
+| The site | `paver`, `asphalt`, `gravel`, `grass`, `water` |
+
+### The Finish
+
+A finish may follow the look, after a comma. It changes the shine, the strength
+of the grain and the relief, not the colour named.
+
+```text
+materials
+    porte (Oak door) look white oak, varnished
+    armoire (Cabinets) look maple, painted, colour sage
+    comptoir (Countertop) look countertop concrete, polished
+```
+
+`raw`, `matte`, `satin`, `glossy`, `polished`, `oiled`, `stained`, `varnished`,
+`painted`, `lacquered`, `weathered`.
+
+### A Pattern of the Project's Own
+
+After the look, a material may say how it is laid. What it does not say stays as
+its look usually is.
+
+```text
+materials
+    clin-large (Wide siding, upright) look siding 200, vertical, colour navy
+    longue (Brick) look brick 295 x 57, joint 10 dark grey, joints at a third
+    plancher (Walnut) look wood 900 x 150, in herringbone, colour walnut
+    dalles (Concrete panels) look concrete 1500 x 1500, joint 12, aligned joints
+```
+
+| Written | What it says |
+| --- | --- |
+| `600 x 300` | the length of a piece by the height of a course |
+| `200` | the height of a course alone; a square piece stays square |
+| `joint 3` | the width of the joints; a colour may follow |
+| `aligned joints` | the joints are one over the other |
+| `staggered joints` | each course is half a piece past the one under it |
+| `joints at a third` | each course is a third of a piece past it |
+| `random joints` | the joints fall anywhere |
+| `in herringbone` | the pieces are square to each other |
+| `in chevrons` | the pieces, cut at 45°, meet in points |
+| `in basket weave` | squares of pieces, across one another |
+| `in hexagons` | pieces with six sides, as wide as the course is high |
+| `in rounds` | round pieces |
+| `in scales` | rounded pieces that cover each other |
+| `chequered black` | every other piece takes this colour |
+| `vertical`, `horizontal` | the way the courses run; north-south or east-west on a floor |
+
+Any look can be laid this way, even one that has no pieces of its own, like
+`concrete` or `wood`. On a deck or a floor on joists, the pieces run across the
+joists; on a roof, the courses are level and the seams run down the slope.
+
+### The Colours
+
+A colour is said by its name, after `light` or `dark` when needed; six digits
+and letters, `A9CFD6`, give an exact shade.
+
+`white`, `ivory`, `cream`, `beige`, `sand`, `taupe`, `grey`, `charcoal`,
+`anthracite`, `black`, `brown`, `ochre`, `red`, `burgundy`, `cherokee`,
+`terracotta`, `orange`, `yellow`, `gold`, `olive`, `green`, `sage`, `turquoise`,
+`blue`, `navy`, `purple`, `pink`, `cedar`, `spruce`, `pine`, `hemlock`, `oak`,
+`maple`, `birch`, `ash`, `cherry`, `walnut`, `teak`, `ipe`, `clay`, `limestone`,
+`sandstone`, `slate`, `steel`, `galvanized`, `aluminium`, `copper`, `brass`,
+`bronze`, `pearl`, `ecru`, `graphite`, `silver`, `sky`, `cobalt`, `petrol`,
+`emerald`, `mint`, `khaki`, `mustard`, `coral`, `salmon`, `peach`, `lavender`,
+`plum`, `rust`, `chocolate`, `beech`, `larch`, `mahogany`, `wenge`.
 
 &nbsp;
 
@@ -416,13 +485,21 @@ type furniture TC (Three-legged stool)
 | `anchor` | diameter x length | the bolt |
 | `pipe`, `cable` | `round` and its diameter | the pipe, the cable |
 | `duct` | `round` and its diameter, or width x height | the duct |
-| `device` | `shape`, then width x depth x height | the device |
+| `device` | `shape`, then width x depth x height | the device, then its second part |
+| `curb` | width x height | the curb |
+| `marking` | `width` for a line; length x width for strokes | the paint |
 | `furniture` | `shape`, then width x depth x height | the piece, then its cushions, its top or its shade |
 
 One says the shape of a piece of furniture, and Ordito draws its pieces:
 `table`, `desk`, `chair`, `stool`, `armchair`, `bench`, `bed`, `shelf`,
 `cabinet`, `counter`, `lamp`, `rug`, `bathtub`, `toilet`, `sink`, or simply
 `box`, `cylinder` and `sphere`.
+
+The street has its shapes too, for a device or a piece of furniture:
+`street light`, `fire hydrant`, `manhole`, `catch basin`, `utility pole`,
+`sign`, `stop sign`, `reserved parking sign`, `no parking sign`, `tree grate`,
+`park bench` and `bike rack`. The height of a manhole or of a catch basin is its
+depth: its `base` is its bottom.
 
 ### Geometry and Properties
 
@@ -617,7 +694,9 @@ on rdc
 | `flashing` | `along`, `base` | an L of sheet metal: one leg up the path, the other out on its right |
 | `anchor` | `along`, `every`, `base` | bolts that stand on the path, from one end to the other |
 | `pipe`, `duct`, `cable` | `along`, `base` | a straight piece from each point to the next |
-| `device` | `at`, `turned`, `base` | an outlet, a switch, a light, a panel, a water heater |
+| `device` | `at`, `turned`, `base` | an outlet, a switch, a light, a panel, a water heater, a fire hydrant |
+| `curb` | `along`, position on the path, `top at` or `base` | a concrete curb between a sidewalk and a roadway |
+| `marking` | `along`, `every`, `base` | paint on the ground: a line, or strokes at a given step |
 
 ### The Site
 
@@ -637,11 +716,40 @@ on rdc
   works out the surface between them. Two lines close together make a cliff.
 - **A water** is a level surface: the terrain that rises above it draws its
   banks.
+- **The ground is dug** under the slabs, the slopes and the curbs laid on it: a
+  lawn stops at the very edge of a sidewalk. It is drawn down to under the
+  deepest manhole.
 - **A waterfall** falls on the right of its path.
 - **A rock, a tree and a wood** stand on the terrain by themselves. A wood plants
   its trees by chance in its outline, always at the same places, away from the
   slabs, the masses and the water. A tree is `broadleaf`, `conifer` or `shrub`;
   `of` and a material give the colour of the leaves.
+
+A street is described with the same words. A `marking` without `every` is a line
+along the path; with `every`, it is a stroke at each step, whose type gives its
+length along the path, then its width across it:
+
+```text
+type curb BO (Concrete curb)
+    geometry: 150 x 450
+    material: beton
+
+type marking CA (Lines of the parking stalls)
+    geometry: 100 x 5500
+    material: peinture
+
+type device BI (Fire hydrant)
+    geometry: shape fire hydrant, 400 x 400 x 900
+    material: rouge and blanc
+
+on rdc
+    curb BO-1 of BO, along A/1 and D/1, centred on the axis, top at -20
+    marking CA-1 of CA, along A/2 and D/2, base -170, every 2600
+    device BI-1 of BI, at B/1 offset 900 north, base -20
+```
+
+A tree does not grow in a paving: a `void` opens the slab, another slab of soil
+fills the pit, and a `tree grate` covers it.
 
 ### The Notes
 
@@ -714,6 +822,11 @@ another, it is added at the end of the line, before the guid:
 | `duct` | `IfcDuctSegment` | `IfcDuctSegmentType` |
 | `cable` | `IfcCableSegment` | `IfcCableSegmentType` |
 | `device` | `IfcDistributionElement` | `IfcDistributionElementType` |
+| `street light` | `IfcLightFixture` | `IfcLightFixtureType` |
+| `fire hydrant` | `IfcFireSuppressionTerminal`, `FIREHYDRANT` | `IfcFireSuppressionTerminalType` |
+| `manhole`, `catch basin` | `IfcDistributionChamberElement`, `MANHOLE` or `SUMP` | `IfcDistributionChamberElementType` |
+| `sign`, `utility pole`, `tree grate` | `IfcBuildingElementProxy` | `IfcBuildingElementProxyType` |
+| `curb`, `marking` | `IfcBuildingElementProxy` | `IfcBuildingElementProxyType` |
 | `terrain` | `IfcGeographicElement` | |
 | `water`, `waterfall` | `IfcGeographicElement` | |
 | `rock`, `tree`, `woods` | `IfcGeographicElement` | |
@@ -778,6 +891,12 @@ does not change: the ids, the numbers, the units and the guids.
 | `footing`, `plate`, `flashing` | `semelle`, `lisse`, `solin` |
 | `anchor`, `every` | `ancrage`, `aux` |
 | `pipe`, `duct`, `cable`, `device` | `tuyau`, `conduit`, `câble`, `appareil` |
+| `curb`, `marking` | `bordure`, `marquage` |
+| `street light`, `fire hydrant` | `lampadaire`, `borne d'incendie` |
+| `manhole`, `catch basin`, `utility pole` | `regard`, `puisard`, `poteau électrique` |
+| `sign`, `stop sign` | `panneau`, `panneau d'arrêt` |
+| `reserved parking sign`, `no parking sign` | `panneau réservé`, `panneau d'interdiction` |
+| `tree grate`, `park bench`, `bike rack` | `grille d'arbre`, `banc`, `support à vélos` |
 | `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
 | `doubled studs` | `montants doublés` |
 | `sliding`, `threshold` | `coulissante`, `seuil` |

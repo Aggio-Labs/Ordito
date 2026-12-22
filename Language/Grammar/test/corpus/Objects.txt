@@ -588,3 +588,49 @@ on rdc
     (steps
       (number))
     (railing)))
+
+================================================================================
+A curb and a marking
+================================================================================
+
+au rdc
+    bordure BO-1 en BO, le long de A/1 et D/1, centrée sur l'axe, dessus à -20
+    marquage CA-1 en CA, le long de A/2 et D/2, base -170, aux 2600
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (along
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (justify)
+    (raised
+      (length
+        (number))))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (along
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (base
+      (length
+        (number)))
+    (every
+      (length
+        (number)))))
