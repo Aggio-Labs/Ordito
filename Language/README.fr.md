@@ -25,9 +25,9 @@ au rdc
 > [Grammar](Grammar), et trois maisons, dans les deux langues, dans
 > [Examples](Examples) : une petite maison, une maison à ossature de bois
 > détaillée de ses semelles à ses circuits électriques, et la Maison sur la
-> cascade de Frank Lloyd Wright. Ordito lit le texte, le vérifie et l'affiche en
-> 3D à mesure qu'il est écrit (`src/Language`) ; les propriétés, l'export IFC et
-> le formateur viennent ensuite.
+> cascade de Frank Lloyd Wright. Ordito lit le texte, le vérifie, l'affiche en
+> 3D à mesure qu'il est écrit, le met en forme et le traduit (`src/Language`) ;
+> l'export IFC vient ensuite.
 
 &nbsp;
 
@@ -82,8 +82,9 @@ Tous les mots du langage d'un fichier sont dans cette langue.
 - **Une ligne, une chose.** Un objet, une couche ou une liste de propriétés.
 - **L'indentation dit ce qui appartient à quoi** : 4 espaces par niveau,
   jamais de tabulation. Une porte indentée sous un mur est dans ce mur.
-- **Une ligne trop longue continue** sur la suivante, indentée de 4 espaces
-  de plus. Seules les lignes `propriétés:` en ont besoin pour l'instant.
+- **Une ligne trop longue continue** sur la suivante, indentée de 8 espaces
+  de plus : avec 4, elle aurait l'air d'une ligne qui lui appartient. On la coupe
+  après une virgule ou après `et`, là où on le veut.
 - **Une virgule sépare les parties d'une ligne.** Dans une liste, le dernier
   élément vient après `et` (`and`) : `sud, est, nord et ouest`.
 
@@ -133,12 +134,14 @@ l'autre. Il suit un **point-virgule** à la fin de la ligne de l'objet :
 ```
 
 - **Il est écrit** sur ce qu'on désigne et suit dans le temps : le projet, le
-  bâtiment, les niveaux, les murs, les portes, les fenêtres et les toits.
+  bâtiment, les niveaux, et tout ce qui y est posé, avec les ouvertures et les
+  trémies.
 - **Il est calculé** pour le reste : un type à partir du guid du projet et de
   son identifiant, un versant de toit à partir du guid du toit. Il reste le
   même tant qu'on ne renomme pas le type.
-- **Un objet sans guid en reçoit un** du formateur, à la première écriture.
-  Personne n'a à le taper ni à le dicter.
+- **Un objet sans guid en reçoit un** du formateur, tiré au hasard, au
+  premier enregistrement. Personne n'a à le taper ni à le dicter. Une ligne
+  copiée avec son guid en reçoit un autre : la première des deux le garde.
 - L'éditeur l'affiche en pâle, comme un commentaire.
 
 ### Les commentaires
@@ -149,6 +152,26 @@ de la ligne. Ordito l'ignore et le garde à sa place.
 ```text
     # Porte arrière à confirmer avec le client.
 ```
+
+### Le formateur
+
+*Mettre en forme*, au-dessus du texte, écrit chaque ligne d'une seule façon ;
+*Enregistrer* le fait aussi, pour qu'un changement ne montre dans Git que les
+lignes qu'il touche. Il règle :
+
+- l'indentation, les espaces, et une ligne vide avant chaque partie du projet ;
+- les longueurs : `0900`, `900.0` et `900 mm` deviennent `900` ;
+- les mots : une apostrophe typographique devient droite, et un mot s'accorde
+  avec ce dont il parle (`porte …, centrée à`, `mur extérieur`, `à etage`) ;
+  en anglais, `centered` devient `centred` ;
+- les guid qui manquent.
+
+Il garde les commentaires, les textes entre parenthèses, l'ordre des lignes et
+les endroits où une longue ligne est coupée. Une ligne qu'Ordito ne peut pas
+lire garde ses mots jusqu'à ce qu'on la corrige.
+
+`npm run vbm:format -- <fichiers>` fait la même chose sur un ordinateur, et
+`npm run language:test` l'essaie sur les exemples.
 
 &nbsp;
 
@@ -226,7 +249,7 @@ type mur M1 (Mur extérieur 2x6)
             entre les montants, isolation (Laine minérale)
         13 finition (Gypse)
     propriétés: extérieur, porteur, résistance au feu 45 min,
-        transmission thermique 0.28 W/m²K
+            transmission thermique 0.28 W/m²K
 ```
 
 Une couche se lit « 19 mm de revêtement », suivie de sa description :
@@ -507,7 +530,7 @@ au rdc
     ancrage BA-1 en BA, le long de A/1 et E/1, base -500, aux 1700
     solin SO-1 en SL, le long de A/1 et E/1, base 2100
     tuyau EF-1 en EF, le long de A/1 décalé 300 est,
-        A/1 décalé 300 est 2400 haut et B/1 décalé 2400 haut
+            A/1 décalé 300 est 2400 haut et B/1 décalé 2400 haut
     appareil PR-1 en PD, à A/1 décalé 600 est, base 300
 ```
 
@@ -657,9 +680,11 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `suspendu`, `forme` | `hanging`, `shape` |
 | `classe IFC` | `IFC class` |
 
-Ordito traduit les mots du langage tout seul. Les textes entre parenthèses se
-traduisent à la main ou par l'IA ; les deux fichiers de [Examples](Examples)
-sont le même projet, ligne pour ligne.
+*Traduire*, au-dessus du texte, écrit le projet dans l'autre langue : Ordito
+connaît le jumeau de chaque mot (`src/Language/Words.ts`), et les guid restent,
+donc c'est toujours le même projet. Les commentaires et les textes entre
+parenthèses se traduisent à la main ou par l'IA ; les deux fichiers de
+[Examples](Examples) sont le même projet, ligne pour ligne.
 
 &nbsp;
 

@@ -26,8 +26,8 @@ on rdc
 > [Examples](Examples): a small house, a wood-frame house detailed from its
 > footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright.
 > Ordito reads the text, checks it
-> and shows it in 3D as it is written (`src/Language`); the properties, the
-> export to IFC and the formatter come next.
+> shows it in 3D as it is written, formats it and translates it
+> (`src/Language`); the export to IFC comes next.
 
 &nbsp;
 
@@ -82,8 +82,9 @@ All the words of the language in a file are in that language.
 - **One line, one thing.** An object, a layer or a list of properties.
 - **The indentation says what belongs to what**: 4 spaces a level, never a
   tab. A door indented under a wall is in that wall.
-- **A line too long goes on** over the next one, indented by 4 more spaces.
-  Only the `properties:` lines need it for now.
+- **A line too long goes on** over the next one, indented by 8 more
+  spaces: 4 more would make it look like a line that belongs to it. It is cut
+  after a comma or after `and`, where the one who writes chooses.
 - **A comma parts the pieces of a line.** In a list, the last item comes after
   `and` (`et`): `sud, est, nord and ouest`.
 
@@ -134,12 +135,14 @@ object:
 ```
 
 - **It is written** on what is pointed at and followed in time: the project,
-  the building, the levels, the walls, the doors, the windows and the roofs.
+  the building, the levels, and all that is placed on them, with the openings and
+  the voids.
 - **It is worked out** for the rest: a type from the guid of the project and
   its id, a slope of a roof from the guid of the roof. It stays the same as
   long as the type is not renamed.
-- **An object without a guid gets one** from the formatter, when it is first
-  written. No one has to type or dictate it.
+- **An object without a guid gets one** from the formatter, drawn by chance, when
+  the project is first saved. No one has to type or dictate it. A line copied
+  with its guid gets another one: the first of the two keeps it.
 - The editor shows it pale, like a comment.
 
 ### Comments
@@ -150,6 +153,26 @@ line. Ordito ignores it and keeps it in its place.
 ```text
     # Back door to confirm with the client.
 ```
+
+### The Formatter
+
+*Format*, above the text, writes each line in its one form; *Save* does it too,
+so a change shows in Git as the lines it touches. It sets:
+
+- the indentation, the spaces, and one empty line before each part of the
+  project;
+- the lengths: `0900`, `900.0` and `900 mm` become `900`;
+- the words: `centered` becomes `centred`, a typographic apostrophe becomes a
+  straight one, and a French word agrees with what it is said of (`porte …,
+  centrée à`, `mur extérieur`, `à etage`);
+- the guids that are missing.
+
+It keeps the comments, the texts between parentheses, the order of the lines and
+the places where a long line is cut. A line that Ordito cannot read keeps its
+words until it is corrected.
+
+`npm run vbm:format -- <files>` does the same on a computer, and
+`npm run language:test` tries it on the examples.
 
 &nbsp;
 
@@ -227,7 +250,7 @@ type wall M1 (Exterior wall 2x6)
             between the studs, insulation (Mineral wool)
         13 finish (Gypsum board)
     properties: exterior, load-bearing, fire rating 45 min,
-        thermal transmittance 0.28 W/m²K
+            thermal transmittance 0.28 W/m²K
 ```
 
 A layer reads "19 mm of cladding", followed by its description: the thickness,
@@ -507,7 +530,7 @@ on rdc
     anchor BA-1 of BA, along A/1 and E/1, base -500, every 1700
     flashing SO-1 of SL, along A/1 and E/1, base 2100
     pipe EF-1 of EF, along A/1 offset 300 east,
-        A/1 offset 300 east 2400 up and B/1 offset 2400 up
+            A/1 offset 300 east 2400 up and B/1 offset 2400 up
     device PR-1 of PD, at A/1 offset 600 east, base 300
 ```
 
@@ -656,8 +679,10 @@ does not change: the ids, the numbers, the units and the guids.
 | `hanging`, `shape` | `suspendu`, `forme` |
 | `IFC class` | `classe IFC` |
 
-Ordito translates the words of the language by itself. The texts between
-parentheses are translated by hand or by the AI; the two files of
+*Translate*, above the text, writes the project in the other language: Ordito
+knows the twin of each word (`src/Language/Words.ts`), and the guids stay, so it
+is still the same project. The comments and the texts between parentheses are
+translated by hand or by the AI; the two files of
 [Examples](Examples) are the same project, line for line.
 
 &nbsp;
