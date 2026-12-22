@@ -46,7 +46,7 @@ A window type, in English
 
 type window F1 (Living room window)
     layers, from the outside in
-    geometry: 1500 x 1200, sill 900
+    geometry: 1500 x 1200, sill 900, lintel 235
     properties: exterior, thermal transmittance 1.22 W/m²K
 
 --------------------------------------------------------------------------------
@@ -63,6 +63,9 @@ type window F1 (Living room window)
       height: (length
         (number)))
     (sill
+      (length
+        (number)))
+    (lintel
       (length
         (number))))
   (properties

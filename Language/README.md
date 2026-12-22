@@ -237,8 +237,7 @@ A layer may have studs: `studs 38 every 400` gives their thickness and their
 spacing, from centre to centre. The line indented under it, `between the studs`,
 says what fills the room between them; it adds nothing to the thickness of the
 wall. Ordito draws the studs, the bottom plate, the double top plate, and the
-pieces around the openings. The lintel is drawn as thick as a stud: the text
-does not give its size yet.
+pieces around the openings.
 
 ### A Door or Window Type
 
@@ -251,6 +250,8 @@ type window F1 (Living room window)
 - `geometry:` gives the width then the height, and for a window its sill, the
   height of its bottom above the level.
 - A door is written the same way, without a sill.
+- `lintel 235` gives the height of the lintel over the opening, in a framed
+  wall. Without it, the lintel is drawn as high as a stud is thick.
 
 ### The Other Types
 
@@ -271,7 +272,7 @@ type furniture TC (Three-legged stool)
 
 | Type | What `geometry:` says | `material:` |
 | --- | --- | --- |
-| `door`, `window` | width x height, `sill`, `divided in 2 x 4`, `frame` | the frame, then the glass |
+| `door`, `window` | width x height, `sill`, `lintel`, `divided in 2 x 4`, `frame` | the frame, then the glass |
 | `glazing` | `module`: the largest pane, `frame` | the frame, then the glass |
 | `slab` | `thickness` when it has no layers, `rounded edge` | the slab |
 | `parapet` | thickness x height, `rounded edge` | the parapet |
@@ -345,8 +346,9 @@ so has its exterior outside.
 
 It is indented under its wall: `door` or `window`, its id, `of` and its type,
 then `centred at` and the distance from the start of the wall to its centre,
-along the path. A window may give its own sill (`sill 1000`) when it differs
-from the one of its type.
+along the path. A window may give its own sill (`sill 1000`), and a door or a
+window its own lintel (`lintel 286`), when it differs from the one of its type;
+the sill comes first.
 
 ### A Roof
 
@@ -480,7 +482,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `insulation`, `membrane`, `finish` | `isolation`, `membrane`, `finition` |
 | `studs 38 every 400` | `montants 38 aux 400` |
 | `between the studs` | `entre les montants` |
-| `geometry:`, `sill` | `géométrie:`, `allège` |
+| `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
 | `properties:` | `propriétés:` |
 | `exterior`, `interior`, `load-bearing` | `extérieur`, `intérieur`, `porteur` |
 | `fire rating` | `résistance au feu` |

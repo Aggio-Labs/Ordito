@@ -27,6 +27,7 @@ interface DetailWords {
     justify: Record<Wall['justify'], string>
     inWall: string
     sill: string
+    lintel: string
     pitch: string
     overhang: string
     ridge: string
@@ -480,6 +481,7 @@ const french: Words = {
         justify: { exterior: 'face extérieure', interior: 'face intérieure', centre: 'centre' },
         inWall: 'Dans le mur',
         sill: 'Allège',
+        lintel: 'Linteau',
         pitch: 'Pente',
         overhang: 'Débord',
         ridge: 'Faîte',
@@ -540,6 +542,7 @@ const french: Words = {
             emptyWall: `le mur ${first} a une longueur nulle`,
             openingOutside: `${first} dépasse du mur ${second}`,
             openingTooHigh: `${first} est plus haute que le mur ${second}`,
+            lintelTooHigh: `le linteau de ${first} ne tient pas sous la sablière du mur ${second}`,
             noSize: `le type ${first} n'a pas de géométrie`,
             unknownMaterial: `le matériau ${first} n'existe pas`,
             unknownColour: `je ne connais pas la couleur ${first}`,
@@ -795,6 +798,7 @@ const english: Words = {
         justify: { exterior: 'exterior face', interior: 'interior face', centre: 'centre' },
         inWall: 'In the wall',
         sill: 'Sill',
+        lintel: 'Lintel',
         pitch: 'Pitch',
         overhang: 'Overhang',
         ridge: 'Ridge',
@@ -855,6 +859,7 @@ const english: Words = {
             emptyWall: `the wall ${first} has no length`,
             openingOutside: `${first} goes past the wall ${second}`,
             openingTooHigh: `${first} is higher than the wall ${second}`,
+            lintelTooHigh: `the lintel of ${first} does not fit under the top plate of the wall ${second}`,
             noSize: `the type ${first} has no geometry`,
             unknownMaterial: `there is no material ${first}`,
             unknownColour: `I do not know the colour ${first}`,

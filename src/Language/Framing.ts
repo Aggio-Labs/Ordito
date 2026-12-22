@@ -11,6 +11,11 @@ export interface Panel {
     up: Range
 }
 
+/** The hole of an opening, with the height of its lintel when the text gives it. */
+export interface FramedHole extends Panel {
+    lintel?: Millimetres
+}
+
 /** The parts of a framed layer. */
 export interface Framing {
     /** The plates, the sills, the lintels and the studs that hold them. */
@@ -72,14 +77,14 @@ export function cutAround(face: Panel, taken: Panel[]): Panel[] {
 /**
  * Works out a framed layer, as a carpenter lays it out: a plate at the bottom and two at the top, a
  * stud at each step from the start of the wall and one at its end, and around each opening a stud
- * on each side, a lintel, and a sill under a window. The lintel is one piece as thick as a stud: the
- * text does not give its size yet.
+ * on each side, a lintel, and a sill under a window. The lintel is one piece, as high as the text
+ * says, or as a stud is thick when it does not.
  *
  * @param face - The whole face of the layer.
  * @param holes - The holes of the openings.
  * @param studs - The thickness of the studs and their step.
  */
-export function frameWall(face: Panel, holes: Panel[], studs: Studs): Framing {
+export function frameWall(face: Panel, holes: FramedHole[], studs: Studs): Framing {
     const { width } = studs
     const [start, end] = face.along
     const [bottom, top] = face.up
@@ -107,8 +112,8 @@ export function frameWall(face: Panel, holes: Panel[], studs: Studs): Framing {
         { along: [start, end], up: [top - 2 * width, top - width] },
         { along: [start, end], up: [top - width, top] },
     ]
-    const around: Panel[] = holes.flatMap(({ along, up }) => [
-        { along: [...along], up: [up[1], up[1] + width] },
+    const around: Panel[] = holes.flatMap(({ along, up, lintel = width }) => [
+        { along: [...along], up: [up[1], up[1] + lintel] },
         ...(up[0] - width > free[0] ? [{ along: [...along] as Range, up: [up[0] - width, up[0]] as Range }] : []),
     ])
     const standing = (along: Range): Panel => ({ along, up: [free[0], free[1]] })
