@@ -58,9 +58,11 @@ npm run dev
 Ouvrez ensuite l'adresse affichée. La gauche contient le texte d'un projet en
 [Voice Building Modeling](Language/README.fr.md), la petite maison d'exemple la
 première fois : chaque changement s'affiche en 3D à droite, et les problèmes
-trouvés sont listés sous le texte. *Exemples* contient aussi la Maison sur la
-cascade de Frank Lloyd Wright, avec son site et son mobilier ; la liste à côté
-coupe la maison à un étage. *Ouvrir* prend un projet `.vbm` ou un modèle IFC,
+trouvés sont listés sous le texte. *Exemples* contient aussi une maison à
+ossature de bois, détaillée de ses semelles à ses circuits électriques, et la
+Maison sur la cascade de Frank Lloyd Wright, avec son site et son mobilier ; la
+liste à côté coupe la maison à un étage, ou de haut en bas pour montrer ses
+jonctions. *Ouvrir* prend un projet `.vbm` ou un modèle IFC,
 *Enregistrer* télécharge le texte, et *Claude* laisse [Claude modifier le
 projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la vue 3D, un
 doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le bouton

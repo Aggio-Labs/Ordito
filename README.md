@@ -53,8 +53,10 @@ npm run dev
 Then open the address it shows. The left side holds the text of a project in
 [Voice Building Modeling](Language/README.md), the small example house the first
 time: each change shows in 3D on the right, and the problems found are listed
-under the text. *Examples* also holds Fallingwater by Frank Lloyd Wright, with
-its site and its furniture; the list beside it cuts the house at a level. *Open*
+under the text. *Examples* also holds a wood-frame house, detailed from
+its footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright,
+with its site and its furniture; the list beside it cuts the house at a level, or
+from top to bottom to show its joints. *Open*
 takes a `.vbm` project or an IFC model, *Save* downloads the text, and *Claude*
 lets [Claude change the project](Connector/README.md) while the 3D view follows.
 Over the 3D view, one finger or the mouse turns the camera on itself, two
