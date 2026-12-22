@@ -44,7 +44,8 @@ of `main`: open it on any device, and add it to the home screen of a tablet or
 a phone to use it as an app.
 
 Each open pull request can be tried before it is merged, at
-<https://ordito-dev.aggiolabs.app>, which lists them. It is published again a
+<https://ordito-dev.aggiolabs.app>, which lists them; a menu
+in the corner of each leads to the others. It is published again a
 few minutes after each change; the projects kept there on the device are apart
 from those of the main site. The connector of Claude has no preview: both sites
 use the one of `main`.

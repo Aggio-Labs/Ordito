@@ -48,7 +48,8 @@ l'écran d'accueil d'une tablette ou d'un téléphone pour l'utiliser comme une
 application.
 
 Chaque *pull request* ouverte s'essaie avant sa fusion à
-<https://ordito-dev.aggiolabs.app>, qui en donne la liste. Le site est publié de
+<https://ordito-dev.aggiolabs.app>, qui en donne la liste ; un menu
+dans le coin de chacune mène aux autres. Le site est publié de
 nouveau quelques minutes après chaque changement ; les projets qui y sont
 gardés sur l'appareil sont séparés de ceux du site principal. Le connecteur de
 Claude n'a pas de version d'essai : les deux sites utilisent celui de `main`.
