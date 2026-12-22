@@ -24,6 +24,7 @@ import {
     type Property,
     type Roof,
     type Side,
+    type StreetShape,
     type Studs,
     type Void,
     type Wall,
@@ -33,7 +34,7 @@ import { groundOf } from '../Language/References'
 import { layOutRoof, type Pushed } from '../Language/Roofs'
 import { frameOf, outwards, Pieces, push, raise, toScene, type Range } from '../Language/Shapes'
 import { addUnderSlopes } from '../Language/Slopes'
-import { classes, furniture, isAskable, propertySets, type IfcClass } from './Classes'
+import { classes, furniture, isAskable, propertySets, street, type IfcClass } from './Classes'
 import { guidFrom, orditoGuid } from './Guid'
 import { paintOf, ShapeWriter, type Body, type Box, type Frame, type Paint } from './Shape'
 import { derived, StepFile, typed, whole, word, type Ref, type Value } from './Step'
@@ -499,9 +500,10 @@ class Exporter {
         }
         const { project: read } = this
         const type = read.types.find(({ kind, name }) => kind === typeKindOf(object.kind) && name === object.type)
-        const usual = { ...classes[object.kind] }
-        if (object.kind === 'furniture') {
-            usual.predefined = furniture[type?.shape ?? 'box'] ?? usual.predefined
+        const shape = type?.shape
+        const usual = { ...(shape && shape in street ? street[shape as StreetShape] : classes[object.kind]) }
+        if (object.kind === 'furniture' && usual.name === 'IfcFurniture') {
+            usual.predefined = furniture[shape ?? 'box'] ?? usual.predefined
         }
         const kind = this.classOf(object.ifcClass ?? type?.ifcClass, usual)
         const isOnSite = usual.name === 'IfcGeographicElement'

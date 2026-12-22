@@ -68,6 +68,25 @@ matériaux
     plastique (Plastique bleu) aspect uni, couleur 3F78A8
     casier (Casiers) aspect métal, couleur 6FA08B
     parquet-erable (Érable verni du gymnase) aspect parquet 57, couleur DDB477
+    beton-trottoir (Béton de trottoir, balayé) aspect béton 1500 x 1500, joint 6 gris, joints alignés, couleur C9C6BD
+    beton-bordure (Béton de bordure) aspect bordure de béton
+    blanc-route (Peinture blanche de marquage) aspect peinture au sol, couleur F2F2EE
+    jaune-route (Peinture jaune de marquage) aspect peinture au sol, couleur E9B824
+    fonte (Fonte) aspect métal, couleur 4B4A48
+    acier-mobilier (Acier galvanisé peint gris) aspect métal, couleur 6B7176
+    rouge-borne (Fonte peinte rouge) aspect métal, couleur C2281D
+    blanc-borne (Fonte peinte blanche) aspect métal, couleur EDEDEA
+    terreau (Terre de plantation) aspect terre végétale
+    pin-traite (Pin rouge traité) aspect bois, vertical, couleur 7A6248
+    bois-banc (Frêne torréfié) aspect bois, couleur 9A6B42
+    tuyau-bleu (PVC bleu, aqueduc) aspect uni, couleur 2F6FC4
+    tuyau-vert (PVC vert, égout sanitaire) aspect uni, couleur 4E8A4A
+    tuyau-gris (PVC et béton, égout pluvial) aspect uni, couleur A6A8A8
+    tuyau-jaune (Polyéthylène jaune, gaz) aspect uni, couleur F0B81E
+    gaine-rouge (PVC rouge, électricité) aspect uni, couleur C8372D
+    gaine-orange (PVC orange, télécommunications) aspect uni, couleur E27A2B
+    fil (Conducteur aérien) aspect uni, couleur 26282B
+    vert-equipement (Acier peint vert) aspect métal, couleur 4C6B52
 
 # Les murs, les dalles et la charpente.
 
@@ -328,6 +347,184 @@ type meuble LV2 (Lavabos)
 type meuble CB (Cabinet de toilette)
     géométrie: forme boîte, 20 x 1500 x 1800
     matériau: casier
+
+# Les types du site : la rue, le stationnement, les plantations et les réseaux enfouis.
+
+type dalle TRO (Trottoir de béton)
+    géométrie: épaisseur 150
+    matériau: beton-trottoir
+
+type dalle GAZ (Bande gazonnée)
+    géométrie: épaisseur 300
+    matériau: gazon
+
+type toit PAS (Asphalte en pente)
+    couches, de haut en bas
+        160 revêtement (Asphalte en pente) en asphalte
+
+type toit ABT (Abaissé de trottoir en béton)
+    couches, de haut en bas
+        150 revêtement (Abaissé de trottoir en béton) en beton-trottoir
+
+type bordure BDR (Bordure de béton)
+    géométrie: 150 x 450
+    matériau: beton-bordure
+
+type dalle AST (Asphalte)
+    géométrie: épaisseur 160
+    matériau: asphalte
+
+type marquage TIR (Ligne axiale, tirets de 3 m)
+    géométrie: 3000 x 100
+    matériau: jaune-route
+
+type marquage PIE (Bandes du passage piéton)
+    géométrie: 500 x 3000
+    matériau: blanc-route
+
+type appareil LMP (Lampadaire de rue, 8 m)
+    géométrie: forme lampadaire, 180 x 1900 x 8000
+    matériau: acier-mobilier
+
+type appareil INC (Borne d'incendie)
+    géométrie: forme borne d'incendie, 400 x 400 x 900
+    matériau: rouge-borne et blanc-borne
+
+type appareil PNO (Stationnement interdit, borne)
+    géométrie: forme panneau d'interdiction, 300 x 60 x 2600
+    matériau: acier-mobilier
+
+type tuyau AQ2 (Conduite d'aqueduc 200)
+    géométrie: rond 220
+    matériau: tuyau-bleu
+
+type tuyau PL4 (Égout pluvial 450)
+    géométrie: rond 540
+    matériau: tuyau-gris
+
+type tuyau SA3 (Égout sanitaire 300)
+    géométrie: rond 325
+    matériau: tuyau-vert
+
+type tuyau GZ1 (Conduite de gaz 60)
+    géométrie: rond 60
+    matériau: tuyau-jaune
+
+type appareil REG69 (Regard d'égout de 3.45 m)
+    géométrie: forme regard, 1200 x 1200 x 3450
+    matériau: beton-bordure et fonte
+
+type appareil REG77 (Regard d'égout de 3.85 m)
+    géométrie: forme regard, 1200 x 1200 x 3850
+    matériau: beton-bordure et fonte
+
+type appareil PUI36 (Puisard de 1.8 m)
+    géométrie: forme puisard, 600 x 600 x 1800
+    matériau: beton-bordure et fonte
+
+type tuyau PL2 (Conduite pluviale 250)
+    géométrie: rond 270
+    matériau: tuyau-gris
+
+type tuyau AQ1 (Branchement d'eau 150)
+    géométrie: rond 170
+    matériau: tuyau-bleu
+
+type appareil POT (Poteau électrique et transformateur)
+    géométrie: forme poteau électrique, 2400 x 300 x 10500
+    matériau: pin-traite et acier-mobilier
+
+type appareil POE (Poteau électrique de bois, 10.5 m)
+    géométrie: forme poteau électrique, 2400 x 300 x 10500
+    matériau: pin-traite
+
+type câble FIL (Ligne aérienne)
+    géométrie: rond 20
+    matériau: fil
+
+type marquage LBL (Ligne blanche de 100)
+    géométrie: largeur 100
+    matériau: blanc-route
+
+type marquage ARR (Ligne d'arrêt)
+    géométrie: largeur 400
+    matériau: blanc-route
+
+type appareil PAR (Panneau d'arrêt)
+    géométrie: forme panneau d'arrêt, 600 x 60 x 2700
+    matériau: acier-mobilier
+
+type dalle FOS (Fosse d'arbre, 1 m de terre)
+    géométrie: épaisseur 1000
+    matériau: terreau
+
+type appareil GRA (Grille d'arbre en fonte)
+    géométrie: forme grille d'arbre, 1500 x 1500 x 40
+    matériau: fonte
+
+type meuble BNC (Banc public)
+    géométrie: forme banc, 1800 x 600 x 850
+    matériau: bois-banc et acier-mobilier
+
+type meuble VEL (Support à vélos, trois arceaux)
+    géométrie: forme support à vélos, 2400 x 60 x 850
+    matériau: acier-mobilier
+
+type appareil LMB (Lampadaire piéton, 4 m)
+    géométrie: forme lampadaire, 120 x 120 x 4000
+    matériau: acier-mobilier
+
+type marquage HAC (Hachures de l'allée latérale)
+    géométrie: 100 x 1400
+    matériau: blanc-route
+
+type appareil PRE (Panneau de case réservée)
+    géométrie: forme panneau réservé, 300 x 60 x 2400
+    matériau: acier-mobilier
+
+type appareil LMS (Lampadaire de stationnement, 6 m)
+    géométrie: forme lampadaire, 150 x 1200 x 6000
+    matériau: acier-mobilier
+
+type appareil REG36 (Regard d'égout de 1.8 m)
+    géométrie: forme regard, 1200 x 1200 x 1800
+    matériau: beton-bordure et fonte
+
+type appareil REG44 (Regard d'égout de 2.2 m)
+    géométrie: forme regard, 1200 x 1200 x 2200
+    matériau: beton-bordure et fonte
+
+type appareil CEA (Entrée d'eau : vanne et compteur) classe IFC IfcFlowMeter
+    géométrie: forme boîte, 500 x 200 x 250
+    matériau: fonte
+
+type tuyau SA2 (Branchement sanitaire 200)
+    géométrie: rond 215
+    matériau: tuyau-vert
+
+type appareil CGA (Compteur de gaz) classe IFC IfcFlowMeter
+    géométrie: forme boîte, 450 x 300 x 600
+    matériau: acier-mobilier
+
+type dalle SOC (Socle de béton)
+    géométrie: épaisseur 200
+    matériau: beton
+
+type appareil TRF (Transformateur sur socle) classe IFC IfcTransformer
+    géométrie: forme boîte, 1800 x 1700 x 1700
+    matériau: vert-equipement
+
+type poteau BPR (Borne de protection en acier)
+    géométrie: rond 170
+    matériau: jaune-route
+
+type câble ELG (Gaine électrique 100)
+    géométrie: rond 114
+    matériau: gaine-rouge
+
+type câble TEG (Gaine de télécommunications 100)
+    géométrie: rond 114
+    matériau: gaine-orange
 
 au rdc
     # Les fondations.
@@ -951,16 +1148,416 @@ au rdc
     meuble CS-8 en CS, à 9/E décalé 1000 nord, tourné 270; 2ZIX7a597$5w77As5jYSMC
     meuble CS-9 en CS, à 8/E décalé 510 est 1000 nord, tourné 90; 22GiBu0z7KgEknr6OkskTJ
     # Le terrain : la place d'entrée, le débarcadère des autobus et la cour.
-    terrain TER en gazon, contour 1/A décalé 12000 ouest 24000 sud,
-            11/A décalé 12000 est 24000 sud, 11/F décalé 12000 est 22700 nord,
-            1/F décalé 12000 ouest 22700 nord, 1/A décalé 12000 ouest 24000 sud,
+    # La rue : le trottoir de 1.8 m, la bande des arbres et des équipements, les bordures, la chaussée.
+    dalle TRO-1 en TRO, contour 1/A décalé 14000 ouest 25800 sud, 11/A décalé 24000 est 25800 sud,
+            11/A décalé 24000 est 24000 sud et 1/A décalé 14000 ouest 24000 sud, dessus à -20; 3ALo7yK5UgFcoSuHoAFvBh
+    dalle GAZ-1 en GAZ, contour 1/A décalé 14000 ouest 27800 sud, 1/A décalé 5000 ouest 27800 sud,
+            1/A décalé 5000 ouest 25800 sud et 1/A décalé 14000 ouest 25800 sud, dessus à -35; 2BD_4GQJ7Bw6f_Y9cbtPoH
+    dalle GAZ-2 en GAZ, contour 1/A décalé 1500 est 27800 sud, 6/A décalé 3000 est 27800 sud,
+            6/A décalé 3000 est 25800 sud et 1/A décalé 1500 est 25800 sud, dessus à -35; 34Rurn_L9TXAayfrezjvwB
+    dalle GAZ-3 en GAZ, contour 7/A décalé 2000 ouest 27800 sud, 10/A décalé 1500 ouest 27800 sud,
+            10/A décalé 1500 ouest 25800 sud et 7/A décalé 2000 ouest 25800 sud, dessus à -35; 3iTItKfJbcrTDMuK6PVfs9
+    dalle GAZ-4 en GAZ, contour 11/A décalé 1500 ouest 27800 sud, 11/A décalé 8000 est 27800 sud,
+            11/A décalé 8000 est 25800 sud et 11/A décalé 1500 ouest 25800 sud, dessus à -35; 3RIhg1iPVace_bFRzdT55F
+    dalle GAZ-5 en GAZ, contour 11/A décalé 14500 est 27800 sud,
+            11/A décalé 24000 est 27800 sud,
+            11/A décalé 24000 est 25800 sud et 11/A décalé 14500 est 25800 sud, dessus à -35; 05IvSXL9xs$oNm478XbmMr
+    versant PAS-1 en PAS, contour 1/A décalé 5000 ouest 27800 sud, 1/A décalé 1500 est 27800 sud,
+            1/A décalé 1500 est 25800 sud et 1/A décalé 5000 ouest 25800 sud,
+            pente 0.78/12 vers le sud, pied à -310.3; 1EEuBBno9yWPGOx9vLC9Mw
+    versant PAS-2 en PAS, contour 10/A décalé 1500 ouest 27800 sud, 11/A décalé 1500 ouest 27800 sud,
+            11/A décalé 1500 ouest 25800 sud et 10/A décalé 1500 ouest 25800 sud,
+            pente 0.78/12 vers le sud, pied à -310.3; 2aqo5i$k9hAZn_6XLhA1GL
+    versant PAS-3 en PAS, contour 11/A décalé 8000 est 27800 sud,
+            11/A décalé 14500 est 27800 sud,
+            11/A décalé 14500 est 25800 sud et 11/A décalé 8000 est 25800 sud,
+            pente 0.78/12 vers le sud, pied à -310.3; 0C6KgtX7H6s5Me4$CtUhDn
+    versant ABT-1 en ABT, contour 6/A décalé 3000 est 27800 sud, 7/A décalé 2000 ouest 27800 sud,
+            7/A décalé 2000 ouest 25800 sud et 6/A décalé 3000 est 25800 sud,
+            pente 0.78/12 vers le sud, pied à -300.3; 3UFEPZWciT2KNo1rMRpcu0
+    bordure BDR-1 en BDR,
+            le long de 1/A décalé 14000 ouest 27875 sud et 1/A décalé 5000 ouest 27875 sud,
+            centrée sur l'axe, dessus à -20; 2GAMnZRIH2hutdJCLpXdzM
+    bordure BDR-2 en BDR,
+            le long de 1/A décalé 5000 ouest 27875 sud et 1/A décalé 1500 est 27875 sud,
+            centrée sur l'axe, dessus à -150; 1iEkeWjZFO9I_MLHDwwFnk
+    bordure BDR-3 en BDR, le long de 1/A décalé 1500 est 27875 sud et 6/A décalé 3000 est 27875 sud,
+            centrée sur l'axe, dessus à -20; 3hSTQB3KRfCFGekuAH24bT
+    bordure BDR-4 en BDR,
+            le long de 6/A décalé 3000 est 27875 sud et 7/A décalé 2000 ouest 27875 sud,
+            centrée sur l'axe, dessus à -150; 3$7EYMRYhlB_niN44yTcz$
+    bordure BDR-5 en BDR,
+            le long de 7/A décalé 2000 ouest 27875 sud et 10/A décalé 1500 ouest 27875 sud,
+            centrée sur l'axe, dessus à -20; 3RXGu97sfcdjo8fvAZOUxv
+    bordure BDR-6 en BDR,
+            le long de 10/A décalé 1500 ouest 27875 sud et 11/A décalé 1500 ouest 27875 sud,
+            centrée sur l'axe, dessus à -150; 21MUNFq7A5iI4$3XZIH1gm
+    bordure BDR-7 en BDR,
+            le long de 11/A décalé 1500 ouest 27875 sud et 11/A décalé 8000 est 27875 sud,
+            centrée sur l'axe, dessus à -20; 2ylNX1mGcxZ_wmkjm1LGlI
+    bordure BDR-8 en BDR,
+            le long de 11/A décalé 8000 est 27875 sud et 11/A décalé 14500 est 27875 sud,
+            centrée sur l'axe, dessus à -150; 2ytgBA_FxJmjwZ0QZtzcQb
+    bordure BDR-9 en BDR,
+            le long de 11/A décalé 14500 est 27875 sud et 11/A décalé 24000 est 27875 sud,
+            centrée sur l'axe, dessus à -20; 1mjIbiX8COHvwG93oDtdtU
+    dalle AST-1 en AST, contour 1/A décalé 14000 ouest 38450 sud, 11/A décalé 24000 est 38450 sud,
+            11/A décalé 24000 est 27950 sud et 1/A décalé 14000 ouest 27950 sud, dessus à -170; 03ZrdlB5VGsaG_BmUx9AH5
+    bordure BDR-10 en BDR,
+            le long de 1/A décalé 14000 ouest 38525 sud et 6/A décalé 3000 est 38525 sud,
+            centrée sur l'axe, dessus à -20; 0pIUltKT3Yjmepiuox1w3X
+    bordure BDR-11 en BDR,
+            le long de 6/A décalé 3000 est 38525 sud et 7/A décalé 2000 ouest 38525 sud,
+            centrée sur l'axe, dessus à -150; 3R_lzvL71DQ3xnCcILGxR2
+    bordure BDR-12 en BDR,
+            le long de 7/A décalé 2000 ouest 38525 sud et 11/A décalé 24000 est 38525 sud,
+            centrée sur l'axe, dessus à -20; 2vNTUaNdf0$ExD1aG7MxDY
+    dalle TRO-2 en TRO, contour 1/A décalé 14000 ouest 40400 sud, 6/A décalé 3000 est 40400 sud,
+            6/A décalé 3000 est 38600 sud et 1/A décalé 14000 ouest 38600 sud, dessus à -20; 1y9J8Ah7$nb$LfXz3ihZvz
+    versant ABT-2 en ABT, contour 6/A décalé 3000 est 40400 sud, 7/A décalé 2000 ouest 40400 sud,
+            7/A décalé 2000 ouest 38600 sud et 6/A décalé 3000 est 38600 sud,
+            pente 0.8667/12 vers le nord, pied à -300.4; 00_bX0t2bwIUsWpN7yFSvZ
+    dalle TRO-3 en TRO, contour 7/A décalé 2000 ouest 40400 sud, 11/A décalé 24000 est 40400 sud,
+            11/A décalé 24000 est 38600 sud et 7/A décalé 2000 ouest 38600 sud, dessus à -20; 2F0EKqZX7CFEnUynhzPM4q
+    marquage TIR-1 en TIR,
+            le long de 1/A décalé 12500 ouest 33200 sud et 6/A décalé 1000 est 33200 sud, base -170,
+            aux 9000; 1hymtR4VEIa4IZQ1eBIptB
+    marquage TIR-2 en TIR,
+            le long de 7/A décalé 500 est 33200 sud et 11/A décalé 22500 est 33200 sud, base -170,
+            aux 9000; 2MT_CERSgImjoP7tT2eFFj
+    marquage PIE-1 en PIE,
+            le long de 7/A décalé 3500 ouest 28450 sud et 7/A décalé 3500 ouest 37950 sud, base -170,
+            aux 1000; 0nh13ZEWvZ$wpKo8Rwe_ZA
+    appareil LMP-1 en LMP, à 1/A décalé 10000 ouest 27400 sud, base -35; 2onzXgxMVlMGng6qSCSBMs
+    appareil LMP-2 en LMP, à 2/A décalé 4000 est 27400 sud, base -35; 3rzaiYGMT_7iLyOeCpFYUk
+    appareil LMP-3 en LMP, à 5/A décalé 2000 est 27400 sud, base -35; 0TEGuju04Ttw0cg5mdtJ_b
+    appareil LMP-4 en LMP, à 8/A décalé 500 est 27400 sud, base -35; 1HaJdZEY3RQ6H6zasYbIid
+    appareil LMP-5 en LMP, à 11/A décalé 3500 est 27400 sud, base -35; 2ZKMT3XKg2NbaJoVFZyQ2d
+    appareil LMP-6 en LMP, à 11/A décalé 19000 est 27400 sud, base -35; 0$91uoKO$ydrDo2vNuUB0Q
+    appareil INC-1 en INC, à 7/A décalé 2500 est 26900 sud, base -35; 20xvQFGNFrAOiE6Mu2vrd$
+    appareil PNO-1 en PNO, à 8/A décalé 2500 ouest 26900 sud, base -35; 2HHbCf9JPypNWt$bVY7pF$
+    # Sous la rue : l'aqueduc sous 2.3 m de sol contre le gel, l'égout pluvial, l'égout sanitaire plus bas, le gaz sous le trottoir.
+    tuyau AQ2-1 en AQ2,
+            le long de 1/A décalé 14000 ouest 29750 sud -2620 haut et 11/A décalé 24000 est 29750 sud -2620 haut; 1Uy7KrxErHC7686lk3VYPo
+    tuyau PL4-1 en PL4,
+            le long de 1/A décalé 14000 ouest 32900 sud -3170 haut et 11/A décalé 24000 est 32900 sud -3170 haut; 0JG$_yxOHMrRFKJL3WQLkj
+    tuyau SA3-1 en SA3,
+            le long de 1/A décalé 14000 ouest 34700 sud -3670 haut et 11/A décalé 24000 est 34700 sud -3670 haut; 0R_XkJ$snF70BtNqwl8GEF
+    tuyau GZ1-1 en GZ1,
+            le long de 1/A décalé 14000 ouest 24900 sud -920 haut et 11/A décalé 24000 est 24900 sud -920 haut; 356C81H16OWSwKoaED$PtX
+    appareil REG-1 en REG69, à 3/A décalé 4000 est 32900 sud, base -3616; 3DqgjTbmD23IkOVZ9Y8I9X
+    appareil REG-2 en REG77, à 4/A décalé 1500 ouest 34700 sud, base -4016; 247KwSQ8Tc43FcpZ78K8fP
+    appareil REG-3 en REG69, à 9/A décalé 1000 ouest 32900 sud, base -3616; 2MbX6KLq3d$TpYYOQm9DUE
+    appareil REG-4 en REG77, à 9/A décalé 1500 est 34700 sud, base -4016; 3WRh3S$5LRUAqoVdWtXLD4
+    appareil PUI-1 en PUI36, à 1/A décalé 9000 ouest 28280 sud, base -1966; 1xE1r1_oG6mIXd19V2dUhl
+    tuyau PL2-1 en PL2,
+            le long de 1/A décalé 9000 ouest 28280 sud -1420 haut et 1/A décalé 9000 ouest 32900 sud -3070 haut; 2hLao7jfZyJVDqTugRiIS9
+    appareil PUI-2 en PUI36, à 1/A décalé 9000 ouest 38120 sud, base -1966; 1OLzqmTF1BfcJFslS_anvg
+    tuyau PL2-2 en PL2,
+            le long de 1/A décalé 9000 ouest 38120 sud -1420 haut et 1/A décalé 9000 ouest 32900 sud -3070 haut; 1eFcnrcfuV$LPwiZh4aaxk
+    appareil PUI-3 en PUI36, à 5/A décalé 2000 ouest 28280 sud, base -1966; 0bvr1JY4Ucq2KVf9wEXcsg
+    tuyau PL2-3 en PL2,
+            le long de 5/A décalé 2000 ouest 28280 sud -1420 haut et 5/A décalé 2000 ouest 32900 sud -3070 haut; 0WS5siJCDY7L8uAmzQs0n7
+    appareil PUI-4 en PUI36, à 5/A décalé 2000 ouest 38120 sud, base -1966; 2uD$nug45KkMiyLE9dGMGt
+    tuyau PL2-4 en PL2,
+            le long de 5/A décalé 2000 ouest 38120 sud -1420 haut et 5/A décalé 2000 ouest 32900 sud -3070 haut; 0VHUNF33tCgsktvOP75Jph
+    appareil PUI-5 en PUI36, à 11/A décalé 3000 est 28280 sud, base -1966; 29mRtsr7DYNTsh4HpkC09r
+    tuyau PL2-5 en PL2,
+            le long de 11/A décalé 3000 est 28280 sud -1420 haut et 11/A décalé 3000 est 32900 sud -3070 haut; 3oh3dXQE_CCo00Ol0sHGhb
+    appareil PUI-6 en PUI36, à 11/A décalé 3000 est 38120 sud, base -1966; 0t5BYWx0$WGj27$HhsPWBA
+    tuyau PL2-6 en PL2,
+            le long de 11/A décalé 3000 est 38120 sud -1420 haut et 11/A décalé 3000 est 32900 sud -3070 haut; 0FIPrbcDBt4Go_enkmc2N9
+    tuyau AQ1-1 en AQ1, le long de 7/A décalé 2500 est 29750 sud -2620 haut,
+            7/A décalé 2500 est 26900 sud -2620 haut et 7/A décalé 2500 est 26900 sud -35 haut; 1iBpK_6DNh4bN7yDkq5HM3
+    # Le réseau aérien : les poteaux, trois conducteurs, le neutre et les télécommunications.
+    appareil POT-1 en POT, à 1/A décalé 12000 ouest 40750 sud, base -80, tourné 90; 35abPuDFEA6fnAfmaIcwE0
+    appareil POE-1 en POE, à 4/A décalé 2000 est 40750 sud, base -80, tourné 90; 08E_ft0W_34O$BakuDZ8Et
+    appareil POE-2 en POE, à 9/A décalé 1000 est 40750 sud, base -80, tourné 90; 0kYE3_2g2Jm3QWzfYEcklB
+    appareil POE-3 en POE, à 11/A décalé 22000 est 40750 sud, base -80, tourné 90; 0q7DiEfLKsV$mWaxIW$c3T
+    câble FIL-1 en FIL, le long de 1/A décalé 11860 ouest 39670 sud 10180 haut,
+            1/A décalé 5526.7 ouest 39670 sud 9738.8 haut, 1/A décalé 806.7 est 39670 sud 9474 haut,
+            2/A décalé 860 ouest 39670 sud 9385.8 haut, 3/A décalé 2526.7 ouest 39670 sud 9474 haut,
+            3/A décalé 3806.7 est 39670 sud 9738.8 haut, 4/A décalé 2140 est 39670 sud 10180 haut,
+            5/A décalé 140 est 39670 sud 9784 haut, 6/A décalé 1860 ouest 39670 sud 9546.4 haut,
+            7/A décalé 3860 ouest 39670 sud 9467.2 haut, 7/A décalé 2140 est 39670 sud 9546.4 haut,
+            8/A décalé 1640 est 39670 sud 9784 haut, 9/A décalé 1140 est 39670 sud 10180 haut,
+            10/A décalé 306.7 est 39670 sud 9826.8 haut,
+            11/A décalé 526.7 ouest 39670 sud 9614.8 haut,
+            11/A décalé 5140 est 39670 sud 9544.2 haut,
+            11/A décalé 10806.7 est 39670 sud 9614.8 haut,
+            11/A décalé 16473.3 est 39670 sud 9826.8 haut et 11/A décalé 22140 est 39670 sud 10180 haut; 0svrBaHsPDKcoCGIUAO6vQ
+    câble FIL-2 en FIL, le long de 1/A décalé 11860 ouest 40318 sud 10180 haut,
+            1/A décalé 5526.7 ouest 40318 sud 9738.8 haut, 1/A décalé 806.7 est 40318 sud 9474 haut,
+            2/A décalé 860 ouest 40318 sud 9385.8 haut, 3/A décalé 2526.7 ouest 40318 sud 9474 haut,
+            3/A décalé 3806.7 est 40318 sud 9738.8 haut, 4/A décalé 2140 est 40318 sud 10180 haut,
+            5/A décalé 140 est 40318 sud 9784 haut, 6/A décalé 1860 ouest 40318 sud 9546.4 haut,
+            7/A décalé 3860 ouest 40318 sud 9467.2 haut, 7/A décalé 2140 est 40318 sud 9546.4 haut,
+            8/A décalé 1640 est 40318 sud 9784 haut, 9/A décalé 1140 est 40318 sud 10180 haut,
+            10/A décalé 306.7 est 40318 sud 9826.8 haut,
+            11/A décalé 526.7 ouest 40318 sud 9614.8 haut,
+            11/A décalé 5140 est 40318 sud 9544.2 haut,
+            11/A décalé 10806.7 est 40318 sud 9614.8 haut,
+            11/A décalé 16473.3 est 40318 sud 9826.8 haut et 11/A décalé 22140 est 40318 sud 10180 haut; 2WBW05l$QPRmgATv29kWe3
+    câble FIL-3 en FIL, le long de 1/A décalé 11860 ouest 41830 sud 10180 haut,
+            1/A décalé 5526.7 ouest 41830 sud 9738.8 haut, 1/A décalé 806.7 est 41830 sud 9474 haut,
+            2/A décalé 860 ouest 41830 sud 9385.8 haut, 3/A décalé 2526.7 ouest 41830 sud 9474 haut,
+            3/A décalé 3806.7 est 41830 sud 9738.8 haut, 4/A décalé 2140 est 41830 sud 10180 haut,
+            5/A décalé 140 est 41830 sud 9784 haut, 6/A décalé 1860 ouest 41830 sud 9546.4 haut,
+            7/A décalé 3860 ouest 41830 sud 9467.2 haut, 7/A décalé 2140 est 41830 sud 9546.4 haut,
+            8/A décalé 1640 est 41830 sud 9784 haut, 9/A décalé 1140 est 41830 sud 10180 haut,
+            10/A décalé 306.7 est 41830 sud 9826.8 haut,
+            11/A décalé 526.7 ouest 41830 sud 9614.8 haut,
+            11/A décalé 5140 est 41830 sud 9544.2 haut,
+            11/A décalé 10806.7 est 41830 sud 9614.8 haut,
+            11/A décalé 16473.3 est 41830 sud 9826.8 haut et 11/A décalé 22140 est 41830 sud 10180 haut; 3NO_z3eYRHH6LHXHZ9psKB
+    câble FIL-4 en FIL, le long de 1/A décalé 11860 ouest 40750 sud 8420 haut,
+            1/A décalé 5526.7 ouest 40750 sud 7978.8 haut, 1/A décalé 806.7 est 40750 sud 7714 haut,
+            2/A décalé 860 ouest 40750 sud 7625.8 haut, 3/A décalé 2526.7 ouest 40750 sud 7714 haut,
+            3/A décalé 3806.7 est 40750 sud 7978.8 haut, 4/A décalé 2140 est 40750 sud 8420 haut,
+            5/A décalé 140 est 40750 sud 8024 haut, 6/A décalé 1860 ouest 40750 sud 7786.4 haut,
+            7/A décalé 3860 ouest 40750 sud 7707.2 haut, 7/A décalé 2140 est 40750 sud 7786.4 haut,
+            8/A décalé 1640 est 40750 sud 8024 haut, 9/A décalé 1140 est 40750 sud 8420 haut,
+            10/A décalé 306.7 est 40750 sud 8066.8 haut,
+            11/A décalé 526.7 ouest 40750 sud 7854.8 haut,
+            11/A décalé 5140 est 40750 sud 7784.2 haut,
+            11/A décalé 10806.7 est 40750 sud 7854.8 haut,
+            11/A décalé 16473.3 est 40750 sud 8066.8 haut et 11/A décalé 22140 est 40750 sud 8420 haut; 0UuA1bvcAGP7u6SHCSOIRZ
+    câble FIL-5 en FIL, le long de 1/A décalé 11860 ouest 40750 sud 6820 haut,
+            1/A décalé 5526.7 ouest 40750 sud 6378.8 haut, 1/A décalé 806.7 est 40750 sud 6114 haut,
+            2/A décalé 860 ouest 40750 sud 6025.8 haut, 3/A décalé 2526.7 ouest 40750 sud 6114 haut,
+            3/A décalé 3806.7 est 40750 sud 6378.8 haut, 4/A décalé 2140 est 40750 sud 6820 haut,
+            5/A décalé 140 est 40750 sud 6424 haut, 6/A décalé 1860 ouest 40750 sud 6186.4 haut,
+            7/A décalé 3860 ouest 40750 sud 6107.2 haut, 7/A décalé 2140 est 40750 sud 6186.4 haut,
+            8/A décalé 1640 est 40750 sud 6424 haut, 9/A décalé 1140 est 40750 sud 6820 haut,
+            10/A décalé 306.7 est 40750 sud 6466.8 haut,
+            11/A décalé 526.7 ouest 40750 sud 6254.8 haut,
+            11/A décalé 5140 est 40750 sud 6184.2 haut,
+            11/A décalé 10806.7 est 40750 sud 6254.8 haut,
+            11/A décalé 16473.3 est 40750 sud 6466.8 haut et 11/A décalé 22140 est 40750 sud 6820 haut; 0ofRMZa3Q7xdRtT4XMZVBP
+    arbre AR-16, feuillu, à 2/A décalé 26900 sud, hauteur 7 m; 2eOKdg2_rjXVfbjnsCJXvb
+    arbre AR-17, feuillu, à 3/A décalé 26900 sud, hauteur 7 m; 2nj3qLtXmSf1KY0LgX9ylY
+    arbre AR-18, feuillu, à 4/A décalé 26900 sud, hauteur 7 m; 1T5IkB8bnXJqRZJH$AKpAF
+    arbre AR-19, feuillu, à 5/A décalé 1500 ouest 26900 sud, hauteur 7 m; 2rJa7boIrAewTV6IdMB2EN
+    arbre AR-20, feuillu, à 6/A décalé 1000 ouest 26900 sud, hauteur 7 m; 158S50AFhG53FZOX182rTx
+    arbre AR-21, feuillu, à 9/A décalé 500 ouest 26900 sud, hauteur 7 m; 2xlkIyXk3yvKyOOJkMPiYR
+    # Le débarcadère : les autobus entrent à l'est, longent le trottoir de l'école à leur droite et sortent à l'ouest.
+    versant PAS-4 en PAS, contour 1/A décalé 5000 ouest 24000 sud, 1/A décalé 1500 est 24000 sud,
+            1/A décalé 1500 est 21000 sud et 1/A décalé 5000 ouest 21000 sud,
+            pente 0.6/12 vers le nord, pied à -330.2; 1PKl7idk4xye7ERENgb5Vq
+    versant PAS-5 en PAS, contour 10/A décalé 1500 ouest 24000 sud, 11/A décalé 1500 ouest 24000 sud,
+            11/A décalé 1500 ouest 21000 sud et 10/A décalé 1500 ouest 21000 sud,
+            pente 0.6/12 vers le nord, pied à -330.2; 0uk5CwRoKVjdy73778oczG
+    dalle AS-1 en AS, contour 1/A décalé 5000 ouest 21000 sud, 1/A décalé 1500 est 21000 sud,
+            1/A décalé 1500 est 19500 sud, 10/A décalé 1500 ouest 19500 sud,
+            10/A décalé 1500 ouest 21000 sud, 11/A décalé 1500 ouest 21000 sud,
+            11/A décalé 1500 ouest 11500 sud et 1/A décalé 5000 ouest 11500 sud, dessus à -170; 0U7VEP_KjU$RB2coCU0FS9
+    bordure BDR-13 en BDR, le long de 1/A décalé 5075 ouest 24000 sud,
+            1/A décalé 5075 ouest 11425 sud et 6/A décalé 3000 est 11425 sud,
+            centrée sur l'axe, dessus à -20; 20TOtr8jUYYF45yJjyYMfn
+    bordure BDR-14 en BDR,
+            le long de 6/A décalé 3000 est 11425 sud et 7/A décalé 2000 ouest 11425 sud,
+            centrée sur l'axe, dessus à -150; 2Gq7OZ6u9H7NCfXF20Qgxz
+    bordure BDR-15 en BDR, le long de 7/A décalé 2000 ouest 11425 sud,
+            11/A décalé 1425 ouest 11425 sud et 11/A décalé 1425 ouest 24000 sud,
+            centrée sur l'axe, dessus à -20; 00a8EbdXDBd_$rsEj4x8Ch
+    bordure BDR-16 en BDR, le long de 1/A décalé 1575 est 24000 sud,
+            1/A décalé 1575 est 19575 sud et 6/A décalé 3000 est 19575 sud,
+            centrée sur l'axe, dessus à -20; 33HzhobN6cV3y1Qm0ys3lH
+    bordure BDR-17 en BDR,
+            le long de 6/A décalé 3000 est 19575 sud et 7/A décalé 2000 ouest 19575 sud,
+            centrée sur l'axe, dessus à -150; 057fOPfUOtOKQJIiKIXj_6
+    bordure BDR-18 en BDR, le long de 7/A décalé 2000 ouest 19575 sud,
+            10/A décalé 1575 ouest 19575 sud et 10/A décalé 1575 ouest 24000 sud,
+            centrée sur l'axe, dessus à -20; 20CNSKpfDNSyNO$qBHWdWV
+    marquage PIE-2 en PIE,
+            le long de 7/A décalé 3500 ouest 19000 sud et 7/A décalé 3500 ouest 12000 sud, base -170,
+            aux 1000; 2qEbgTj22C7SNMViTFbwm6
+    marquage LBL-1 en LBL,
+            le long de 1/A décalé 3000 est 15300 sud et 6/A décalé 1500 est 15300 sud, base -170; 0s3ll8U_ptYI4upSQbDPcT
+    marquage LBL-2 en LBL,
+            le long de 7/A décalé 500 ouest 15300 sud et 10/A décalé 2500 ouest 15300 sud, base -170; 3xVoJ1jOFj9jsszYeR$3Bx
+    marquage ARR-1 en ARR,
+            le long de 1/A décalé 4700 ouest 20500 sud et 1/A décalé 1200 est 20500 sud, base -170; 1kWdJ82dp74cbKvvIQXsnU
+    appareil PAR-1 en PAR, à 1/A décalé 5500 ouest 21000 sud, base -90, tourné 180; 1D2h4_wANWvLM4GeX0$iip
+    # Le trottoir de l'école, le passage vers la rue, la place d'entrée.
+    dalle TRO-4 en TRO, contour 1/A décalé 5150 ouest 11350 sud, 6/A décalé 3000 est 11350 sud,
+            6/A décalé 3000 est 8850 sud et 1/A décalé 5150 ouest 8850 sud, dessus à -20; 2DUbSLLINCSkq3KE5aRrl7
+    versant ABT-3 en ABT, contour 6/A décalé 3000 est 11350 sud, 7/A décalé 2000 ouest 11350 sud,
+            7/A décalé 2000 ouest 8850 sud et 6/A décalé 3000 est 8850 sud,
+            pente 0.624/12 vers le sud, pied à -300.2; 22W2dVe7FjarvPUYHZIXmm
+    dalle TRO-5 en TRO, contour 7/A décalé 2000 ouest 11350 sud, 11/A décalé 500 est 11350 sud,
+            11/A décalé 500 est 8850 sud et 7/A décalé 2000 ouest 8850 sud, dessus à -20; 2wejG8z_C0s2PAqyNdnb19
+    versant ABT-4 en ABT, contour 11/A décalé 500 est 11350 sud, 11/A décalé 2350 est 11350 sud,
+            11/A décalé 2350 est 8850 sud et 11/A décalé 500 est 8850 sud,
+            pente 0.8432/12 vers l'est, pied à -300.4; 2EgwGFKGO7mPKkZWWEozK0
+    dalle TRO-6 en TRO, contour 6/A décalé 3000 est 24000 sud, 7/A décalé 2000 ouest 24000 sud,
+            7/A décalé 2000 ouest 21500 sud et 6/A décalé 3000 est 21500 sud, dessus à -20; 2nFbQDsCqz9r8nV6cD0VTe
+    versant ABT-5 en ABT, contour 6/A décalé 3000 est 21500 sud, 7/A décalé 2000 ouest 21500 sud,
+            7/A décalé 2000 ouest 19650 sud et 6/A décalé 3000 est 19650 sud,
+            pente 0.8432/12 vers le nord, pied à -300.4; 0ideTkTXPuo49WerIal34_
+    dalle PV-1 en PV, contour 6/A décalé 3000 ouest 8850 sud, 7/A décalé 2500 est 8850 sud,
+            7/A décalé 2500 est 560 sud et 6/A décalé 3000 ouest 560 sud, dessus à -20; 2dtpH6kLz_Vu9Jrundrg$c
+        trémie PV-1-T1, contour 6/A décalé 1250 ouest 4950 sud, 6/A décalé 250 est 4950 sud,
+                6/A décalé 250 est 3450 sud et 6/A décalé 1250 ouest 3450 sud; 03Tz_ygq82QJqkKaXVqsYl
+        trémie PV-1-T2, contour 7/A décalé 250 est 4950 sud, 7/A décalé 1750 est 4950 sud,
+                7/A décalé 1750 est 3450 sud et 7/A décalé 250 est 3450 sud; 3_nVhxQp1WKMSwmNokw5AS
+    dalle FOS-1 en FOS, contour 6/A décalé 1250 ouest 4950 sud, 6/A décalé 250 est 4950 sud,
+            6/A décalé 250 est 3450 sud et 6/A décalé 1250 ouest 3450 sud, dessus à -65; 21wV5PRXfrwb8NLm_27ls7
+    appareil GRA-1 en GRA, à 6/A décalé 500 ouest 4200 sud, base -60; 2_Th5vzmb7pf7U$OCIgLKW
+    arbre AR-22, feuillu, à 6/A décalé 500 ouest 4200 sud, hauteur 6 m, base -80; 1eh221GbvuZ88cK_aU0ypw
+    dalle FOS-2 en FOS, contour 7/A décalé 250 est 4950 sud, 7/A décalé 1750 est 4950 sud,
+            7/A décalé 1750 est 3450 sud et 7/A décalé 250 est 3450 sud, dessus à -65; 2y0sK7uunpEKSH572Aw38V
+    appareil GRA-2 en GRA, à 7/A décalé 1000 est 4200 sud, base -60; 1XZJjRnc5gXlfGn0EDO83$
+    arbre AR-23, feuillu, à 7/A décalé 1000 est 4200 sud, hauteur 6 m, base -80; 1zqyxQH1H0vXHjDY3t9AG2
+    meuble BNC-1 en BNC, à 6/A décalé 500 ouest 6500 sud, base -20; 2C1NU1jHHejRP28Ug9b0HX
+    meuble BNC-2 en BNC, à 7/A décalé 1000 est 6500 sud, base -20; 2MtqUwLXlpQuvF3rsgVGNU
+    meuble VEL-1 en VEL, à 7/A décalé 400 ouest 1600 sud, base -20; 0NR$RhcTxl6XJzys2K1LZo
+    meuble VEL-2 en VEL, à 6/A décalé 100 ouest 1600 sud, base -20; 3lanApebQXhGRrfC$dW8ku
+    arbre AR-24, feuillu, à 2/A décalé 2000 ouest 21600 sud, hauteur 7 m; 0DWsPimGJAU9ek6qEQ42kZ
+    arbre AR-25, feuillu, à 3/A décalé 1000 ouest 21600 sud, hauteur 7 m; 37t94bRARiQJmM_2bum4Mz
+    arbre AR-26, feuillu, à 4/A décalé 21600 sud, hauteur 7 m; 1g9G$eRhpTwxDa3kwvByMc
+    arbre AR-27, feuillu, à 5/A décalé 1000 est 21600 sud, hauteur 7 m; 1Dp2oW2WrBLUKzUR6BbnQh
+    arbre AR-28, feuillu, à 8/A décalé 500 est 21600 sud, hauteur 7 m; 3ovkWnKd4fvPwLnmHepnLG
+    arbre AR-29, feuillu, à 9/A décalé 1000 est 21600 sud, hauteur 7 m; 0NhC7TTSLplsWYzz23zUrT
+    appareil LMB-1 en LMB, à 1/A décalé 4000 est 8500 sud, base -90; 1nDGXAGcN3GiL_W3V4g2hK
+    appareil LMB-2 en LMB, à 3/A décalé 4000 est 8500 sud, base -90; 3wplB8XC1PqtjIWoFz5p5J
+    appareil LMB-3 en LMB, à 5/A décalé 4000 est 8500 sud, base -90; 2qgKW1rHuXieWFl8JBSoNM
+    appareil LMB-4 en LMB, à 8/A décalé 1500 ouest 8500 sud, base -90; 0HQXsWWlc0N_3cQogfco3H
+    appareil LMB-5 en LMB, à 10/A décalé 500 est 8500 sud, base -90; 1fZLkwJSfe$dXB6yZKunZD
+    # Le stationnement du personnel, à l'est : 19 cases, dont une réservée, son propre accès à la rue.
+    versant PAS-6 en PAS, contour 11/A décalé 8000 est 24000 sud,
+            11/A décalé 14500 est 24000 sud,
+            11/A décalé 14500 est 21000 sud et 11/A décalé 8000 est 21000 sud,
+            pente 0.6/12 vers le nord, pied à -330.2; 3vmk622Q8XtFEroTY0Qraj
+    dalle AS-4 en AS, contour 11/A décalé 8000 est 21000 sud, 11/A décalé 14500 est 21000 sud,
+            11/A décalé 14500 est 12000 sud, 11/A décalé 20000 est 12000 sud,
+            11/C décalé 20000 est 2500 nord, 11/C décalé 2500 est 2500 nord,
+            11/A décalé 2500 est 12000 sud et 11/A décalé 8000 est 12000 sud, dessus à -170; 3WdZPkHkWd0QeSUESkSki3
+    bordure BDR-19 en BDR, le long de 11/A décalé 7925 est 24000 sud, 11/A décalé 7925 est 12075 sud,
+            11/A décalé 2425 est 12075 sud et 11/A décalé 2425 est 11350 sud,
+            centrée sur l'axe, dessus à -20; 0Ltzh1kz9UrglRKhAHNqz0
+    bordure BDR-20 en BDR,
+            le long de 11/A décalé 2425 est 11350 sud et 11/A décalé 2425 est 8850 sud,
+            centrée sur l'axe, dessus à -150; 2$r71fZ1eOZykoAH49bQmQ
+    bordure BDR-21 en BDR, le long de 11/A décalé 2425 est 8850 sud, 11/C décalé 2425 est 2575 nord,
+            11/C décalé 20075 est 2575 nord, 11/A décalé 20075 est 12075 sud,
+            11/A décalé 14575 est 12075 sud et 11/A décalé 14575 est 24000 sud,
+            centrée sur l'axe, dessus à -20; 3Ud84VmpozyVYO8u7pA9am
+    marquage LBL-3 en LBL,
+            le long de 11/A décalé 2500 est 12000 sud et 11/A décalé 8000 est 12000 sud, base -170; 2$jK1W0QIwXXzIGKNN1LHK
+    marquage LBL-4 en LBL,
+            le long de 11/A décalé 14500 est 12000 sud et 11/A décalé 20000 est 12000 sud,
+            base -170; 0Yr_fe$TAN89BiWjNZRZ2v
+    marquage LBL-5 en LBL,
+            le long de 11/A décalé 14500 est 9400 sud et 11/A décalé 20000 est 9400 sud, base -170; 1iXOm4z$Fb5Nv0z6cSs$io
+    marquage LBL-6 en LBL,
+            le long de 11/A décalé 2500 est 6800 sud et 11/A décalé 8000 est 6800 sud, base -170; 2mnvPTofJgLw1SibW9EkAo
+    marquage LBL-7 en LBL,
+            le long de 11/A décalé 14500 est 6800 sud et 11/A décalé 20000 est 6800 sud, base -170; 012n5VWp0TD_S88zLtmiVv
+    marquage LBL-8 en LBL,
+            le long de 11/A décalé 2500 est 4200 sud et 11/A décalé 8000 est 4200 sud, base -170; 2wdYgP27T6GSqbQ7jyNlfZ
+    marquage LBL-9 en LBL,
+            le long de 11/A décalé 14500 est 4200 sud et 11/A décalé 20000 est 4200 sud, base -170; 3Az$rrgULwoMtco6Cu7PRx
+    marquage LBL-10 en LBL,
+            le long de 11/A décalé 2500 est 1600 sud et 11/A décalé 8000 est 1600 sud, base -170; 3ehsX8bSpZl41C_J6SjL1D
+    marquage LBL-11 en LBL,
+            le long de 11/A décalé 14500 est 1600 sud et 11/A décalé 20000 est 1600 sud, base -170; 3Z_nuMhR1M6sSEmyuE$AR$
+    marquage LBL-12 en LBL,
+            le long de 11/A décalé 2500 est 1000 nord et 11/A décalé 8000 est 1000 nord, base -170; 338xxlw5FUv8y8hFy1hRxw
+    marquage LBL-13 en LBL,
+            le long de 11/A décalé 14500 est 1000 nord et 11/A décalé 20000 est 1000 nord, base -170; 0P0V0m31skhDl9YX1MzpDD
+    marquage LBL-14 en LBL,
+            le long de 11/A décalé 2500 est 3600 nord et 11/A décalé 8000 est 3600 nord, base -170; 2wUP1cx0kN5MUhTzrPG$$q
+    marquage LBL-15 en LBL,
+            le long de 11/A décalé 14500 est 3600 nord et 11/A décalé 20000 est 3600 nord, base -170; 0i_3e9fQcio1UoNhzHLaHx
+    marquage LBL-16 en LBL,
+            le long de 11/B décalé 2500 est 2300 sud et 11/B décalé 8000 est 2300 sud, base -170; 2KRdgxd8S3gmRIhkvdz0no
+    marquage LBL-17 en LBL,
+            le long de 11/B décalé 14500 est 2300 sud et 11/B décalé 20000 est 2300 sud, base -170; 0MYRrQDwojlQWIEQtLHW6Z
+    marquage LBL-18 en LBL,
+            le long de 11/B décalé 2500 est 300 nord et 11/B décalé 8000 est 300 nord, base -170; 2AmY93k3BviXBmYKgdrjtA
+    marquage LBL-19 en LBL,
+            le long de 11/B décalé 14500 est 300 nord et 11/B décalé 20000 est 300 nord, base -170; 2YupaMzo_TWNZBc0m1Ljmu
+    marquage LBL-20 en LBL, le long de 11/C décalé 2500 est 100 sud et 11/C décalé 8000 est 100 sud,
+            base -170; 0bhZgfyC7FksU085Dnykmk
+    marquage LBL-21 en LBL,
+            le long de 11/C décalé 14500 est 100 sud et 11/C décalé 20000 est 100 sud, base -170; 2XvvvfS7HhVOT0_Z_FKN0O
+    marquage LBL-22 en LBL,
+            le long de 11/C décalé 2500 est 2500 nord et 11/C décalé 8000 est 2500 nord, base -170; 3vI5puVxJ9pFm2xS81W82p
+    marquage LBL-23 en LBL,
+            le long de 11/C décalé 14500 est 2500 nord et 11/C décalé 20000 est 2500 nord, base -170; 27my57OdhOemu7YtK17gjI
+    marquage HAC-1 en HAC,
+            le long de 11/A décalé 2800 est 11200 sud et 11/A décalé 7800 est 11200 sud, base -170,
+            aux 600; 17fV_nBWRCQSSNPlYu9XXU
+    marquage LBL-24 en LBL,
+            le long de 11/A décalé 2500 est 10450 sud et 11/A décalé 8000 est 10450 sud, base -170; 3LHBjonSTIy65_vd9dXAI_
+    appareil PRE-1 en PRE, à 11/A décalé 2000 est 7900 sud, base -90, tourné 90; 3gouKWf$M4H7PuxlichswR
+    marquage ARR-2 en ARR,
+            le long de 11/A décalé 8300 est 20500 sud et 11/A décalé 11100 est 20500 sud,
+            base -170; 3rW1J9575$g_Ub9AEH86Zp
+    appareil PAR-2 en PAR, à 11/A décalé 7500 est 21000 sud, base -90, tourné 180; 34B2BIrflt5m$74u0VbHj7
+    appareil LMS-1 en LMS, à 11/A décalé 2000 est 2000 nord, base -90, tourné 90; 2xYmrazbIq7Jr1MRgjBq1A
+    appareil LMS-2 en LMS, à 11/A décalé 20500 est 2000 nord, base -90, tourné 270; 25_k2IamwA2KqVzWPPIYbv
+    appareil LMS-3 en LMS, à 11/C décalé 11250 est 3000 nord, base -90; 0fxntX_Cr0BVaibJdEgnmL
+    arbre AR-30, feuillu, à 11/D décalé 5000 est 500 sud, hauteur 7 m; 06FtbyMpMXYnmFJnavtIEE
+    arbre AR-31, feuillu, à 11/D décalé 17500 est 500 sud, hauteur 7 m; 3jTZsTnoFAgUc6k94CrfSh
+    arbre AR-32, feuillu, à 11/A décalé 22300 est 6000 sud, hauteur 7 m; 0IjM3CZZxTIJVkCm_0saIM
+    arbre AR-33, feuillu, à 11/B décalé 22300 est 2500 sud, hauteur 7 m; 2W9iUDXUVcp_OGzNDg$gHk
+    # La cour : ses clôtures et son drainage. Chaque puisard mène à un regard, puis à la rue.
+    appareil PUI-7 en PUI36, à 4/F décalé 500 est 17200 nord, base -1886; 2RofDSC$Y3ATQeOGqAdcLA
+    appareil PUI-8 en PUI36, à 11/A décalé 11250 est 1000 nord, base -1966; 3EeOyc3DJbw3wUB$u0LBjA
+    appareil PUI-9 en PUI36, à 2/A décalé 2000 est 18900 sud, base -1966; 3Z1KamxK0Zch$yFBHdosS1
+    appareil PUI-10 en PUI36, à 8/A décalé 1500 est 18900 sud, base -1966; 3$bjcDNg5fZqbLhaWLagUM
+    tuyau PL2-7 en PL2, le long de 4/F décalé 500 est 17200 nord -1340 haut,
+            1/F décalé 7000 ouest 17200 nord -1500 haut,
+            1/A décalé 7000 ouest 19000 sud -1950 haut et 1/A décalé 7000 ouest 32900 sud -3170 haut; 0e0M5KZdNV29uuj1$P9zSs
+    appareil REG-5 en REG36, à 1/F décalé 7000 ouest 17200 nord, base -1886; 1wkO1eDZg2wZh0m4h2Vcv_
+    appareil REG-6 en REG44, à 1/A décalé 7000 ouest 19000 sud, base -2286; 2XbNaHCr8Pqw8z5IVHjdxe
+    appareil REG-7 en REG69, à 1/A décalé 7000 ouest 32900 sud, base -3616; 3lGqveInnwnt7TFjZkIGnG
+    tuyau PL2-8 en PL2,
+            le long de 11/A décalé 11250 est 1000 nord -1420 haut et 11/A décalé 11250 est 32900 sud -3170 haut; 3uomMnRYTQc5aEbcliak0t
+    tuyau PL2-9 en PL2,
+            le long de 2/A décalé 2000 est 18900 sud -1420 haut et 2/A décalé 2000 est 32900 sud -3170 haut; 1dJDT3xDGCx9Q6eH9YNUIF
+    tuyau PL2-10 en PL2,
+            le long de 8/A décalé 1500 est 18900 sud -1420 haut et 8/A décalé 1500 est 32900 sud -3170 haut; 35yO7taDkvjtNuUgC77e5A
+    # Les branchements : l'eau et les égouts sous la place d'entrée, le gaz, l'électricité par le transformateur.
+    tuyau AQ1-2 en AQ1, le long de 8/A décalé 2000 ouest 29750 sud -2620 haut,
+            8/A décalé 2000 ouest 900 nord -2620 haut et 8/A décalé 2000 ouest 900 nord 350 haut; 1kKC9IPB1f9EtmEI_GQFew
+    appareil CEA-1 en CEA, à 8/A décalé 2000 ouest 900 nord, base 350; 1sIWqD4_XFf6OEO95cqRE$
+    tuyau SA2-1 en SA2, le long de 8/A décalé 1000 ouest 34700 sud -3670 haut,
+            8/A décalé 1000 ouest 900 nord -2870 haut et 8/A décalé 1000 ouest 900 nord; 21amKezb6jms3YNbzd5tTD
+    tuyau PL2-11 en PL2, le long de 8/A décalé 3000 ouest 32900 sud -3170 haut,
+            8/A décalé 3000 ouest 900 nord -2570 haut et 8/A décalé 3000 ouest 900 nord; 1mhZxZEKzPoWNuIjuiHUtd
+    tuyau GZ1-2 en GZ1, le long de 11/A décalé 800 ouest 24900 sud -920 haut,
+            11/A décalé 800 ouest 8000 sud -920 haut,
+            11/A décalé 800 ouest 650 sud -920 haut et 11/A décalé 800 ouest 650 sud 250 haut; 2b5aF8SevaOqFtHMvG2kj_
+    appareil CGA-1 en CGA, à 11/A décalé 800 ouest 650 sud, base 150; 1hMopzE6Gs0KEH2iivHTmf
+    dalle SOC-1 en SOC, contour 1/A décalé 8300 ouest 2000 nord, 1/A décalé 5700 ouest 2000 nord,
+            1/B décalé 5700 ouest 4000 sud et 1/B décalé 8300 ouest 4000 sud, dessus à -40; 0wqGbiCf_TigUIvCy5dkUL
+    appareil TRF-1 en TRF, à 1/A décalé 7000 ouest 3200 nord, base -40; 0selgcMo$G4gAkJDrVVuIL
+    poteau BPR-1 en BPR, à 1/A décalé 5400 ouest 1700 nord, hauteur 1000, base -90; 3AyI4ZKukUHflRNUlrtoaG
+    poteau BPR-2 en BPR, à 1/B décalé 5400 ouest 3700 sud, hauteur 1000, base -90; 2zcAbKhTsvduHhoTJ9avv$
+    câble ELG-1 en ELG, le long de 1/A décalé 11600 ouest 40750 sud 8000 haut,
+            1/A décalé 11600 ouest 40750 sud -1000 haut, 1/A décalé 9000 ouest 40750 sud -1000 haut,
+            1/A décalé 9000 ouest 3200 nord -1000 haut,
+            1/A décalé 7300 ouest 3200 nord -1000 haut et 1/A décalé 7300 ouest 3200 nord -60 haut; 0dg_z$Ttly$kUl0Ce2cgM6
+    câble ELG-2 en ELG, le long de 1/A décalé 6700 ouest 3200 nord -60 haut,
+            1/A décalé 6700 ouest 3200 nord -1000 haut,
+            1/A décalé 900 est 3200 nord -1000 haut et 1/A décalé 900 est 3200 nord 300 haut; 3IR5$vuLoJRtDYF3LHbI8y
+    câble TEG-1 en TEG, le long de 1/A décalé 12100 ouest 40750 sud 6900 haut,
+            1/A décalé 12100 ouest 40750 sud -1250 haut, 1/A décalé 9500 ouest 40750 sud -1250 haut,
+            1/B décalé 9500 ouest 3000 sud -1250 haut,
+            1/B décalé 900 est 3000 sud -1250 haut et 1/B décalé 900 est 3000 sud 300 haut; 1jU9An_fwgFae8N82UjUVD
+    terrain TER en gazon, contour 1/A décalé 14000 ouest 43000 sud,
+            11/A décalé 24000 est 43000 sud, 11/F décalé 24000 est 22700 nord,
+            1/F décalé 14000 ouest 22700 nord, 1/A décalé 14000 ouest 43000 sud,
             1/A décalé 170 ouest 170 sud, 1/E décalé 170 ouest 170 nord,
             7/E décalé 170 ouest 170 nord, 7/F décalé 170 ouest 170 nord,
             11/F décalé 170 est 170 nord,
             11/A décalé 170 est 170 sud et 1/A décalé 170 ouest 170 sud; 2ih10R1ngjV6HI6JC24FuL
-        courbe à -210, par 1/A décalé 12000 ouest 24000 sud,
-                11/A décalé 12000 est 24000 sud, 11/F décalé 12000 est 22700 nord,
-                1/F décalé 12000 ouest 22700 nord et 1/A décalé 12000 ouest 24000 sud
+        courbe à -90, par 1/A décalé 14000 ouest 43000 sud,
+                11/A décalé 24000 est 43000 sud, 11/F décalé 24000 est 22700 nord,
+                1/F décalé 14000 ouest 22700 nord et 1/A décalé 14000 ouest 43000 sud
     dalle BP-1 en BP, contour 1/A décalé 1020 ouest 1020 sud, 11/A décalé 1020 est 1020 sud,
             11/F décalé 1020 est 1020 nord, 7/F décalé 1020 ouest 1020 nord,
             7/E décalé 1020 ouest 1020 nord et 1/E décalé 1020 ouest 1020 nord,
@@ -968,12 +1565,6 @@ au rdc
         trémie BP-1-T1, contour 1/A décalé 525 ouest 525 sud, 11/A décalé 525 est 525 sud,
                 11/F décalé 525 est 525 nord, 7/F décalé 525 ouest 525 nord,
                 7/E décalé 525 ouest 525 nord et 1/E décalé 525 ouest 525 nord; 0bsmGXgaUQVmGO6Ez8l8FV
-    dalle PV-1 en PV, contour 6/A décalé 3000 ouest 11500 sud, 7/A décalé 2500 est 11500 sud,
-            7/A décalé 2500 est 560 sud et 6/A décalé 3000 ouest 560 sud,
-            dessus à -60; 2dtpH6kLz_Vu9Jrundrg$c
-    dalle AS-1 en AS, contour 1/A décalé 12000 ouest 19500 sud, 11/A décalé 12000 est 19500 sud,
-            11/A décalé 12000 est 11500 sud et 1/A décalé 12000 ouest 11500 sud,
-            dessus à -90; 0U7VEP_KjU$RB2coCU0FS9
     dalle AS-2 en AS, contour 1/E décalé 1500 est 1100 nord, 7/E décalé 1500 ouest 1100 nord,
             7/F décalé 1500 ouest 18700 nord et 1/F décalé 1500 est 18700 nord,
             dessus à -90; 1L5tWsvfvpUCKGy8N_h5rZ
@@ -1004,11 +1595,9 @@ au rdc
     arbre AR-8, feuillu, à 11/A décalé 2000 est 7000 sud, hauteur 7 m; 1upA5Byuipb6NoA0X8PnUy
     arbre AR-9, feuillu, à 1/B décalé 7000 ouest 500 sud, hauteur 9 m; 0vgMkTmsttJoPha$kdKOKR
     arbre AR-10, feuillu, à 1/F décalé 7000 ouest 2700 nord, hauteur 9 m; 22EvSNfiJW2W0GsN3N5ZUH
-    arbre AR-11, feuillu, à 8/F décalé 2500 ouest 18700 nord, hauteur 9 m; 1$EFU2w6WeNisf2nTz7MQu
     arbre AR-12, feuillu, à 9/F décalé 2000 est 15700 nord, hauteur 9 m; 2lhubGh4Bjio8GBEEvlytD
     arbre AR-13, feuillu, à 11/F décalé 2000 ouest 10700 nord, hauteur 9 m; 3hIS4yUOL4AKqadvH9N3G7
     arbre AR-14, feuillu, à 11/E décalé 6000 est, hauteur 9 m; 3RQMZbiFRd7mpQ5m0c8ggd
-    arbre AR-15, feuillu, à 11/B décalé 7000 est 2500 sud, hauteur 9 m; 0yFQAduLa527nWMpJOqLc3
 
 à etage
     # La charpente : poteaux, poutres, poutrelles et dalle au-dessus.
