@@ -120,3 +120,185 @@ type mur M2 (Mur à montants)
   (between
     role: (role)
     text: (text)))
+
+================================================================================
+A roof type with its trusses, in French
+================================================================================
+
+type toit TR (Toit à fermes)
+    couches, de haut en bas
+        11 support (Panneau OSB)
+        400 structure (Fermes préfabriquées), fermes 38 aux 600
+    géométrie: talon 350
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text))
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (geometry
+    (heel
+      (length
+        (number)))))
+
+================================================================================
+A slab type with its joists, in English
+================================================================================
+
+type slab PB (Joisted floor)
+    layers, from the top down
+        16 sheathing (Plywood)
+        235 structure (2x10 joists), joists 38 every 400
+            between the joists, insulation (Mineral wool)
+        19 structure (1x3 furring), furring 64 every 600
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text))
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (between
+    (role)
+    (text))
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number)))))
+
+================================================================================
+A framed wall with its lintels, and a lined window
+================================================================================
+
+type mur ME (Mur extérieur)
+    couches, de l'extérieur vers l'intérieur
+        140 structure (Montants 2x6), montants 38 aux 400, linteaux 235
+type fenêtre F1 (Fenêtre)
+    géométrie: 1200 x 1200, allège 900, embrasure 19
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number)))
+    (sill
+      (length
+        (number)))
+    (lining
+      (length
+        (number)))))
+
+================================================================================
+The types of what is laid along a path and of the devices
+================================================================================
+
+type footing SF (Strip footing)
+    geometry: 500 x 200
+    material: beton
+type pipe EF (Cold water)
+    geometry: round 19
+    material: pex
+type device PR (Outlet)
+    geometry: shape box, 70 x 30 x 115
+    material: plastique
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number))))
+  (made_of
+    (identifier))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (round
+      (length
+        (number))))
+  (made_of
+    (identifier))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (shape
+      (shape_name))
+    (size
+      (length
+        (number))
+      (length
+        (number))
+      (length
+        (number))))
+  (made_of
+    (identifier)))
