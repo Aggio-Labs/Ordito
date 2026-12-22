@@ -200,11 +200,11 @@ type beam W9 (Steel truss of the gymnasium)
     material: acier
 
 type stair ES (Steel and concrete stair)
-    geometry: width 1500, thickness 60, stringers 50
+    geometry: width 1500, thickness 60, stringers 50, guard 920
     material: beton and acier
 
 type stair EH (Stair of the hall)
-    geometry: width 2000, thickness 60, stringers 60
+    geometry: width 2000, thickness 60, stringers 60, guard 920
     material: chene and acier
 
 type glazing VH (Curtain wall of the hall)
@@ -565,7 +565,7 @@ on rdc
             top at 2700; 1LLnvxbiEP8pafH81SGE0b
     # The west stair and the toilets.
     stair ES-1 of ES, from 1/C offset 930 east 700 north to 1/D offset 930 east 700 north,
-            height 4000, 24 steps; 3IXwmd8hTma2vYZdcmcLlX
+            height 4000, 24 steps, guard on the right, handrail on the left; 3IXwmd8hTma2vYZdcmcLlX
     furniture WC-1 of WC, at 1/D offset 3700 east 3000 south, turned 90; 0rq02DUPP3Bad800EWvvSO
     furniture WC-2 of WC, at 1/D offset 3700 east 2000 south, turned 90; 1fbjOiMwIWwlnnrD6FJbCw
     furniture WC-3 of WC, at 1/D offset 3700 east 1000 south, turned 90; 3HXLldfVv9yz3Z8Jb0EmnV
@@ -835,7 +835,7 @@ on rdc
     glazing VH-3 of VH, along 6/A offset 200 east 400 south and 7/A offset 300 west 400 south,
             centred on the axis, height 6000, base 2550; 2DR0e8r5rVHAc3_U8fpUNS
     stair ES-2 of EH, from 6/A offset 3000 east 1500 north to 6/B offset 3000 east 100 south,
-            height 4000, 24 steps; 0Ge$$vbSRN2nq3UUD_6jGc
+            height 4000, 24 steps, guard on both sides; 0Ge$$vbSRN2nq3UUD_6jGc
     wall C1-A of C1, from 6/C offset 100 east to 7/C offset 410 west, centred on the axis, height 3450; 2tsn1B0Lfj9rCdMs$P$YI5
         door P-16 of P3, centred at 1400; 2eSHT3WT1p2CfVISU4H7a_
         door P-17 of P3, centred at 5900; 2yxi22iOJ3z7GUKMn8Ei3L

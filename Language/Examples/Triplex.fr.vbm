@@ -186,7 +186,7 @@ type vitrage GC (Garde-corps d'acier et de verre)
     matériau: acier et vitre
 
 type escalier EX (Escalier extérieur d'acier)
-    géométrie: largeur 900, épaisseur 40, limons 12
+    géométrie: largeur 915, épaisseur 40, limons 12, garde-corps 920
     matériau: planche et acier
 
 type porte P1 (Porte d'entrée vitrée)
@@ -445,27 +445,27 @@ au rdc
     dalle BL-A1 en BL, contour C/1 décalé 400 est 1500 sud, D/1 décalé 1500 sud,
             D/1 décalé 170 sud et C/1 décalé 400 est 170 sud, dessus à -60,
             solives de 1 à 5; 1It$d4zUSa6r3bFm6dZWRp
-    escalier ES-PA1 en EX, de D/1 décalé 750 ouest 2700 sud à D/1 décalé 750 ouest 1500 sud,
-            hauteur 840, 5 marches, base -900; 3MISZ4TQWZ3plU$v0cMrXQ
-    vitrage GC-A1 en GC, le long de C/1 décalé 860 est 1460 sud,
+    escalier ES-PA1 en EX, de D/1 décalé 590 ouest 2700 sud à D/1 décalé 590 ouest 1500 sud,
+            hauteur 840, 5 marches, base -900, garde-corps des deux côtés; 3MISZ4TQWZ3plU$v0cMrXQ
+    vitrage GC-A1 en GC, le long de C/1 décalé 970 est 1460 sud,
             C/1 décalé 440 est 1460 sud et C/1 décalé 440 est 170 sud, centré sur l'axe,
             hauteur 1070, base -60; 3UK5jCiwWQ2mjeYLbL_aKu
     vitrage GC-A1b en GC, le long de D/1 décalé 40 ouest 1460 sud et D/1 décalé 40 ouest 170 sud,
             centré sur l'axe, hauteur 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
-    escalier ES-A1 en EX, de A/1 décalé 700 est 2150 sud à C/1 décalé 700 est 2150 sud,
-            hauteur 3840, 21 marches, base -900; 0B_RDFeJmk$RnC0LjpGzEE
+    escalier ES-A1 en EX, de A/1 décalé 320 est 2150 sud à C/1 décalé 700 est 2150 sud,
+            hauteur 3840, 22 marches, base -900, garde-corps des deux côtés; 0B_RDFeJmk$RnC0LjpGzEE
     dalle BL-R1 en BL, contour D/5 décalé 1500 nord, A/5 décalé 1500 nord,
             A/5 décalé 170 nord et D/5 décalé 170 nord, dessus à -60,
             solives de 1 à 5; 1nTfB8QIHg96XUPmK3nOFh
-    escalier ES-PR1 en EX, de A/5 décalé 750 est 2700 nord à A/5 décalé 750 est 1500 nord,
-            hauteur 840, 5 marches, base -900; 1Tmm2L32bC0huxFa$pjVJv
+    escalier ES-PR1 en EX, de A/5 décalé 590 est 2700 nord à A/5 décalé 590 est 1500 nord,
+            hauteur 840, 5 marches, base -900, garde-corps des deux côtés; 1Tmm2L32bC0huxFa$pjVJv
     vitrage GC-R1 en GC, le long de A/5 décalé 40 est 170 nord et A/5 décalé 40 est 1460 nord,
             centré sur l'axe, hauteur 1070, base -60; 29nZqAL0Ksvtsr3qgyiOgZ
-    vitrage GC-R1b en GC, le long de A/5 décalé 1250 est 1460 nord,
+    vitrage GC-R1b en GC, le long de A/5 décalé 1130 est 1460 nord,
             D/5 décalé 40 ouest 1460 nord et D/5 décalé 40 ouest 170 nord, centré sur l'axe,
             hauteur 1070, base -60; 1NqogBq$33Uy8jYO6rPgCV
-    escalier ES-R1 en EX, de D/5 décalé 700 ouest 2150 nord à A/5 décalé 1400 est 2150 nord,
-            hauteur 3840, 21 marches, base -900; 3dBKnHtGoAfrl3LWsCexmr
+    escalier ES-R1 en EX, de D/5 décalé 320 ouest 2150 nord à A/5 décalé 1400 est 2150 nord,
+            hauteur 3840, 22 marches, base -900, garde-corps des deux côtés; 3dBKnHtGoAfrl3LWsCexmr
     # Le terrain.
     terrain TER en gazon, contour A/1 décalé 4000 ouest 7500 sud, D/1 décalé 7500 sud,
             D/5 décalé 7200 nord, A/5 décalé 4000 ouest 7200 nord, A/1 décalé 4000 ouest 7500 sud,
@@ -602,7 +602,7 @@ au rdc
     vitrage GC-A2b en GC, le long de A/1 décalé 1600 est 1640 sud et C/1 décalé 700 est 1640 sud,
             centré sur l'axe, hauteur 1070, base -60; 1nAjBTlGNH9GDF0kygDPXY
     escalier ES-A2 en EX, de A/1 décalé 1600 est 2150 sud à C/1 décalé 700 est 2150 sud,
-            hauteur 3000, 17 marches, base -60; 24DVUwa5GiGkZ88f$YWcOK
+            hauteur 3000, 17 marches, base -60, garde-corps des deux côtés; 24DVUwa5GiGkZ88f$YWcOK
     vitrage GC-A2c en GC, le long de C/1 décalé 740 est 2660 sud,
             D/1 décalé 40 ouest 2660 sud et D/1 décalé 40 ouest 170 sud, centré sur l'axe,
             hauteur 1070, base -60; 2PgFL2NBNTWKTpkDzc3UVR
@@ -623,7 +623,7 @@ au rdc
     vitrage GC-R2b en GC, le long de C/5 décalé 500 est 1640 nord et A/5 décalé 1400 est 1640 nord,
             centré sur l'axe, hauteur 1070, base -60; 0iP8w7k$TLcGdinkAE55vI
     escalier ES-R2 en EX, de C/5 décalé 500 est 2150 nord à A/5 décalé 1400 est 2150 nord,
-            hauteur 3000, 17 marches, base -60; 3aF6kPVIFjE2HbsQkKYLa8
+            hauteur 3000, 17 marches, base -60, garde-corps des deux côtés; 3aF6kPVIFjE2HbsQkKYLa8
     vitrage GC-R2c en GC, le long de A/5 décalé 1360 est 2660 nord,
             A/5 décalé 40 est 2660 nord et A/5 décalé 40 est 170 nord, centré sur l'axe,
             hauteur 1070, base -60; 356PNXLDqD3Ie3MKmh6ptk

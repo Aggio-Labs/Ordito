@@ -186,7 +186,7 @@ type glazing GC (Steel and glass guard)
     material: acier and vitre
 
 type stair EX (Outside steel stair)
-    geometry: width 900, thickness 40, stringers 12
+    geometry: width 915, thickness 40, stringers 12, guard 920
     material: planche and acier
 
 type door P1 (Glazed entrance door)
@@ -445,27 +445,27 @@ on rdc
     slab BL-A1 of BL, outline C/1 offset 400 east 1500 south, D/1 offset 1500 south,
             D/1 offset 170 south and C/1 offset 400 east 170 south, top at -60,
             joists from 1 to 5; 1It$d4zUSa6r3bFm6dZWRp
-    stair ES-PA1 of EX, from D/1 offset 750 west 2700 south to D/1 offset 750 west 1500 south,
-            height 840, 5 steps, base -900; 3MISZ4TQWZ3plU$v0cMrXQ
-    glazing GC-A1 of GC, along C/1 offset 860 east 1460 south,
+    stair ES-PA1 of EX, from D/1 offset 590 west 2700 south to D/1 offset 590 west 1500 south,
+            height 840, 5 steps, base -900, guard on both sides; 3MISZ4TQWZ3plU$v0cMrXQ
+    glazing GC-A1 of GC, along C/1 offset 970 east 1460 south,
             C/1 offset 440 east 1460 south and C/1 offset 440 east 170 south, centred on the axis,
             height 1070, base -60; 3UK5jCiwWQ2mjeYLbL_aKu
     glazing GC-A1b of GC, along D/1 offset 40 west 1460 south and D/1 offset 40 west 170 south,
             centred on the axis, height 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
-    stair ES-A1 of EX, from A/1 offset 700 east 2150 south to C/1 offset 700 east 2150 south,
-            height 3840, 21 steps, base -900; 0B_RDFeJmk$RnC0LjpGzEE
+    stair ES-A1 of EX, from A/1 offset 320 east 2150 south to C/1 offset 700 east 2150 south,
+            height 3840, 22 steps, base -900, guard on both sides; 0B_RDFeJmk$RnC0LjpGzEE
     slab BL-R1 of BL, outline D/5 offset 1500 north, A/5 offset 1500 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
             joists from 1 to 5; 1nTfB8QIHg96XUPmK3nOFh
-    stair ES-PR1 of EX, from A/5 offset 750 east 2700 north to A/5 offset 750 east 1500 north,
-            height 840, 5 steps, base -900; 1Tmm2L32bC0huxFa$pjVJv
+    stair ES-PR1 of EX, from A/5 offset 590 east 2700 north to A/5 offset 590 east 1500 north,
+            height 840, 5 steps, base -900, guard on both sides; 1Tmm2L32bC0huxFa$pjVJv
     glazing GC-R1 of GC, along A/5 offset 40 east 170 north and A/5 offset 40 east 1460 north,
             centred on the axis, height 1070, base -60; 29nZqAL0Ksvtsr3qgyiOgZ
-    glazing GC-R1b of GC, along A/5 offset 1250 east 1460 north,
+    glazing GC-R1b of GC, along A/5 offset 1130 east 1460 north,
             D/5 offset 40 west 1460 north and D/5 offset 40 west 170 north, centred on the axis,
             height 1070, base -60; 1NqogBq$33Uy8jYO6rPgCV
-    stair ES-R1 of EX, from D/5 offset 700 west 2150 north to A/5 offset 1400 east 2150 north,
-            height 3840, 21 steps, base -900; 3dBKnHtGoAfrl3LWsCexmr
+    stair ES-R1 of EX, from D/5 offset 320 west 2150 north to A/5 offset 1400 east 2150 north,
+            height 3840, 22 steps, base -900, guard on both sides; 3dBKnHtGoAfrl3LWsCexmr
     # The grounds.
     terrain TER of gazon, outline A/1 offset 4000 west 7500 south, D/1 offset 7500 south,
             D/5 offset 7200 north, A/5 offset 4000 west 7200 north, A/1 offset 4000 west 7500 south,
@@ -602,7 +602,7 @@ on etage2
     glazing GC-A2b of GC, along A/1 offset 1600 east 1640 south and C/1 offset 700 east 1640 south,
             centred on the axis, height 1070, base -60; 1nAjBTlGNH9GDF0kygDPXY
     stair ES-A2 of EX, from A/1 offset 1600 east 2150 south to C/1 offset 700 east 2150 south,
-            height 3000, 17 steps, base -60; 24DVUwa5GiGkZ88f$YWcOK
+            height 3000, 17 steps, base -60, guard on both sides; 24DVUwa5GiGkZ88f$YWcOK
     glazing GC-A2c of GC, along C/1 offset 740 east 2660 south,
             D/1 offset 40 west 2660 south and D/1 offset 40 west 170 south, centred on the axis,
             height 1070, base -60; 2PgFL2NBNTWKTpkDzc3UVR
@@ -623,7 +623,7 @@ on etage2
     glazing GC-R2b of GC, along C/5 offset 500 east 1640 north and A/5 offset 1400 east 1640 north,
             centred on the axis, height 1070, base -60; 0iP8w7k$TLcGdinkAE55vI
     stair ES-R2 of EX, from C/5 offset 500 east 2150 north to A/5 offset 1400 east 2150 north,
-            height 3000, 17 steps, base -60; 3aF6kPVIFjE2HbsQkKYLa8
+            height 3000, 17 steps, base -60, guard on both sides; 3aF6kPVIFjE2HbsQkKYLa8
     glazing GC-R2c of GC, along A/5 offset 1360 east 2660 north,
             A/5 offset 40 east 2660 north and A/5 offset 40 east 170 north, centred on the axis,
             height 1070, base -60; 356PNXLDqD3Ie3MKmh6ptk

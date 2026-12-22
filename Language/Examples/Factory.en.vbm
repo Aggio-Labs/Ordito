@@ -217,7 +217,7 @@ type plate LB (Wall girt)
     material: galva
 
 type stair ES (Steel stair)
-    geometry: width 1200, thickness 50, stringers 40
+    geometry: width 1200, thickness 50, stringers 40, guard 920
     material: galva and acier
 
 type glazing MR (Curtain wall of the offices)
@@ -1030,7 +1030,7 @@ on rdc
     wall C1-4 of C1, from 3/A offset 3400 west 4440 south to 3/A offset 3400 west 510 south, centred on the axis, height 3060; 1QC9kj9bVWUckWWsLlivNa
         door P-15 of P3, centred at 640; 17mFYQ5OA$KE8SpvXI83OD
     stair ES-1 of ES, from 2/O offset 1700 east 1400 north to 2/A offset 1700 east 1900 south,
-            height 3600, 20 steps; 1et8u346rxNjVrdSE_4$ce
+            height 3600, 20 steps, guard on both sides; 1et8u346rxNjVrdSE_4$ce
     furniture CR-1 of CR, at 2/A offset 400 west 3300 south; 3l3IkNIhOmUV0zBoqn0xXj
     furniture CA-1 of CA, at 2/O offset 1950 west 2500 north, turned 90; 0nkcGpEXRAAxmO9HeK6Hq0
     furniture TB-1 of TB, at 2/O offset 1000 west 2500 north, turned 90; 0SJngTclk8kyAO16ImTbyi

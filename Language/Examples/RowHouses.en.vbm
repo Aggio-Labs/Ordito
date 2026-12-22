@@ -279,7 +279,7 @@ type parapet CL (Cedar fence)
     material: cedre
 
 type stair EI (Inside stair)
-    geometry: width 900, thickness 32, stringers 38
+    geometry: width 915, thickness 32, cut stringers 38, guard 920 of chene
     material: chene and epinette
 
 type stair EX (Concrete steps)
@@ -437,8 +437,8 @@ on sous-sol
             top at 2499; 2gd_ErdBJirc2q7dHGm0B4
     column PT1-a of PT, at B/2 offset 1250 west 300 south, height 2264; 1G$UQla51CEYqWw1DQiPuX
     column PT2-a of PT, at B/3 offset 1250 west 200 north, height 2264; 2ipcXmXyIPoQC3lLLtNM$h
-    stair ESS-a of EI, from B/2 offset 640 west to B/3 offset 640 west 25 south, height 2750,
-            15 steps; 3SyPpUBxrvsyqiOcHc_N6o
+    stair ESS-a of EI, from B/2 offset 620 west to B/3 offset 620 west 25 south, height 2750,
+            15 steps, guard on the left; 3SyPpUBxrvsyqiOcHc_N6o
     wall CS1-a of C1, from A/4 offset 187 east to B/4 offset 187 west, centred on the axis, height 2499; 28NlXgJQdrTQqs4f8iY4mJ
         door Pa-1 of P3, centred at 3613; 0PVWl7LEJqIhMjK1K6zaqB
     furniture CAa-1 of CA, at A/3 offset 2300 east 400 north; 3vxY6lCVTWpGkZZHs_KAxW
@@ -467,8 +467,8 @@ on sous-sol
             top at 2499; 3CQRdz32TjG3vyuw4AXY3y
     column PT1-b of PT, at C/2 offset 1250 west 600 north, height 2264; 30Rpn4qbq7R8NFTnsV1B78
     column PT2-b of PT, at C/4 offset 1250 west, height 2264; 2DOF3BCsSaEUZqCl_xy19t
-    stair ESS-b of EI, from C/2 offset 640 west 900 north to C/4 offset 640 west 225 south,
-            height 2750, 15 steps; 3xofp0euRH9lRI1S2rMgaK
+    stair ESS-b of EI, from C/2 offset 620 west 900 north to C/4 offset 620 west 225 south,
+            height 2750, 15 steps, guard on the left; 3xofp0euRH9lRI1S2rMgaK
     wall CS1-b of C1, from B/4 offset 187 east 900 north to C/4 offset 187 west 900 north, centred on the axis, height 2499; 3A3309TyJBImnpRXIm8gMI
         door Pb-1 of P3, centred at 3613; 0dMoj2UpCDnK1Se_WC1B5Z
     furniture CAb-1 of CA, at B/4 offset 2300 east 200 north; 0pi5Y3t5VIdw7aIQqgAgVe
@@ -497,8 +497,8 @@ on sous-sol
             top at 2499; 3mZ4rq0$DhJxV7Uuh8am2H
     column PT1-c of PT, at D/2 offset 1250 west 300 south, height 2264; 1zqpO$P6Ci2deE7rmojCJ_
     column PT2-c of PT, at D/3 offset 1250 west 200 north, height 2264; 1kLluMIUaORxfvvjzAq_k5
-    stair ESS-c of EI, from D/2 offset 640 west to D/3 offset 640 west 25 south, height 2750,
-            15 steps; 0JfBz7IzhZg$FnV_UhwpyL
+    stair ESS-c of EI, from D/2 offset 620 west to D/3 offset 620 west 25 south, height 2750,
+            15 steps, guard on the left; 0JfBz7IzhZg$FnV_UhwpyL
     wall CS1-c of C1, from C/4 offset 187 east to D/4 offset 187 west, centred on the axis, height 2499; 1y9RCDO0MJADVoVGyf0X$t
         door Pc-1 of P3, centred at 3613; 03i2WOXRUlC6fWwwQVkc5d
     furniture CAc-1 of CA, at C/3 offset 2300 east 400 north; 2Q8CCakJmgdwN15zo3Pn2w
@@ -527,8 +527,8 @@ on sous-sol
             top at 2499; 0GlaGeWj98fxZ9J2yfgdQ0
     column PT1-d of PT, at E/2 offset 1250 west 600 north, height 2264; 1yKRy3gjasH3mSAhcQwu8S
     column PT2-d of PT, at E/4 offset 1250 west, height 2264; 2Y38Y$OrP7aymfvsj6QZ0P
-    stair ESS-d of EI, from E/2 offset 640 west 900 north to E/4 offset 640 west 225 south,
-            height 2750, 15 steps; 3EfnyMNu4SZ_WAQYvXV42S
+    stair ESS-d of EI, from E/2 offset 620 west 900 north to E/4 offset 620 west 225 south,
+            height 2750, 15 steps, guard on the left; 3EfnyMNu4SZ_WAQYvXV42S
     wall CS1-d of C1, from D/4 offset 187 east 900 north to E/4 offset 187 west 900 north, centred on the axis, height 2499; 1ak_Q4vB8U4BwJy_Fd6rfE
         door Pd-1 of P3, centred at 3613; 08gNNu2mxAt6gYStJK4lNG
     furniture CAd-1 of CA, at D/4 offset 2300 east 200 north; 3O1EpA6CMlzEgybTpP0d7L
@@ -556,8 +556,8 @@ on sous-sol
             top at 2499; 3rJcPJIW6IeMrx6UX5ZOBj
     column PT1-e of PT, at F/2 offset 1250 west 300 south, height 2264; 0Ax23RvTQ$MbAj0jgLOv6I
     column PT2-e of PT, at F/3 offset 1250 west 200 north, height 2264; 18VcIWFc$QKx1RYgqRtWQr
-    stair ESS-e of EI, from F/2 offset 640 west to F/3 offset 640 west 25 south, height 2750,
-            15 steps; 2ypyueNDo5MECpmCsYWBwa
+    stair ESS-e of EI, from F/2 offset 620 west to F/3 offset 620 west 25 south, height 2750,
+            15 steps, guard on the left; 2ypyueNDo5MECpmCsYWBwa
     wall CS1-e of C1, from E/4 offset 187 east to F/4 offset 187 west, centred on the axis, height 2499; 3CDcrV4lZlOBy96GGjaqQk
         door Pe-1 of P3, centred at 3613; 2ToNp8JJWdgy0UnN7fbR6u
     furniture CAe-1 of CA, at E/3 offset 2300 east 400 north; 2VeB9HSO8egd$JB3BWSRL3
@@ -639,8 +639,8 @@ on rdc
         door Pa-4 of P4, centred at 1560; 30i7ShhpaSVAJOJXlVgfEG
     wall CR3-a of C1, from A/3 offset 150 east 300 south to A/3 offset 1640 east 300 south, centred on the axis, height 2649; 2b$EBjLwsHixhVB0rNiAGt
     wall CR4-a of C2, from B/2 offset 1140 west 100 north to B/3 offset 1140 west 25 south, centred on the axis, height 2649; 3cMV$d3SnhkJSOAWu3BJYz
-    stair ESR-a of EI, from B/2 offset 640 west to B/3 offset 640 west 25 south, height 2900,
-            16 steps; 2o4jF2uazfcnHSphvBHlH5
+    stair ESR-a of EI, from B/2 offset 620 west to B/3 offset 620 west 25 south, height 2900,
+            15 steps, handrail on the right; 2o4jF2uazfcnHSphvBHlH5
     furniture TPa-2 of TP, at A/2 offset 2100 east 1500 south, base 19; 1q8xbduRW6WjDOzEr8DN8l
     furniture CAa-2 of CA, at A/2 offset 650 east 1500 south, base 19,
             turned 90; 3h7Sxmg5Q5rSKIPQR6BruQ
@@ -739,8 +739,8 @@ on rdc
         door Pb-4 of P4, centred at 1560; 0x1rVUIz43tYEIcMVZ7eaH
     wall CR3-b of C1, from B/4 offset 150 east 500 south to B/4 offset 1640 east 500 south, centred on the axis, height 2649; 2HW1Ee4U$0VhE0X2EZpxsj
     wall CR4-b of C2, from C/2 offset 1140 west 1000 north to C/4 offset 1140 west 225 south, centred on the axis, height 2649; 2knMGzIjULDHNPUGo6cMUH
-    stair ESR-b of EI, from C/2 offset 640 west 900 north to C/4 offset 640 west 225 south,
-            height 2900, 16 steps; 1Zn8ln$u_zHt0hz99yVPji
+    stair ESR-b of EI, from C/2 offset 620 west 900 north to C/4 offset 620 west 225 south,
+            height 2900, 15 steps, handrail on the right; 1Zn8ln$u_zHt0hz99yVPji
     furniture TPb-2 of TP, at B/2 offset 2100 east 600 south, base 19; 3IJBsdlOyxG9QXW0X3Ia4Z
     furniture CAb-2 of CA, at B/2 offset 650 east 600 south, base 19,
             turned 90; 3UyJQwop56woPIkzNGutF4
@@ -839,8 +839,8 @@ on rdc
         door Pc-4 of P4, centred at 1560; 0wcyfCRzW19JmLVw0rMLm1
     wall CR3-c of C1, from C/3 offset 150 east 300 south to C/3 offset 1640 east 300 south, centred on the axis, height 2649; 3HgMImKK$_lkX5UqW1tBcE
     wall CR4-c of C2, from D/2 offset 1140 west 100 north to D/3 offset 1140 west 25 south, centred on the axis, height 2649; 1AwhFryisae2T8r07teOl1
-    stair ESR-c of EI, from D/2 offset 640 west to D/3 offset 640 west 25 south, height 2900,
-            16 steps; 2OppIU75UtAyEncE05cEIK
+    stair ESR-c of EI, from D/2 offset 620 west to D/3 offset 620 west 25 south, height 2900,
+            15 steps, handrail on the right; 2OppIU75UtAyEncE05cEIK
     furniture TPc-2 of TP, at C/2 offset 2100 east 1500 south, base 19; 09U8L2bBwAzujXoI$F5cLR
     furniture CAc-2 of CA, at C/2 offset 650 east 1500 south, base 19,
             turned 90; 2WtWprE61PiuY3HE$k6rEr
@@ -939,8 +939,8 @@ on rdc
         door Pd-4 of P4, centred at 1560; 0TYfZ7y6VMcc5ifEO78fix
     wall CR3-d of C1, from D/4 offset 150 east 500 south to D/4 offset 1640 east 500 south, centred on the axis, height 2649; 2sD51_PBk1sA4ZMqnHXyFp
     wall CR4-d of C2, from E/2 offset 1140 west 1000 north to E/4 offset 1140 west 225 south, centred on the axis, height 2649; 3CiIDO6zPAxh5ZK9rVM_uS
-    stair ESR-d of EI, from E/2 offset 640 west 900 north to E/4 offset 640 west 225 south,
-            height 2900, 16 steps; 0AIc7iKKcemmB3AdpP$L1h
+    stair ESR-d of EI, from E/2 offset 620 west 900 north to E/4 offset 620 west 225 south,
+            height 2900, 15 steps, handrail on the right; 0AIc7iKKcemmB3AdpP$L1h
     furniture TPd-2 of TP, at D/2 offset 2100 east 600 south, base 19; 1Nnh7L9iJ$8NT_nadi6$Dv
     furniture CAd-2 of CA, at D/2 offset 650 east 600 south, base 19,
             turned 90; 0ilJ8Dckv7AQnBtmHckpYx
@@ -1038,8 +1038,8 @@ on rdc
         door Pe-4 of P4, centred at 1560; 0IqX5rbHONtnWznjBAKL_r
     wall CR3-e of C1, from E/3 offset 150 east 300 south to E/3 offset 1640 east 300 south, centred on the axis, height 2649; 3DAriG6e7kP9z748027nyj
     wall CR4-e of C2, from F/2 offset 1140 west 100 north to F/3 offset 1140 west 25 south, centred on the axis, height 2649; 2dCnXOz0mJPNAk$U0dFM0F
-    stair ESR-e of EI, from F/2 offset 640 west to F/3 offset 640 west 25 south, height 2900,
-            16 steps; 2vZOL_CyVcdgOGpEx$ppKb
+    stair ESR-e of EI, from F/2 offset 620 west to F/3 offset 620 west 25 south, height 2900,
+            15 steps, handrail on the right; 2vZOL_CyVcdgOGpEx$ppKb
     furniture TPe-2 of TP, at E/2 offset 2100 east 1500 south, base 19; 2wbl0DTaviXmiw8z1Dp81x
     furniture CAe-2 of CA, at E/2 offset 650 east 1500 south, base 19,
             turned 90; 3pSYi2gS6sAVVrcK3n_BmM

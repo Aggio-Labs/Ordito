@@ -205,7 +205,7 @@ type plate CO (Parapet coping)
     material: acier
 
 type stair ES (Wood and steel stair)
-    geometry: width 1080, thickness 60, stringers 60
+    geometry: width 1100, thickness 60, stringers 12, guard 920
     material: blc and acier
 
 type glazing VH (Shop front)
@@ -520,24 +520,24 @@ on rdc
     wall RC-1-1N of RC, from 4/D offset 300 west 100 south to 3/D offset 300 east 100 south, exterior face on the axis, height 4200; 1rNR6L$NqTK_kL7wjygXSO
     wall RC-1-1O of RC, from 3/D offset 300 east 100 south to 3/C offset 300 east 500 south, exterior face on the axis, height 4200; 1Zd3lKSPogKiV6LQHlt9gZ
     wall RC-1-1M of RC, from 4/C offset 2900 west 191 south to 4/D offset 2900 west 409 south, centred on the axis, height 4200; 0ZqGbHE$7_FmPuo$QFaOUc
-    wall RC-1-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3000 east 500 south, exterior face on the axis, height 4200; 0G4rk_EQQ$z6OuRr8uqySS
+    wall RC-1-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3250 east 500 south, exterior face on the axis, height 4200; 0G4rk_EQQ$z6OuRr8uqySS
         door P1-3 of P6, centred at 1700; 0cvE$L8aZ54KB7yOmCAnFJ
-    wall RC-1-2E of RC, from 6/C offset 3000 east 500 south to 6/D offset 3000 east 100 south, exterior face on the axis, height 4200; 2aMPUeP781ubU5eyD3bta_
-    wall RC-1-2N of RC, from 6/D offset 3000 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 4200; 26Ovp4go_MmM1S8UB5_FMP
+    wall RC-1-2E of RC, from 6/C offset 3250 east 500 south to 6/D offset 3250 east 100 south, exterior face on the axis, height 4200; 2aMPUeP781ubU5eyD3bta_
+    wall RC-1-2N of RC, from 6/D offset 3250 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 4200; 26Ovp4go_MmM1S8UB5_FMP
     wall RC-1-2O of RC, from 6/D offset 300 east 100 south to 6/C offset 300 east 500 south, exterior face on the axis, height 4200; 0ByLqkUENlVv7HSHw7UeKy
-    stair ES-1-1a of ES, from 3/C offset 2394 east 950 north to 3/D offset 2394 east 1750 south,
-            height 2100, 12 steps; 3XCAb0kcJB3$5CNE5ROWNW
-    stair ES-1-1b of ES, from 3/D offset 1154 east 1750 south to 3/C offset 1154 east 950 north,
-            height 2100, 12 steps, base 2100; 2RgeduMb1eNdUQUArT5yA0
+    stair ES-1-1a of ES, from 3/C offset 2365 east 950 north to 3/D offset 2365 east 1750 south,
+            height 2100, 12 steps, guard on the left, handrail on the right; 3XCAb0kcJB3$5CNE5ROWNW
+    stair ES-1-1b of ES, from 3/D offset 1183 east 1750 south to 3/C offset 1183 east 950 north,
+            height 2100, 12 steps, base 2100, guard on the left, handrail on the right; 2RgeduMb1eNdUQUArT5yA0
     slab PA-1-1 of CL, outline 3/D offset 609 east 1750 south, 3/D offset 2939 east 1750 south,
             3/D offset 2939 east 409 south and 3/D offset 609 east 409 south,
             top at 2100; 2o5OHk0gzAB4mlsSd73o1h
-    stair ES-1-2a of ES, from 6/C offset 2144 east 950 north to 6/D offset 2144 east 1750 south,
-            height 2100, 12 steps; 1rHt1vrkBx0zf2FbvndJDa
-    stair ES-1-2b of ES, from 6/D offset 1154 east 1750 south to 6/C offset 1154 east 950 north,
-            height 2100, 12 steps, base 2100; 0YnH8I1HdFpDPsIy6xwm5k
-    slab PA-1-2 of CL, outline 6/D offset 609 east 1750 south, 6/D offset 2689 east 1750 south,
-            6/D offset 2689 east 409 south and 6/D offset 609 east 409 south,
+    stair ES-1-2a of ES, from 6/C offset 2365 east 950 north to 6/D offset 2365 east 1750 south,
+            height 2100, 12 steps, guard on the left, handrail on the right; 1rHt1vrkBx0zf2FbvndJDa
+    stair ES-1-2b of ES, from 6/D offset 1183 east 1750 south to 6/C offset 1183 east 950 north,
+            height 2100, 12 steps, base 2100, guard on the left, handrail on the right; 0YnH8I1HdFpDPsIy6xwm5k
+    slab PA-1-2 of CL, outline 6/D offset 609 east 1750 south, 6/D offset 2939 east 1750 south,
+            6/D offset 2939 east 409 south and 6/D offset 609 east 409 south,
             top at 2100; 1RYMvuNuNjst6lv45efEJA
     # The sprinklers: the main runs under the beams, the branch lines between them, under the CLT.
     pipe GP-1 of G65, along 6/C offset 500 west 1000 south 3378 up,
@@ -671,7 +671,7 @@ on rdc
             along 6/C offset 700 east 80 south and 6/C offset 700 east 80 south 4200 up; 3PPzGLtq4HE0tKi6iQWbfX
     device AI-1-1 of AI, at 3/C offset 100 west 100 south, base 900,
             turned 270; 0RHU_IGlkfeO0ctPrJY1wX
-    device AI-1-2 of AI, at 7/C offset 2700 west 600 north, base 900,
+    device AI-1-2 of AI, at 7/C offset 2450 west 600 north, base 900,
             turned 90; 1QEdb3Wgmac49F$iCfuFHO
     duct VE-1 of VE,
             along 5/C offset 2000 west 1050 south 3228 up and 1/C offset 1500 east 1050 south 3228 up; 2$OCCRzpvelTveCmlV1No8
@@ -829,8 +829,8 @@ on n2
             top at -50; 27qZdIbGQIIj9JugI11tfN
         void CL-2-T1, outline 3/C offset 609 east 950 north, 3/C offset 2941 east 950 north,
                 3/D offset 2941 east 2020 south and 3/D offset 609 east 2020 south; 0s1vM6UlMRAudO$UC3907$
-        void CL-2-T2, outline 6/C offset 609 east 950 north, 6/C offset 2691 east 950 north,
-                6/D offset 2691 east 2020 south and 6/D offset 609 east 2020 south; 1JYohodLlR9Mpb6Cvm9kZD
+        void CL-2-T2, outline 6/C offset 609 east 950 north, 6/C offset 2941 east 950 north,
+                6/D offset 2941 east 2020 south and 6/D offset 609 east 2020 south; 1JYohodLlR9Mpb6Cvm9kZD
         void CL-2-T3, outline 4/C offset 2740 west 191 south, 4/C offset 609 west 191 south,
                 4/C offset 609 west 2200 north and 4/C offset 2740 west 2200 north; 1NdNzFnOqotsw_xXF5v7iz
     slab PCS-2 of PCS, outline 1/A offset 320 west 320 south, 7/A offset 320 east 320 south,
@@ -838,8 +838,8 @@ on n2
             top at 0; 27u6h94YNKc_t0pz2aZgRb
         void PCS-2-T1, outline 3/C offset 300 east 500 south, 4/C offset 300 west 500 south,
                 4/D offset 300 west 100 south and 3/D offset 300 east 100 south; 3b_CyAE7aaILhBv0RSr0Ny
-        void PCS-2-T2, outline 6/C offset 300 east 500 south, 6/C offset 3000 east 500 south,
-                6/D offset 3000 east 100 south and 6/D offset 300 east 100 south; 0JyF7fGq0M_YDSOP8tCmsC
+        void PCS-2-T2, outline 6/C offset 300 east 500 south, 6/C offset 3250 east 500 south,
+                6/D offset 3250 east 100 south and 6/D offset 300 east 100 south; 0JyF7fGq0M_YDSOP8tCmsC
     column PO-2-A1 of PO, at 1/A, height 3400, base -225; 3H8qRNXLju9rGS0Aqf22iR
     column PO-2-B1 of PO, at 1/B, height 3400, base -225; 1djh_m1NpgnXMrwd1_iEPO
     column PO-2-D1 of PO, at 1/D, height 3400, base -225; 2TkoBpYb2DOnz2EGFppA3v
@@ -920,24 +920,24 @@ on n2
     wall RC-2-1N of RC, from 4/D offset 300 west 100 south to 3/D offset 300 east 100 south, exterior face on the axis, height 3400; 2wc02_NIUSxBRicgQevdFP
     wall RC-2-1O of RC, from 3/D offset 300 east 100 south to 3/C offset 300 east 500 south, exterior face on the axis, height 3400; 0PPcX4fdrwcVyEeZACbHU$
     wall RC-2-1M of RC, from 4/C offset 2900 west 191 south to 4/D offset 2900 west 409 south, centred on the axis, height 3400; 2WcBSZnS5QSwZgLAnBltAg
-    wall RC-2-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3000 east 500 south, exterior face on the axis, height 3400; 1mJB7XIlu8D9KnsNkKVZFW
+    wall RC-2-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3250 east 500 south, exterior face on the axis, height 3400; 1mJB7XIlu8D9KnsNkKVZFW
         door P2-3 of P6, centred at 1700; 2WKSugKAYMnEg75EYHgXIJ
-    wall RC-2-2E of RC, from 6/C offset 3000 east 500 south to 6/D offset 3000 east 100 south, exterior face on the axis, height 3400; 3623cy1qL9hRtgt7W_1Iby
-    wall RC-2-2N of RC, from 6/D offset 3000 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 2mXsdiZH$z1uspnzLPYUkF
+    wall RC-2-2E of RC, from 6/C offset 3250 east 500 south to 6/D offset 3250 east 100 south, exterior face on the axis, height 3400; 3623cy1qL9hRtgt7W_1Iby
+    wall RC-2-2N of RC, from 6/D offset 3250 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 2mXsdiZH$z1uspnzLPYUkF
     wall RC-2-2O of RC, from 6/D offset 300 east 100 south to 6/C offset 300 east 500 south, exterior face on the axis, height 3400; 3dp6DXHfdYkDLrWgj9AGlw
-    stair ES-2-1a of ES, from 3/C offset 2394 east 950 north to 3/D offset 2394 east 2300 south,
-            height 1700, 10 steps; 1MDkY3jnRkdH0Uz$aR8eqM
-    stair ES-2-1b of ES, from 3/D offset 1154 east 2300 south to 3/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 0pgnNznuIOc3FKDYNGv8R5
+    stair ES-2-1a of ES, from 3/C offset 2365 east 950 north to 3/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 1MDkY3jnRkdH0Uz$aR8eqM
+    stair ES-2-1b of ES, from 3/D offset 1183 east 2300 south to 3/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 0pgnNznuIOc3FKDYNGv8R5
     slab PA-2-1 of CL, outline 3/D offset 609 east 2300 south, 3/D offset 2939 east 2300 south,
             3/D offset 2939 east 409 south and 3/D offset 609 east 409 south,
             top at 1700; 2vml_oErzAPKPDA78nVzzt
-    stair ES-2-2a of ES, from 6/C offset 2144 east 950 north to 6/D offset 2144 east 2300 south,
-            height 1700, 10 steps; 1g4K9MvJrpub9qu$A6tWj$
-    stair ES-2-2b of ES, from 6/D offset 1154 east 2300 south to 6/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 36WHPVdcwcJPNjlzkyOGHB
-    slab PA-2-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2689 east 2300 south,
-            6/D offset 2689 east 409 south and 6/D offset 609 east 409 south,
+    stair ES-2-2a of ES, from 6/C offset 2365 east 950 north to 6/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 1g4K9MvJrpub9qu$A6tWj$
+    stair ES-2-2b of ES, from 6/D offset 1183 east 2300 south to 6/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 36WHPVdcwcJPNjlzkyOGHB
+    slab PA-2-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2939 east 2300 south,
+            6/D offset 2939 east 409 south and 6/D offset 609 east 409 south,
             top at 1700; 2qoX1V8f7p7ZmeT_ZtEWA3
     # The sprinklers: the main runs under the beams, the branch lines between them, under the CLT.
     pipe GP-2 of G65, along 6/C offset 500 west 1000 south 2578 up,
@@ -1071,7 +1071,7 @@ on n2
             along 6/C offset 700 east 80 south and 6/C offset 700 east 80 south 3400 up; 13FE_86CIiecqrp7_cUuXy
     device AI-2-1 of AI, at 3/C offset 100 west 100 south, base 900,
             turned 270; 1ShausKdcD9iit6zEA7bLA
-    device AI-2-2 of AI, at 7/C offset 2700 west 600 north, base 900,
+    device AI-2-2 of AI, at 7/C offset 2450 west 600 north, base 900,
             turned 90; 24ikDIuDUoBkgXnT29xvvY
     duct VE-2 of VE,
             along 5/C offset 2000 west 1050 south 2428 up and 1/C offset 1500 east 1050 south 2428 up; 00UX1aduM_hqRBa060GZzR
@@ -1224,8 +1224,8 @@ on n3
             top at -50; 26p9hGW3FsNVOsOULFH_A2
         void CL-3-T1, outline 3/C offset 609 east 950 north, 3/C offset 2941 east 950 north,
                 3/D offset 2941 east 2020 south and 3/D offset 609 east 2020 south; 19MaAEhfTHNK7pblRA4SJ1
-        void CL-3-T2, outline 6/C offset 609 east 950 north, 6/C offset 2691 east 950 north,
-                6/D offset 2691 east 2020 south and 6/D offset 609 east 2020 south; 2lfSxgAQ9g3LwvprGqMZBU
+        void CL-3-T2, outline 6/C offset 609 east 950 north, 6/C offset 2941 east 950 north,
+                6/D offset 2941 east 2020 south and 6/D offset 609 east 2020 south; 2lfSxgAQ9g3LwvprGqMZBU
         void CL-3-T3, outline 4/C offset 2740 west 191 south, 4/C offset 609 west 191 south,
                 4/C offset 609 west 2200 north and 4/C offset 2740 west 2200 north; 3Z3Tr4$LFcKXQrIlopntN3
     slab PCS-3 of PCS, outline 1/A offset 320 west 320 south, 7/A offset 320 east 320 south,
@@ -1233,8 +1233,8 @@ on n3
             top at 0; 0_aW5RLHS11QBTmqtfzySq
         void PCS-3-T1, outline 3/C offset 300 east 500 south, 4/C offset 300 west 500 south,
                 4/D offset 300 west 100 south and 3/D offset 300 east 100 south; 0fJgz8ZOGLCnO14ximJ8AP
-        void PCS-3-T2, outline 6/C offset 300 east 500 south, 6/C offset 3000 east 500 south,
-                6/D offset 3000 east 100 south and 6/D offset 300 east 100 south; 1Y5uvatZ9goGSGCChEid0V
+        void PCS-3-T2, outline 6/C offset 300 east 500 south, 6/C offset 3250 east 500 south,
+                6/D offset 3250 east 100 south and 6/D offset 300 east 100 south; 1Y5uvatZ9goGSGCChEid0V
     column PO-3-A1 of PO, at 1/A, height 3400, base -225; 3ChPA6sY63doRvBl2b3txa
     column PO-3-B1 of PO, at 1/B, height 3400, base -225; 3m6g8v1tJLE1O$LQNZTmg3
     column PO-3-D1 of PO, at 1/D, height 3400, base -225; 0bnwYiZd9rSFV3qcHobw_L
@@ -1315,24 +1315,24 @@ on n3
     wall RC-3-1N of RC, from 4/D offset 300 west 100 south to 3/D offset 300 east 100 south, exterior face on the axis, height 3400; 01pHDgwLVAn4mar1wtgQ9E
     wall RC-3-1O of RC, from 3/D offset 300 east 100 south to 3/C offset 300 east 500 south, exterior face on the axis, height 3400; 1XQMXH$8c95S55Jej7bqcz
     wall RC-3-1M of RC, from 4/C offset 2900 west 191 south to 4/D offset 2900 west 409 south, centred on the axis, height 3400; 1EpSs5MSQuq5l79i4t5GMd
-    wall RC-3-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3000 east 500 south, exterior face on the axis, height 3400; 3vI2O4V3SpxoXx6ywwZ5jS
+    wall RC-3-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3250 east 500 south, exterior face on the axis, height 3400; 3vI2O4V3SpxoXx6ywwZ5jS
         door P3-3 of P6, centred at 1700; 25eA_MoqdWkuijdgcnFFv4
-    wall RC-3-2E of RC, from 6/C offset 3000 east 500 south to 6/D offset 3000 east 100 south, exterior face on the axis, height 3400; 0PtlP0M2LeNS$yrtou87ZV
-    wall RC-3-2N of RC, from 6/D offset 3000 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 2$c2zg3pjJIv18$$G0$cwX
+    wall RC-3-2E of RC, from 6/C offset 3250 east 500 south to 6/D offset 3250 east 100 south, exterior face on the axis, height 3400; 0PtlP0M2LeNS$yrtou87ZV
+    wall RC-3-2N of RC, from 6/D offset 3250 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 2$c2zg3pjJIv18$$G0$cwX
     wall RC-3-2O of RC, from 6/D offset 300 east 100 south to 6/C offset 300 east 500 south, exterior face on the axis, height 3400; 1UYy8pHXgnY3Zs26KJhUWE
-    stair ES-3-1a of ES, from 3/C offset 2394 east 950 north to 3/D offset 2394 east 2300 south,
-            height 1700, 10 steps; 1Ff0g0sApFT$NhgqZyJeQG
-    stair ES-3-1b of ES, from 3/D offset 1154 east 2300 south to 3/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 3vm3lO1O33Pqoet6BIkvJ4
+    stair ES-3-1a of ES, from 3/C offset 2365 east 950 north to 3/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 1Ff0g0sApFT$NhgqZyJeQG
+    stair ES-3-1b of ES, from 3/D offset 1183 east 2300 south to 3/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 3vm3lO1O33Pqoet6BIkvJ4
     slab PA-3-1 of CL, outline 3/D offset 609 east 2300 south, 3/D offset 2939 east 2300 south,
             3/D offset 2939 east 409 south and 3/D offset 609 east 409 south,
             top at 1700; 0z_VqBkOBdiBYOJpMALkzj
-    stair ES-3-2a of ES, from 6/C offset 2144 east 950 north to 6/D offset 2144 east 2300 south,
-            height 1700, 10 steps; 0iXd$KwziERqz4u2g2ESwo
-    stair ES-3-2b of ES, from 6/D offset 1154 east 2300 south to 6/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 0S86D0ZHv6TFzva2sYiDXL
-    slab PA-3-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2689 east 2300 south,
-            6/D offset 2689 east 409 south and 6/D offset 609 east 409 south,
+    stair ES-3-2a of ES, from 6/C offset 2365 east 950 north to 6/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 0iXd$KwziERqz4u2g2ESwo
+    stair ES-3-2b of ES, from 6/D offset 1183 east 2300 south to 6/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 0S86D0ZHv6TFzva2sYiDXL
+    slab PA-3-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2939 east 2300 south,
+            6/D offset 2939 east 409 south and 6/D offset 609 east 409 south,
             top at 1700; 0j2WnjSntMM$qdtJ9LZubg
     # The sprinklers: the main runs under the beams, the branch lines between them, under the CLT.
     pipe GP-3 of G65, along 6/C offset 500 west 1000 south 2578 up,
@@ -1466,7 +1466,7 @@ on n3
             along 6/C offset 700 east 80 south and 6/C offset 700 east 80 south 3400 up; 3IJKuzIDEySdJJLwQjzX0A
     device AI-3-1 of AI, at 3/C offset 100 west 100 south, base 900,
             turned 270; 2yefh6Vkft_7dO3kPwCf3q
-    device AI-3-2 of AI, at 7/C offset 2700 west 600 north, base 900,
+    device AI-3-2 of AI, at 7/C offset 2450 west 600 north, base 900,
             turned 90; 2DBmL9fDYOhUqTmBfJxpDY
     duct VE-3 of VE,
             along 5/C offset 2000 west 1050 south 2428 up and 1/C offset 1500 east 1050 south 2428 up; 0QSJ600y87MRNYourQj1uZ
@@ -1619,8 +1619,8 @@ on n4
             top at -50; 1eQpbdqyh6nf1AWGXQvOdu
         void CL-4-T1, outline 3/C offset 609 east 950 north, 3/C offset 2941 east 950 north,
                 3/D offset 2941 east 2020 south and 3/D offset 609 east 2020 south; 1HPWRiBm_GLofZrCYyrJKr
-        void CL-4-T2, outline 6/C offset 609 east 950 north, 6/C offset 2691 east 950 north,
-                6/D offset 2691 east 2020 south and 6/D offset 609 east 2020 south; 3YTZ8_b4$yJOtqFzOl3H0Z
+        void CL-4-T2, outline 6/C offset 609 east 950 north, 6/C offset 2941 east 950 north,
+                6/D offset 2941 east 2020 south and 6/D offset 609 east 2020 south; 3YTZ8_b4$yJOtqFzOl3H0Z
         void CL-4-T3, outline 4/C offset 2740 west 191 south, 4/C offset 609 west 191 south,
                 4/C offset 609 west 2200 north and 4/C offset 2740 west 2200 north; 36wfpe04iSq$tPyV72Ee75
     slab PCS-4 of PCS, outline 1/A offset 320 west 320 south, 7/A offset 320 east 320 south,
@@ -1628,8 +1628,8 @@ on n4
             top at 0; 3LSKedFU11Jx3UDUg5nQPS
         void PCS-4-T1, outline 3/C offset 300 east 500 south, 4/C offset 300 west 500 south,
                 4/D offset 300 west 100 south and 3/D offset 300 east 100 south; 1CAtxK2$$4x7FGWsLURBm8
-        void PCS-4-T2, outline 6/C offset 300 east 500 south, 6/C offset 3000 east 500 south,
-                6/D offset 3000 east 100 south and 6/D offset 300 east 100 south; 0qTFn7KC1rsCME7LMAdsFT
+        void PCS-4-T2, outline 6/C offset 300 east 500 south, 6/C offset 3250 east 500 south,
+                6/D offset 3250 east 100 south and 6/D offset 300 east 100 south; 0qTFn7KC1rsCME7LMAdsFT
     column PO-4-A1 of PO, at 1/A, height 3400, base -225; 11Ha5GpdFhlsOCCagNf1rj
     column PO-4-B1 of PO, at 1/B, height 3400, base -225; 3U1T9QGIMoKcg5XJYQwSb7
     column PO-4-D1 of PO, at 1/D, height 3400, base -225; 1HUGQmvI1MYywlxipBqar2
@@ -1710,24 +1710,24 @@ on n4
     wall RC-4-1N of RC, from 4/D offset 300 west 100 south to 3/D offset 300 east 100 south, exterior face on the axis, height 3400; 3rN_7tBpbke5Cu98YLamAV
     wall RC-4-1O of RC, from 3/D offset 300 east 100 south to 3/C offset 300 east 500 south, exterior face on the axis, height 3400; 3Nln5b846AMrH6sJr4LOIh
     wall RC-4-1M of RC, from 4/C offset 2900 west 191 south to 4/D offset 2900 west 409 south, centred on the axis, height 3400; 1CT2e$oIAw$UUlnvP3HRbR
-    wall RC-4-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3000 east 500 south, exterior face on the axis, height 3400; 3p7qc9sENuxz1rg$vePkdk
+    wall RC-4-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3250 east 500 south, exterior face on the axis, height 3400; 3p7qc9sENuxz1rg$vePkdk
         door P4-3 of P6, centred at 1700; 1LjCCCDMW1MrOE65oHp_K2
-    wall RC-4-2E of RC, from 6/C offset 3000 east 500 south to 6/D offset 3000 east 100 south, exterior face on the axis, height 3400; 2KGgIos2PFxh6lu$ppUU0e
-    wall RC-4-2N of RC, from 6/D offset 3000 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 3$DRolKrpTOpObrwuoiRwS
+    wall RC-4-2E of RC, from 6/C offset 3250 east 500 south to 6/D offset 3250 east 100 south, exterior face on the axis, height 3400; 2KGgIos2PFxh6lu$ppUU0e
+    wall RC-4-2N of RC, from 6/D offset 3250 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 3$DRolKrpTOpObrwuoiRwS
     wall RC-4-2O of RC, from 6/D offset 300 east 100 south to 6/C offset 300 east 500 south, exterior face on the axis, height 3400; 2FqPxrKdVTvtHdrJvaxnI0
-    stair ES-4-1a of ES, from 3/C offset 2394 east 950 north to 3/D offset 2394 east 2300 south,
-            height 1700, 10 steps; 0IgLTovKWdsts5CqmwZKiz
-    stair ES-4-1b of ES, from 3/D offset 1154 east 2300 south to 3/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 3JtuRM9nWAnJdeEbAWNBjR
+    stair ES-4-1a of ES, from 3/C offset 2365 east 950 north to 3/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 0IgLTovKWdsts5CqmwZKiz
+    stair ES-4-1b of ES, from 3/D offset 1183 east 2300 south to 3/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 3JtuRM9nWAnJdeEbAWNBjR
     slab PA-4-1 of CL, outline 3/D offset 609 east 2300 south, 3/D offset 2939 east 2300 south,
             3/D offset 2939 east 409 south and 3/D offset 609 east 409 south,
             top at 1700; 0ocLHZo5l$uETiMCMH$veG
-    stair ES-4-2a of ES, from 6/C offset 2144 east 950 north to 6/D offset 2144 east 2300 south,
-            height 1700, 10 steps; 2lPJTOFvWna8VjLC8p2Ywv
-    stair ES-4-2b of ES, from 6/D offset 1154 east 2300 south to 6/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 2AJk2BG9VHIf4I0rPzCspK
-    slab PA-4-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2689 east 2300 south,
-            6/D offset 2689 east 409 south and 6/D offset 609 east 409 south,
+    stair ES-4-2a of ES, from 6/C offset 2365 east 950 north to 6/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 2lPJTOFvWna8VjLC8p2Ywv
+    stair ES-4-2b of ES, from 6/D offset 1183 east 2300 south to 6/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 2AJk2BG9VHIf4I0rPzCspK
+    slab PA-4-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2939 east 2300 south,
+            6/D offset 2939 east 409 south and 6/D offset 609 east 409 south,
             top at 1700; 383degaTWQ_OnOR8aWhy_G
     # The sprinklers: the main runs under the beams, the branch lines between them, under the CLT.
     pipe GP-4 of G65, along 6/C offset 500 west 1000 south 2578 up,
@@ -1861,7 +1861,7 @@ on n4
             along 6/C offset 700 east 80 south and 6/C offset 700 east 80 south 3400 up; 2LXr3MvvalRd0HvpuwZANU
     device AI-4-1 of AI, at 3/C offset 100 west 100 south, base 900,
             turned 270; 1hr34rbvt58nqJH373ymHh
-    device AI-4-2 of AI, at 7/C offset 2700 west 600 north, base 900,
+    device AI-4-2 of AI, at 7/C offset 2450 west 600 north, base 900,
             turned 90; 0S_yhTFJZ5iX56L9sOjQ9G
     duct VE-4 of VE,
             along 5/C offset 2000 west 1050 south 2428 up and 1/C offset 1500 east 1050 south 2428 up; 35Waj7yXcScgva9o7R6xmC
@@ -2014,8 +2014,8 @@ on n5
             top at -50; 0IvLvWswPUFzlw4lShV2hd
         void CL-5-T1, outline 3/C offset 609 east 950 north, 3/C offset 2941 east 950 north,
                 3/D offset 2941 east 2020 south and 3/D offset 609 east 2020 south; 1xYRq1VQYrH_wnrZQyiuVb
-        void CL-5-T2, outline 6/C offset 609 east 950 north, 6/C offset 2691 east 950 north,
-                6/D offset 2691 east 2020 south and 6/D offset 609 east 2020 south; 2vvxGVVWpsJ4vlYzjnvGuK
+        void CL-5-T2, outline 6/C offset 609 east 950 north, 6/C offset 2941 east 950 north,
+                6/D offset 2941 east 2020 south and 6/D offset 609 east 2020 south; 2vvxGVVWpsJ4vlYzjnvGuK
         void CL-5-T3, outline 4/C offset 2740 west 191 south, 4/C offset 609 west 191 south,
                 4/C offset 609 west 2200 north and 4/C offset 2740 west 2200 north; 06WC03yl7CwnnOx4xmntj2
     slab PCS-5 of PCS, outline 1/A offset 320 west 320 south, 7/A offset 320 east 320 south,
@@ -2023,8 +2023,8 @@ on n5
             top at 0; 31R77nLTwLuodZm5zGxvKA
         void PCS-5-T1, outline 3/C offset 300 east 500 south, 4/C offset 300 west 500 south,
                 4/D offset 300 west 100 south and 3/D offset 300 east 100 south; 01Vr1mfebBP2n9$zXZq4$3
-        void PCS-5-T2, outline 6/C offset 300 east 500 south, 6/C offset 3000 east 500 south,
-                6/D offset 3000 east 100 south and 6/D offset 300 east 100 south; 3Y2wh$kcg9zDth7AwtQc$X
+        void PCS-5-T2, outline 6/C offset 300 east 500 south, 6/C offset 3250 east 500 south,
+                6/D offset 3250 east 100 south and 6/D offset 300 east 100 south; 3Y2wh$kcg9zDth7AwtQc$X
     column PO-5-A1 of PO, at 1/A, height 3400, base -225; 0SZbROtf$uTH2q$DSzClWP
     column PO-5-B1 of PO, at 1/B, height 3400, base -225; 3_MGBH8K4DbDdDfflhs$NS
     column PO-5-D1 of PO, at 1/D, height 3400, base -225; 32$Fbu5$wdwOCk_6MlQ47I
@@ -2105,24 +2105,24 @@ on n5
     wall RC-5-1N of RC, from 4/D offset 300 west 100 south to 3/D offset 300 east 100 south, exterior face on the axis, height 3400; 0BbP8mYdV$_WNdiD5rxeqz
     wall RC-5-1O of RC, from 3/D offset 300 east 100 south to 3/C offset 300 east 500 south, exterior face on the axis, height 3400; 0FhKHspq9LMYx8aDhLv$n0
     wall RC-5-1M of RC, from 4/C offset 2900 west 191 south to 4/D offset 2900 west 409 south, centred on the axis, height 3400; 2MhjnrY6fNesjCzxwMTOlN
-    wall RC-5-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3000 east 500 south, exterior face on the axis, height 3400; 1_pv2ui2IQem6f3L7r6GS5
+    wall RC-5-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3250 east 500 south, exterior face on the axis, height 3400; 1_pv2ui2IQem6f3L7r6GS5
         door P5-3 of P6, centred at 1700; 0FnVsICuLfQss1mfAVDLBe
-    wall RC-5-2E of RC, from 6/C offset 3000 east 500 south to 6/D offset 3000 east 100 south, exterior face on the axis, height 3400; 2ZWUCy_0bnT6prM$fJP7qE
-    wall RC-5-2N of RC, from 6/D offset 3000 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 2XniWvs2guJmwvf1rRvTmn
+    wall RC-5-2E of RC, from 6/C offset 3250 east 500 south to 6/D offset 3250 east 100 south, exterior face on the axis, height 3400; 2ZWUCy_0bnT6prM$fJP7qE
+    wall RC-5-2N of RC, from 6/D offset 3250 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 2XniWvs2guJmwvf1rRvTmn
     wall RC-5-2O of RC, from 6/D offset 300 east 100 south to 6/C offset 300 east 500 south, exterior face on the axis, height 3400; 27JRh2J8u5$0s5slyJCiOK
-    stair ES-5-1a of ES, from 3/C offset 2394 east 950 north to 3/D offset 2394 east 2300 south,
-            height 1700, 10 steps; 0MSoX5Z6XvyWnEnKUYaC$N
-    stair ES-5-1b of ES, from 3/D offset 1154 east 2300 south to 3/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 3pX_ax7QWdswd2zkAEl89u
+    stair ES-5-1a of ES, from 3/C offset 2365 east 950 north to 3/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 0MSoX5Z6XvyWnEnKUYaC$N
+    stair ES-5-1b of ES, from 3/D offset 1183 east 2300 south to 3/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 3pX_ax7QWdswd2zkAEl89u
     slab PA-5-1 of CL, outline 3/D offset 609 east 2300 south, 3/D offset 2939 east 2300 south,
             3/D offset 2939 east 409 south and 3/D offset 609 east 409 south,
             top at 1700; 1VzpSCsyHMC3X9nd5nTR5r
-    stair ES-5-2a of ES, from 6/C offset 2144 east 950 north to 6/D offset 2144 east 2300 south,
-            height 1700, 10 steps; 08u6JxIJRyxr$Aa8N5AQC1
-    stair ES-5-2b of ES, from 6/D offset 1154 east 2300 south to 6/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 1AjJU5S0FOa5KVmKfm7Czh
-    slab PA-5-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2689 east 2300 south,
-            6/D offset 2689 east 409 south and 6/D offset 609 east 409 south,
+    stair ES-5-2a of ES, from 6/C offset 2365 east 950 north to 6/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 08u6JxIJRyxr$Aa8N5AQC1
+    stair ES-5-2b of ES, from 6/D offset 1183 east 2300 south to 6/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 1AjJU5S0FOa5KVmKfm7Czh
+    slab PA-5-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2939 east 2300 south,
+            6/D offset 2939 east 409 south and 6/D offset 609 east 409 south,
             top at 1700; 3RnmLxTyrIhZiW_VbfGLM$
     # The sprinklers: the main runs under the beams, the branch lines between them, under the CLT.
     pipe GP-5 of G65, along 6/C offset 500 west 1000 south 2578 up,
@@ -2256,7 +2256,7 @@ on n5
             along 6/C offset 700 east 80 south and 6/C offset 700 east 80 south 3400 up; 2WFQroPTZjdAraCosoN8Mi
     device AI-5-1 of AI, at 3/C offset 100 west 100 south, base 900,
             turned 270; 2Ppf116AiDYMOSIJ9GnpIp
-    device AI-5-2 of AI, at 7/C offset 2700 west 600 north, base 900,
+    device AI-5-2 of AI, at 7/C offset 2450 west 600 north, base 900,
             turned 90; 2Hsv5bh8_cTwG1u2dfFjWc
     duct VE-5 of VE,
             along 5/C offset 2000 west 1050 south 2428 up and 1/C offset 1500 east 1050 south 2428 up; 2WJTCs7J1ZezDgqokhXSQa
@@ -2409,8 +2409,8 @@ on n6
             top at -50; 1lli5CJxii78uwGnscnwVX
         void CL-6-T1, outline 3/C offset 609 east 950 north, 3/C offset 2941 east 950 north,
                 3/D offset 2941 east 2020 south and 3/D offset 609 east 2020 south; 1mDZVVYXFgk23O$2_bt9n3
-        void CL-6-T2, outline 6/C offset 609 east 950 north, 6/C offset 2691 east 950 north,
-                6/D offset 2691 east 2020 south and 6/D offset 609 east 2020 south; 21peNE$dmXj4O1dQtZKt7u
+        void CL-6-T2, outline 6/C offset 609 east 950 north, 6/C offset 2941 east 950 north,
+                6/D offset 2941 east 2020 south and 6/D offset 609 east 2020 south; 21peNE$dmXj4O1dQtZKt7u
         void CL-6-T3, outline 4/C offset 2740 west 191 south, 4/C offset 609 west 191 south,
                 4/C offset 609 west 2200 north and 4/C offset 2740 west 2200 north; 0nKUPn7Fr4VFUZ_RIWrxHT
     slab PCS-6 of PCS, outline 1/A offset 320 west 320 south, 7/A offset 320 east 320 south,
@@ -2418,8 +2418,8 @@ on n6
             top at 0; 2EgQRTPtbArfjmfP6jszyO
         void PCS-6-T1, outline 3/C offset 300 east 500 south, 4/C offset 300 west 500 south,
                 4/D offset 300 west 100 south and 3/D offset 300 east 100 south; 3ACIY7becRrIk1mjY6HVzz
-        void PCS-6-T2, outline 6/C offset 300 east 500 south, 6/C offset 3000 east 500 south,
-                6/D offset 3000 east 100 south and 6/D offset 300 east 100 south; 2U_EiEVHxgE66KKos5o_UI
+        void PCS-6-T2, outline 6/C offset 300 east 500 south, 6/C offset 3250 east 500 south,
+                6/D offset 3250 east 100 south and 6/D offset 300 east 100 south; 2U_EiEVHxgE66KKos5o_UI
     column PO-6-A1 of PO, at 1/A, height 3400, base -225; 1BOQnRaOwwngjE3C6MK5DE
     column PO-6-B1 of PO, at 1/B, height 3400, base -225; 085PgO7PyhHPJi5vZRc6vr
     column PO-6-D1 of PO, at 1/D, height 3400, base -225; 2VfvxcP1kvXaUnps2TVjn0
@@ -2500,25 +2500,20 @@ on n6
     wall RC-6-1N of RC, from 4/D offset 300 west 100 south to 3/D offset 300 east 100 south, exterior face on the axis, height 3400; 1zJtJEMNzgG1nBippHGyE_
     wall RC-6-1O of RC, from 3/D offset 300 east 100 south to 3/C offset 300 east 500 south, exterior face on the axis, height 3400; 3t5V7R28dz$Sl6i2zWQOdF
     wall RC-6-1M of RC, from 4/C offset 2900 west 191 south to 4/D offset 2900 west 409 south, centred on the axis, height 3400; 3TGx6Yd39Qj7$F3tcV5SPe
-    wall RC-6-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3000 east 500 south, exterior face on the axis, height 3400; 2Lv5NzbUQnKPCojQE26__V
+    wall RC-6-2S of RC, from 6/C offset 300 east 500 south to 6/C offset 3250 east 500 south, exterior face on the axis, height 3400; 2Lv5NzbUQnKPCojQE26__V
         door P6-3 of P6, centred at 1700; 1jeYnJuYh_kkV12tBbuYQU
-    wall RC-6-2E of RC, from 6/C offset 3000 east 500 south to 6/D offset 3000 east 100 south, exterior face on the axis, height 3400; 0w3BNWhUa1UrdyWskWRh3V
-    wall RC-6-2N of RC, from 6/D offset 3000 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 1ohQXZWBGemOJaj$4JSCM3
+    wall RC-6-2E of RC, from 6/C offset 3250 east 500 south to 6/D offset 3250 east 100 south, exterior face on the axis, height 3400; 0w3BNWhUa1UrdyWskWRh3V
+    wall RC-6-2N of RC, from 6/D offset 3250 east 100 south to 6/D offset 300 east 100 south, exterior face on the axis, height 3400; 1ohQXZWBGemOJaj$4JSCM3
     wall RC-6-2O of RC, from 6/D offset 300 east 100 south to 6/C offset 300 east 500 south, exterior face on the axis, height 3400; 1eVdczFE$AjO7VxOk9HHqU
-    stair ES-6-1a of ES, from 3/C offset 2394 east 950 north to 3/D offset 2394 east 2300 south,
-            height 1700, 10 steps; 0fW9sdCEN8sonN$nOlEALj
-    stair ES-6-1b of ES, from 3/D offset 1154 east 2300 south to 3/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 0PYtpTc$UXTgjo6AZM$D7J
+    stair ES-6-1a of ES, from 3/C offset 2365 east 950 north to 3/D offset 2365 east 2300 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 0fW9sdCEN8sonN$nOlEALj
+    stair ES-6-1b of ES, from 3/D offset 1183 east 2300 south to 3/C offset 1183 east 950 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 0PYtpTc$UXTgjo6AZM$D7J
     slab PA-6-1 of CL, outline 3/D offset 609 east 2300 south, 3/D offset 2939 east 2300 south,
             3/D offset 2939 east 409 south and 3/D offset 609 east 409 south,
             top at 1700; 2vZf4chUZuRayLK67E$Uz3
-    stair ES-6-2a of ES, from 6/C offset 2144 east 950 north to 6/D offset 2144 east 2300 south,
-            height 1700, 10 steps; 0UnFSjVMK6v3u9TbMLhu2O
-    stair ES-6-2b of ES, from 6/D offset 1154 east 2300 south to 6/C offset 1154 east 950 north,
-            height 1700, 10 steps, base 1700; 0rJXzxm_MYc6_pmWn0_uKT
-    slab PA-6-2 of CL, outline 6/D offset 609 east 2300 south, 6/D offset 2689 east 2300 south,
-            6/D offset 2689 east 409 south and 6/D offset 609 east 409 south,
-            top at 1700; 1ExPsetnkpD_nyj1IPmu2I
+    glazing GC-ES-2 of GC, along 6/C offset 1790 east 930 north and 6/C offset 2940 east 930 north,
+            centred on the axis, height 1070; 0AYY65wDbFyR8gCrNwBARt
     # The sprinklers: the main runs under the beams, the branch lines between them, under the CLT.
     pipe GP-6 of G65, along 6/C offset 500 west 1000 south 2578 up,
             6/B offset 500 west 1050 north 2578 up and 1/B offset 1500 east 1050 north 2578 up; 1e55ipNjv87UTyHl9Z_8Z5
@@ -2651,7 +2646,7 @@ on n6
             along 6/C offset 700 east 80 south and 6/C offset 700 east 80 south 3400 up; 22JRvKVg7qZRBd76IQcYT8
     device AI-6-1 of AI, at 3/C offset 100 west 100 south, base 900,
             turned 270; 2Aden2n9VPee9jJ5dnVDFv
-    device AI-6-2 of AI, at 7/C offset 2700 west 600 north, base 900,
+    device AI-6-2 of AI, at 7/C offset 2450 west 600 north, base 900,
             turned 90; 0_AU3IgxyN127WTqqCYuRn
     duct VE-6 of VE,
             along 5/C offset 2000 west 1050 south 2428 up and 1/C offset 1500 east 1050 south 2428 up; 0wjS_1b1pPMQ41FmFzrSxE
@@ -2824,6 +2819,8 @@ on toiture
             top at 158; 0a37TOf5$5s6Go5tFCrbTL
         void TB-1-T1, outline 3/C offset 300 east 500 south, 4/C offset 300 west 500 south,
                 4/D offset 300 west 100 south and 3/D offset 300 east 100 south; 3Mq83K68QpahIpF52kl_Qk
+    glazing GC-ES-1 of GC, along 3/C offset 1790 east 930 north and 3/C offset 2940 east 930 north,
+            centred on the axis, height 1070, base -50; 3tTo3onxzCv9ZW1EWxLmVn
     wall RC-T-S of RC, from 3/C offset 300 east 500 south to 4/C offset 300 west 500 south, exterior face on the axis, height 2600; 2md8G1_q5WAz3yRdxARNbB
         door P-1 of P2, centred at 2000; 3mGZ4aM7RWV5NKGCeAkbRd
     wall RC-T-E of RC, from 4/C offset 300 west 500 south to 4/D offset 300 west 100 south, exterior face on the axis, height 2600; 2u8hOSd_bU2D9$HU6k42bp
