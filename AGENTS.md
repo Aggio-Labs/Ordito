@@ -25,6 +25,7 @@ npm run lint
 npm run build
 npm run check:format
 npm run language:test
+npm run ifc:test
 npm run connector:test
 npx markdownlint-cli2@latest "**/*.md" "#node_modules"
 npx html-validate@latest -c .github/linters/.htmlvalidate.json index.html

@@ -21,6 +21,8 @@
     "language:test": "node --test src/Language/Test/Format.test.ts",
     "prelanguage:test": "npm run grammar:wasm",
     "vbm:format": "node src/Language/FormatCli.ts",
+    "ifc:test": "node --test src/Ifc/Test/Export.test.ts",
+    "preifc:test": "npm run grammar:wasm",
     "connector:test": "node --test Connector/Test/Connector.test.ts Connector/Test/GitHub.test.ts",
     "preconnector:test": "npm run grammar:wasm",
     "preconnector:publish": "npm run grammar:wasm",

@@ -26,7 +26,7 @@ on rdc
 > [Examples](Examples): a small house, a wood-frame house detailed from its
 > footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright.
 > Ordito reads the text, checks it, shows it in 3D as it is written, formats it
-> and translates it (`src/Language`); the export to IFC comes next.
+> and translates it (`src/Language`), and exports it to IFC (`src/Ifc`).
 
 &nbsp;
 
@@ -137,11 +137,13 @@ object:
   the building, the levels, and all that is placed on them, with the openings and
   the voids.
 - **It is worked out** for the rest: a type from the guid of the project and
-  its id, a slope of a roof from the guid of the roof. It stays the same as
-  long as the type is not renamed.
+  its id, a slope of a roof from the guid of the roof, a stud from the guid of
+  the wall and its place in it. It stays the same as long as the type is not
+  renamed or the stud moved. It is a UUID of version 5, whose namespace is the
+  guid of what the thing belongs to.
 - **An object without a guid gets one** from the formatter, drawn by chance, when
-  the project is first saved. No one has to type or dictate it. A line copied
-  with its guid gets another one: the first of the two keeps it.
+  the project is first saved or exported. No one has to type or dictate it. A
+  line copied with its guid gets another one: the first of the two keeps it.
 - The editor shows it pale, like a comment.
 
 ### Comments
@@ -155,8 +157,8 @@ line. Ordito ignores it and keeps it in its place.
 
 ### The Formatter
 
-*Format*, above the text, writes each line in its one form; *Save* does it too,
-so a change shows in Git as the lines it touches. It sets:
+*Format*, above the text, writes each line in its one form; *Save* and
+*Export* do it too, so a change shows in Git as the lines it touches. It sets:
 
 - the indentation, the spaces, and one empty line before each part of the
   project;
@@ -607,6 +609,26 @@ another, it is added at the end of the line, before the guid:
 | `terrain` | `IfcGeographicElement` | |
 | `water`, `waterfall` | `IfcGeographicElement` | |
 | `rock`, `tree`, `woods` | `IfcGeographicElement` | |
+
+A class that Ordito cannot write is reported with the problems of the text; a
+door and a window may only change for one another.
+
+### The Export
+
+*Export* writes the project in IFC4, in millimetres, with its colours.
+
+- **A wall or a slab without studs** is one solid with its layers beside it
+  (`IfcMaterialLayerSetUsage`) and its openings: the wall another tool reads as
+  its own.
+- **A wall or a slab with studs, joists or furring** is made of its parts
+  (`IfcRelAggregates`): each layer is an `IfcBuildingElementPart`, each stud, plate
+  and strip of furring an `IfcMember`, each lintel and joist an `IfcBeam`. A slope
+  is written as a slab, with its rafters as `IfcMember`. The trusses of a roof are
+  `IfcElementAssembly`, made of their members.
+- **The rest** has the shape drawn in the view, and a post or a beam its solid.
+- **The site** (terrain, water, rocks, trees) is in the `IfcSite`, not in a level.
+- **The properties** go in the standard set of the class (`Pset_WallCommon`); one
+  that this set does not have goes in a set named `Ordito`.
 
 &nbsp;
 

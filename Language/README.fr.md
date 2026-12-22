@@ -26,8 +26,8 @@ au rdc
 > [Examples](Examples) : une petite maison, une maison à ossature de bois
 > détaillée de ses semelles à ses circuits électriques, et la Maison sur la
 > cascade de Frank Lloyd Wright. Ordito lit le texte, le vérifie, l'affiche en
-> 3D à mesure qu'il est écrit, le met en forme et le traduit (`src/Language`) ;
-> l'export IFC vient ensuite.
+> 3D à mesure qu'il est écrit, le met en forme et le traduit (`src/Language`),
+> et l'exporte en IFC (`src/Ifc`).
 
 &nbsp;
 
@@ -137,11 +137,14 @@ l'autre. Il suit un **point-virgule** à la fin de la ligne de l'objet :
   bâtiment, les niveaux, et tout ce qui y est posé, avec les ouvertures et les
   trémies.
 - **Il est calculé** pour le reste : un type à partir du guid du projet et de
-  son identifiant, un versant de toit à partir du guid du toit. Il reste le
-  même tant qu'on ne renomme pas le type.
-- **Un objet sans guid en reçoit un** du formateur, tiré au hasard, au
-  premier enregistrement. Personne n'a à le taper ni à le dicter. Une ligne
-  copiée avec son guid en reçoit un autre : la première des deux le garde.
+  son identifiant, un versant de toit à partir du guid du toit, un montant
+  à partir du guid du mur et de sa place dans ce mur. Il reste le même tant qu'on
+  ne renomme pas le type ou qu'on ne déplace pas le montant. C'est un UUID de
+  version 5, dont l'espace de noms est le guid de ce à quoi la chose appartient.
+- **Un objet sans guid en reçoit un** du formateur, tiré au hasard, quand le
+  projet est enregistré ou exporté pour la première fois. Personne n'a à le
+  taper ni à le dicter. Une ligne copiée avec son guid en reçoit un autre : la
+  première des deux le garde.
 - L'éditeur l'affiche en pâle, comme un commentaire.
 
 ### Les commentaires
@@ -156,8 +159,8 @@ de la ligne. Ordito l'ignore et le garde à sa place.
 ### Le formateur
 
 *Mettre en forme*, au-dessus du texte, écrit chaque ligne d'une seule façon ;
-*Enregistrer* le fait aussi, pour qu'un changement ne montre dans Git que les
-lignes qu'il touche. Il règle :
+*Enregistrer* et *Exporter* le font aussi, pour qu'un changement ne montre dans
+Git que les lignes qu'il touche. Il règle :
 
 - l'indentation, les espaces, et une ligne vide avant chaque partie du projet ;
 - les longueurs : `0900`, `900.0` et `900 mm` deviennent `900` ;
@@ -609,6 +612,30 @@ autre, on l'ajoute à la fin de la ligne, avant le guid :
 | `terrain` | `IfcGeographicElement` | |
 | `plan d'eau`, `chute d'eau` | `IfcGeographicElement` | |
 | `rocher`, `arbre`, `boisé` | `IfcGeographicElement` | |
+
+Une classe qu'Ordito ne sait pas écrire est signalée avec les problèmes du
+texte ; une porte et une fenêtre ne peuvent que s'échanger la leur.
+
+### L'export
+
+*Exporter* écrit le projet en IFC4, en millimètres, avec ses couleurs.
+
+- **Un mur ou une dalle sans montants** est un seul solide, ses couches à côté
+  (`IfcMaterialLayerSetUsage`), avec ses ouvertures : le mur qu'un autre logiciel
+  lit comme le sien.
+- **Un mur ou une dalle avec des montants, des solives ou des fourrures** est fait
+  de ses pièces (`IfcRelAggregates`) : chaque couche est une
+  `IfcBuildingElementPart`, chaque montant, lisse et fourrure un `IfcMember`,
+  chaque linteau et solive une `IfcBeam`. Un versant s'écrit comme une dalle, avec
+  ses chevrons en `IfcMember`. Les fermes d'un toit sont des
+  `IfcElementAssembly`, faites de leurs membrures.
+- **Le reste** a la forme dessinée dans la vue, et un poteau ou une poutre son
+  solide.
+- **Le site** (terrain, eau, rochers, arbres) est dans l'`IfcSite`, pas dans un
+  niveau.
+- **Les propriétés** vont dans l'ensemble standard de la classe
+  (`Pset_WallCommon`) ; celle que cet ensemble n'a pas va dans un ensemble nommé
+  `Ordito`.
 
 &nbsp;
 

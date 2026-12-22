@@ -21,6 +21,7 @@ import { Editor } from './Editor'
 import { element } from './Element'
 import { GitHub, GitHubError, type Place } from './GitHub'
 import { Home, sayProblem } from './Home'
+import { exportIfc } from './Ifc/Export'
 import { format, languageOf } from './Language/Format'
 import { build, type Item } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
@@ -41,6 +42,7 @@ const textTab = element<HTMLButtonElement>('text-tab')
 const exampleSelect = element<HTMLSelectElement>('example')
 const levelSelect = element<HTMLSelectElement>('levels')
 const saveButton = element<HTMLButtonElement>('save')
+const exportButton = element<HTMLButtonElement>('export')
 const pane = element<HTMLElement>('pane')
 const formatButton = element<HTMLButtonElement>('format')
 const translateButton = element<HTMLButtonElement>('translate')
@@ -94,6 +96,8 @@ exampleSelect.ariaLabel = text.example
 levelSelect.title = text.levelsHint
 levelSelect.ariaLabel = text.levels
 saveButton.textContent = text.save
+exportButton.textContent = text.export
+exportButton.title = text.exportHint
 cutButton.textContent = text.cut
 cutButton.title = text.cutHint
 element('has-bubble-label').textContent = text.bubble
@@ -758,7 +762,7 @@ async function save(): Promise<boolean> {
         await tidy().catch(() => false)
     }
     if (!current.place) {
-        download()
+        download(editor.text, current.name, 'text/plain;charset=utf-8')
         setSaved(editor.text, current.name)
         return true
     }
@@ -810,12 +814,33 @@ async function saveOnGitHub(place: Place): Promise<boolean> {
     return true
 }
 
-// Gives the text in a .vbm file, downloaded by the browser.
-function download(): void {
-    const blob = new Blob([editor.text], { type: 'text/plain;charset=utf-8' })
+// Exports the project as it is written now to an IFC file, downloaded by the browser.
+async function exportProject(): Promise<void> {
+    try {
+        // The guids given to the new objects stay in the text, so the next export has the same.
+        await tidy()
+        const tree = (await parser).parse(editor.text)
+        const { project: found } = read(tree)
+        tree.delete()
+        const name = `${current.name.replace(/\.vbm$/i, '')}.ifc`
+        const model = exportIfc(found, name)
+        if (model.count === 0) {
+            show(text.exportEmpty, true)
+            return
+        }
+        download(model.text, name, 'application/x-step')
+        show(text.exported(name, model.count, model.missing), model.missing.length > 0)
+    } catch (error) {
+        show(text.exportFailed(error instanceof Error ? error.message : String(error)), true)
+    }
+}
+
+// Gives a text in a file, downloaded by the browser.
+function download(content: string, name: string, type: string): void {
+    const blob = new Blob([content], { type })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = current.name
+    link.download = name
     link.click()
     URL.revokeObjectURL(link.href)
 }
@@ -962,6 +987,7 @@ translateButton.addEventListener(
     'click',
     () => void tidyFor(text.translated[otherLanguage], text.formattedAlready, otherLanguage),
 )
+exportButton.addEventListener('click', () => void exportProject())
 saveButton.addEventListener('click', () => void save())
 exampleSelect.addEventListener('change', () => {
     const name = exampleSelect.value as keyof typeof examples
