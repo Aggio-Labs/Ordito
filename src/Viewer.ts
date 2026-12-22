@@ -17,7 +17,10 @@ import type { Layer } from './Language/Model'
 import type { Reference } from './Language/References'
 import { Fly } from './Fly'
 import { Pilot } from './Pilot'
+import { Measures, type Touched } from './Measures'
+import { NotePins, type ShownNote } from './NotePins'
 import { Sections } from './Sections'
+import { sectionOf, snap, type Edge } from './Snap'
 import { Stick } from './Stick'
 import { nameOf, Visibility } from './Visibility'
 import { makeObstacle, Walk } from './Walk'
@@ -39,6 +42,11 @@ const looks = [
     { turn: 0, slope: -80 },
 ]
 
+/** How far from a touch the corners and the edges are felt, in pixels. */
+const snapReach = 22
+/** How far past a cut a place is still on its cut face, in metres. */
+const cutGrain = 1e-3
+
 /** A part of the view, in pixels from its top left corner. */
 export interface Area {
     x: number
@@ -58,6 +66,15 @@ interface Found {
     normal?: THREE.Vector3
     solid?: THREE.Object3D
     ifc?: FRAGS.RaycastResult
+    /** Where the solid is, on the copy seen when there are some. */
+    at?: THREE.Matrix4
+    /** The plane whose cut face is seen there. */
+    cut?: THREE.Plane
+}
+
+/** A place of the model touched, and the IFC model it is on. */
+export interface TouchedModel extends Touched {
+    model?: FRAGS.FragmentsModel
 }
 
 type ViewerWorld = OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBC.SimpleRenderer>
@@ -88,6 +105,16 @@ export class Viewer {
     private hasCutPlane = false
     /** The cuts one places in the models. */
     readonly sections: Sections
+    /** The distances one measures in the models. */
+    readonly measures: Measures
+    /** The notes over the models. */
+    readonly notes: NotePins
+    /** Takes the next touches of the models, in the place of what marks an element. */
+    takeTouch?: (touched: TouchedModel) => void
+    /** The edges of the solids touched, worked out once each. */
+    private readonly edges = new WeakMap<THREE.BufferGeometry, Edge[]>()
+    /** The last element of an IFC model touched, and its solids. */
+    private ifcSolids?: { key: string; solids: { solid: THREE.BufferGeometry; at: THREE.Matrix4 }[] }
     /** The grid of the floor, hidden under a model that has its own ground. */
     private readonly grid: OBC.SimpleGrid
     /** The model worked out from the text of a .vbm project, replaced at each change. */
@@ -144,12 +171,14 @@ export class Viewer {
      * @param moveStick - The dot of the stick that moves the camera or the visitor.
      * @param lookStick - The dot of the stick that turns them.
      * @param onPick - Called with the element touched, or with nothing when none is.
+     * @param onNote - Called with the note whose pin is touched.
      */
     constructor(
         container: HTMLElement,
         moveStick: HTMLElement,
         lookStick: HTMLElement,
         private readonly onPick: (picked: Picked | undefined) => void,
+        onNote: (note: ShownNote) => void,
     ) {
         const worlds = this.components.get(OBC.Worlds)
         this.world = worlds.create<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBC.SimpleRenderer>()
@@ -192,7 +221,14 @@ export class Viewer {
         this.world.renderer.onBeforeUpdate.add(() => this.step())
         this.world.renderer.three.clippingPlanes = this.cuts
         this.sections = new Sections(container, this.world.scene.three, () => this.house.clone())
-        this.world.renderer.onAfterUpdate.add(() => this.sections.layHandles(this.world.camera.threePersp))
+        this.measures = new Measures(container, this.world.scene.three, (x, y) => this.touch(x, y))
+        this.notes = new NotePins(container, (place) => this.isPlaceCut(place), onNote)
+        this.world.renderer.onAfterUpdate.add(() => {
+            const camera = this.world.camera.threePersp
+            this.sections.layHandles(camera)
+            this.measures.lay(camera)
+            this.notes.lay(camera)
+        })
         this.listenToTouches(canvas)
 
         this.ifcLoader = this.components.get(OBC.IfcLoader)
@@ -348,6 +384,7 @@ export class Viewer {
             this.visibility.clear()
             this.visibility.clearAppearances()
             this.sections.clear()
+            this.measures.clear()
         }
         model.traverse((object) => {
             if (object instanceof THREE.Mesh) {
@@ -624,6 +661,21 @@ export class Viewer {
     async zoomTo(items: Item[] | undefined, area: Area): Promise<void> {
         const objects = items ? this.objectsOf(items) : []
         const box = items ? boxOf(objects) : this.pickedBox
+        await this.frame(box, area, items ? objects : this.pickedParents())
+    }
+
+    /**
+     * Brings the camera to a place, from a side where nothing hides it if there is one.
+     *
+     * @param place - The place.
+     * @param area - The part of the view to bring it in, clear of the panels.
+     */
+    async zoomToPlace(place: THREE.Vector3, area: Area): Promise<void> {
+        await this.frame(new THREE.Box3().setFromCenterAndSize(place, new THREE.Vector3(2, 2, 2)), area, [])
+    }
+
+    /** Brings the camera to a box, in an area of the view; what is in the box does not hide it. */
+    private async frame(box: THREE.Box3, area: Area, inside: THREE.Object3D[]): Promise<void> {
         const canvas = this.world.renderer?.three.domElement
         if (box.isEmpty() || !canvas) {
             return
@@ -643,7 +695,7 @@ export class Viewer {
         )
 
         const present = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ')
-        const marked = new Set(items ? objects : this.pickedParents())
+        const marked = new Set(inside)
         const solids = this.solids((object) => marked.has(object))
         const ways = [
             ...facesOf(box, present.y),
@@ -813,7 +865,7 @@ export class Viewer {
         if (!model) {
             return 0
         }
-        const placed = (await model.getCoordinationMatrix()).invert()
+        const placed = (await model.getCoordinationMatrix()).clone().invert()
         return new THREE.Vector3().setFromMatrixPosition(placed).applyMatrix4(model.object.matrixWorld).y
     }
 
@@ -895,6 +947,14 @@ export class Viewer {
                     void this.placeCut(event.clientX, event.clientY)
                     return
                 }
+                if (this.takeTouch) {
+                    void this.touch(event.clientX, event.clientY).then((touched) => {
+                        if (touched) {
+                            this.takeTouch?.(touched)
+                        }
+                    })
+                    return
+                }
                 if (this.sections.isNearHandle(event.clientX, event.clientY)) {
                     return
                 }
@@ -920,6 +980,83 @@ export class Viewer {
         const facing = eye.clone().sub(found.point).normalize()
         const normal = found.normal?.lengthSq() ? found.normal.clone().normalize() : facing
         this.sections.place(found.point, normal.dot(facing) < 0 ? normal.negate() : normal, eye)
+    }
+
+    /** Finds the place seen at a point of the page, brought to the corner or the edge beside it. */
+    private async touch(x: number, y: number): Promise<TouchedModel | undefined> {
+        const found = await this.find(x, y)
+        if (!found) {
+            return undefined
+        }
+        const model = found.ifc?.fragments
+        const normal = found.normal?.lengthSq() ? found.normal.clone().normalize() : undefined
+        const camera = this.world.camera.threePersp
+        const height = this.world.renderer!.three.domElement.clientHeight
+        const pixel = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * found.distance) / height
+        const edges = await this.edgesOf(found)
+        const snapped = snap(found.point, edges, snapReach * pixel, (place) => !this.isPlaceCut(place))
+        return snapped
+            ? { place: snapped.place, normal, snapped: snapped.to, model }
+            : { place: found.point, normal, model }
+    }
+
+    /** The edges of the solid seen at a place, or those of its cut face. */
+    private async edgesOf({ solid, ifc, at, cut }: Found): Promise<Edge[]> {
+        const solids =
+            solid instanceof THREE.Mesh && at
+                ? [{ solid: solid.geometry as THREE.BufferGeometry, at }]
+                : ifc
+                  ? await this.solidsOfIfc(ifc)
+                  : []
+        return solids.flatMap((each) => {
+            if (cut) {
+                return sectionOf(each.solid, each.at, cut)
+            }
+            let edges = this.edges.get(each.solid)
+            if (!edges) {
+                edges = sharpEdgesOf(each.solid)
+                this.edges.set(each.solid, edges)
+            }
+            return edges.map(([from, to]): Edge => [
+                from.clone().applyMatrix4(each.at),
+                to.clone().applyMatrix4(each.at),
+            ])
+        })
+    }
+
+    /** The solids of an element of an IFC model. */
+    private async solidsOfIfc({
+        fragments: model,
+        localId,
+    }: FRAGS.RaycastResult): Promise<{ solid: THREE.BufferGeometry; at: THREE.Matrix4 }[]> {
+        const key = `${model.modelId} ${localId}`
+        if (this.ifcSolids?.key !== key) {
+            const meshes = (await model.getItemsGeometry([localId])).flat()
+            const solids = meshes.flatMap(({ positions, indices, transform }) => {
+                if (!positions || !indices) {
+                    return []
+                }
+                const solid = new THREE.BufferGeometry()
+                solid.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+                solid.setIndex(Array.from(indices))
+                return [{ solid, at: model.object.matrixWorld.clone().multiply(transform) }]
+            })
+            this.ifcSolids = { key, solids }
+        }
+        return this.ifcSolids.solids
+    }
+
+    /** Whether a cut hides a place: one on the cut face itself is seen. */
+    private isPlaceCut(place: THREE.Vector3): boolean {
+        const isInBubble =
+            this.bubble.enabled &&
+            place.distanceTo(this.world.camera.threePersp.position) < this.bubble.radius - cutGrain
+        return isInBubble || this.cuts.some((plane) => plane.distanceToPoint(place) < -cutGrain)
+    }
+
+    /** The IFC models open. */
+    get ifcModels(): FRAGS.FragmentsModel[] {
+        return [...this.fragments.list.values()]
     }
 
     /** Marks the element at a point of the page, past the bubble, and gives it to onPick. */
@@ -974,7 +1111,10 @@ export class Viewer {
         }
         const ifcDistance = ifcHit ? caster.near + ifcHit.point.distanceTo(edge.position) : Infinity
         if (ifcHit && ifcDistance <= (textHit?.distance ?? Infinity)) {
-            return { distance: ifcDistance, point: ifcHit.point, normal: ifcHit.normal, ifc: ifcHit }
+            const seen = { distance: ifcDistance, point: ifcHit.point, normal: ifcHit.normal, ifc: ifcHit }
+            // Where a cut opens a solid, the ray meets the back of one of its faces.
+            const isInside = ifcHit.normal !== undefined && ifcHit.normal.dot(caster.ray.direction) > 0
+            return isInside ? { ...seen, ...this.cutFace(caster.ray) } : seen
         }
         if (!textHit) {
             return undefined
@@ -984,18 +1124,30 @@ export class Viewer {
             point: textHit.point,
             normal: normalOf(textHit),
             solid: textHit.object,
+            at: placeOfHit(textHit),
         }
         return isFromInside(textHit, caster) ? { ...found, ...this.cutFace(caster.ray) } : found
     }
 
-    /** Where a ray goes through the last plane that cuts what is before it: the cut face one sees there. */
-    private cutFace(ray: THREE.Ray): { point: THREE.Vector3; normal: THREE.Vector3 } | undefined {
+    /** Where a ray goes through the last thing that cuts what is before it, a plane or the bubble: the cut face one sees there. */
+    private cutFace(ray: THREE.Ray): Pick<Found, 'distance' | 'point' | 'normal' | 'cut'> | undefined {
         const met = this.cuts
             .filter((plane) => plane.normal.dot(ray.direction) > 0 && plane.distanceToPoint(ray.origin) < 0)
             .map((plane) => ({ plane, distance: ray.distanceToPlane(plane) ?? 0 }))
             .sort((a, b) => b.distance - a.distance)
             .at(0)
-        return met && { point: ray.at(met.distance, new THREE.Vector3()), normal: met.plane.normal.clone().negate() }
+        if (this.bubble.enabled && this.bubble.radius > (met?.distance ?? 0)) {
+            const distance = this.bubble.radius
+            return { distance, point: ray.at(distance, new THREE.Vector3()), normal: ray.direction.clone().negate() }
+        }
+        return (
+            met && {
+                distance: met.distance,
+                point: ray.at(met.distance, new THREE.Vector3()),
+                normal: met.plane.normal.clone().negate(),
+                cut: met.plane,
+            }
+        )
     }
 
     /** Marks an element of the text, and gives it to onPick. */
@@ -1131,14 +1283,36 @@ function isFromInside(hit: THREE.Intersection, caster: THREE.Raycaster): boolean
 }
 
 // The way the surface a ray hits faces, on the copy it hits when there are some.
-function normalOf({ face, object, instanceId }: THREE.Intersection): THREE.Vector3 | undefined {
+function normalOf(hit: THREE.Intersection): THREE.Vector3 | undefined {
+    return hit.face?.normal.clone().applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(placeOfHit(hit)))
+}
+
+// Where the solid a ray hits is, on the copy it hits when there are some.
+function placeOfHit({ object, instanceId }: THREE.Intersection): THREE.Matrix4 {
     const place = object.matrixWorld.clone()
     if (object instanceof THREE.InstancedMesh && instanceId !== undefined) {
         const copy = new THREE.Matrix4()
         object.getMatrixAt(instanceId, copy)
         place.multiply(copy)
     }
-    return face?.normal.clone().applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(place))
+    return place
+}
+
+// The sharp edges of a solid; those of a round part are only where one sees it end, so they are no
+// place to measure from.
+function sharpEdgesOf(solid: THREE.BufferGeometry): Edge[] {
+    const lines = linesOf(solid)
+    const [position, face] = [lines.getAttribute('position'), lines.getAttribute('faceA')]
+    const edges: Edge[] = []
+    for (let index = 0; index < position.count; index += 2) {
+        if (face.getX(index) === 0 && face.getY(index) === 0 && face.getZ(index) === 0) {
+            edges.push([
+                new THREE.Vector3().fromBufferAttribute(position, index),
+                new THREE.Vector3().fromBufferAttribute(position, index + 1),
+            ])
+        }
+    }
+    return edges
 }
 
 // Where a solid is drawn: once, or at each of its copies.
