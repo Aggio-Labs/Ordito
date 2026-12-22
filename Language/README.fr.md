@@ -448,6 +448,10 @@ qui suivent la pente ; ce qui la couvre dehors monte jusqu'au support du toit,
 pour que l'isolant du mur rejoigne celui du toit. Si le versant dépasse le mur,
 tout s'arrête dessous.
 
+Un mur peut aussi se poser sur des versants : `base sur V-3 et V-4`, après son
+haut. Son bas suit alors le dessus de leur couverture, comme le pignon d'un étage
+au-dessus d'un toit bas : `mur P-1 en MC, de A/3 à A/1, sous V-1, base sur V-3`.
+
 ### Un point décalé
 
 Un point est une intersection de grilles, et au besoin la distance qui l'en
@@ -630,6 +634,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `versant`, `pied à` | `slope`, `foot at` |
 | `pente 4/12 vers le nord` | `pitch 4/12 down to the north` |
 | `sous V-1 et V-2` | `under V-1 and V-2` |
+| `base sur V-3` | `base on V-3` |
 | `faîte de A à B` | `ridge from A to B` |
 | `pente`, `débord`, `épaisseur` | `pitch`, `overhang`, `thickness` |
 | `et` | `and` |

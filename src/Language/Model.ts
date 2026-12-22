@@ -206,6 +206,8 @@ export interface Wall {
     height?: Millimetres
     /** The slopes of the roof it goes up to, when it has neither. */
     under: string[]
+    /** The slopes of a roof it stands on, instead of its base. */
+    on: string[]
     /** How far above its level the wall starts. */
     base: Millimetres
     openings: Opening[]
@@ -826,6 +828,12 @@ function readStatement(
             const path = node.namedChildren.find((child) => child.type === 'path')
             const base = node.namedChildren.find((child) => child.type === 'base')
             const top = field('top')
+            const standing = node.namedChildren.find((child) => child.type === 'standing')
+            /** The names in a list of slopes, without the words between them. */
+            const slopesOf = (list: Node | null | undefined, name: string): string[] =>
+                (list?.childrenForFieldName(name) ?? [])
+                    .filter((slope) => slope.type === 'identifier')
+                    .map((slope) => slope.text)
             const wall: Wall = {
                 name: field('name')?.text ?? '',
                 type: field('type')?.text ?? '',
@@ -836,9 +844,8 @@ function readStatement(
                 base: lengthOf(base?.namedChildren[0] ?? null),
                 topLevel: top?.childForFieldName('level')?.text,
                 height: top?.childForFieldName('height') ? lengthOf(top.childForFieldName('height')) : undefined,
-                under: (top?.childrenForFieldName('under') ?? [])
-                    .filter((slope) => slope.type === 'identifier')
-                    .map((slope) => slope.text),
+                under: slopesOf(top, 'under'),
+                on: slopesOf(standing, 'on'),
                 openings: [],
                 properties: [],
                 guid: guidOf(node),
@@ -1134,7 +1141,7 @@ function checkReferences(
         if (wall.topLevel !== undefined && !levels.has(wall.topLevel)) {
             report('unknownLevel', node, wall.topLevel)
         }
-        for (const name of wall.under) {
+        for (const name of [...wall.under, ...wall.on]) {
             if (!project.objects.some((object) => object.kind === 'slope' && object.name === name)) {
                 report('unknownSlope', node, name)
             }
@@ -1379,11 +1386,20 @@ export interface WallTop {
     heightAt: (along: Millimetres, across: Millimetres) => Millimetres
     /** How much higher the top of the rafters is, or 0 when the slope goes on past the wall. */
     depth: Millimetres
+    /** The height of its foot there, when it stands on a slope. */
+    footAt?: (along: Millimetres, across: Millimetres) => Millimetres
+}
+
+/** A slope over or under a wall: the parts of the wall it meets, and its height along and across it. */
+interface Cover {
+    ranges: [Millimetres, Millimetres][]
+    heightAt: (along: Millimetres, across: Millimetres) => Millimetres
 }
 
 /**
- * The top of a wall that goes up to slopes of a roof, part by part from its start: over each, the
- * lowest slope. Nothing where no slope is over it.
+ * The top of a wall that goes up to slopes of a roof, or that stands on some, part by part from its
+ * start: over each, the lowest slope, and under it, the highest. Nothing where no slope is over it,
+ * nor where the one it stands on is higher than the one it goes up to.
  */
 export function wallTops(project: Project, wall: Wall): WallTop[] {
     const from = pointOf(project, wall.from)
@@ -1406,15 +1422,18 @@ export function wallTops(project: Project, wall: Wall): WallTop[] {
     const outside = { exterior: 0, interior: thicknessOf(type), centre: thicknessOf(type) / 2, structure: past }
     const middle = outside[wall.justify] - past - structure / 2
 
-    const covers = wall.under.flatMap((name) => {
+    /** A slope as the wall meets it, how much higher its rafters and its own top are, and where it goes on past the wall. */
+    const meet = (name: string): (Cover & { past: Cover['ranges']; depth: Millimetres; whole: Millimetres })[] => {
         const slope = project.objects.find((object) => object.kind === 'slope' && object.name === name)
         const underside = slope && undersideOf(project, slope)
         if (!underside) {
             return []
         }
-        const layers = project.types.find(({ kind, name }) => kind === 'roof' && name === slope.type)?.layers ?? []
+        const type = project.types.find(({ kind, name }) => kind === 'roof' && name === slope.type)
+        const layers = type?.layers ?? []
         const framed = layers.findIndex((layer) => layer.studs)
         const depth = framed < 0 ? 0 : layers.slice(framed).reduce((sum, layer) => sum + layer.thickness, 0)
+        const upright = uprightOf(slope.descent?.pitch ?? 0)
         const heightAt = (along: Millimetres, across: Millimetres): Millimetres =>
             underside.elevationAt(at(along, across)) - level.elevation - wall.base
         const rangesAt = (across: Millimetres): [Millimetres, Millimetres][] =>
@@ -1422,14 +1441,34 @@ export function wallTops(project: Project, wall: Wall): WallTop[] {
                 start * length,
                 end * length,
             ])
-        const upright = depth * uprightOf(slope.descent?.pitch ?? 0)
-        return [{ ranges: rangesAt(middle), past: rangesAt(outside[wall.justify] + 1), heightAt, depth: upright }]
-    })
+        return [
+            {
+                ranges: rangesAt(middle),
+                past: rangesAt(outside[wall.justify] + 1),
+                heightAt,
+                depth: depth * upright,
+                whole: thicknessOf(type) * upright,
+            },
+        ]
+    }
 
-    // Where the slope over the wall may change: at the edges of each, and where two of them cross.
-    const marks = covers.flatMap(({ ranges }) => ranges.flat())
-    for (const [index, one] of covers.entries()) {
-        for (const other of covers.slice(index + 1)) {
+    const whole: [Millimetres, Millimetres][] = [[0, length]]
+    const flat = wall.under.length === 0 && wall.on.length > 0 ? wallHeight(project, wall) : undefined
+    const covers = [
+        ...wall.under.flatMap(meet),
+        ...(flat === undefined ? [] : [{ ranges: whole, past: whole, heightAt: () => flat, depth: 0 }]),
+    ]
+    // It stands on the top of a slope, not on its underside.
+    const feet = wall.on.flatMap(meet).map(({ ranges, heightAt, whole }): Cover => ({
+        ranges,
+        heightAt: (along, across) => heightAt(along, across) + whole,
+    }))
+
+    // Where the slope over or under the wall may change: at the edges of each, and where two of them cross.
+    const all: Cover[] = [...covers, ...feet]
+    const marks = all.flatMap(({ ranges }) => ranges.flat())
+    for (const [index, one] of all.entries()) {
+        for (const other of all.slice(index + 1)) {
             const gap = (along: Millimetres): Millimetres => one.heightAt(along, 0) - other.heightAt(along, 0)
             const change = gap(length) - gap(0)
             marks.push(...(change === 0 ? [] : [(-gap(0) / change) * length]))
@@ -1444,11 +1483,14 @@ export function wallTops(project: Project, wall: Wall): WallTop[] {
         const [lowest] = covers
             .filter(({ ranges }) => isOver(ranges))
             .sort((a, b) => a.heightAt(half, 0) - b.heightAt(half, 0))
-        if (end - start <= 0.01 || !lowest) {
+        const [foot] = feet
+            .filter(({ ranges }) => isOver(ranges))
+            .sort((a, b) => b.heightAt(half, 0) - a.heightAt(half, 0))
+        if (end - start <= 0.01 || !lowest || (foot && foot.heightAt(half, 0) >= lowest.heightAt(half, 0))) {
             return []
         }
         const { heightAt, past, depth } = lowest
-        return [{ along: [start, end], heightAt, depth: isOver(past) ? 0 : depth }]
+        return [{ along: [start, end], heightAt, depth: isOver(past) ? 0 : depth, footAt: foot?.heightAt }]
     })
 }
 

@@ -260,3 +260,47 @@ on rdc
     (foot
       (length
         (number)))))
+
+================================================================================
+A wall that stands on slopes, in French and in English
+================================================================================
+
+au rdc
+    mur P-1 en MC, de A/2 à A/1, sous V-1 et V-2, base sur V-3 et V-4
+    wall P-2 of MC, from A/2 to A/1, under V-1, base on V-3
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (wall
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (top
+      (identifier)
+      (identifier))
+    (standing
+      (identifier)
+      (identifier)))
+  (wall
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (top
+      (identifier))
+    (standing
+      (identifier))))

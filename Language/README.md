@@ -449,6 +449,10 @@ the pitch; what covers it outside goes up to the sheathing of the roof, so that
 the insulation of the wall meets that of the roof. When the slope goes on past
 the wall, all of it stops below.
 
+A wall may also stand on slopes: `base on V-3 and V-4`, after its top. Its foot
+then follows the top of their roofing, as the gable of an upper floor over a
+lower roof: `wall P-1 of MC, from A/3 to A/1, under V-1, base on V-3`.
+
 ### A Point off the Grids
 
 A point is a crossing of grids and, when needed, how far from it:
@@ -629,6 +633,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `slope`, `foot at` | `versant`, `pied à` |
 | `pitch 4/12 down to the north` | `pente 4/12 vers le nord` |
 | `under V-1 and V-2` | `sous V-1 et V-2` |
+| `base on V-3` | `base sur V-3` |
 | `ridge from A to B` | `faîte de A à B` |
 | `pitch`, `overhang`, `thickness` | `pente`, `débord`, `épaisseur` |
 | `and` | `et` |

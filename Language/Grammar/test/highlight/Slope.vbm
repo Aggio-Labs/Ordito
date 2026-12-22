@@ -10,3 +10,6 @@ au rdc
     mur M-1 en ME, de A/1 à B/1, sous V-1 et V-2
 #                                     ^ reference
 #                                             ^ reference
+    mur M-2 en ME, de A/1 à B/1, sous V-1, base sur V-3 et V-4
+#                                                   ^ reference
+#                                                          ^ reference

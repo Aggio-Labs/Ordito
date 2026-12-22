@@ -50,7 +50,7 @@ export default grammar({
     name: 'vbm',
 
     // After `sous V-1`, a comma goes on with the list of the slopes or with the rest of the line.
-    conflicts: ($) => [[$.top]],
+    conflicts: ($) => [[$.top], [$.standing]],
 
     // Spaces part the words; the line ends are part of the grammar. A comment runs from # to the
     // end of its line.
@@ -404,7 +404,7 @@ export default grammar({
                 ',',
                 optional(seq(field('justify', $.justify), ',')),
                 field('top', $.top),
-                optional(seq(',', $.base)),
+                optional(seq(',', choice($.base, $.standing))),
                 optional(seq(',', $.ifc_class)),
                 optional($.guid),
             ),
@@ -565,6 +565,9 @@ export default grammar({
         place: ($) => seq(word('à', 'at'), $.point),
 
         base: ($) => seq('base', $.length),
+
+        // The slopes of a roof a wall stands on.
+        standing: ($) => seq(word('base sur', 'base on'), field('on', list($.identifier))),
 
         raised: ($) => seq(word('dessus à', 'top at'), $.length),
 

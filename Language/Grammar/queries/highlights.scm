@@ -47,6 +47,7 @@
 (opening type: (identifier) @reference)
 (top level: (identifier) @reference)
 (top under: (identifier) @reference)
+(standing on: (identifier) @reference)
 (roof walls: (identifier) @reference)
 (roof type: (identifier) @reference)
 (roof gables: (identifier) @reference)
