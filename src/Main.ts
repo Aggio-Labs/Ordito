@@ -7,10 +7,17 @@ import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
 import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
+import newFrench from '../Language/Examples/New.fr.vbm?raw'
+import newEnglish from '../Language/Examples/New.en.vbm?raw'
+import { ask } from './Ask'
 import { ClaudeLink, type LinkState } from './Claude'
+import { recall, remember, type Current } from './Current'
 import { Details } from './Details'
 import { displayModes, type DisplayMode } from './Display'
 import { Editor } from './Editor'
+import { element } from './Element'
+import { GitHub, GitHubError, type Place } from './GitHub'
+import { Home, sayProblem } from './Home'
 import { build } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
 import { groundOf } from './Language/References'
@@ -18,15 +25,6 @@ import { VbmParser } from './Language/Parser'
 import { language, text } from './Text'
 import { Viewer } from './Viewer'
 import { VisibilityPanel } from './VisibilityPanel'
-
-// Finds an element of index.html that the application needs.
-function element<T extends HTMLElement>(id: string): T {
-    const found = document.getElementById(id)
-    if (!found) {
-        throw new Error(`index.html has no element #${id}`)
-    }
-    return found as T
-}
 
 const view = element<HTMLDivElement>('view')
 const fileInput = element<HTMLInputElement>('file')
@@ -62,7 +60,10 @@ const claudeCopy = element<HTMLButtonElement>('claude-copy')
 const claudeSwitch = element<HTMLButtonElement>('claude-switch')
 const claudeClose = element<HTMLButtonElement>('claude-close')
 
+const homePage = element<HTMLElement>('home')
+
 document.documentElement.lang = language
+element('to-home').title = text.home.hint
 element('open-text').textContent = text.open
 openLabel.title = text.openHint
 fitButton.textContent = text.fit
@@ -73,7 +74,6 @@ exampleSelect.ariaLabel = text.example
 levelSelect.title = text.levelsHint
 levelSelect.ariaLabel = text.levels
 saveButton.textContent = text.save
-saveButton.title = text.saveHint
 cutButton.textContent = text.cut
 cutButton.title = text.cutHint
 element('radius-label').textContent = text.cutRadius
@@ -168,8 +168,8 @@ const cutHeight = 1800
 
 /** The text is kept on the device between two visits, under this key. */
 const storageKey = 'ordito.project.vbm'
-/** The name the text is saved under, from the last file opened. */
-let fileName = language === 'fr' ? 'projet.vbm' : 'project.vbm'
+/** What is known of the project open: its name, its place on GitHub, its text as last saved. */
+let current: Current = recall() ?? { name: language === 'fr' ? 'projet.vbm' : 'project.vbm' }
 /** Whether the model of the text has been framed once; later changes keep the camera still. */
 let framed = false
 /** The reading waits for a pause in the typing. */
@@ -189,7 +189,27 @@ const editor = new Editor(element('editor'), (source) => {
     window.clearTimeout(pending)
     pending = window.setTimeout(() => void update(source), 250)
     claude.changed()
+    showCurrent()
 })
+
+const github = new GitHub()
+const home = new Home(
+    github,
+    {
+        resume: () => showEditor(),
+        open: openProject,
+        openExample: async (name) => {
+            const { source } = examples[name as keyof typeof examples]
+            await openProject(source, `${name}.${language}.vbm`)
+        },
+        startOf: (name) =>
+            (language === 'fr' ? newFrench : newEnglish).replaceAll(
+                /\((Nouveau projet|New project)\)/g,
+                () => `(${name})`,
+            ),
+    },
+    Object.fromEntries(Object.entries(examples).map(([name, { label }]) => [name, label])),
+)
 
 const claude = new ClaudeLink({
     get text() {
@@ -323,15 +343,95 @@ function load(source: string): void {
     editor.text = source
 }
 
+// Whether the project open has changes that were not saved.
+function isChanged(): boolean {
+    return editor.text !== current.saved
+}
+
+// Shows the name of the project open and whether it is saved, in the bar and on the home page.
+function showCurrent(): void {
+    element('project-name').textContent = isChanged() ? `${current.name} ●` : current.name
+    element('project-name').title = isChanged() ? text.home.notSaved : ''
+    saveButton.title = current.place ? text.home.saveHint : text.saveHint
+    home.showCurrent(current, isChanged())
+}
+
+// Keeps what is known of the project once its text is the one saved.
+function setSaved(saved: string, name: string, place?: Place): void {
+    current = { name, saved, place }
+    remember(current)
+    showCurrent()
+}
+
+// Opens a project in the place of the one open; gives false when the person keeps the one open.
+async function openProject(source: string, name: string, place?: Place): Promise<boolean> {
+    if (isChanged() && editor.text.trim() !== '') {
+        const { title, message, save: first, go, cancel } = text.home.replace
+        const answer = await ask(title, message(current.name), { save: first, go }, cancel)
+        if (answer === undefined || (answer === 'save' && !(await save()))) {
+            return false
+        }
+    }
+    load(source)
+    // The editor writes the ends of lines its own way: its text is the one compared.
+    setSaved(editor.text, name, place)
+    showEditor()
+    show(text.projectOpen(name))
+    return true
+}
+
+/** The end of the address of the page while the project is shown; without it, the home page is. */
+const editorHash = '#project'
+
+// Goes from the home page to the project; the button that goes back returns to the home page.
+function showEditor(): void {
+    window.location.hash = editorHash
+    showPage()
+}
+
+// Shows the home page or the project, as the address of the page says. The project stays under the
+// home page, at its size, so that its view is ready.
+function showPage(): void {
+    const isHome = window.location.hash !== editorHash
+    if (isHome && homePage.hidden) {
+        void setWalk(false)
+    }
+    homePage.hidden = !isHome
+    for (const part of document.querySelectorAll<HTMLElement>('.bar, .workspace, .status-bar')) {
+        part.inert = isHome
+    }
+}
+
+// Brings the project open to its version on GitHub, when it changed there and not here.
+async function renew(): Promise<void> {
+    const { place, name } = current
+    if (!place || isChanged()) {
+        return
+    }
+    try {
+        const found = await github.readAgain(place)
+        // The person may have written or opened something else in the meantime.
+        if (found.place.version !== place.version && current.place === place && !isChanged()) {
+            editor.revise(found.text)
+            setSaved(editor.text, name, found.place)
+            news = text.home.renewed
+        }
+    } catch (error) {
+        // The project on the device is as good while GitHub cannot be reached; saving will say why.
+        if (!(error instanceof GitHubError)) {
+            throw error
+        }
+    }
+}
+
 // Opens a file chosen or dropped by the user: a project goes to the editor, an IFC to the view.
 async function openFile(file: File): Promise<void> {
     const name = file.name.toLowerCase()
     if (name.endsWith('.vbm')) {
-        fileName = file.name
-        load(await file.text())
-        show(text.projectOpen(file.name))
+        await openProject(await file.text(), file.name)
         return
     }
+    showEditor()
     if (!name.endsWith('.ifc')) {
         show(text.notProject, true)
         return
@@ -419,12 +519,67 @@ async function setWalk(isWalking: boolean): Promise<void> {
     ghostButton.setAttribute('aria-pressed', String(viewer.ghost))
 }
 
-// Saves the text in a .vbm file, downloaded by the browser.
-function save(): void {
+// Saves the project where it comes from: on GitHub, or in a file. Gives whether it is saved.
+async function save(): Promise<boolean> {
+    if (!current.place) {
+        download()
+        setSaved(editor.text, current.name)
+        return true
+    }
+    saveButton.disabled = true
+    show(text.home.saving)
+    try {
+        return await saveOnGitHub(current.place)
+    } catch (error) {
+        show(sayProblem(error), true)
+        return false
+    } finally {
+        saveButton.disabled = false
+    }
+}
+
+// Saves the project in a new commit. When the file changed on GitHub since, the person chooses
+// which text stays.
+async function saveOnGitHub(place: Place): Promise<boolean> {
+    const { name } = current
+    const source = editor.text
+    if (!isChanged()) {
+        show(text.home.saved(`${place.owner}/${place.repository}`))
+        return true
+    }
+    let written: Place
+    try {
+        written = await github.write(place, source, text.home.commit(name))
+    } catch (error) {
+        if (!(error instanceof GitHubError) || error.problem !== 'clash') {
+            throw error
+        }
+        const { title, message, mine, theirs, cancel } = text.home.clash
+        const answer = await ask(title, message, { mine, theirs }, cancel)
+        if (answer === undefined) {
+            show(text.home.problems.clash, true)
+            return false
+        }
+        const found = await github.readAgain(place)
+        if (answer === 'theirs') {
+            editor.revise(found.text)
+            setSaved(editor.text, name, found.place)
+            show(text.home.renewed)
+            return true
+        }
+        written = await github.write(found.place, source, text.home.commit(name))
+    }
+    setSaved(source, name, written)
+    show(text.home.saved(`${place.owner}/${place.repository}`))
+    return true
+}
+
+// Gives the text in a .vbm file, downloaded by the browser.
+function download(): void {
     const blob = new Blob([editor.text], { type: 'text/plain;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = fileName
+    link.download = current.name
     link.click()
     URL.revokeObjectURL(link.href)
 }
@@ -558,14 +713,15 @@ claudeCopy.addEventListener('click', () => {
         () => undefined,
     )
 })
-saveButton.addEventListener('click', save)
+saveButton.addEventListener('click', () => void save())
 exampleSelect.addEventListener('change', () => {
     const name = exampleSelect.value as keyof typeof examples
-    fileName = `${name}.${language}.vbm`
-    load(examples[name].source)
+    void openProject(examples[name].source, `${name}.${language}.vbm`)
     exampleSelect.value = ''
 })
 levelSelect.addEventListener('change', () => offerLevels(project?.levels ?? []))
+element('home-open').addEventListener('click', () => fileInput.click())
+window.addEventListener('hashchange', showPage)
 textButton.addEventListener('click', () => showText(textPane.hidden !== false))
 
 // A file dropped anywhere on the page is opened.
@@ -585,8 +741,22 @@ radiusInput.value = String(
 updateRadius()
 
 // The text of the last visit, or the example the first time.
-load(localStorage.getItem(storageKey) ?? examples.SmallHouse.source)
+const lastText = localStorage.getItem(storageKey)
+load(lastText ?? examples.SmallHouse.source)
+if (lastText === null) {
+    setSaved(editor.text, `SmallHouse.${language}.vbm`)
+}
+showCurrent()
 
 // The connector starts from the text shown, or gives what Claude changed since the last visit.
 showClaude('off')
 claude.resume()
+
+// GitHub comes back to the page with how it ended in the address, which is then cleaned.
+const outcome = new URLSearchParams(window.location.search).get('github')
+if (window.location.search !== '') {
+    window.history.replaceState(null, '', window.location.pathname + window.location.hash)
+}
+showPage()
+void home.load(outcome)
+void renew()

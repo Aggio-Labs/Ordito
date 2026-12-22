@@ -44,6 +44,31 @@ its own that keeps its text:
 After each change, the grammar and the check of the application read the text,
 and Claude gets the problems found, to correct them.
 
+## The Sign-In with GitHub
+
+The same server signs in the home page of Ordito, since GitHub gives a token
+only to who holds the secret of its GitHub App, which a page cannot keep:
+
+| Address | What |
+| --- | --- |
+| `/github/connect` | Sends the person to GitHub, which brings them back to `/github/callback` |
+| `/github/install` | Leads to the page of GitHub where the repositories are chosen |
+| `/github/token` | Gives the token to the page of Ordito, renewed when it is over |
+| `/github/leave` | Ends the token and forgets it |
+
+- **The server keeps nothing.** The token is in cookies of the browser that no
+  page can read; the page holds it only while it is open, and speaks to GitHub
+  itself: no project goes through this server.
+- **Ordito sees only the repositories chosen**, and those it makes. Its GitHub
+  App asks for *Contents* and *Repository creation*, to read and write.
+
+The GitHub App belongs to Aggio Labs. Its address of return is
+`https://ordito-claude.aggiolabs.app/github/callback`, and its setup URL is
+`https://ordito.aggiolabs.app/`, also after a change of the repositories. Its
+name and its client id are `GITHUB_APP` and `GITHUB_CLIENT_ID` in
+`wrangler.jsonc`; its secret is the secret `ORDITO_APP_SECRET` of the
+repository.
+
 ## Publish It
 
 `.github/workflows/connector.yml` publishes it at each change of `main`, with

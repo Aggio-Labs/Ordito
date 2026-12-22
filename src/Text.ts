@@ -3,6 +3,7 @@
 
 import type { LinkState } from './Claude'
 import type { DisplayMode } from './Display'
+import type { GitHubProblem } from './GitHub'
 import type { Reference } from './Language/References'
 import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
 import type { Facet, ItemKind } from './Visibility'
@@ -75,6 +76,59 @@ interface ClaudeWords {
     changed: string
     /** The same, when changes made here at the same moment were replaced. */
     clash: string
+}
+
+/** The words of the home page, and of the projects kept on GitHub. */
+interface HomeWords {
+    /** The link of the bar that goes to the home page. */
+    hint: string
+    lead: string
+    resume: string
+    open: string
+    onDevice: string
+    notSaved: string
+    repositories: string
+    loading: string
+    /** Shown while nobody is signed in. */
+    why: string
+    connect: string
+    leave: string
+    again: string
+    /** The button that chooses the repositories Ordito may see. */
+    choose: string
+    connected: (login: string, count: number) => string
+    notInstalled: (login: string) => string
+    /** How a sign-in that gave nothing ended. */
+    outcomes: Record<'refused' | 'failed', string>
+    search: string
+    private: string
+    reading: string
+    noProject: string
+    makeHere: string
+    newProject: string
+    name: string
+    nameHint: string
+    nameless: string
+    where: string
+    newRepository: (owner: string) => string
+    existing: string
+    privateRepository: string
+    make: string
+    making: string
+    openFile: string
+    /** The messages of the commits, written in the history of the repository. */
+    firstCommit: (name: string) => string
+    commit: (file: string) => string
+    saveHint: string
+    saving: string
+    saved: (place: string) => string
+    renewed: string
+    /** The question asked before a project that is not saved is replaced. */
+    replace: { title: string; message: (name: string) => string; save: string; go: string; cancel: string }
+    /** The question asked when the file changed on GitHub since it was opened. */
+    clash: { title: string; message: string; mine: string; theirs: string; cancel: string }
+    problems: Record<Exclude<GitHubProblem, 'other'>, string>
+    otherProblem: (reason: string) => string
 }
 
 /** The words of the window of what is visible. */
@@ -152,6 +206,7 @@ interface Words {
     sensitivityLook: string
     walkStartedKeys: string
     claude: ClaudeWords
+    home: HomeWords
     details: DetailWords
     /** The sentence of a problem found by the check, with the line it is on (from 1). */
     problem: (code: ProblemCode, words: string[], line: number) => string
@@ -302,6 +357,77 @@ const french: Words = {
         },
         changed: 'Claude a modifié le projet',
         clash: 'Claude a modifié le projet en même temps que vous\u00a0; Annuler (Ctrl+Z) redonne votre texte',
+    },
+    home: {
+        hint: "Aller à la page d'accueil",
+        lead: 'Dessinez un bâtiment en le décrivant avec des mots.',
+        resume: 'Reprendre',
+        open: 'Ouvrir',
+        onDevice: 'Sur cet appareil',
+        notSaved: 'non enregistré',
+        repositories: 'Projets sur GitHub',
+        loading: 'Recherche de vos dépôts…',
+        why: 'Connectez GitHub pour ouvrir vos projets sur tous vos appareils et garder chacune de leurs versions.',
+        connect: 'Connecter GitHub',
+        leave: 'Se déconnecter',
+        again: 'Réessayer',
+        choose: 'Choisir les dépôts',
+        connected: (login, count) => `${login} · ${count} dépôt${count > 1 ? 's' : ''}`,
+        notInstalled: (login) => `${login} est connecté. Choisissez maintenant les dépôts qu'Ordito peut voir.`,
+        outcomes: {
+            refused: "La connexion a été refusée sur GitHub. Rien n'a été partagé.",
+            failed: "La connexion à GitHub n'a pas abouti. Réessayez.",
+        },
+        search: 'Chercher un dépôt',
+        private: 'privé',
+        reading: 'Lecture du dépôt…',
+        noProject: 'Ce dépôt ne contient aucun projet .vbm.',
+        makeHere: 'Créer un projet ici',
+        newProject: 'Nouveau projet',
+        name: 'Nom',
+        nameHint: 'Maison Tremblay',
+        nameless: 'Donnez au projet un nom avec au moins une lettre ou un chiffre.',
+        where: 'Où le garder',
+        newRepository: (owner) => `Nouveau dépôt de ${owner}`,
+        existing: 'Dans un dépôt existant',
+        privateRepository: 'Dépôt privé',
+        make: 'Créer',
+        making: 'Création du projet sur GitHub…',
+        openFile: 'Ouvrir un fichier .vbm ou IFC',
+        firstCommit: (name) => `Créer le projet ${name}`,
+        commit: (file) => `Modifier ${file}`,
+        saveHint: 'Enregistrer une nouvelle version du projet sur GitHub',
+        saving: 'Enregistrement sur GitHub…',
+        saved: (place) => `Enregistré sur GitHub, dans ${place}`,
+        renewed: 'Le projet a été mis à jour depuis GitHub',
+        replace: {
+            title: 'Projet non enregistré',
+            message: (name) => `${name} a des changements qui ne sont pas enregistrés. Ils seront remplacés.`,
+            save: "Enregistrer d'abord",
+            go: 'Remplacer',
+            cancel: 'Annuler',
+        },
+        clash: {
+            title: 'Le projet a changé sur GitHub',
+            message:
+                "Le fichier a été modifié ailleurs depuis que vous l'avez ouvert. Si vous gardez votre texte, " +
+                "l'autre version reste dans l'historique de GitHub.",
+            mine: 'Garder mon texte',
+            theirs: 'Prendre celui de GitHub',
+            cancel: 'Annuler',
+        },
+        problems: {
+            signedOut:
+                "GitHub n'est plus connecté. Reconnectez-le depuis la page d'accueil ; votre texte reste sur cet appareil.",
+            notReady: 'La connexion à GitHub arrive bientôt.',
+            offline: 'GitHub ne répond pas. Vérifiez le réseau ; votre texte reste sur cet appareil.',
+            missing: 'Ce dépôt ou ce fichier est introuvable, ou Ordito ne peut pas le voir.',
+            forbidden:
+                "GitHub ne permet pas cette action à Ordito. Vérifiez les dépôts choisis et vos droits d'écriture.",
+            clash: 'Le projet a changé sur GitHub entre-temps. Réessayez.',
+            taken: 'Ce nom est déjà pris. Choisissez-en un autre.',
+        },
+        otherProblem: (reason) => `GitHub a refusé : ${reason}`,
     },
     details: {
         title: 'Données',
@@ -530,6 +656,76 @@ const english: Words = {
         },
         changed: 'Claude changed the project',
         clash: 'Claude changed the project at the same time as you; Undo (Ctrl+Z) gives your text back',
+    },
+    home: {
+        hint: 'Go to the home page',
+        lead: 'Draw a building by describing it in words.',
+        resume: 'Resume',
+        open: 'Open',
+        onDevice: 'On this device',
+        notSaved: 'not saved',
+        repositories: 'Projects on GitHub',
+        loading: 'Looking for your repositories…',
+        why: 'Connect GitHub to open your projects on all your devices and keep each of their versions.',
+        connect: 'Connect GitHub',
+        leave: 'Sign out',
+        again: 'Try again',
+        choose: 'Choose the repositories',
+        connected: (login, count) => `${login} · ${count} ${count === 1 ? 'repository' : 'repositories'}`,
+        notInstalled: (login) => `${login} is connected. Now choose the repositories that Ordito may see.`,
+        outcomes: {
+            refused: 'The connection was refused on GitHub. Nothing was shared.',
+            failed: 'The connection to GitHub did not succeed. Try again.',
+        },
+        search: 'Find a repository',
+        private: 'private',
+        reading: 'Reading the repository…',
+        noProject: 'This repository holds no .vbm project.',
+        makeHere: 'Make a project here',
+        newProject: 'New project',
+        name: 'Name',
+        nameHint: 'Tremblay house',
+        nameless: 'Give the project a name with at least one letter or digit.',
+        where: 'Where to keep it',
+        newRepository: (owner) => `New repository of ${owner}`,
+        existing: 'In an existing repository',
+        privateRepository: 'Private repository',
+        make: 'Create',
+        making: 'Making the project on GitHub…',
+        openFile: 'Open a .vbm or IFC file',
+        firstCommit: (name) => `Create the project ${name}`,
+        commit: (file) => `Change ${file}`,
+        saveHint: 'Save a new version of the project on GitHub',
+        saving: 'Saving on GitHub…',
+        saved: (place) => `Saved on GitHub, in ${place}`,
+        renewed: 'The project was updated from GitHub',
+        replace: {
+            title: 'Project not saved',
+            message: (name) => `${name} has changes that are not saved. They will be replaced.`,
+            save: 'Save first',
+            go: 'Replace',
+            cancel: 'Cancel',
+        },
+        clash: {
+            title: 'The project changed on GitHub',
+            message:
+                'The file was changed elsewhere since you opened it. If you keep your text, the other version stays in ' +
+                'the history of GitHub.',
+            mine: 'Keep my text',
+            theirs: 'Take the one of GitHub',
+            cancel: 'Cancel',
+        },
+        problems: {
+            signedOut:
+                'GitHub is no longer connected. Connect it again from the home page; your text stays on this device.',
+            notReady: 'The connection to GitHub is coming soon.',
+            offline: 'GitHub does not answer. Check the network; your text stays on this device.',
+            missing: 'This repository or file cannot be found, or Ordito may not see it.',
+            forbidden: 'GitHub does not let Ordito do this. Check the repositories chosen and your right to write.',
+            clash: 'The project changed on GitHub in the meantime. Try again.',
+            taken: 'This name is already taken. Choose another one.',
+        },
+        otherProblem: (reason) => `GitHub refused: ${reason}`,
     },
     details: {
         title: 'Data',

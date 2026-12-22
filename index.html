@@ -10,8 +10,64 @@
         <title>Ordito</title>
     </head>
     <body>
+        <section id="home" class="home" aria-labelledby="home-title" hidden>
+            <div class="home-page">
+                <header class="home-head">
+                    <picture>
+                        <source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg">
+                        <img src="/logo-light.svg" alt="" width="117" height="60">
+                    </picture>
+                    <div>
+                        <h1 id="home-title">Ordito</h1>
+                        <p id="home-lead"></p>
+                    </div>
+                </header>
+                <section class="card resume" aria-labelledby="resume-title">
+                    <div>
+                        <h2 id="resume-title">Reprendre</h2>
+                        <p id="resume-name" class="resume-name"></p>
+                        <p id="resume-place" class="soft"></p>
+                    </div>
+                    <button id="resume" class="button primary" type="button">Ouvrir</button>
+                </section>
+                <div class="cards">
+                    <section class="card" aria-labelledby="repositories-title">
+                        <h2 id="repositories-title">Projets sur GitHub</h2>
+                        <p id="github-state" class="soft" role="status"></p>
+                        <div id="github-buttons" class="buttons"></div>
+                        <input id="repository-search" class="field" type="search" aria-label="Chercher un dépôt" hidden>
+                        <ul id="repositories" class="repositories"></ul>
+                    </section>
+                    <div class="cards-side">
+                        <section class="card" aria-labelledby="new-title">
+                            <h2 id="new-title">Nouveau projet</h2>
+                            <form id="new-project" class="new-project">
+                                <label id="new-name-label" for="new-name">Nom</label>
+                                <input id="new-name" class="field" type="text" maxlength="80" autocomplete="off" required>
+                                <label id="new-place-label" for="new-place">Où le garder</label>
+                                <select id="new-place" class="field"></select>
+                                <label id="new-private-label" class="everywhere" hidden>
+                                    <input id="new-private" type="checkbox" checked>
+                                    <span id="new-private-words">Dépôt privé</span>
+                                </label>
+                                <button id="new-make" class="button primary" type="submit">Créer</button>
+                                <p id="new-state" class="soft" role="status"></p>
+                            </form>
+                        </section>
+                        <section class="card" aria-labelledby="examples-title">
+                            <h2 id="examples-title">Exemples</h2>
+                            <div id="home-examples" class="buttons"></div>
+                        </section>
+                        <button id="home-open" class="button" type="button">Ouvrir un fichier</button>
+                    </div>
+                </div>
+            </div>
+        </section>
         <header class="bar">
-            <h1 class="brand">Ordito</h1>
+            <div class="brand">
+                <h1><a id="to-home" href="#">Ordito</a></h1>
+                <p id="project-name" class="project-name"></p>
+            </div>
             <button id="toggle-text" class="button" type="button" aria-pressed="true">Texte</button>
             <select id="example" class="button" aria-label="Exemples"></select>
             <select id="levels" class="button" aria-label="Étages"></select>
@@ -105,6 +161,11 @@
                 <button id="claude-switch" class="button" type="button">Connecter</button>
                 <button id="claude-close" class="button" type="button">Fermer</button>
             </div>
+        </dialog>
+        <dialog id="ask-dialog" class="dialog" aria-labelledby="ask-title">
+            <h2 id="ask-title">Question</h2>
+            <p id="ask-message"></p>
+            <div id="ask-buttons" class="dialog-buttons"></div>
         </dialog>
         <script type="module" src="/src/Main.ts"></script>
     </body>

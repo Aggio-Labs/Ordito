@@ -1,0 +1,26 @@
+# A new project, ready to receive its walls. The lengths are in millimetres.
+
+project (New project), in English
+    building (New project)
+
+grids
+    A at x 0
+    B at x 10000
+    1 at y 0
+    2 at y 8000
+
+levels
+    rdc (Ground floor) at 0
+    toit (Roof) at 2700
+
+type wall M1 (Exterior wall 2x6)
+    layers, from the outside in
+        19 cladding (Wood siding)
+        11 sheathing (OSB sheathing)
+        140 structure (2x6 studs), studs 38 every 400
+            between the studs, insulation (Mineral wool)
+        13 finish (Gypsum board)
+    properties: exterior, load-bearing
+
+on rdc
+    wall sud of M1, from A/1 to B/1, exterior face on the axis, up to toit

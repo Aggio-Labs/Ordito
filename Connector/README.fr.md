@@ -46,6 +46,32 @@ Chaque projet a une clé, 32 caractères au hasard faits par Ordito, et une piè
 Après chaque changement, la grammaire et la vérification de l'application
 lisent le texte, et Claude reçoit les problèmes trouvés, pour les corriger.
 
+## La connexion à GitHub
+
+Le même serveur connecte la page d'accueil d'Ordito, car GitHub ne donne un
+jeton qu'à celui qui a le secret de son application GitHub, et une page ne peut
+pas le garder :
+
+| Adresse | Quoi |
+| --- | --- |
+| `/github/connect` | Envoie la personne à GitHub, qui la ramène à `/github/callback` |
+| `/github/install` | Mène à la page de GitHub où les dépôts se choisissent |
+| `/github/token` | Donne le jeton à la page d'Ordito, renouvelé quand il est fini |
+| `/github/leave` | Met fin au jeton et l'oublie |
+
+- **Le serveur ne garde rien.** Le jeton est dans des témoins du navigateur
+  qu'aucune page ne peut lire ; la page ne l'a que pendant qu'elle est ouverte,
+  et parle elle-même à GitHub : aucun projet ne passe par ce serveur.
+- **Ordito ne voit que les dépôts choisis**, et ceux qu'il crée. Son application
+  GitHub demande *Contents* et *Repository creation*, en lecture et écriture.
+
+L'application GitHub appartient à Aggio Labs. Son adresse de retour est
+`https://ordito-claude.aggiolabs.app/github/callback`, et son adresse de
+configuration (*setup URL*) est `https://ordito.aggiolabs.app/`, aussi après un
+changement des dépôts. Son nom et son *client id* sont `GITHUB_APP` et
+`GITHUB_CLIENT_ID` dans `wrangler.jsonc` ; son secret est le secret
+`ORDITO_APP_SECRET` du dépôt.
+
 ## Le publier
 
 `.github/workflows/connector.yml` le publie à chaque changement de `main`, avec
