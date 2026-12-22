@@ -570,6 +570,21 @@ au rdc
   places, loin des dalles, des massifs et de l'eau. Un arbre est `feuillu`,
   `conifère` ou `arbuste` ; `en` et un matériau donnent la couleur des feuilles.
 
+### Les notes
+
+```text
+au rdc
+    note N-1 (Vérifier la hauteur de l'allège avec le client), à A/1 décalé 5750 est 900 haut
+```
+
+Une note est une remarque laissée à un endroit du bâtiment : son identifiant, son
+texte entre parenthèses, puis `à` et un point, avec sa hauteur au-dessus du niveau
+au besoin. Elle n'est pas construite, et n'est pas exportée en IFC. *Notes*,
+au-dessus de la vue 3D, écrit la ligne de l'endroit touché.
+
+*Pourquoi : un commentaire après `#` parle d'une ligne du texte ; une note parle
+d'un endroit du bâtiment, donc elle s'y montre et suit les grilles.*
+
 &nbsp;
 
 ## Un changement, de la voix à Git
@@ -722,6 +737,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `bord arrondi`, `rond`, `largeur` | `rounded edge`, `round`, `width` |
 | `divisée en`, `module`, `cadre` | `divided in`, `module`, `frame` |
 | `suspendu`, `forme` | `hanging`, `shape` |
+| `note` | `note` |
 | `classe IFC` | `IFC class` |
 
 *Traduire*, au-dessus du texte, écrit le projet dans l'autre langue : Ordito

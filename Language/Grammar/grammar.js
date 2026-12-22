@@ -85,6 +85,7 @@ export default grammar({
                 $.opening,
                 $.roof,
                 $.object,
+                $.note,
                 $.void,
                 $.contour,
             ),
@@ -578,6 +579,17 @@ export default grammar({
         trees: ($) => seq($.number, word('arbres', 'trees')),
 
         species: (_) => words(['feuillu', 'broadleaf'], ['conifère', 'conifer'], ['arbuste', 'shrub']),
+
+        // A remark left at a place of the building, to be read by the others; it is not built.
+        note: ($) =>
+            seq(
+                field('kind', 'note'),
+                field('name', $.identifier),
+                field('text', $.text),
+                ',',
+                $.place,
+                optional($.guid),
+            ),
 
         // A hole through a slab, under it.
         void: ($) =>

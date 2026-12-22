@@ -18,6 +18,7 @@
 (materials) @kind
 (made_of kind: _ @kind)
 (object kind: _ @kind)
+(note kind: _ @kind)
 (void kind: _ @kind)
 (contour kind: _ @kind)
 (type kind: _ @kind)
@@ -36,6 +37,7 @@
 (type name: (identifier) @name)
 (material name: (identifier) @name)
 (object name: (identifier) @name)
+(note name: (identifier) @name)
 (void name: (identifier) @name)
 (wall name: (identifier) @name)
 (opening name: (identifier) @name)
@@ -95,6 +97,7 @@
   (material)
   (made_of)
   (object)
+  (note)
   (void)
   (contour)
 ] @link

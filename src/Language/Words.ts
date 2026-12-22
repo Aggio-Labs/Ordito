@@ -63,6 +63,7 @@ const everywhere: Pair[] = [
     ['conduit', 'duct'],
     ['câble', 'cable'],
     ['appareil', 'device'],
+    ['note', 'note'],
     // The layers.
     ['couches', 'layers'],
     ["de l'extérieur vers l'intérieur", 'from the outside in'],
