@@ -94,6 +94,14 @@ materials
     gaine-rouge (Red PVC, power) look plain, colour C8372D
     fil (Overhead conductor) look plain, colour 26282B
     vert-equipement (Steel, painted green) look metal, colour 4C6B52
+    eau-froide (Blue PEX) look plain, colour 2F6FC4
+    eau-chaude (Red PEX) look plain, colour C43A2F
+    fonte-egout (Cast iron drain pipe) look metal, colour 3E3F42
+    acier-gaz (Black steel, gas) look metal, colour D9A514
+    emt (Electrical metallic tubing (EMT)) look metal, colour A9ADB1
+    plastique (White plastic) look plain, colour F4F4F0
+    coffret (Painted steel box) look metal, colour dark grey
+    pvc-elec (Grey PVC) look plain, colour 8C9094
 
 # The walls, the slabs and the structure.
 
@@ -596,6 +604,132 @@ type device TRF (Pad-mounted transformer) IFC class IfcTransformer
 type cable ELG (Power duct, 100)
     geometry: round 114
     material: gaine-rouge
+
+# The plumbing and the electricity.
+
+type pipe GA3 (Gas, steel 32)
+    geometry: round 42
+    material: acier-gaz
+
+type pipe FT4 (Cast iron drain 100)
+    geometry: round 114
+    material: fonte-egout
+
+type pipe FT3 (Cast iron drain 75)
+    geometry: round 89
+    material: fonte-egout
+
+type pipe FT2 (Cast iron vent 50)
+    geometry: round 60
+    material: fonte-egout
+
+type pipe CF (Cold water, copper 19)
+    geometry: round 22
+    material: eau-froide
+
+type pipe CC1 (Hot water, copper 19)
+    geometry: round 22
+    material: eau-chaude
+
+type pipe CF5 (Cold water, copper 50)
+    geometry: round 54
+    material: eau-froide
+
+type cable AF3 (Feeder cable, 100 A)
+    geometry: round 32
+    material: coffret
+
+type cable AF2 (Feeder cable, 200 A)
+    geometry: round 45
+    material: coffret
+
+type cable EM (EMT conduit 21)
+    geometry: round 24
+    material: emt
+
+type cable EM5 (EMT conduit 53)
+    geometry: round 56
+    material: emt
+
+type device PD (Duplex receptacle) IFC class IfcOutlet
+    geometry: shape box, 70 x 45 x 115
+    material: plastique
+
+type device PG1 (GFCI receptacle) IFC class IfcOutlet
+    geometry: shape box, 70 x 45 x 115
+    material: plastique
+
+type device PU1 (Panel 100 A, 24 circuits) IFC class IfcElectricDistributionBoard
+    geometry: shape box, 356 x 95 x 700
+    material: coffret
+
+type device EV (Double stainless steel sink) IFC class IfcSanitaryTerminal
+    geometry: shape box, 780 x 460 x 200
+    material: inox
+
+type device AS2 (Floor drain) IFC class IfcWasteTerminal
+    geometry: shape box, 200 x 200 x 60
+    material: inox
+
+type device CE1 (Water heater 180 L)
+    geometry: shape cylinder, 530 x 530 x 1500
+    material: plastique
+
+type pipe FT8 (Storm main, PVC 250)
+    geometry: round 273
+    material: pvc-elec
+
+type pipe GA5 (Gas, steel 50)
+    geometry: round 60
+    material: acier-gaz
+
+type pipe AIR (Compressed air, aluminium 25)
+    geometry: round 34
+    material: eau-froide
+
+type cable PV5 (PVC conduit 53 under the slab, 600 V)
+    geometry: round 56
+    material: pvc-elec
+
+type cable BAR (Conductor bar of the crane)
+    geometry: round 40
+    material: coffret
+
+type device AVT (Roof drain) IFC class IfcWasteTerminal
+    geometry: shape cylinder, 400 x 400 x 120
+    material: fonte-egout
+
+type device ENR (Air hose reel)
+    geometry: shape box, 300 x 200 x 350
+    material: coffret
+
+type device TR1 (Transformer 75 kVA, 600 V to 120/208 V) IFC class IfcTransformer
+    geometry: shape box, 800 x 600 x 1100
+    material: coffret
+
+type device CDQ (Dock control station) IFC class IfcElectricDistributionBoard
+    geometry: shape box, 300 x 120 x 400
+    material: coffret
+
+type device LIN (Hung linear light) IFC class IfcLightFixture
+    geometry: shape box, 1200 x 150 x 80
+    material: plastique
+
+type device COL (Power pole of the desks) IFC class IfcOutlet
+    geometry: shape box, 60 x 60 x 3000
+    material: coffret
+
+type duct EVF (Flue 150)
+    geometry: round 150
+    material: inox
+
+type device PAN (Panel 200 A, 40 circuits) IFC class IfcElectricDistributionBoard
+    geometry: shape box, 356 x 95 x 1000
+    material: coffret
+
+type device ROB (Faucet) IFC class IfcValve
+    geometry: shape box, 40 x 180 x 260
+    material: inox
 
 on rdc
     # The foundations and the slab.
@@ -1153,28 +1287,28 @@ on rdc
     # The lighting, the heating and the ventilation.
     device LU-1 of LU, at 1/A offset 4500 east 4500 north, base 7300; 33f$Cg6mWdswJiZmiUhzwq
     device LU-2 of LU, at 1/B offset 4500 east 4500 south, base 7300; 1$ZGUXRKF2NI4OsFV47ege
-    device LU-3 of LU, at 1/B offset 4500 east 4500 north, base 7300; 21ENYaD0VVPg5r__5M_gNl
-    device LU-4 of LU, at 1/C offset 4500 east 4500 south, base 7300; 2Bcddf0o99iSg8guklcxaY
+    device LU-3 of LU, at 1/B offset 4500 east 4500 north, base 7700; 21ENYaD0VVPg5r__5M_gNl
+    device LU-4 of LU, at 1/C offset 4500 east 4500 south, base 7700; 2Bcddf0o99iSg8guklcxaY
     device LU-5 of LU, at 2/A offset 4500 east 4500 north, base 7300; 26M1V2YihWWQ78Bg4FVPSF
     device LU-6 of LU, at 2/B offset 4500 east 4500 south, base 7300; 0ENYyUP_Ilb1gBsNCwgMGG
-    device LU-7 of LU, at 2/B offset 4500 east 4500 north, base 7300; 0rT_AYutpUSBCa94ztrjDU
-    device LU-8 of LU, at 2/C offset 4500 east 4500 south, base 7300; 2LlyKZTFfELBUUo8oo4hxt
+    device LU-7 of LU, at 2/B offset 4500 east 4500 north, base 7700; 0rT_AYutpUSBCa94ztrjDU
+    device LU-8 of LU, at 2/C offset 4500 east 4500 south, base 7700; 2LlyKZTFfELBUUo8oo4hxt
     device LU-9 of LU, at 3/A offset 4500 east 4500 north, base 7300; 293rbIFgJJiRWYawn7xolS
     device LU-10 of LU, at 3/B offset 4500 east 4500 south, base 7300; 2i6eBhPBNru_P8Af9ZoxAL
-    device LU-11 of LU, at 3/B offset 4500 east 4500 north, base 7300; 3BG_eX9i_8AlTRYiiY4dux
-    device LU-12 of LU, at 3/C offset 4500 east 4500 south, base 7300; 3o7T_IeWxZuG1_MHELQM3U
+    device LU-11 of LU, at 3/B offset 4500 east 4500 north, base 7700; 3BG_eX9i_8AlTRYiiY4dux
+    device LU-12 of LU, at 3/C offset 4500 east 4500 south, base 7700; 3o7T_IeWxZuG1_MHELQM3U
     device LU-13 of LU, at 4/A offset 4500 east 4500 north, base 7300; 32PGRqmjsH_ONe_JNacA2P
     device LU-14 of LU, at 4/B offset 4500 east 4500 south, base 7300; 3xXH85xo9oQNh2_VPwSgkC
-    device LU-15 of LU, at 4/B offset 4500 east 4500 north, base 7300; 14cv_xW93GsCXCWGGYXXsd
-    device LU-16 of LU, at 4/C offset 4500 east 4500 south, base 7300; 2My78dr1qjt3sivcNH$pxp
+    device LU-15 of LU, at 4/B offset 4500 east 4500 north, base 7700; 14cv_xW93GsCXCWGGYXXsd
+    device LU-16 of LU, at 4/C offset 4500 east 4500 south, base 7700; 2My78dr1qjt3sivcNH$pxp
     device LU-17 of LU, at 5/A offset 4500 east 4500 north, base 7300; 1HA1WoAsglkOyfJEPaYbzx
     device LU-18 of LU, at 5/B offset 4500 east 4500 south, base 7300; 1N2YZLYAElNcEs4H$rwWYA
-    device LU-19 of LU, at 5/B offset 4500 east 4500 north, base 7300; 2YwoqWgp859A9PJwWbJIuF
-    device LU-20 of LU, at 5/C offset 4500 east 4500 south, base 7300; 2E1K7PRXrLyNXgg23itf4N
+    device LU-19 of LU, at 5/B offset 4500 east 4500 north, base 7700; 2YwoqWgp859A9PJwWbJIuF
+    device LU-20 of LU, at 5/C offset 4500 east 4500 south, base 7700; 2E1K7PRXrLyNXgg23itf4N
     device LU-21 of LU, at 6/A offset 4500 east 4500 north, base 7300; 3H43pCn0h5PoqTa4j84Uoe
     device LU-22 of LU, at 6/B offset 4500 east 4500 south, base 7300; 1cnSsYwm$qvFtXG5fpdyaq
-    device LU-23 of LU, at 6/B offset 4500 east 4500 north, base 7300; 2p5fXM5a25$YrTwPO592a4
-    device LU-24 of LU, at 6/C offset 4500 east 4500 south, base 7300; 1SrmmEh25lnpfH1$iCf3ss
+    device LU-23 of LU, at 6/B offset 4500 east 4500 north, base 7700; 2p5fXM5a25$YrTwPO592a4
+    device LU-24 of LU, at 6/C offset 4500 east 4500 south, base 7700; 1SrmmEh25lnpfH1$iCf3ss
     device AR-1 of AR, at 1/A offset 900 east 4500 north, base 5000,
             turned 90; 1J8Gpnd415sDxFgoGAazib
     device AR-2 of AR, at 1/C offset 900 east 4500 south, base 5000,
@@ -1634,6 +1768,226 @@ on rdc
     tree AR-13, conifer, at 1/C offset 15000 west 6000 south, height 10 m; 18nr7__KizyFFJeRtN34pX
     tree AR-14, conifer, at 1/C offset 12000 west 10000 north, height 10 m; 1xAEr9PlScP77OaTaXEmpK
     tree AR-15, conifer, at 1/C offset 4000 east 12000 north, height 10 m; 0A$N9o7YMBvYDdOJesv2iJ
+    # The plumbing of the factory. The sewer runs under the slab, from the compressor to the washrooms, up to the connection of the street.
+    device AS2-1 of AS2, at 1/B offset 2600 east 6400 south, base -50; 3yaENetFCWJ4yOMN6AwGxx
+    pipe FT4-1 of FT4, along 1/B offset 2600 east 6400 south -20 up, 1/B offset 2600 east 6400 south -420 up, 1/A offset 2600 east 2000 south -556 up, 3/A offset 1000 west 2000 south -700 up and 3/O offset 1000 west 4000 north -730 up; 0uITuIyCBCHi81vKYoIl0y
+    pipe FT4-2 of FT4, along 3/A offset 700 west 795 south 10 up and 3/A offset 700 west 795 south -430 up; 0VfZIjHJR9aoZaN4D5yob_
+    pipe FT4-3 of FT4, along 3/A offset 1700 west 795 south 10 up and 3/A offset 1700 west 795 south -440 up; 2XuiC5_orrAOwu286wUeph
+    pipe FT4-4 of FT4, along 3/A offset 700 west 795 south -430 up, 3/A offset 2700 west 795 south -450 up and 3/A offset 2700 west 2000 south -683 up; 0VyFfxr8j1nhRwqqkah0Ae
+    pipe FT4-5 of FT4, along 3/A offset 2700 west 795 south 10 up and 3/A offset 2700 west 795 south -450 up; 0UcRJuPTLhdAEhTJLnzep4
+    pipe FT2-1 of FT2, along 3/A offset 2700 west 795 south -440 up, 3/A offset 3100 west 795 south -436 up, 3/A offset 3100 west 395 south -432 up and 3/A offset 3100 west 395 south 7600 up; 2HCtOxnsSEgOY8pEHC_$Cy
+    device AS2-2 of AS2, at 3/A offset 1500 west 2700 south, base -50; 1Wf14v04N792TPppEelbwy
+    pipe FT3-1 of FT3, along 3/A offset 1500 west 2700 south -20 up, 3/A offset 1500 west 2700 south -500 up and 3/A offset 1500 west 2000 south -695 up; 2Xt5SxaID5ay3FJgjHpk$V
+    pipe FT2-2 of FT2, along 3/A offset 2600 west 4200 south 540 up, 3/A offset 2600 west 4200 south 541 up, 3/O offset 2600 west 4500 north 546 up, 3/O offset 2600 west 4500 north -450 up and 3/A offset 2600 west 2000 south -684 up; 0$gXXQ80km9v$Y8cjqWQTD
+    pipe FT2-3 of FT2, along 3/A offset 1400 west 4200 south 540 up, 3/A offset 1400 west 4200 south 541 up, 3/O offset 1400 west 4500 north 546 up, 3/O offset 1400 west 4500 north -450 up and 3/A offset 1400 west 2000 south -696 up; 1aAP0Zk3BoPbdeB6UEpRJz
+    pipe FT2-4 of FT2, along 3/O offset 1400 west 4500 north 546 up, 3/O offset 1400 west 4500 north 2860 up, 3/A offset 1400 west 900 south 2880 up and 3/A offset 2600 west 900 south 2890 up; 1chaqfTre13BDpmlThfLXA
+    pipe FT2-5 of FT2, along 3/O offset 2600 west 4500 north 546 up, 3/O offset 2600 west 4500 north 2870 up, 3/A offset 2600 west 900 south 2890 up, 3/A offset 3100 west 900 south 2894 up and 3/A offset 3100 west 395 south 2900 up; 3bZHMkTwF_h1xx$m7JU$4s
+    # The sink of the lunch room; its vent climbs in the blocks of the fire wall.
+    device EV-1 of EV, at 2/A offset 4100 west 900 south, base 720; 3IT3hFTD9sGLuVjQ8Aa1SI
+    device ROB-1 of ROB, at 2/A offset 4100 west 690 south, base 912; 2vLTOaPs7SBORlzsLSmrz5
+    pipe FT2-6 of FT2, along 2/A offset 4100 west 900 south 640 up, 2/A offset 4100 west 900 south -450 up and 2/A offset 4100 west 2000 south -579 up; 2bU1X7IPGfVniKnn4uF5g6
+    pipe FT2-7 of FT2, along 2/A offset 4100 west 900 south 555 up, 2/A offset 4100 west 395 south 560 up and 2/A offset 4100 west 395 south 7600 up; 1SncnpsoL82lZq4hDyKSqY
+    # The water, from the meter to the washroom, to the sink and to the heater of the locker room.
+    pipe CF5-1 of CF5, along 3/A offset 4000 east 900 north 600 up, 3/A offset 4000 east 900 north 2980 up, 3/A offset 4000 east 500 north 2980 up, 3/A offset 3200 west 500 north 2980 up and 3/A offset 3200 west 700 south 2980 up; 3m0uHgOE7RprIK6ByVhsZk
+    pipe CF-1 of CF, along 3/A offset 3200 west 700 south 2980 up and 3/A offset 550 west 700 south 2980 up; 29lj0KK$vaF4eiqFPcKkfw
+    pipe CF-2 of CF, along 3/A offset 2550 west 700 south 2980 up, 3/A offset 2550 west 395 south 2980 up, 3/A offset 2550 west 395 south 650 up and 3/A offset 2550 west 620 south 650 up; 3AWumQ$Wl$JvDaTDQxom2b
+    pipe CF-3 of CF, along 3/A offset 1550 west 700 south 2980 up, 3/A offset 1550 west 395 south 2980 up, 3/A offset 1550 west 395 south 650 up and 3/A offset 1550 west 620 south 650 up; 1Zvt37NGNbq7_ZBA9$_1Y9
+    pipe CF-4 of CF, along 3/A offset 550 west 700 south 2980 up, 3/A offset 550 west 395 south 2980 up, 3/A offset 550 west 395 south 650 up and 3/A offset 550 west 620 south 650 up; 0ijwVCAN4yPNAJvtnFWmWo
+    device CE1-1 of CE1, at 2/O offset 2950 east 750 north; 2BWDZBcaFM8t80xbpw87J7
+    pipe CF-5 of CF, along 3/A offset 3200 west 700 south 2980 up, 2/A offset 4000 west 700 south 2980 up, 2/A offset 4000 west 395 south 2980 up, 2/A offset 4000 west 395 south 600 up, 2/A offset 4000 west 750 south 600 up and 2/A offset 4000 west 750 south 780 up; 3OQNDe7wNIrwuki5B8kZLm
+    pipe CF-6 of CF, along 2/A offset 2800 east 700 south 2980 up, 2/O offset 2800 east 750 north 2980 up and 2/O offset 2800 east 750 north 1505 up; 2T$fd4eoAll5RxNJ5f$Xmv
+    pipe CC1-1 of CC1, along 2/O offset 3080 east 870 north 1450 up, 2/O offset 3080 east 870 north 2800 up, 2/O offset 2700 east 870 north 2800 up, 2/A offset 2700 east 760 south 2800 up, 3/A offset 3130 west 760 south 2800 up and 3/A offset 3130 west 4250 south 2800 up; 1HzgVhuLX9uSx1Zo5TKDKa
+    pipe CC1-2 of CC1, along 2/A offset 2700 east 760 south 2800 up, 2/A offset 3920 west 760 south 2800 up, 2/A offset 3920 west 395 south 2800 up, 2/A offset 3920 west 395 south 550 up, 2/A offset 3920 west 800 south 550 up and 2/A offset 3920 west 800 south 780 up; 3LQXWZerMesmDoQcATSZQa
+    pipe CF-7 of CF, along 3/A offset 3200 west 700 south 2980 up and 3/A offset 3200 west 4310 south 2980 up; 0dPBGyx3SkubzgdpGeOph$
+    pipe CF-8 of CF, along 3/A offset 3200 west 4310 south 2980 up and 3/A offset 1290 west 4310 south 2980 up; 0mCgZerndAfquePLnoNeNK
+    pipe CC1-3 of CC1, along 3/A offset 3130 west 4250 south 2800 up and 3/A offset 1210 west 4250 south 2800 up; 01FGVIXaVij5plp$UDgioo
+    pipe CF-9 of CF, along 3/A offset 2490 west 4310 south 2980 up, 3/O offset 2490 west 4480 north 2980 up, 3/O offset 2490 west 4480 north 650 up and 3/A offset 2490 west 4300 south 650 up; 3KeV1WtmlyijtujJQHpIwN
+    pipe CF-10 of CF, along 3/A offset 1290 west 4310 south 2980 up, 3/O offset 1290 west 4480 north 2980 up, 3/O offset 1290 west 4480 north 650 up and 3/A offset 1290 west 4300 south 650 up; 1M$LAurk3VLUizzJgix0fl
+    pipe CC1-4 of CC1, along 3/A offset 2410 west 4250 south 2800 up, 3/O offset 2410 west 4480 north 2800 up, 3/O offset 2410 west 4480 north 600 up and 3/A offset 2410 west 4300 south 600 up; 1Lrm6thQwXZ9IN2_ffrxnd
+    pipe CC1-5 of CC1, along 3/A offset 1210 west 4250 south 2800 up, 3/O offset 1210 west 4480 north 2800 up, 3/O offset 1210 west 4480 north 600 up and 3/A offset 1210 west 4300 south 600 up; 37KuJLABzxumI20N$bG3oE
+    # The water of the tanks follows the walls, under the path of the crane.
+    pipe CF-11 of CF, along 3/A offset 4000 east 500 north 2980 up, 3/A offset 4000 east 500 north 4500 up, 7/A offset 220 west 500 north 4500 up, 7/C offset 220 west 350 south 4500 up and 6/C offset 3000 west 350 south 4500 up; 1WIEo5L6qrzYETWZv8Y2hj
+    pipe CF-12 of CF, along 6/C offset 3000 west 350 south 4500 up, 6/C offset 3000 west 350 south 3700 up, 6/C offset 3000 west 2600 south 3700 up and 6/C offset 3000 west 2600 south 3600 up; 0KlrjfNbC3PpM_EdkLQJ2r
+    pipe CF-13 of CF, along 6/C offset 400 west 350 south 4500 up, 6/C offset 400 west 350 south 3700 up, 6/C offset 400 west 2600 south 3700 up and 6/C offset 400 west 2600 south 3600 up; 3KUGLzDjZSnOeOIkOAKCwv
+    pipe CF-14 of CF, along 6/C offset 3000 east 350 south 4500 up, 6/C offset 3000 east 350 south 3700 up, 6/C offset 3000 east 2600 south 3700 up and 6/C offset 3000 east 2600 south 3600 up; 25Hg6ZP1ixRCvDzzYxAj0z
+    # The water of the roof of the hall comes down along the columns of row B, then goes to the storm connection.
+    pipe FT4-6 of FT4, along 1/B offset 370 east 300 south 9360 up, 1/B offset 370 east 300 south -660 up, 1/B offset 370 east 1400 south -671 up and 1/B offset 370 east 1400 south -731.9 up; 0jcWphVKe_3cWwI_FTmhUo
+    pipe FT4-7 of FT4, along 2/B offset 370 east 300 south 9360 up, 2/B offset 370 east 300 south -660 up, 2/B offset 370 east 1400 south -671 up and 2/B offset 370 east 1400 south -776.9 up; 1nKG5d_WfqR_bLuurVAwJN
+    pipe FT4-8 of FT4, along 3/B offset 370 east 300 south 9360 up, 3/B offset 370 east 300 south -660 up, 3/B offset 370 east 1400 south -671 up and 3/B offset 370 east 1400 south -821.9 up; 3y9gxaTrGVbOqvNz3CXUAU
+    pipe FT4-9 of FT4, along 4/B offset 370 east 300 south 9360 up, 4/B offset 370 east 300 south -660 up, 4/B offset 370 east 1400 south -671 up and 4/B offset 370 east 1400 south -833.1 up; 0D95djXpGDoOcKZhbBmdyU
+    pipe FT4-10 of FT4, along 5/B offset 370 east 300 south 9360 up, 5/B offset 370 east 300 south -660 up, 5/B offset 370 east 1400 south -671 up and 5/B offset 370 east 1400 south -788.1 up; 1ZEgfpmYKHVvhaMUEwHrEg
+    pipe FT4-11 of FT4, along 6/B offset 370 east 300 south 9360 up, 6/B offset 370 east 300 south -660 up, 6/B offset 370 east 1400 south -671 up and 6/B offset 370 east 1400 south -743.1 up; 0CTwicAmjY4ild2WKy9Gcq
+    pipe FT4-12 of FT4, along 7/B offset 370 west 300 south 9360 up, 7/B offset 370 west 300 south -660 up, 7/B offset 370 west 1400 south -671 up and 7/B offset 370 west 1400 south -701.9 up; 16Drvj$5clBsTpevy7dGnR
+    pipe FT8-1 of FT8, along 1/B offset 370 east 1400 south -761.9 up, 4/B offset 3000 west 1400 south -880 up, 4/A offset 3000 west 1500 north -956 up and 4/A offset 3000 west 900 north -960 up; 0S5jETxGOtc9wBvtAgkIgC
+    pipe FT8-2 of FT8, along 7/B offset 370 west 1400 south -731.9 up and 4/B offset 3000 west 1400 south -880 up; 06SrH0lDM$TNaw2TWYvW8t
+    pipe FT4-13 of FT4, along 2/A offset 2330 east 600 south 7270 up, 2/A offset 2330 east 600 south -540 up, 2/A offset 2330 east 1500 north -565 up, 4/A offset 3000 west 1500 north -690 up and 4/A offset 3000 west 1500 north -950 up; 1R5jIkIv4M9YAY0QBb1o2l
+    # The compressed air: a high pipe for the benches, a pipe under the slab for the machines.
+    pipe AIR-1 of AIR, along 1/B offset 1500 east 4400 south 1700 up, 1/B offset 1500 east 4400 south 7560 up, 1/B offset 1500 east 1800 south 7560 up, 2/B offset 2500 east 1800 south 7560 up and 2/B offset 2500 east 1800 south 2650 up; 20zt4p0LUcMCLnU6IwKJ71
+    pipe AIR-2 of AIR, along 1/B offset 3500 east 1800 south 7560 up and 1/B offset 3500 east 1800 south 2650 up; 2AphznT7nrSS3zZnA0Lcuu
+    pipe AIR-3 of AIR, along 2/B offset 1500 west 1800 south 7560 up and 2/B offset 1500 west 1800 south 2650 up; 3TSHDYTLdFVCsjll_Upq9v
+    device ENR-1 of ENR, at 1/B offset 3500 east 1800 south, base 2300; 2Fs0TyU$mvBElw2CyHw084
+    device ENR-2 of ENR, at 2/B offset 1500 west 1800 south, base 2300; 19u2nZ6uRq_XzDYoeEnLJB
+    device ENR-3 of ENR, at 2/B offset 2500 east 1800 south, base 2300; 1Dj68ueTwj9Lc49PG2meJa
+    pipe AIR-4 of AIR, along 1/B offset 1300 east 4300 south 30 up, 1/B offset 1300 east 4300 south -240 up, 1/B offset 1300 east 3400 south -240 up, 5/B offset 700 west 3400 south -240 up, 5/C offset 700 west 5900 south -240 up and 5/C offset 700 west 5900 south 160 up; 1oLSjl6cRxkrMYYNmzvND5
+    pipe AIR-5 of AIR, along 4/B offset 1200 east 3400 south -240 up, 4/C offset 1200 east 5900 south -240 up and 4/C offset 1200 east 5900 south 160 up; 3cx_EfQpIS8xSyU3ojHrKc
+    pipe AIR-6 of AIR, along 2/B offset 2400 west 3400 south -240 up, 2/C offset 2400 west 6150 south -240 up and 2/C offset 2400 west 6150 south 20 up; 0X9Qy8kvAre_lBeZzAFBEp
+    pipe AIR-7 of AIR, along 2/B offset 2400 west 4350 north -240 up and 2/B offset 2400 west 4350 north 20 up; 2UcD8dq$C3DjYr58yjfvsy
+    pipe AIR-8 of AIR, along 3/B offset 3900 west 3400 south -240 up, 3/C offset 3900 west 6150 south -240 up and 3/C offset 3900 west 6150 south 20 up; 0A31lCG4avzA8qI$7rB$3L
+    pipe AIR-9 of AIR, along 3/B offset 3900 west 4350 north -240 up and 3/B offset 3900 west 4350 north 20 up; 0BEAuNXD9zGfkQcP$Br7CI
+    # The gas climbs from the meter to the roof, then feeds the roof units and the heaters; each heater vents through the wall.
+    pipe GA5-1 of GA5, along 1/A offset 650 west 3000 north 750 up, 1/A offset 650 west 3000 north 900 up, 1/A offset 490 west 3000 north 900 up, 1/A offset 490 west 3000 north 9600 up, 1/A offset 270 east 3000 north 9600 up, 1/B offset 270 east 6500 north 9600 up, 5/B offset 4500 east 6500 north 9600 up and 5/B offset 4500 east 7900 north 9600 up; 0LCLCzrNyfD9qP$guUMXx6
+    pipe GA3-1 of GA3, along 1/B offset 270 east 6500 north 9600 up, 1/C offset 270 east 4700 south 9600 up, 1/C offset 270 east 4700 south 5400 up and 1/C offset 550 east 4700 south 5400 up; 0rtLtLMs7M34v_Unms$f5R
+    pipe GA3-2 of GA3, along 1/A offset 270 east 4700 north 9600 up, 1/A offset 270 east 4700 north 5400 up and 1/A offset 550 east 4700 north 5400 up; 2v5TDal2QzktfnwXt7Wx7t
+    pipe GA5-2 of GA5, along 1/A offset 270 east 6500 north 9600 up and 7/A offset 270 west 6500 north 9600 up; 107U9YnB$1MJWG5esqCHz6
+    pipe GA3-3 of GA3, along 7/A offset 270 west 6500 north 9600 up, 7/C offset 270 west 2300 south 9600 up, 7/C offset 270 west 2300 south 5400 up and 7/C offset 550 west 2300 south 5400 up; 08FwlH3_vantk9K_5nMwpm
+    pipe GA3-4 of GA3, along 7/A offset 270 west 6500 north 9600 up, 7/A offset 270 west 4200 north 9600 up, 7/A offset 270 west 4200 north 5400 up and 7/A offset 550 west 4200 north 5400 up; 3ukXBzZGjAD_J3Ca6eS19Q
+    pipe GA3-5 of GA3, along 2/A offset 4500 east 6500 north 9600 up and 2/A offset 4500 east 7900 north 9600 up; 2QtaZmtKmyx8rWGAYAD2wJ
+    pipe GA3-6 of GA3, along 5/A offset 4500 east 6500 north 9600 up and 5/A offset 4500 east 7900 north 9600 up; 0VkhJq0LkP78lmgsorvqZT
+    pipe GA3-7 of GA3, along 2/B offset 4500 east 6500 north 9600 up and 2/B offset 4500 east 7900 north 9600 up; 3Ab1KqAnAf9uvu5oYTBsQ9
+    duct EVF-1 of EVF, along 1/A offset 550 east 4300 north 5700 up and 1/A offset 600 west 4300 north 5700 up; 0iufBb2zUQ3qMTNqgqdLKH
+    duct EVF-2 of EVF, along 1/C offset 550 east 4300 south 5700 up and 1/C offset 600 west 4300 south 5700 up; 1dwL2HCgdN32wH6re_CIBS
+    duct EVF-3 of EVF, along 7/A offset 550 west 3800 north 5700 up and 7/A offset 600 east 3800 north 5700 up; 0AYndcAWrhvSxWVC7G5VwD
+    duct EVF-4 of EVF, along 7/C offset 550 west 2700 south 5700 up and 7/C offset 600 east 2700 south 5700 up; 0QkfGoEm_V_WCmFvYHLWVo
+    # The electricity of the factory. The buried service reaches the 600 V switchboard; a transformer gives the 120/208 V.
+    # Under the slab, one conduit per machine.
+    cable PV5-1 of PV5, along 1/B offset 1350 east 7400 south 60 up, 1/B offset 1350 east 7400 south -300 up, 2/B offset 4400 west 7400 south -300 up, 2/C offset 4400 west 6150 south -300 up and 2/C offset 4400 west 6150 south 30 up; 2qytBTLEDozcj3NdekGpev
+    cable PV5-2 of PV5, along 1/B offset 1350 east 7550 south 60 up, 1/B offset 1350 east 7550 south -300 up, 2/B offset 3800 west 7550 south -300 up, 2/B offset 3800 west 8850 north -300 up and 2/B offset 3800 west 8850 north 30 up; 3eosiJ2fYsmcI3mz1kMTm4
+    cable PV5-3 of PV5, along 1/B offset 1350 east 7700 south 60 up, 1/B offset 1350 east 7700 south -300 up, 2/B offset 3200 west 7700 south -300 up, 2/B offset 3200 west 4350 north -300 up and 2/B offset 3200 west 4350 north 30 up; 2JVehfoqjZGW0l2drpSQ4z
+    cable PV5-4 of PV5, along 1/B offset 1350 east 7850 south 60 up, 1/B offset 1350 east 7850 south -300 up, 2/B offset 3600 east 7850 south -300 up, 2/C offset 3600 east 6150 south -300 up and 2/C offset 3600 east 6150 south 30 up; 3Wt_tgg9frPLhIfpj3bft9
+    cable PV5-5 of PV5, along 1/B offset 1350 east 8000 south 60 up, 1/B offset 1350 east 8000 south -300 up, 2/B offset 4200 east 8000 south -300 up, 2/B offset 4200 east 8850 north -300 up and 2/B offset 4200 east 8850 north 30 up; 3FwqCufhbZl4D03sv2Q6JK
+    cable PV5-6 of PV5, along 1/B offset 1350 east 8150 south 60 up, 1/B offset 1350 east 8150 south -300 up, 3/B offset 4200 west 8150 south -300 up, 3/B offset 4200 west 4350 north -300 up and 3/B offset 4200 west 4350 north 30 up; 0Ns2iFC3WjZZxWRkTA$apt
+    cable PV5-7 of PV5, along 1/B offset 1350 east 8300 south 60 up, 1/B offset 1350 east 8300 south -300 up, 4/B offset 4000 west 8300 south -300 up, 4/B offset 4000 west 8850 north -300 up and 4/B offset 4000 west 8850 north 30 up; 31BCNmdCa6K9Agfv7NoN18
+    cable PV5-8 of PV5, along 1/B offset 1350 east 8450 south 60 up, 1/B offset 1350 east 8450 south -300 up, 4/B offset 1600 west 8450 south -300 up, 4/C offset 1600 west 80 north -300 up and 4/C offset 1600 west 80 north 1200 up; 0gQJEGgJX1DvPS6pAmoez0
+    cable PV5-9 of PV5, along 1/B offset 1350 east 8600 south 60 up, 1/B offset 1350 east 8600 south -300 up, 4/B offset 900 east 8600 south -300 up, 4/C offset 900 east 5900 south -300 up and 4/C offset 900 east 5900 south 160 up; 2E8K9PIDlVjGJ8pDunYiPN
+    cable PV5-10 of PV5, along 1/B offset 1350 east 8750 south 60 up, 1/B offset 1350 east 8750 south -300 up, 5/B offset 1100 west 8750 south -300 up, 5/C offset 1100 west 5900 south -300 up and 5/C offset 1100 west 5900 south 160 up; 3bL45mYrt4p0KcvBh3y0h8
+    device CDQ-1 of CDQ, at 4/C offset 1600 west 110 north, base 1200; 1C6EAlpixXBPN_P$5uK664
+    # The crane takes its current from a bar, along the runway beam.
+    cable PV5-11 of PV5, along 1/B offset 1350 east 8900 south 60 up, 1/B offset 1350 east 8900 south -300 up, 5/B offset 400 west 8900 south -300 up, 5/B offset 400 west 80 north -300 up, 5/B offset 400 west 80 north 5500 up, 5/B offset 400 west 960 north 5500 up and 5/B offset 400 west 960 north 6300 up; 0Z3y5h8A06cAnnBxRUz$ma
+    cable BAR-1 of BAR, along 1/B offset 300 east 960 north 6300 up and 7/B offset 300 west 960 north 6300 up; 02OuA4t5Jp7A4$Z9Cv02ob
+    cable PV5-12 of PV5, along 1/A offset 1350 east 8950 north 60 up, 1/A offset 1350 east 8950 north -300 up, 6/A offset 3000 west 8950 north -300 up, 6/C offset 3000 west 4450 south -300 up and 6/C offset 3000 west 4450 south 30 up; 0J8PVfks1zPIKWrU9uW4kJ
+    cable PV5-13 of PV5, along 1/A offset 1350 east 8800 north 60 up, 1/A offset 1350 east 8800 north -300 up, 6/A offset 400 west 8800 north -300 up, 6/C offset 400 west 4450 south -300 up and 6/C offset 400 west 4450 south 30 up; 0FiHEvfh0eMJnCDxSLGZ09
+    cable PV5-14 of PV5, along 1/A offset 1350 east 8650 north 60 up, 1/A offset 1350 east 8650 north -300 up, 6/A offset 3000 east 8650 north -300 up, 6/C offset 3000 east 4450 south -300 up and 6/C offset 3000 east 4450 south 30 up; 2Lbj0pv3GczTDc0YrCCg_p
+    # The docks: a control station at each door, for the door and the leveller.
+    device CDQ-2 of CDQ, at 7/A offset 115 east 5950 north, base 1200, turned 270; 2JLQwHFn5E2y50V0CW0nXv
+    device CDQ-3 of CDQ, at 7/B offset 115 east 7050 south, base 1200, turned 270; 0ClHwkAavjNQ_Hx_2vdaBw
+    device CDQ-4 of CDQ, at 7/B offset 115 east 950 north, base 1200, turned 270; 29doKvZWmKzr78iHLPQl8P
+    device CDQ-5 of CDQ, at 7/B offset 115 east 5950 north, base 1200, turned 270; 2ekjK2OEtBhKhNpq7VB87F
+    device CDQ-6 of CDQ, at 7/C offset 115 east 7050 south, base 1200, turned 270; 2SKnFeanFvZlHCJXuC72QD
+    cable PV5-15 of PV5, along 1/A offset 1350 east 8500 north 60 up, 1/A offset 1350 east 8500 north -300 up, 7/A offset 550 west 8500 north -300 up, 7/A offset 550 west 5890 north -300 up, 7/A offset 110 east 5890 north -300 up and 7/A offset 110 east 5890 north 1200 up; 3JlHhkLtAvzbqH1ocIktHv
+    cable PV5-16 of PV5, along 7/A offset 110 east 6010 north 1200 up, 7/A offset 110 east 6010 north -300 up, 7/A offset 460 west 6010 north -300 up, 7/B offset 460 west 7110 south -300 up, 7/B offset 110 east 7110 south -300 up and 7/B offset 110 east 7110 south 1200 up; 1Hseg7d1vtSDyXIMWll0EO
+    cable PV5-17 of PV5, along 7/B offset 110 east 6990 south 1200 up, 7/B offset 110 east 6990 south -300 up, 7/B offset 460 west 6990 south -300 up, 7/B offset 460 west 890 north -300 up, 7/B offset 110 east 890 north -300 up and 7/B offset 110 east 890 north 1200 up; 1ZBrDf_x0i4NVlIPzr4vwX
+    cable PV5-18 of PV5, along 7/B offset 110 east 1010 north 1200 up, 7/B offset 110 east 1010 north -300 up, 7/B offset 460 west 1010 north -300 up, 7/B offset 460 west 5890 north -300 up, 7/B offset 110 east 5890 north -300 up and 7/B offset 110 east 5890 north 1200 up; 1AQ0FOMkcPXm$CDFCA7$nk
+    cable PV5-19 of PV5, along 7/B offset 110 east 6010 north 1200 up, 7/B offset 110 east 6010 north -300 up, 7/B offset 460 west 6010 north -300 up, 7/C offset 460 west 7110 south -300 up, 7/C offset 110 east 7110 south -300 up and 7/C offset 110 east 7110 south 1200 up; 0wPUzn79KHCNtpifRCjVSA
+    # The lighting of the hall, four 347 V circuits under the trusses. Over the crane, the lights are raised between the trusses.
+    cable EM-1 of EM, along 1/A offset 1400 east 8000 north 2200 up, 1/A offset 1400 east 8000 north 7650 up, 1/A offset 1400 east 4500 north 7650 up, 6/A offset 4500 east 4500 north 7650 up and 6/A offset 4500 east 4500 north 7550 up; 0z0xiW2hAaAjL2OdsSrsJU
+    cable EM-2 of EM, along 1/A offset 4500 east 4500 north 7650 up and 1/A offset 4500 east 4500 north 7550 up; 2lXWm6PChP8t$EOXVWEZHT
+    cable EM-3 of EM, along 2/A offset 4500 east 4500 north 7650 up and 2/A offset 4500 east 4500 north 7550 up; 20tyWglLe$Q3twa5h8HyIO
+    cable EM-4 of EM, along 3/A offset 4500 east 4500 north 7650 up and 3/A offset 4500 east 4500 north 7550 up; 3SQpcr7rAhhcIjlqqHGGOq
+    cable EM-5 of EM, along 4/A offset 4500 east 4500 north 7650 up and 4/A offset 4500 east 4500 north 7550 up; 3O85YGtYuVl1X7oMqbU5zU
+    cable EM-6 of EM, along 5/A offset 4500 east 4500 north 7650 up and 5/A offset 4500 east 4500 north 7550 up; 25Kp0hLQRhmhBpXWTDHVFu
+    cable EM-7 of EM, along 1/A offset 1400 east 8600 north 2200 up, 1/A offset 1400 east 8600 north 7650 up, 1/B offset 1400 east 4500 south 7650 up, 6/B offset 4500 east 4500 south 7650 up and 6/B offset 4500 east 4500 south 7550 up; 1ps$JLVK$3PRtzCi8W0XPD
+    cable EM-8 of EM, along 1/B offset 4500 east 4500 south 7650 up and 1/B offset 4500 east 4500 south 7550 up; 1164NtCg6rdKB$tPzcjxbZ
+    cable EM-9 of EM, along 2/B offset 4500 east 4500 south 7650 up and 2/B offset 4500 east 4500 south 7550 up; 2Uue1oKFQFoujHnpYKfiNM
+    cable EM-10 of EM, along 3/B offset 4500 east 4500 south 7650 up and 3/B offset 4500 east 4500 south 7550 up; 202FM9fF_0Uo0hVeZwHxPW
+    cable EM-11 of EM, along 4/B offset 4500 east 4500 south 7650 up and 4/B offset 4500 east 4500 south 7550 up; 2IY3w3VMUE2ziIf9ok97SA
+    cable EM-12 of EM, along 5/B offset 4500 east 4500 south 7650 up and 5/B offset 4500 east 4500 south 7550 up; 23i084WE16NE1B5OW8hi8D
+    cable EM-13 of EM, along 1/A offset 1300 east 8600 north 2200 up, 1/A offset 1300 east 8600 north 7650 up, 1/B offset 1300 east 4250 north 7650 up, 6/B offset 4500 east 4250 north 7650 up, 6/B offset 4500 east 4250 north 7965 up, 6/B offset 4500 east 4500 north 7965 up and 6/B offset 4500 east 4500 north 7950 up; 1Eg9Y19eD2yqwXYo28eCot
+    cable EM-14 of EM, along 1/B offset 4500 east 4250 north 7650 up, 1/B offset 4500 east 4250 north 7965 up, 1/B offset 4500 east 4500 north 7965 up and 1/B offset 4500 east 4500 north 7950 up; 2vvcPWI$_dP_zsbl_0A3fi
+    cable EM-15 of EM, along 2/B offset 4500 east 4250 north 7650 up, 2/B offset 4500 east 4250 north 7965 up, 2/B offset 4500 east 4500 north 7965 up and 2/B offset 4500 east 4500 north 7950 up; 0eg1nw8Q7pX0oQZbMgqTDd
+    cable EM-16 of EM, along 3/B offset 4500 east 4250 north 7650 up, 3/B offset 4500 east 4250 north 7965 up, 3/B offset 4500 east 4500 north 7965 up and 3/B offset 4500 east 4500 north 7950 up; 1VV$z2VvBaE11C3k1$yzm1
+    cable EM-17 of EM, along 4/B offset 4500 east 4250 north 7650 up, 4/B offset 4500 east 4250 north 7965 up, 4/B offset 4500 east 4500 north 7965 up and 4/B offset 4500 east 4500 north 7950 up; 3Y7CZR9DJ$idrWZxLsGXGD
+    cable EM-18 of EM, along 5/B offset 4500 east 4250 north 7650 up, 5/B offset 4500 east 4250 north 7965 up, 5/B offset 4500 east 4500 north 7965 up and 5/B offset 4500 east 4500 north 7950 up; 1SguCEBlH220aKqi1HSHhr
+    cable EM-19 of EM, along 1/A offset 1200 east 8600 north 2200 up, 1/A offset 1200 east 8600 north 7650 up, 1/C offset 1200 east 4750 south 7650 up, 6/C offset 4500 east 4750 south 7650 up, 6/C offset 4500 east 4750 south 7965 up, 6/C offset 4500 east 4500 south 7965 up and 6/C offset 4500 east 4500 south 7950 up; 2EDm3jKQcn08xNKPke2G6R
+    cable EM-20 of EM, along 1/C offset 4500 east 4750 south 7650 up, 1/C offset 4500 east 4750 south 7965 up, 1/C offset 4500 east 4500 south 7965 up and 1/C offset 4500 east 4500 south 7950 up; 21fC7o6GRrVEFi3Z8hJcUC
+    cable EM-21 of EM, along 2/C offset 4500 east 4750 south 7650 up, 2/C offset 4500 east 4750 south 7965 up, 2/C offset 4500 east 4500 south 7965 up and 2/C offset 4500 east 4500 south 7950 up; 3nN3CpPe1$NunA4WnhcMk2
+    cable EM-22 of EM, along 3/C offset 4500 east 4750 south 7650 up, 3/C offset 4500 east 4750 south 7965 up, 3/C offset 4500 east 4500 south 7965 up and 3/C offset 4500 east 4500 south 7950 up; 0SvjnwxLryXJcoSc51haut
+    cable EM-23 of EM, along 4/C offset 4500 east 4750 south 7650 up, 4/C offset 4500 east 4750 south 7965 up, 4/C offset 4500 east 4500 south 7965 up and 4/C offset 4500 east 4500 south 7950 up; 3_tc5BrTzUbMBqNgVG_Pyi
+    cable EM-24 of EM, along 5/C offset 4500 east 4750 south 7650 up, 5/C offset 4500 east 4750 south 7965 up, 5/C offset 4500 east 4500 south 7965 up and 5/C offset 4500 east 4500 south 7950 up; 0SvR_d9XJGAuGfV9QCHo06
+    # The roof units, the heaters and the compressor.
+    cable EM5-1 of EM5, along 1/B offset 950 east 8500 south 2200 up, 1/B offset 950 east 8500 south 9450 up and 2/B offset 2400 east 8500 south 9450 up; 3PC2tk1NctFagr03ny87i6
+    cable EM5-2 of EM5, along 1/A offset 950 east 7600 north 2200 up, 1/A offset 950 east 7600 north 9450 up, 5/A offset 3000 east 7600 north 9450 up and 5/A offset 3000 east 7900 north 9450 up; 3bo0xNCKOjxsd4fspitCPM
+    cable EM5-3 of EM5, along 1/B offset 950 east 8100 south 2200 up, 1/B offset 950 east 8100 south 9450 up, 1/B offset 950 east 8500 north 9450 up and 2/B offset 2400 east 8500 north 9450 up; 0$h_RV9RtZAd4Zzlu4VBM3
+    cable EM5-4 of EM5, along 1/B offset 1100 east 8300 south 2200 up, 1/B offset 1100 east 8300 south 9450 up, 1/B offset 1100 east 7600 north 9450 up, 5/B offset 3000 east 7600 north 9450 up and 5/B offset 3000 east 7900 north 9450 up; 3SQi5rpOfR0KYvEcsnNMva
+    cable EM-25 of EM, along 1/A offset 1000 east 7300 north 2200 up, 1/A offset 1000 east 7300 north 4700 up, 1/A offset 1000 east 4700 north 4700 up and 1/A offset 1000 east 4700 north 5000 up; 3jWluROk9WeLqRnetKWEdG
+    cable EM-26 of EM, along 1/B offset 1200 east 7500 south 2200 up, 1/B offset 1200 east 7500 south 4600 up, 1/B offset 600 east 7500 south 4600 up, 1/C offset 600 east 4700 south 4600 up, 1/C offset 900 east 4700 south 4600 up and 1/C offset 900 east 4700 south 5000 up; 2xuYTeFyvc4kLXrNVu9P6Q
+    cable EM-27 of EM, along 1/A offset 1200 east 7300 north 2200 up, 1/A offset 1200 east 7300 north 4800 up, 1/A offset 1200 east 400 north 4800 up, 7/A offset 1000 west 400 north 4800 up, 7/A offset 1000 west 3700 north 4800 up and 7/A offset 1000 west 3700 north 5000 up; 06qXKA7ZWokmbE6CbLdUVB
+    cable EM-28 of EM, along 7/A offset 1000 west 4300 north 5000 up, 7/A offset 1000 west 4300 north 4900 up, 7/A offset 500 west 4300 north 4900 up, 7/C offset 500 west 2700 south 4900 up, 7/C offset 1000 west 2700 south 4900 up and 7/C offset 1000 west 2700 south 5000 up; 0QHgFz6foX31v$TjeHIzSQ
+    cable EM5-5 of EM5, along 1/B offset 1300 east 7300 south 2200 up, 1/B offset 1300 east 7300 south 2400 up, 1/B offset 1300 east 5700 south 2400 up and 1/B offset 1300 east 5700 south 1700 up; 1ETfmmcMLuDUmO2JglNurC
+    device TR1-1 of TR1, at 1/A offset 1150 east 5900 north; 2OhWb8JxhVGlu8C13yeKDW
+    cable EM5-6 of EM5, along 1/A offset 1350 east 7250 north 2200 up, 1/A offset 1350 east 7250 north 2400 up, 1/A offset 1350 east 6000 north 2400 up and 1/A offset 1350 east 6000 north 1100 up; 1bjgbKWtVzvhd5HmJ_q$66
+    # Three 120/208 V panels: the hall, the offices of the ground floor and those of the upper floor.
+    device PAN-1 of PAN, at 2/A offset 2522.5 west 1504 south, base 900, turned 270; 31wKB4irOoptBquIShylXU
+    device PU1-1 of PU1, at 1/A offset 3500 east 339.5 south, base 1100, turned 180; 2Ra2qHfN$bgAawuf6Ij9Un
+    cable AF3-1 of AF3, along 1/A offset 900 east 5900 north 1100 up, 1/A offset 900 east 5900 north 4600 up, 1/A offset 913 east 5900 north 4600 up, 1/A offset 913 east 5900 north 4660 up, 1/A offset 913 east 278.5 south 4660 up, 1/A offset 913 east 278.5 south 4600 up, 1/A offset 3670 east 278.5 south 4600 up, 1/A offset 3670 east 278.5 south 4660 up, 1/A offset 3670 east 369.5 south 4660 up and 1/A offset 3670 east 369.5 south 1780 up; 27OV$k79PvKEVw1jWZfV_4
+    cable AF2-1 of AF2, along 1/A offset 1000 east 5800 north 1100 up, 1/A offset 1000 east 5800 north 3090 up, 1/A offset 1013 east 5800 north 3090 up, 1/A offset 1013 east 5800 north 3000 up, 1/A offset 1013 east 1336 south 3000 up, 1/A offset 1013 east 1336 south 3090 up, 2/A offset 2412 west 1336 south 3090 up, 2/A offset 2412 west 1336 south 3000 up, 2/A offset 2412 west 1349 south 3000 up, 2/A offset 2412 west 1349 south 3090 up, 2/A offset 2464 west 1349 south 3090 up and 2/A offset 2464 west 1349 south 1880 up; 1g6wJJE2beEzGofwYXirVI
+    cable AF3-2 of AF3, along 1/A offset 1100 east 5700 north 1100 up, 1/A offset 1100 east 5700 north 3090 up, 1/A offset 1113 east 5700 north 3090 up, 1/A offset 1113 east 5700 north 3000 up, 1/A offset 1113 east 1856 south 3000 up, 1/A offset 1113 east 1856 south 3090 up, 2/A offset 3187 east 1856 south 3090 up, 2/A offset 3187 east 1856 south 3000 up, 2/O offset 3187 east 4000 north 3000 up, 2/O offset 3187 east 4000 north 3090 up, 2/O offset 3200 east 4000 north 3090 up and 2/O offset 3200 east 4000 north 4520 up; 37molS0e$gioGovi62sEBL
+    # The hall.
+    device PD-1 of PD, at 1/B offset 3500 east 2140 south, base 1000; 28Vzg6j$Qz3aMeGaD0jsD9
+    device PD-2 of PD, at 2/B offset 1500 west 2140 south, base 1000; 2v7kMDsb171pWJCvO1hy1X
+    device PD-3 of PD, at 2/B offset 2500 east 2140 south, base 1000; 20dlCZeBavfDOADWa8YHMM
+    # Circuit H1, 20 A: the receptacles of the benches.
+    cable EM-29 of EM, along 1/A offset 3350 east 369.5 south 1780 up, 1/A offset 3350 east 369.5 south 4660 up, 1/A offset 3350 east 242.5 south 4660 up, 1/A offset 3350 east 242.5 south 4600 up, 1/A offset 3493 east 242.5 south 4600 up, 1/A offset 3493 east 242.5 south 4660 up, 1/B offset 3493 east 2140 south 4660 up, 1/B offset 3493 east 2140 south 4600 up, 1/B offset 3500 east 2140 south 4600 up, 1/B offset 3500 east 2140 south 1075 up, 1/B offset 3518 east 2140 south 1115 up, 1/B offset 3518 east 2140 south 4660 up, 1/B offset 3518 east 2166 south 4660 up, 1/B offset 3518 east 2166 south 4600 up, 2/B offset 1500 west 2166 south 4600 up, 2/B offset 1500 west 2166 south 4660 up, 2/B offset 1500 west 2140 south 4660 up, 2/B offset 1500 west 2140 south 1075 up, 2/B offset 1482 west 2140 south 1115 up, 2/B offset 1482 west 2140 south 4600 up, 2/B offset 1469 west 2140 south 4600 up, 2/B offset 1469 west 2140 south 4660 up, 2/B offset 1469 west 2153 south 4660 up, 2/B offset 1469 west 2153 south 4600 up, 2/B offset 2500 east 2153 south 4600 up, 2/B offset 2500 east 2153 south 4660 up, 2/B offset 2500 east 2140 south 4660 up and 2/B offset 2500 east 2140 south 1075 up; 2XqaXzoa8jGVo3_spBpE66
+    device PD-4 of PD, at 2/A offset 205 north, base 1100, turned 180; 3H6uBvFmZTpaRpkJOd3fVb
+    device PD-5 of PD, at 2/B offset 205 south, base 1100; 3mhXVTZyknozZF7gR2pmJE
+    device PD-6 of PD, at 3/A offset 205 north, base 1100, turned 180; 17GENG5qZ9s$HnGhNy4XMI
+    device PD-7 of PD, at 3/B offset 205 south, base 1100; 2qHVDqGQCML6wdCg5uCyNA
+    device PD-8 of PD, at 4/A offset 205 north, base 1100, turned 180; 2A3XFMng4DmH$EgzFp3zjR
+    device PD-9 of PD, at 4/B offset 205 south, base 1100; 3APFbYRUyWnMwdTM3lSL9T
+    device PD-10 of PD, at 5/A offset 205 north, base 1100, turned 180; 0XijtF4RX_ZMMoNTzK3DlN
+    device PD-11 of PD, at 5/B offset 205 south, base 1100; 2i3uPaoa1Mnc1uzksomPep
+    device PD-12 of PD, at 6/A offset 205 north, base 1100, turned 180; 0YaYIJYsHGnEv$waLvk7vG
+    device PD-13 of PD, at 6/B offset 205 south, base 1100; 1eOVs1RwYa_QvAEisA4LJv
+    # Circuit H2, 20 A: the receptacles of the columns, row A.
+    cable EM-30 of EM, along 1/A offset 3374 east 369.5 south 1780 up, 1/A offset 3374 east 369.5 south 4660 up, 1/A offset 3374 east 213.5 south 4660 up, 1/A offset 3374 east 213.5 south 4600 up, 1/A offset 3387 east 213.5 south 4600 up, 1/A offset 3387 east 213.5 south 4660 up, 1/A offset 3387 east 210 north 4660 up, 1/A offset 3387 east 210 north 4600 up, 2/A offset 210 north 4600 up, 2/A offset 210 north 4660 up, 2/A offset 205 north 4660 up, 2/A offset 205 north 1175 up, 2/A offset 30 east 205 north 1215 up, 2/A offset 30 east 205 north 4660 up, 2/A offset 30 east 210 north 4660 up, 2/A offset 30 east 210 north 4600 up, 3/A offset 210 north 4600 up, 3/A offset 210 north 4660 up, 3/A offset 205 north 4660 up, 3/A offset 205 north 1175 up, 3/A offset 30 east 205 north 1215 up, 3/A offset 30 east 205 north 4660 up, 3/A offset 30 east 210 north 4660 up, 3/A offset 30 east 210 north 4600 up, 4/A offset 210 north 4600 up, 4/A offset 210 north 4660 up, 4/A offset 205 north 4660 up, 4/A offset 205 north 1175 up, 4/A offset 30 east 205 north 1215 up, 4/A offset 30 east 205 north 4660 up, 4/A offset 30 east 210 north 4660 up, 4/A offset 30 east 210 north 4600 up, 5/A offset 210 north 4600 up, 5/A offset 210 north 4660 up, 5/A offset 205 north 4660 up, 5/A offset 205 north 1175 up, 5/A offset 30 east 205 north 1215 up, 5/A offset 30 east 205 north 4660 up, 5/A offset 30 east 210 north 4660 up, 5/A offset 30 east 210 north 4600 up, 6/A offset 210 north 4600 up, 6/A offset 210 north 4660 up, 6/A offset 205 north 4660 up and 6/A offset 205 north 1175 up; 3p0myNskL2xkxHOMidgheq
+    # Circuit H3, 20 A: the receptacles of the columns, row B.
+    cable EM-31 of EM, along 1/A offset 3398 east 369.5 south 1780 up, 1/A offset 3398 east 369.5 south 4660 up, 1/A offset 3398 east 512.5 south 4660 up, 1/A offset 3398 east 512.5 south 4600 up, 1/A offset 3541 east 512.5 south 4600 up, 1/A offset 3541 east 512.5 south 4660 up, 1/B offset 3541 east 210 south 4660 up, 1/B offset 3541 east 210 south 4600 up, 2/B offset 210 south 4600 up, 2/B offset 210 south 4660 up, 2/B offset 205 south 4660 up, 2/B offset 205 south 1175 up, 2/B offset 30 east 205 south 1215 up, 2/B offset 30 east 205 south 4660 up, 2/B offset 30 east 210 south 4660 up, 2/B offset 30 east 210 south 4600 up, 3/B offset 210 south 4600 up, 3/B offset 210 south 4660 up, 3/B offset 205 south 4660 up, 3/B offset 205 south 1175 up, 3/B offset 30 east 205 south 1215 up, 3/B offset 30 east 205 south 4660 up, 3/B offset 30 east 210 south 4660 up, 3/B offset 30 east 210 south 4600 up, 4/B offset 210 south 4600 up, 4/B offset 210 south 4660 up, 4/B offset 205 south 4660 up, 4/B offset 205 south 1175 up, 4/B offset 30 east 205 south 1215 up, 4/B offset 30 east 205 south 4660 up, 4/B offset 30 east 210 south 4660 up, 4/B offset 30 east 210 south 4600 up, 5/B offset 210 south 4600 up, 5/B offset 210 south 4660 up, 5/B offset 205 south 4660 up, 5/B offset 205 south 1175 up, 5/B offset 30 east 205 south 1215 up, 5/B offset 30 east 205 south 4660 up, 5/B offset 30 east 210 south 4660 up, 5/B offset 30 east 210 south 4600 up, 6/B offset 210 south 4600 up, 6/B offset 210 south 4660 up, 6/B offset 205 south 4660 up and 6/B offset 205 south 1175 up; 3IZ9lBQySJjUASlkONV86V
+    # The offices of the ground floor: the conduits are in view under the joists.
+    # Circuit A1, 15 A: the lighting of the lunch room.
+    device LIN-1 of LIN, at 1/O offset 1600 east 2000 north, base 2870; 3vx63$0E2aZTgdGNTFsA$w
+    device LIN-2 of LIN, at 2/O offset 4200 west 2000 north, base 2870; 3A9DFdb073s_cJWLvSSLqZ
+    device LIN-3 of LIN, at 2/A offset 4200 west 2900 south, base 2870; 0bmU7xn_FaSJ6MCDZxUAD_
+    device LIN-4 of LIN, at 1/A offset 1600 east 2900 south, base 2870; 3BhZkqWN9QECVCIwLfNkbk
+    cable EM-32 of EM, along 2/A offset 2464 west 1654 south 1880 up, 2/A offset 2464 west 1654 south 3090 up, 2/A offset 2414 west 1654 south 3090 up, 2/A offset 2414 west 1654 south 3000 up, 2/O offset 2414 west 2013 north 3000 up, 2/O offset 2414 west 2013 north 3090 up, 1/O offset 1600 east 2013 north 3090 up, 1/O offset 1600 east 2013 north 3000 up, 1/O offset 1600 east 2000 north 3000 up, 1/O offset 1600 east 2000 north 2942 up, 1/O offset 1630 east 2000 north 2972 up, 1/O offset 1630 east 2000 north 3000 up, 1/O offset 1630 east 1987 north 3000 up, 1/O offset 1630 east 1987 north 3090 up, 2/O offset 4200 west 1987 north 3090 up, 2/O offset 4200 west 1987 north 3000 up, 2/O offset 4200 west 2000 north 3000 up, 2/O offset 4200 west 2000 north 2942 up, 2/O offset 4200 west 1982 north 2972 up, 2/O offset 4200 west 1982 north 3000 up, 2/O offset 4200 west 1956 north 3000 up, 2/O offset 4200 west 1956 north 3090 up, 2/O offset 4213 west 1956 north 3090 up, 2/O offset 4213 west 1956 north 3000 up, 2/A offset 4213 west 2900 south 3000 up, 2/A offset 4213 west 2900 south 3090 up, 2/A offset 4200 west 2900 south 3090 up, 2/A offset 4200 west 2900 south 2942 up, 2/A offset 4218 west 2900 south 2972 up, 2/A offset 4218 west 2900 south 3090 up, 2/A offset 4244 west 2900 south 3090 up, 2/A offset 4244 west 2900 south 3000 up, 2/A offset 4244 west 2913 south 3000 up, 2/A offset 4244 west 2913 south 3090 up, 1/A offset 1600 east 2913 south 3090 up, 1/A offset 1600 east 2913 south 3000 up, 1/A offset 1600 east 2900 south 3000 up and 1/A offset 1600 east 2900 south 2942 up; 2cntchTxI_srTABvvQk6jK
+    # Circuit A2, 20 A: the counter and the refrigerator.
+    device PG1-1 of PG1, at 2/A offset 3500 west 473.5 south, base 1100; 00zjEWAB7o1HF7atadtezd
+    device PG1-2 of PG1, at 1/A offset 4200 east 473.5 south, base 1100; 2D9vSl_Y6vN26Jv$P48mFX
+    device PD-14 of PD, at 1/A offset 3000 east 473.5 south, base 500; 16dbkr9dIqhY6Z6h2E5ypU
+    cable EM-33 of EM, along 2/A offset 2464 west 1630 south 1880 up, 2/A offset 2464 west 1630 south 3090 up, 2/A offset 2581 west 1630 south 3090 up, 2/A offset 2581 west 1630 south 3000 up, 2/A offset 2581 west 1617 south 3000 up, 2/A offset 2581 west 1617 south 3090 up, 2/A offset 4100 west 1617 south 3090 up, 2/A offset 4100 west 1617 south 3000 up, 2/A offset 4100 west 514 south 3000 up, 2/A offset 4100 west 514 south 3090 up, 2/A offset 3500 west 514 south 3090 up, 2/A offset 3500 west 514 south 3000 up, 2/A offset 3500 west 359 south 3000 up, 2/A offset 3500 west 359 south 1285 up, 2/A offset 3500 west 473.5 south 1157.5 up, 2/A offset 3530 west 359 south 1285 up, 2/A offset 3530 west 359 south 3000 up, 2/A offset 3530 west 281 south 3000 up, 2/A offset 3530 west 281 south 3090 up, 1/A offset 4200 east 281 south 3090 up, 1/A offset 4200 east 281 south 3000 up, 1/A offset 4200 east 359 south 3000 up, 1/A offset 4200 east 359 south 1285 up, 1/A offset 4200 east 473.5 south 1157.5 up, 1/A offset 4170 east 359 south 1285 up, 1/A offset 4170 east 359 south 3000 up, 1/A offset 4170 east 281 south 3000 up, 1/A offset 4170 east 281 south 3090 up, 1/A offset 3000 east 281 south 3090 up, 1/A offset 3000 east 281 south 3000 up, 1/A offset 3000 east 359 south 3000 up, 1/A offset 3000 east 359 south 685 up and 1/A offset 3000 east 473.5 south 557.5 up; 0xsvXIa$kWV8tjbqd$I2Mg
+    # Circuit A3, 20 A: the receptacles of the lunch room.
+    device PD-15 of PD, at 2/O offset 2545.5 west 4154 north, base 300, turned 270; 2if_Cf68Z2s$xPjSN0YsYi
+    device PD-16 of PD, at 2/O offset 2545.5 west 1100 north, base 300, turned 270; 33$xNKrsCtzFlK5jh7YzmT
+    cable EM-34 of EM, along 2/A offset 2464 west 1606 south 1880 up, 2/A offset 2464 west 1606 south 3090 up, 2/A offset 2386 west 1606 south 3090 up, 2/A offset 2386 west 1606 south 3000 up, 2/O offset 2386 west 4154 north 3000 up, 2/O offset 2386 west 4154 north 3090 up, 2/O offset 2464 west 4154 north 3090 up, 2/O offset 2464 west 4154 north 485 up, 2/O offset 2545.5 west 4154 north 357.5 up, 2/O offset 2464 west 4154 north 524 up, 2/O offset 2464 west 1100 north 524 up and 2/O offset 2545.5 west 1100 north 357.5 up; 0bn5yxRyyJ0TIpwCZG4CHa
+    # Circuit A4, 15 A: the lighting of the reception.
+    device LIN-5 of LIN, at 2/A offset 700 west 2400 south, base 2870; 0kz2lIRffcHQAyigxrVr_s
+    device LIN-6 of LIN, at 2/O offset 700 west 2500 north, base 2870; 2Eaw99HIwRfqgDggH7tYAT
+    cable EM-35 of EM, along 2/A offset 2464 west 1582 south 1880 up, 2/A offset 2464 west 1582 south 3090 up, 2/A offset 2360 west 1582 south 3090 up, 2/A offset 2360 west 1582 south 3000 up, 2/A offset 2360 west 2387 south 3000 up, 2/A offset 2360 west 2387 south 3090 up, 2/A offset 700 west 2387 south 3090 up, 2/A offset 700 west 2387 south 3000 up, 2/A offset 700 west 2400 south 3000 up, 2/A offset 700 west 2400 south 2942 up, 2/A offset 700 west 2418 south 2972 up, 2/A offset 700 west 2418 south 3090 up, 2/A offset 726 west 2418 south 3090 up, 2/A offset 726 west 2418 south 3000 up, 2/O offset 726 west 2500 north 3000 up, 2/O offset 726 west 2500 north 3090 up, 2/O offset 700 west 2500 north 3090 up and 2/O offset 700 west 2500 north 2942 up; 2G5r7$VvscnpfdZtWaNxrg
+    # Circuit A5, 20 A: the receptacles of the reception.
+    device PD-17 of PD, at 2/A offset 2454.5 west 4200 south, base 300, turned 90; 1x0ARnviz6mPVLpAUSVtQK
+    device PD-18 of PD, at 2/A offset 473.5 south, base 300; 3l73ogVcSV$NTy2$cfWj$8
+    cable EM-36 of EM, along 2/A offset 2464 west 1558 south 1880 up, 2/A offset 2464 west 1558 south 3090 up, 2/A offset 2604.5 west 1558 south 3090 up, 2/A offset 2604.5 west 1558 south 3000 up, 2/A offset 2604.5 west 4200 south 3000 up, 2/A offset 2604.5 west 4200 south 3090 up, 2/A offset 2474.5 west 4200 south 3090 up, 2/A offset 2474.5 west 4200 south 485 up, 2/A offset 2454.5 west 4200 south 357.5 up, 2/A offset 2474.5 west 4170 south 485 up, 2/A offset 2474.5 west 4170 south 3090 up, 2/A offset 2578.5 west 4170 south 3090 up, 2/A offset 2578.5 west 4170 south 3000 up, 2/A offset 2578.5 west 4157 south 3000 up, 2/A offset 2578.5 west 4157 south 3090 up, 1/A offset 3500 east 4157 south 3090 up, 1/A offset 3500 east 4157 south 3000 up, 1/A offset 3500 east 255 south 3000 up, 1/A offset 3500 east 255 south 3090 up, 2/A offset 255 south 3090 up, 2/A offset 255 south 3000 up, 2/A offset 359 south 3000 up, 2/A offset 359 south 485 up and 2/A offset 473.5 south 357.5 up; 1eq9dRjkky7p5tjdWs8AnK
+    # Circuit A6, 20 A: the receptacles of the office.
+    device PD-19 of PD, at 2/A offset 2545.5 east 1500 south, base 300, turned 90; 02v47eA67GJaXKMf0FOGie
+    device PD-20 of PD, at 3/A offset 3445.5 west 1500 south, base 300, turned 270; 0j7W_lYM7v0Qd1anh3V6Uq
+    cable EM-37 of EM, along 2/A offset 2464 west 1534 south 1880 up, 2/A offset 2464 west 1534 south 3090 up, 2/A offset 2414 west 1534 south 3090 up, 2/A offset 2414 west 1534 south 3000 up, 2/A offset 2414 west 1526 south 3000 up, 2/A offset 2414 west 1526 south 3090 up, 2/A offset 2421.5 east 1526 south 3090 up, 2/A offset 2421.5 east 1526 south 3000 up, 2/A offset 2421.5 east 1500 south 3000 up, 2/A offset 2421.5 east 1500 south 3090 up, 2/A offset 2525.5 east 1500 south 3090 up, 2/A offset 2525.5 east 1500 south 485 up, 2/A offset 2545.5 east 1500 south 357.5 up, 2/A offset 2525.5 east 1470 south 485 up, 2/A offset 2525.5 east 1470 south 3090 up, 2/A offset 2577.5 east 1470 south 3090 up, 2/A offset 2577.5 east 1470 south 3000 up, 2/A offset 2577.5 east 1496 south 3000 up, 2/A offset 2577.5 east 1496 south 3090 up, 3/A offset 3314 west 1496 south 3090 up, 3/A offset 3314 west 1496 south 3000 up, 3/A offset 3314 west 1500 south 3000 up, 3/A offset 3314 west 1500 south 3090 up, 3/A offset 3364 west 1500 south 3090 up, 3/A offset 3364 west 1500 south 485 up and 3/A offset 3445.5 west 1500 south 357.5 up; 3gGMGTLPa_BPwByRvraDFH
+    # Circuit A7, 15 A: the lighting of the office.
+    device LIN-7 of LIN, at 2/A offset 4000 east 2400 south, base 2870; 0BcsRdHh5Rw1r70btDtkmu
+    cable EM-38 of EM, along 2/A offset 2464 west 1510 south 1880 up, 2/A offset 2464 west 1510 south 3090 up, 2/A offset 2581 west 1510 south 3090 up, 2/A offset 2581 west 1510 south 3000 up, 2/A offset 2581 west 1293.5 south 3000 up, 2/A offset 2581 west 1293.5 south 3090 up, 2/A offset 3987 east 1293.5 south 3090 up, 2/A offset 3987 east 1293.5 south 3000 up, 2/A offset 3987 east 2400 south 3000 up, 2/A offset 3987 east 2400 south 3090 up, 2/A offset 4000 east 2400 south 3090 up and 2/A offset 4000 east 2400 south 2942 up; 30pobhH0GH2Lg2q5aEAGoY
+    # Circuit A8, 15 A: the lighting of the washroom, with a presence sensor.
+    device LIN-8 of LIN, at 3/A offset 1800 west 1500 south, base 2870; 0w$XJXFr$qN781VIF5Zhh_
+    device LIN-9 of LIN, at 3/A offset 1800 west 3300 south, base 2870; 23Czt4ieQMz4M2y2U4OfPd
+    cable EM-39 of EM, along 2/A offset 2464 west 1486 south 1880 up, 2/A offset 2464 west 1486 south 3090 up, 2/A offset 2414 west 1486 south 3090 up, 2/A offset 2414 west 1486 south 3000 up, 2/A offset 2414 west 1447 south 3000 up, 2/A offset 2414 west 1447 south 3090 up, 3/A offset 1800 west 1447 south 3090 up, 3/A offset 1800 west 1447 south 3000 up, 3/A offset 1800 west 1500 south 3000 up, 3/A offset 1800 west 1500 south 2942 up, 3/A offset 1800 west 1518 south 2972 up, 3/A offset 1800 west 1518 south 3090 up, 3/A offset 1826 west 1518 south 3090 up, 3/A offset 1826 west 1518 south 3000 up, 3/A offset 1826 west 3300 south 3000 up, 3/A offset 1826 west 3300 south 3090 up, 3/A offset 1800 west 3300 south 3090 up and 3/A offset 1800 west 3300 south 2942 up; 0y95KMJ56k4sR89SyUpysh
+    # Circuit A9, 20 A: the receptacle of the washroom.
+    device PG1-3 of PG1, at 3/A offset 1986 west 4454.5 south, base 1100, turned 180; 1lW1drgEaVC7gJnbcL58NN
+    cable EM-40 of EM, along 2/A offset 2464 west 1462 south 1880 up, 2/A offset 2464 west 1462 south 3090 up, 2/A offset 2700 west 1462 south 3090 up, 2/A offset 2700 west 1462 south 3000 up, 2/A offset 2700 west 1820 south 3000 up, 2/A offset 2700 west 1820 south 3090 up, 2/A offset 2380 east 1820 south 3090 up, 2/A offset 2380 east 1820 south 3000 up, 2/A offset 2380 east 4383.5 south 3000 up, 2/A offset 2380 east 4383.5 south 3090 up, 3/A offset 1986 west 4383.5 south 3090 up, 3/A offset 1986 west 4383.5 south 3000 up, 3/A offset 1986 west 4474.5 south 3000 up, 3/A offset 1986 west 4474.5 south 1285 up and 3/A offset 1986 west 4454.5 south 1157.5 up; 2BlwWWMQj5GuyZ_$OpCozx
+    # Circuit A10, 15 A: the lighting of the locker room.
+    device LIN-10 of LIN, at 2/O offset 4500 east 2300 north, base 2870; 1sGLI5StO8RXCV912$gf7P
+    device LIN-11 of LIN, at 3/O offset 1700 west 2300 north, base 2870; 3fGaTzixit6_7v2WmobqS1
+    cable EM-41 of EM, along 2/A offset 2464 west 1438 south 1880 up, 2/A offset 2464 west 1438 south 3090 up, 2/A offset 2607 west 1438 south 3090 up, 2/A offset 2607 west 1438 south 3000 up, 2/A offset 2607 west 747 south 3000 up, 2/A offset 2607 west 747 south 3090 up, 2/A offset 4487 east 747 south 3090 up, 2/A offset 4487 east 747 south 3000 up, 2/O offset 4487 east 2300 north 3000 up, 2/O offset 4487 east 2300 north 3090 up, 2/O offset 4500 east 2300 north 3090 up, 2/O offset 4500 east 2300 north 2942 up, 3/O offset 4482 west 2300 north 2972 up, 3/O offset 4482 west 2300 north 3000 up, 3/O offset 4482 west 2274 north 3000 up, 3/O offset 4482 west 2274 north 3090 up, 3/O offset 1700 west 2274 north 3090 up, 3/O offset 1700 west 2274 north 3000 up, 3/O offset 1700 west 2300 north 3000 up and 3/O offset 1700 west 2300 north 2942 up; 0UNB8c$ADeFTvXXnP3_nEr
+    # Circuit A11, 20 A: the receptacle of the locker room.
+    device PG1-4 of PG1, at 2/O offset 2545.5 east 2154 north, base 1100, turned 90; 31vvIdmlYs3QPqB8uD8VRP
+    cable EM-42 of EM, along 2/A offset 2464 west 1414 south 1880 up, 2/A offset 2464 west 1414 south 3090 up, 2/A offset 2386 west 1414 south 3090 up, 2/A offset 2386 west 1414 south 3000 up, 2/A offset 2386 west 1557 south 3000 up, 2/A offset 2386 west 1557 south 3090 up, 2/A offset 2421.5 east 1557 south 3090 up, 2/A offset 2421.5 east 1557 south 3000 up, 2/O offset 2421.5 east 2154 north 3000 up, 2/O offset 2421.5 east 2154 north 3090 up, 2/O offset 2525.5 east 2154 north 3090 up, 2/O offset 2525.5 east 2154 north 1285 up and 2/O offset 2545.5 east 2154 north 1157.5 up; 0zrwwTO0HcHhXgxckDhbQ6
+    # Circuit A12, 30 A, 208 V: the water heater.
+    cable EM-43 of EM, along 2/A offset 2464 west 1390 south 1880 up, 2/A offset 2464 west 1390 south 3090 up, 2/A offset 2334 west 1390 south 3090 up, 2/A offset 2334 west 1390 south 3000 up, 2/O offset 2334 west 763 north 3000 up, 2/O offset 2334 west 763 north 3090 up, 2/O offset 2950 east 763 north 3090 up, 2/O offset 2950 east 763 north 3000 up, 2/O offset 2950 east 750 north 3000 up and 2/O offset 2950 east 750 north 1460 up; 1hQ38BGV5ShOskoXrywT_v
 
 on bureaux
     # The office floor: an open floor and a meeting room.
@@ -1723,6 +2077,38 @@ on bureaux
     plate CO-B of CO, along 1/A offset 420 west 520 south, 1/O offset 420 west 120 south,
             3/O offset 120 east 120 south and 3/A offset 120 east 520 south,
             exterior face on the axis, base 4000; 15Ae27c0QmtuTeS54tqFAL
+    device AVT-8 of AVT, at 2/A offset 2330 east 600 south, base 3640; 2ty2OaLHuugqjRjm1y1kM4
+    # The electricity of the upper floor: poles bring the current to each group of desks.
+    device PU1-e-1 of PU1, at 2/O offset 3177.5 east 3904 north, base 900, turned 270; 03aepcSDLZTE6vsgLQIh3k
+    # Circuit E1, 20 A: the desks, south side.
+    device COL-e-1 of COL, at 2/O offset 1950 west 2000 north; 2A7FcknrG37C6isTiaN7B7
+    device COL-e-2 of COL, at 1/O offset 2350 east 2000 north; 0VFuCd6WLo9ATY4fvHDuPY
+    cable EM-e-1 of EM, along 2/O offset 3236 east 3754 north 1580 up, 2/O offset 3236 east 3754 north 3090 up, 2/O offset 3286 east 3754 north 3090 up, 2/O offset 3286 east 3754 north 3000 up, 2/O offset 3286 east 2013 north 3000 up, 2/O offset 3286 east 2013 north 3090 up, 2/O offset 1950 west 2013 north 3090 up, 2/O offset 1950 west 2013 north 3000 up, 2/O offset 1950 west 2000 north 3000 up, 2/O offset 1950 west 2000 north 2990 up, 2/O offset 1980 west 2000 north 3000 up, 2/O offset 1980 west 1987 north 3000 up, 2/O offset 1980 west 1987 north 3090 up, 1/O offset 2350 east 1987 north 3090 up, 1/O offset 2350 east 1987 north 3000 up, 1/O offset 2350 east 2000 north 3000 up and 1/O offset 2350 east 2000 north 2990 up; 3KtbuzxyNIKFIvz7dr$dxW
+    # Circuit E2, 20 A: the desks, north side.
+    device COL-e-3 of COL, at 2/A offset 1950 west 3600 south; 2I9otmZMU4CIy4I6rrmrr7
+    device COL-e-4 of COL, at 1/A offset 2350 east 3600 south; 0baA_X8IB7zOF47$j3qClk
+    cable EM-e-2 of EM, along 2/O offset 3236 east 3778 north 1580 up, 2/O offset 3236 east 3778 north 3090 up, 2/O offset 3286 east 3778 north 3090 up, 2/O offset 3286 east 3778 north 3000 up, 2/A offset 3286 east 3613 south 3000 up, 2/A offset 3286 east 3613 south 3090 up, 2/A offset 1950 west 3613 south 3090 up, 2/A offset 1950 west 3613 south 3000 up, 2/A offset 1950 west 3600 south 3000 up, 2/A offset 1950 west 3600 south 2990 up, 2/A offset 1980 west 3600 south 3000 up, 2/A offset 1980 west 3613 south 3000 up, 2/A offset 1980 west 3613 south 3090 up, 1/A offset 2350 east 3613 south 3090 up, 1/A offset 2350 east 3613 south 3000 up, 1/A offset 2350 east 3600 south 3000 up and 1/A offset 2350 east 3600 south 2990 up; 2Gm0kDwlFOFi7IN1gnMSec
+    # Circuit E3, 15 A: the lighting of the desks, south side.
+    device LIN-e-1 of LIN, at 2/O offset 200 west 1400 north, base 2870; 0hcx7Fb0SwrZnlaIPsZ4Yq
+    device LIN-e-2 of LIN, at 2/O offset 4400 west 1400 north, base 2870; 1QzvTmWcMZKT3wcOLE61Ql
+    device LIN-e-3 of LIN, at 2/O offset 4400 west 3700 north, base 2870; 1etTbtEIJYieL3FlqczXCm
+    device LIN-e-4 of LIN, at 2/O offset 200 west 3700 north, base 2870; 36scpUdBQQ54hiGzsfoo96
+    cable EM-e-3 of EM, along 2/O offset 3236 east 3802 north 1580 up, 2/O offset 3236 east 3802 north 3090 up, 2/O offset 3119 east 3802 north 3090 up, 2/O offset 3119 east 3802 north 3000 up, 2/O offset 3119 east 1413 north 3000 up, 2/O offset 3119 east 1413 north 3090 up, 2/O offset 200 west 1413 north 3090 up, 2/O offset 200 west 1413 north 3000 up, 2/O offset 200 west 1400 north 3000 up, 2/O offset 200 west 1400 north 2942 up, 2/O offset 230 west 1400 north 2972 up, 2/O offset 230 west 1400 north 3000 up, 2/O offset 230 west 1387 north 3000 up, 2/O offset 230 west 1387 north 3090 up, 2/O offset 4400 west 1387 north 3090 up, 2/O offset 4400 west 1387 north 3000 up, 2/O offset 4400 west 1400 north 3000 up, 2/O offset 4400 west 1400 north 2942 up, 2/O offset 4400 west 1418 north 2972 up, 2/O offset 4400 west 1418 north 3090 up, 2/O offset 4426 west 1418 north 3090 up, 2/O offset 4426 west 1418 north 3000 up, 2/O offset 4426 west 3700 north 3000 up, 2/O offset 4426 west 3700 north 3090 up, 2/O offset 4400 west 3700 north 3090 up, 2/O offset 4400 west 3700 north 2942 up, 2/O offset 4382 west 3700 north 2972 up, 2/O offset 4382 west 3700 north 3000 up, 2/O offset 4382 west 3674 north 3000 up, 2/O offset 4382 west 3674 north 3090 up, 2/O offset 200 west 3674 north 3090 up, 2/O offset 200 west 3674 north 3000 up, 2/O offset 200 west 3700 north 3000 up and 2/O offset 200 west 3700 north 2942 up; 0MLiL1jo8HxVMcS7LMd5RB
+    # Circuit E4, 15 A: the lighting of the desks, north side.
+    device LIN-e-5 of LIN, at 2/A offset 200 west 2400 south, base 2870; 0_1$hkEFj6y4A5HgJ9LBlu
+    device LIN-e-6 of LIN, at 2/A offset 4400 west 2400 south, base 2870; 2wbklSgDprWU6ivD_gob0$
+    device LIN-e-7 of LIN, at 1/A offset 1200 east 2400 south, base 2870; 0UsTHveyaK3bmLwOnHW3Bk
+    cable EM-e-4 of EM, along 2/O offset 3236 east 3826 north 1580 up, 2/O offset 3236 east 3826 north 3090 up, 2/O offset 3314 east 3826 north 3090 up, 2/O offset 3314 east 3826 north 3000 up, 2/A offset 3314 east 2413 south 3000 up, 2/A offset 3314 east 2413 south 3090 up, 2/A offset 200 west 2413 south 3090 up, 2/A offset 200 west 2413 south 3000 up, 2/A offset 200 west 2400 south 3000 up, 2/A offset 200 west 2400 south 2942 up, 2/A offset 230 west 2400 south 2972 up, 2/A offset 230 west 2400 south 3000 up, 2/A offset 230 west 2413 south 3000 up, 2/A offset 230 west 2413 south 3090 up, 2/A offset 4400 west 2413 south 3090 up, 2/A offset 4400 west 2413 south 3000 up, 2/A offset 4400 west 2400 south 3000 up, 2/A offset 4400 west 2400 south 2942 up, 2/A offset 4430 west 2400 south 2972 up, 2/A offset 4430 west 2400 south 3000 up, 2/A offset 4430 west 2413 south 3000 up, 2/A offset 4430 west 2413 south 3090 up, 1/A offset 1200 east 2413 south 3090 up, 1/A offset 1200 east 2413 south 3000 up, 1/A offset 1200 east 2400 south 3000 up and 1/A offset 1200 east 2400 south 2942 up; 0v6byHKShAid0_rSsourEq
+    # Circuit E5, 15 A: the lighting of the meeting room.
+    device LIN-e-8 of LIN, at 3/O offset 4000 west 2400 north, base 2870; 07YAVa8sQfE9wIzvSe4wbk
+    device LIN-e-9 of LIN, at 3/O offset 1500 west 2400 north, base 2870; 06VwUZzw7acRZ2ep64nYnI
+    device LIN-e-10 of LIN, at 3/A offset 1500 west 2400 south, base 2870; 1Df9BsLNpWVTtmuVAEOn_v
+    device LIN-e-11 of LIN, at 3/A offset 4000 west 2400 south, base 2870; 09s0cKIxgSqY7JlNWYiFPZ
+    cable EM-e-5 of EM, along 2/O offset 3236 east 3850 north 1580 up, 2/O offset 3236 east 3850 north 3090 up, 2/O offset 3340 east 3850 north 3090 up, 2/O offset 3340 east 3850 north 3000 up, 2/O offset 3340 east 2413 north 3000 up, 2/O offset 3340 east 2413 north 3090 up, 3/O offset 4000 west 2413 north 3090 up, 3/O offset 4000 west 2413 north 3000 up, 3/O offset 4000 west 2400 north 3000 up, 3/O offset 4000 west 2400 north 2942 up, 3/O offset 3970 west 2400 north 2972 up, 3/O offset 3970 west 2400 north 3000 up, 3/O offset 3970 west 2387 north 3000 up, 3/O offset 3970 west 2387 north 3090 up, 3/O offset 1500 west 2387 north 3090 up, 3/O offset 1500 west 2387 north 3000 up, 3/O offset 1500 west 2400 north 3000 up, 3/O offset 1500 west 2400 north 2942 up, 3/O offset 1500 west 2418 north 2972 up, 3/O offset 1500 west 2418 north 3090 up, 3/O offset 1526 west 2418 north 3090 up, 3/O offset 1526 west 2418 north 3000 up, 3/A offset 1526 west 2400 south 3000 up, 3/A offset 1526 west 2400 south 3090 up, 3/A offset 1500 west 2400 south 3090 up, 3/A offset 1500 west 2400 south 2942 up, 3/A offset 1518 west 2400 south 2972 up, 3/A offset 1518 west 2400 south 3090 up, 3/A offset 1557 west 2400 south 3090 up, 3/A offset 1557 west 2400 south 3000 up, 3/A offset 1557 west 2413 south 3000 up, 3/A offset 1557 west 2413 south 3090 up, 3/A offset 4000 west 2413 south 3090 up, 3/A offset 4000 west 2413 south 3000 up, 3/A offset 4000 west 2400 south 3000 up and 3/A offset 4000 west 2400 south 2942 up; 0N0PgmY67EuJSlt_cayMl9
+    # Circuit E6, 20 A: the receptacles of the meeting room.
+    device PD-e-1 of PD, at 2/O offset 3245.5 east 1100 north, base 300, turned 90; 3syDI7mcX6aF5ffi_gwXX0
+    device PD-e-2 of PD, at 2/A offset 4500 east 473.5 south, base 300; 0CFYeFEwMHpKM_2ekhTGcT
+    cable EM-e-6 of EM, along 2/O offset 3236 east 3874 north 1580 up, 2/O offset 3236 east 3874 north 3090 up, 2/O offset 3095.5 east 3874 north 3090 up, 2/O offset 3095.5 east 3874 north 3000 up, 2/O offset 3095.5 east 1100 north 3000 up, 2/O offset 3095.5 east 1100 north 3090 up, 2/O offset 3225.5 east 1100 north 3090 up, 2/O offset 3225.5 east 1100 north 485 up, 2/O offset 3245.5 east 1100 north 357.5 up, 2/O offset 3225.5 east 1130 north 485 up, 2/O offset 3225.5 east 1130 north 3090 up, 2/O offset 3368.5 east 1130 north 3090 up, 2/O offset 3368.5 east 1130 north 3000 up, 2/A offset 3368.5 east 514 south 3000 up, 2/A offset 3368.5 east 514 south 3090 up, 2/A offset 4500 east 514 south 3090 up, 2/A offset 4500 east 514 south 3000 up, 2/A offset 4500 east 359 south 3000 up, 2/A offset 4500 east 359 south 485 up and 2/A offset 4500 east 473.5 south 357.5 up; 2q61wmMfeZsUJyApt7Xtha
 
 on toiture
     # The roof of the hall and its equipment.
@@ -1740,3 +2126,10 @@ on toiture
     device RT-2 of RT, at 5/A offset 4500 east 9000 north, base 344; 1RMXeh3ZsYV2lh0$bd6kfZ
     device RT-3 of RT, at 2/B offset 4500 east 9000 north, base 344; 2DUwSkoN2oDSVaAifeRBb0
     device RT-4 of RT, at 5/B offset 4500 east 9000 north, base 344; 1mtXX4soomwQdfO8SpbSI8
+    device AVT-1 of AVT, at 1/B offset 370 east 300 south, base 330; 0L$BvKGtZmOB3ylshpK2Y3
+    device AVT-2 of AVT, at 2/B offset 370 east 300 south, base 330; 1gydnoxJH7vLt$WUf5Y0re
+    device AVT-3 of AVT, at 3/B offset 370 east 300 south, base 330; 3MF0wz$lf9kMYHo3SKR7yw
+    device AVT-4 of AVT, at 4/B offset 370 east 300 south, base 330; 3JDdMV0arseebcbY_g$eeU
+    device AVT-5 of AVT, at 5/B offset 370 east 300 south, base 330; 3B0vK7kfg2AsuV1$UoZUNf
+    device AVT-6 of AVT, at 6/B offset 370 east 300 south, base 330; 2CWTDFgBgaNGZHJcLhIJRi
+    device AVT-7 of AVT, at 7/B offset 370 west 300 south, base 330; 3SRMoFrZi1QLQNG1qNZUSm
