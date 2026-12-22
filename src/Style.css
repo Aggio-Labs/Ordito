@@ -277,16 +277,17 @@ select.button {
     opacity: 0;
 }
 
-/* The workspace: the text of the project beside the 3D view, or above it on a narrow screen */
+/* The workspace: the navigator or the text of the project beside the 3D view, or above it on a narrow screen */
 .workspace {
     display: flex;
     min-height: 0;
     overflow: hidden;
 }
 
-.text-pane {
+/* The pane: the navigator, or the text, which takes more room */
+.pane {
     display: flex;
-    flex: 0 0 min(46%, 46rem);
+    flex: 0 0 min(36%, 22rem);
     flex-direction: column;
     min-width: 0;
     min-height: 0;
@@ -295,8 +296,156 @@ select.button {
     background: var(--surface);
 }
 
-.text-pane[hidden] {
+.pane:has(#navigator[hidden]) {
+    flex-basis: min(46%, 46rem);
+}
+
+.pane[hidden],
+.navigator[hidden],
+.editor[hidden] {
     display: none;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+    flex: 1;
+    min-height: 2.75rem;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font: inherit;
+    color: var(--ink-soft);
+    cursor: pointer;
+    background: transparent;
+}
+
+.tabs button[aria-pressed="true"] {
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* The navigator: groups that fold, and lines as high as a finger */
+.navigator {
+    flex: 1;
+    min-height: 0;
+    padding: 0.25rem 0.5rem 1rem;
+    overflow: auto;
+    font-size: 0.9375rem;
+
+    /* A double touch frames an element, and does not enlarge the page */
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.navigator p {
+    margin: 0.75rem 0.5rem;
+    color: var(--ink-soft);
+}
+
+.navigator summary,
+.navigator button {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    border: none;
+    border-radius: var(--radius);
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    background: transparent;
+}
+
+.navigator summary {
+    font-weight: 600;
+    list-style: none;
+}
+
+.navigator summary::-webkit-details-marker {
+    display: none;
+}
+
+/* The arrow of a group, turned down once it is open */
+.navigator summary::before {
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin: 0 0.2rem;
+    border: solid var(--ink-soft);
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: rotate(-45deg);
+}
+
+.navigator details[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.navigator details details {
+    margin-left: 1rem;
+}
+
+.navigator details details summary {
+    font-weight: 400;
+}
+
+.navigator details > button {
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+    justify-content: center;
+    width: calc(100% - 1.3rem);
+    margin-left: 1.3rem;
+}
+
+.navigator span,
+.navigator small {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.navigator small {
+    font-weight: 400;
+    color: var(--ink-soft);
+}
+
+.navigator summary small {
+    margin-left: auto;
+}
+
+.navigator button[aria-current] {
+    color: #fff;
+    background: var(--accent);
+}
+
+.navigator button[aria-current] small {
+    color: #fff;
+}
+
+.navigator .hidden-item {
+    opacity: 0.45;
+}
+
+@media (hover: hover) {
+    .navigator summary:hover,
+    .navigator button:not([aria-current]):hover {
+        background: var(--paper);
+    }
+}
+
+.tabs button:focus-visible,
+.navigator summary:focus-visible,
+.navigator button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
 }
 
 .editor {
@@ -577,6 +726,11 @@ select.button {
     user-select: text;
 }
 
+/* The second touch of a double one goes through to the view, where the panel has just come */
+.details.is-new {
+    pointer-events: none;
+}
+
 .details-close {
     float: right;
     width: 2.5rem;
@@ -811,13 +965,14 @@ select.button {
     color: var(--error);
 }
 
-/* A narrow screen, a phone held upright: the text above the view, and the bar wraps */
+/* A narrow screen, a phone held upright: the pane above the view, and the bar wraps */
 @media (width <= 50rem) {
     .workspace {
         flex-direction: column;
     }
 
-    .text-pane {
+    .pane,
+    .pane:has(#navigator[hidden]) {
         flex: 0 0 45%;
         border-right: none;
         border-bottom: 1px solid var(--line);

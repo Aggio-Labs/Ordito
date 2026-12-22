@@ -68,7 +68,7 @@
                 <h1><a id="to-home" href="#">Ordito</a></h1>
                 <p id="project-name" class="project-name"></p>
             </div>
-            <button id="toggle-text" class="button" type="button" aria-pressed="true">Texte</button>
+            <button id="toggle-pane" class="button" type="button" aria-pressed="true">Navigateur</button>
             <select id="example" class="button" aria-label="Exemples"></select>
             <select id="levels" class="button" aria-label="Étages"></select>
             <label id="open" class="button primary" for="file">
@@ -80,8 +80,13 @@
             <button id="fit" class="button" type="button" disabled>Voir tout</button>
         </header>
         <main class="workspace">
-            <section id="text-pane" class="text-pane">
-                <div id="editor" class="editor"></div>
+            <section id="pane" class="pane">
+                <div class="tabs">
+                    <button id="navigator-tab" type="button" aria-pressed="true">Navigateur</button>
+                    <button id="text-tab" type="button" aria-pressed="false">Texte</button>
+                </div>
+                <div id="navigator" class="navigator"></div>
+                <div id="editor" class="editor" hidden></div>
                 <ul id="problems" class="problems"></ul>
             </section>
             <div id="view" class="view">
@@ -131,7 +136,7 @@
                 </aside>
                 <div id="empty" class="empty">
                     <p id="empty-title" class="empty-title">Aucun modèle ouvert</p>
-                    <p id="empty-hint">Écrivez un projet à gauche, ou ouvrez un fichier .vbm ou IFC.</p>
+                    <p id="empty-hint">Écrivez un projet dans l'onglet Texte, ou ouvrez un fichier .vbm ou IFC.</p>
                 </div>
             </div>
         </main>

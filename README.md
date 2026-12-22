@@ -57,25 +57,28 @@ repository of its own, one that exists, or stays on the device. *Save* then
 writes a version (a commit) in the repository, never over a change made
 elsewhere without asking.
 
-In a project, the left side holds its text in [Voice Building
-Modeling](Language/README.md): each change shows in 3D on the right, and the
-problems found are listed under the text. *Examples* also holds Fallingwater by
-Frank Lloyd Wright, with its site and its furniture; the list beside it cuts the
-house at a level. *Open* takes a `.vbm` project or an IFC model, *Save*
-downloads the text of one kept on the device, and *Claude* lets [Claude change
-the project](Connector/README.md) while the 3D view follows. Over the 3D view,
-one finger or the mouse turns the camera on itself, two fingers or the right
-button slide it, a pinch or the wheel brings it closer, and the keyboard flies
-it through everything. The settings on the view turn on two sticks: a finger on
-the left half then moves the camera and one on the right half turns it, each
-from where it lands, of the sensitivity you set, and the pinch is off. *Cut*
-opens a bubble around the camera, of the range you set, that shows the inside of
-the walls it goes through, layer by layer; *Walk* visits the model on foot, with
-the sticks or with the keyboard and the mouse, and *Go through* lets one pass
-the walls where there is no door; a touch on an element shows its data and its
-layers, each of which can be hidden; *Visibility* ticks what is shown, by kind,
-level, layer or type. On a tablet or a phone on the same network, `npm run dev
--- --host` gives an address to open there.
+In a project, the left side holds its navigator: its levels, the kinds of
+elements of each, the elements and the types. A click on one marks it in the 3D
+view, even behind a wall, and shows its data; a double click, there or in the
+view, brings the camera to it. The *Text* tab beside it holds the text of the
+project in [Voice Building Modeling](Language/README.md): each change shows in
+3D, and the problems found are listed under it. *Examples* also holds
+Fallingwater by Frank Lloyd Wright, with its site and its furniture; the list
+beside it cuts the house at a level. *Open* takes a `.vbm` project or an IFC
+model, *Save* downloads the text of one kept on the device, and *Claude* lets
+[Claude change the project](Connector/README.md) while the 3D view follows. Over
+the 3D view, one finger or the mouse turns the camera on itself, two fingers or
+the right button slide it, a pinch or the wheel brings it closer, and the
+keyboard flies it through everything. The settings on the view turn on two
+sticks: a finger on the left half then moves the camera and one on the right
+half turns it, each from where it lands, of the sensitivity you set, and the
+pinch is off. *Cut* opens a bubble around the camera, of the range you set, that
+shows the inside of the walls it goes through, layer by layer; *Walk* visits the
+model on foot, with the sticks or with the keyboard and the mouse, and *Go
+through* lets one pass the walls where there is no door; a touch on an element
+shows its data and its layers, each of which can be hidden; *Visibility* ticks
+what is shown, by kind, level, layer or type. On a tablet or a phone on the same
+network, `npm run dev -- --host` gives an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).
