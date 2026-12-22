@@ -27,9 +27,10 @@ place costs a person working alone far less than three apps.*
   described in [Language/README.md](../Language/README.md), with its grammar
   for Tree-sitter in `Language/Grammar`, read and checked by `src/Language`;
   the YAML format and its check stay until the language takes its place
-  everywhere. A change of the language changes its
-  README in both languages, its grammar, its tests and its examples together,
-  and `npm run grammar:test` passes.
+  everywhere. A change of the language changes its README in both languages, its
+  grammar, its words (`src/Language/Words.ts`), its tests and its examples
+  together, and `npm run grammar:test` and `npm run language:test` pass;
+  `npm run vbm:format -- <files>` formats the examples.
 - IFC is the format of exchange: read to show a model on a site, written to
   give a model to another tool. Its vocabulary (the classes, the `GlobalId`) is
   the one of the format, so the export loses as little as it can. It is

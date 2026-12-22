@@ -3,20 +3,10 @@
 // name, written in the 22 characters of IFC
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
-/** The 64 digits of a guid of IFC. */
-const digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$'
+import { digits } from '../Language/Guid.ts'
 
 /** What the guid of a project that has none is worked out from. */
 export const orditoGuid = '1vB4C_QFr5ZuHgkDqQ_VJf'
-
-/**
- * Whether a guid can be one of IFC: 22 of its digits, which hold 128 bits.
- *
- * @param guid - The guid as it is written.
- */
-export function isGuid(guid: string | undefined): guid is string {
-    return guid !== undefined && /^[0-3][0-9A-Za-z_$]{21}$/.test(guid)
-}
 
 /**
  * Works out a guid from another one and a name.

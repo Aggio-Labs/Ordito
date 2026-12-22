@@ -203,6 +203,14 @@ interface Words {
     notIfc: string
     failed: (reason: string) => string
     fit: string
+    format: string
+    formatHint: string
+    formatted: string
+    formattedAlready: string
+    /** The button that writes the project in a language. */
+    translate: Record<'fr' | 'en', string>
+    translateHint: string
+    translated: Record<'fr' | 'en', string>
     text: string
     textHint: string
     example: string
@@ -303,6 +311,16 @@ const french: Words = {
     notIfc: "Ce fichier n'est pas un IFC.",
     failed: (reason) => `Le modèle n'a pas pu être ouvert : ${reason}`,
     fit: 'Voir tout',
+    format: 'Mettre en forme',
+    formatHint: 'Aligner les lignes et donner un identifiant IFC à chaque nouvel objet ; Enregistrer le fait aussi',
+    formatted: 'Le texte est mis en forme.',
+    formattedAlready: 'Le texte est déjà en forme.',
+    translate: { fr: 'Traduire en français', en: 'Traduire en anglais' },
+    translateHint: 'Traduire les mots du langage ; les textes entre parenthèses et les commentaires restent tels quels',
+    translated: {
+        fr: 'Le projet est en français. Les textes entre parenthèses et les commentaires restent à traduire.',
+        en: 'Le projet est en anglais. Les textes entre parenthèses et les commentaires restent à traduire.',
+    },
     text: 'Texte',
     textHint: 'Lire et écrire le texte du projet',
     example: 'Exemples',
@@ -697,6 +715,17 @@ const english: Words = {
     notIfc: 'This file is not an IFC.',
     failed: (reason) => `The model could not be opened: ${reason}`,
     fit: 'Show all',
+    format: 'Format',
+    formatHint: 'Line the text up and give an IFC identifier to each new object; Save does it too',
+    formatted: 'The text is formatted.',
+    formattedAlready: 'The text is formatted already.',
+    translate: { fr: 'Translate to French', en: 'Translate to English' },
+    translateHint:
+        'Translate the words of the language; the texts between parentheses and the comments stay as they are',
+    translated: {
+        fr: 'The project is in French. The texts between parentheses and the comments are left to translate.',
+        en: 'The project is in English. The texts between parentheses and the comments are left to translate.',
+    },
     text: 'Text',
     textHint: 'Read and write the text of the project',
     example: 'Examples',

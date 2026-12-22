@@ -481,8 +481,8 @@ type meuble TP (Tapis)
 au sous-sol
     # La fondation : semelle sous le gel, mur de 200 mm, dalle flottante isolée dessous.
     semelle SE-1 en SE, le long de A/1 décalé 100 est 100 nord, E/1 décalé 100 ouest 100 nord,
-        E/3 décalé 100 ouest 100 sud,
-        A/3 décalé 100 est 100 sud et A/1 décalé 100 est 100 nord, base -352; 2Tgm86dQDbijTx4Hb9xMwh
+            E/3 décalé 100 ouest 100 sud,
+            A/3 décalé 100 est 100 sud et A/1 décalé 100 est 100 nord, base -352; 2Tgm86dQDbijTx4Hb9xMwh
     mur MF-S en MF, de A/1 à E/1, structure sur l'axe, hauteur 2503, base -152; 0O7UuBTpKyr3cOATlTYNiG
     mur MF-E en MF, de E/1 à E/3, structure sur l'axe, hauteur 2503, base -152; 2kpPpPcIPlgTuq4t_87FQb
     mur MF-N en MF, de E/3 à A/3, structure sur l'axe, hauteur 2503, base -152; 1JrhZ6BAiOQeySmzbeXod5
@@ -497,119 +497,119 @@ au sous-sol
     mur MI-N en MI, de E/3 décalé 200 ouest 200 sud à A/3 décalé 200 est 200 sud, face extérieure sur l'axe, hauteur 2370; 25t3ed$$FP9_4f$kKIbxv3
     mur MI-O en MI, de A/3 décalé 200 est 200 sud à A/1 décalé 200 est 200 nord, face extérieure sur l'axe, hauteur 2370; 3skT9edrBx5kSVHblWgVhj
     dalle DB-1 en DB, contour A/1 décalé 200 est 200 nord, E/1 décalé 200 ouest 200 nord,
-        E/3 décalé 200 ouest 200 sud et A/3 décalé 200 est 200 sud, dessus à 0; 08SS0AaNiyQ5Yut7VQYgR1
+            E/3 décalé 200 ouest 200 sud et A/3 décalé 200 est 200 sud, dessus à 0; 08SS0AaNiyQ5Yut7VQYgR1
     dalle GR-1 en GR, contour A/1 décalé 350 est 350 nord, E/1 décalé 350 ouest 350 nord,
-        E/3 décalé 350 ouest 350 sud et A/3 décalé 350 est 350 sud, dessus à -152; 3zBuizuqcoZw_7yEd2GgwR
+            E/3 décalé 350 ouest 350 sud et A/3 décalé 350 est 350 sud, dessus à -152; 3zBuizuqcoZw_7yEd2GgwR
         trémie GT-1, contour A/2 décalé 1650 est 450 sud, B/2 décalé 1650 ouest 450 sud,
-            B/2 décalé 1650 ouest 450 nord et A/2 décalé 1650 est 450 nord; 26wQSw$e$8uabTCckmrL0t
+                B/2 décalé 1650 ouest 450 nord et A/2 décalé 1650 est 450 nord; 26wQSw$e$8uabTCckmrL0t
         trémie GT-2, contour B/2 décalé 350 ouest 450 sud, C/2 décalé 360 est 450 sud,
-            C/2 décalé 360 est 450 nord et B/2 décalé 350 ouest 450 nord; 2ybK017M9WyNN0cINWH3po
+                C/2 décalé 360 est 450 nord et B/2 décalé 350 ouest 450 nord; 2ybK017M9WyNN0cINWH3po
         trémie GT-3, contour D/2 décalé 690 est 450 sud, D/2 décalé 1590 est 450 sud,
-            D/2 décalé 1590 est 450 nord et D/2 décalé 690 est 450 nord; 32QBLNHxbMkDMqaG0935Ew
+                D/2 décalé 1590 est 450 nord et D/2 décalé 690 est 450 nord; 32QBLNHxbMkDMqaG0935Ew
     massif SI-1 en beton, contour A/2 décalé 1650 est 450 sud, B/2 décalé 1650 ouest 450 sud,
-        B/2 décalé 1650 ouest 450 nord et A/2 décalé 1650 est 450 nord, hauteur 300, base -452; 1yDkykwBTUOaDfYJqxmzK9
+            B/2 décalé 1650 ouest 450 nord et A/2 décalé 1650 est 450 nord, hauteur 300, base -452; 1yDkykwBTUOaDfYJqxmzK9
     massif SI-2 en beton, contour B/2 décalé 350 ouest 450 sud, C/2 décalé 360 est 450 sud,
-        C/2 décalé 360 est 450 nord et B/2 décalé 350 ouest 450 nord, hauteur 300, base -452; 1yVogz8rh7OR$U2RnKbs3g
+            C/2 décalé 360 est 450 nord et B/2 décalé 350 ouest 450 nord, hauteur 300, base -452; 1yVogz8rh7OR$U2RnKbs3g
     massif SI-3 en beton, contour D/2 décalé 690 est 450 sud, D/2 décalé 1590 est 450 sud,
-        D/2 décalé 1590 est 450 nord et D/2 décalé 690 est 450 nord, hauteur 300, base -452; 2P5YHO27D9ONrt3bhg8ytp
+            D/2 décalé 1590 est 450 nord et D/2 décalé 690 est 450 nord, hauteur 300, base -452; 2P5YHO27D9ONrt3bhg8ytp
     poteau PA-1 en PA, à A/2 décalé 2100 est, hauteur 2389; 1yYyE8uFXBw96m9I_0zdSs
     poteau PA-2 en PA, à B/2 décalé 50 ouest, hauteur 2389; 0X321Kqq6P6SQogzy2Uspa
     poteau PA-3 en PA, à C/2 décalé 60 est, hauteur 2389; 2pw1SgLITP5r11UBNCOWR7
     poteau PA-4 en PA, à D/2 décalé 1140 est, hauteur 2389; 3JmFLnoMf3jswbkFCqoo9o
     # Le drain français, dans sa pierre, puis le remblai jusqu'à 211 mm sous le dessus du béton.
     dalle GD-1 en GD, contour A/1 décalé 600 ouest 600 sud, E/1 décalé 600 est 600 sud,
-        E/3 décalé 600 est 600 nord et A/3 décalé 600 ouest 600 nord, dessus à -52; 3wFcvbUT3c$5c8DV7d$Han
+            E/3 décalé 600 est 600 nord et A/3 décalé 600 ouest 600 nord, dessus à -52; 3wFcvbUT3c$5c8DV7d$Han
         trémie GT-4, contour A/1 décalé 150 ouest 150 sud, E/1 décalé 150 est 150 sud,
-            E/3 décalé 150 est 150 nord et A/3 décalé 150 ouest 150 nord; 1dMnFIb0tfffTYKzDMStJs
+                E/3 décalé 150 est 150 nord et A/3 décalé 150 ouest 150 nord; 1dMnFIb0tfffTYKzDMStJs
     tuyau DF-1 en DF, le long de A/1 décalé 300 ouest 300 sud, E/1 décalé 300 est 300 sud,
-        E/3 décalé 300 est 300 nord,
-        A/3 décalé 300 ouest 300 nord et A/1 décalé 300 ouest 300 sud, base -270; 2Nl4fozwv2Nh$6gmlBge6K
+            E/3 décalé 300 est 300 nord,
+            A/3 décalé 300 ouest 300 nord et A/1 décalé 300 ouest 300 sud, base -270; 2Nl4fozwv2Nh$6gmlBge6K
     # La lisse d'assise, boulonnée au béton, porte la solive de rive.
     lisse LA-1 en LA, le long de A/1, E/1, E/3,
-        A/3 et A/1, face extérieure sur l'axe, base 2351; 3gZ_64KWoCh2a$P37i2sF$
+            A/3 et A/1, face extérieure sur l'axe, base 2351; 3gZ_64KWoCh2a$P37i2sF$
     ancrage BA-1 en BA, le long de A/1 décalé 70 est 70 nord, E/1 décalé 70 ouest 70 nord,
-        E/3 décalé 70 ouest 70 sud,
-        A/3 décalé 70 est 70 sud et A/1 décalé 70 est 70 nord, base 2140, aux 1700; 1QjVGmwIlb1MqIqKLYWdyD
+            E/3 décalé 70 ouest 70 sud,
+            A/3 décalé 70 est 70 sud et A/1 décalé 70 est 70 nord, base 2140, aux 1700; 1QjVGmwIlb1MqIqKLYWdyD
     escalier ES-1 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'au rdc, 14 marches; 1Kw6dmiMo1Sq8YNV2YtiRQ
     # La plomberie : l'égout sous la dalle, puis l'eau sous les solives.
     tuyau EG-1 en AB3, le long de D/3 décalé 528 est 478 sud -300 haut et D/1 décalé 528 est 2500 sud -500 haut; 3o$rQ$R1F02NeV4yDLWjbW
     tuyau EG-2 en AB1, le long de B/3 décalé 1312 ouest 478 sud 2640 haut,
-        B/3 décalé 1312 ouest 478 sud -240 haut et D/3 décalé 528 est 478 sud -300 haut; 2GN4r76$V4BGeRKVwQ32yW
+            B/3 décalé 1312 ouest 478 sud -240 haut et D/3 décalé 528 est 478 sud -300 haut; 2GN4r76$V4BGeRKVwQ32yW
     tuyau CO-1 en AB1, le long de D/3 décalé 528 est 478 sud -300 haut et D/3 décalé 528 est 478 sud 2640 haut; 3Y_DZjQXlLl5KZNHBn6O5y
     tuyau EV-1 en AB2, le long de E/2 décalé 500 ouest 1700 nord 2640 haut,
-        E/2 décalé 500 ouest 1700 nord 2310 haut,
-        D/2 décalé 528 est 1700 nord 2260 haut et D/3 décalé 528 est 478 sud 2220 haut; 1htQ9XELbC8cjMYsPyBatn
+            E/2 décalé 500 ouest 1700 nord 2310 haut,
+            D/2 décalé 528 est 1700 nord 2260 haut et D/3 décalé 528 est 478 sud 2220 haut; 1htQ9XELbC8cjMYsPyBatn
     tuyau EV-2 en AB2, le long de B/3 décalé 1312 ouest 1700 sud 2640 haut,
-        B/3 décalé 1312 ouest 1700 sud 2310 haut et B/3 décalé 1312 ouest 478 sud 2280 haut; 0_62qKJo_H0D$XkS6XVPNg
+            B/3 décalé 1312 ouest 1700 sud 2310 haut et B/3 décalé 1312 ouest 478 sud 2280 haut; 0_62qKJo_H0D$XkS6XVPNg
     appareil CE-1 en CE, à E/1 décalé 700 ouest 800 nord; 2Rpagp7DOH2zbgfzhSrfx6
     tuyau EF-1 en EF, le long de E/1 décalé 1600 ouest 2500 sud -500 haut,
-        E/1 décalé 1600 ouest 300 nord -500 haut, E/1 décalé 1600 ouest 420 nord -500 haut,
-        E/1 décalé 1600 ouest 420 nord 2330 haut et E/3 décalé 1600 ouest 800 sud 2330 haut; 2OWCY4k61cGtsGtQFA7q5g
+            E/1 décalé 1600 ouest 300 nord -500 haut, E/1 décalé 1600 ouest 420 nord -500 haut,
+            E/1 décalé 1600 ouest 420 nord 2330 haut et E/3 décalé 1600 ouest 800 sud 2330 haut; 2OWCY4k61cGtsGtQFA7q5g
     tuyau EF-2 en EF2, le long de E/1 décalé 1600 ouest 800 nord 2330 haut,
-        E/1 décalé 800 ouest 800 nord 2330 haut et E/1 décalé 800 ouest 800 nord 1500 haut; 28iU1gcRm_b4O$84Wm0ExS
+            E/1 décalé 800 ouest 800 nord 2330 haut et E/1 décalé 800 ouest 800 nord 1500 haut; 28iU1gcRm_b4O$84Wm0ExS
     tuyau EC-1 en EC, le long de E/1 décalé 600 ouest 800 nord 1500 haut,
-        E/1 décalé 600 ouest 800 nord 2270 haut,
-        E/1 décalé 1500 ouest 800 nord 2270 haut et E/3 décalé 1500 ouest 800 sud 2270 haut; 0PPBuIp6rLPdxvHihHJqWG
+            E/1 décalé 600 ouest 800 nord 2270 haut,
+            E/1 décalé 1500 ouest 800 nord 2270 haut et E/3 décalé 1500 ouest 800 sud 2270 haut; 0PPBuIp6rLPdxvHihHJqWG
     tuyau EF-3 en EF2, le long de E/2 décalé 1600 ouest 1800 nord 2330 haut,
-        E/2 décalé 450 ouest 1800 nord 2330 haut et E/2 décalé 450 ouest 1800 nord 3190 haut; 3h_4f_FohiULfYeIGuFYI3
+            E/2 décalé 450 ouest 1800 nord 2330 haut et E/2 décalé 450 ouest 1800 nord 3190 haut; 3h_4f_FohiULfYeIGuFYI3
     tuyau EF-4 en EF2, le long de E/3 décalé 1600 ouest 800 sud 2330 haut,
-        E/3 décalé 1600 ouest 620 sud 2330 haut,
-        D/3 décalé 470 est 620 sud 2330 haut et D/3 décalé 470 est 620 sud 5250 haut; 1ulklcXSicIA9UXx6x$wvK
+            E/3 décalé 1600 ouest 620 sud 2330 haut,
+            D/3 décalé 470 est 620 sud 2330 haut et D/3 décalé 470 est 620 sud 5250 haut; 1ulklcXSicIA9UXx6x$wvK
     tuyau EF-5 en EF2, le long de D/3 décalé 470 est 620 sud 2330 haut, B/3 décalé 1000 ouest 620 sud 2330 haut,
-        B/3 décalé 1000 ouest 1700 sud 2330 haut et B/3 décalé 1000 ouest 1700 sud 3190 haut; 0geWy5nKFqL9JT0rlZkWQi
+            B/3 décalé 1000 ouest 1700 sud 2330 haut et B/3 décalé 1000 ouest 1700 sud 3190 haut; 0geWy5nKFqL9JT0rlZkWQi
     tuyau EC-3 en EC2, le long de E/2 décalé 1500 ouest 1860 nord 2270 haut,
-        E/2 décalé 510 ouest 1860 nord 2270 haut et E/2 décalé 510 ouest 1860 nord 3190 haut; 2kTxprHQTdxN1Q5FB_6Sus
+            E/2 décalé 510 ouest 1860 nord 2270 haut et E/2 décalé 510 ouest 1860 nord 3190 haut; 2kTxprHQTdxN1Q5FB_6Sus
     tuyau EC-4 en EC2, le long de E/3 décalé 1500 ouest 800 sud 2270 haut,
-        E/3 décalé 1500 ouest 560 sud 2270 haut,
-        D/3 décalé 440 est 560 sud 2270 haut et D/3 décalé 440 est 560 sud 5250 haut; 0bjoJfEQfbsfFcabCN90Q3
+            E/3 décalé 1500 ouest 560 sud 2270 haut,
+            D/3 décalé 440 est 560 sud 2270 haut et D/3 décalé 440 est 560 sud 5250 haut; 0bjoJfEQfbsfFcabCN90Q3
     tuyau EC-5 en EC2, le long de D/3 décalé 440 est 560 sud 2270 haut, B/3 décalé 940 ouest 560 sud 2270 haut,
-        B/3 décalé 940 ouest 1700 sud 2270 haut et B/3 décalé 940 ouest 1700 sud 3190 haut; 19tg3OAqcn7C_5NbBSYI8_
+            B/3 décalé 940 ouest 1700 sud 2270 haut et B/3 décalé 940 ouest 1700 sud 3190 haut; 19tg3OAqcn7C_5NbBSYI8_
     # La ventilation : l'appareil est près du mur nord, ses deux bouches dehors à plus de 1.8 m.
     appareil VR-1 en VR, à A/3 décalé 1300 est 800 sud, base 1500; 3nhhRPlU5obDdDiQRLJU77
     conduit AF-1 en AF, le long de A/3 décalé 1088 est 800 sud 2100 haut,
-        A/3 décalé 1088 est 800 sud 2505 haut et A/3 décalé 1088 est 100 nord 2505 haut; 3WPoV0nrAtNtXmRrA_Ccyx
+            A/3 décalé 1088 est 800 sud 2505 haut et A/3 décalé 1088 est 100 nord 2505 haut; 3WPoV0nrAtNtXmRrA_Ccyx
     conduit AV-1 en AV, le long de A/3 décalé 1500 est 800 sud 2100 haut, A/3 décalé 1500 est 800 sud 2200 haut,
-        B/3 décalé 712 ouest 800 sud 2200 haut,
-        B/3 décalé 712 ouest 800 sud 2505 haut et B/3 décalé 712 ouest 100 nord 2505 haut; 0EZxZogYKYcX1CpynPROrC
+            B/3 décalé 712 ouest 800 sud 2200 haut,
+            B/3 décalé 712 ouest 800 sud 2505 haut et B/3 décalé 712 ouest 100 nord 2505 haut; 0EZxZogYKYcX1CpynPROrC
     appareil BE-1 en BE, à A/3 décalé 1088 est 150 nord, base 2405, tourné 180; 33klbAyQKe_BaRCfvY474y
     appareil BE-2 en BE, à B/3 décalé 712 ouest 150 nord, base 2405, tourné 180; 3Lyt6sjuKsjcegkUdJ6asG
     conduit AF-2 en AF, le long de A/3 décalé 1088 est 800 sud 1500 haut, A/3 décalé 1088 est 800 sud 1950 haut,
-        A/3 décalé 700 est 800 sud 1950 haut, A/2 décalé 700 est 400 nord 1950 haut,
-        B/2 décalé 1670 ouest 400 nord 1950 haut,
-        B/1 décalé 1670 ouest 773 nord 1950 haut et D/1 décalé 410 ouest 773 nord 1950 haut; 2tPpG2gG1bsItUl6bYhtF0
+            A/3 décalé 700 est 800 sud 1950 haut, A/2 décalé 700 est 400 nord 1950 haut,
+            B/2 décalé 1670 ouest 400 nord 1950 haut,
+            B/1 décalé 1670 ouest 773 nord 1950 haut et D/1 décalé 410 ouest 773 nord 1950 haut; 2tPpG2gG1bsItUl6bYhtF0
     conduit AV-2 en AV, le long de A/3 décalé 1500 est 800 sud 1500 haut, A/3 décalé 1500 est 800 sud 1350 haut,
-        A/3 décalé 1500 est 1458 sud 1350 haut,
-        B/3 décalé 1670 ouest 1458 sud 1350 haut et B/3 décalé 1670 ouest 1458 sud 2300 haut; 2lqSkuYTWNmBM$HU3BZr$5
+            A/3 décalé 1500 est 1458 sud 1350 haut,
+            B/3 décalé 1670 ouest 1458 sud 1350 haut et B/3 décalé 1670 ouest 1458 sud 2300 haut; 2lqSkuYTWNmBM$HU3BZr$5
     # L'électricité : le compteur dehors, le panneau au sous-sol, les circuits sous les solives.
     appareil PU-1 en PU, à A/1 décalé 405 est 1500 nord, base 900, tourné 90; 0wyWqzWZj68gRr7nxcrZ_T
 
 au rdc
     # La charpente du plancher : rive, poutre affleurante, solives, puis le support collé et vissé.
     lisse SR-R en SR, le long de A/1, E/1, E/3,
-        A/3 et A/1, face extérieure sur l'axe, base -251; 0AqCm$UFvsehWlPPFrO63d
+            A/3 et A/1, face extérieure sur l'axe, base -251; 0AqCm$UFvsehWlPPFrO63d
     lisse PL-R en PL, le long de A/2 décalé 38 est et E/2 décalé 38 ouest, base -251; 1m5VpniAX2OsaQt$SPTBHw
     dalle PS-R en PS, contour A/1 décalé 38 est 138 nord, E/1 décalé 38 ouest 138 nord,
-        E/2 décalé 38 ouest 67 sud et A/2 décalé 38 est 67 sud, solives de 1 à 3, dessus à -16; 2hRoDEf7BrUaLwOBejxLLC
+            E/2 décalé 38 ouest 67 sud et A/2 décalé 38 est 67 sud, solives de 1 à 3, dessus à -16; 2hRoDEf7BrUaLwOBejxLLC
     dalle PN-R en PN, contour A/2 décalé 38 est 67 nord, E/2 décalé 38 ouest 67 nord,
-        E/3 décalé 38 ouest 138 sud et A/3 décalé 38 est 138 sud, solives de 1 à 3, dessus à -16; 1ckwBEmUAlJ61B6twicTqW
+            E/3 décalé 38 ouest 138 sud et A/3 décalé 38 est 138 sud, solives de 1 à 3, dessus à -16; 1ckwBEmUAlJ61B6twicTqW
         trémie TR-R, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
-            C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 3b_BcejsfmuqVW9X3oko8J
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 3b_BcejsfmuqVW9X3oko8J
     dalle RS-R en PSR, contour A/1 décalé 38 est 38 nord, E/1 décalé 38 ouest 38 nord,
-        E/1 décalé 38 ouest 138 nord et A/1 décalé 38 est 138 nord, solives de 1 à 3, dessus à -16; 0wpE8fODmp$57lbcqUKT7S
+            E/1 décalé 38 ouest 138 nord et A/1 décalé 38 est 138 nord, solives de 1 à 3, dessus à -16; 0wpE8fODmp$57lbcqUKT7S
     dalle RN-R en PNR, contour A/3 décalé 38 est 138 sud, E/3 décalé 38 ouest 138 sud,
-        E/3 décalé 38 ouest 38 sud et A/3 décalé 38 est 38 sud, solives de 1 à 3, dessus à -16; 3IAT8lpeeDv33fzRgN0yrb
+            E/3 décalé 38 ouest 38 sud et A/3 décalé 38 est 38 sud, solives de 1 à 3, dessus à -16; 3IAT8lpeeDv33fzRgN0yrb
     lisse UR-R1 en UR, le long de A/1 décalé 126 est 138 nord et A/2 décalé 126 est 67 sud, base -251; 0QrZNlqvMEeOXF4J$KQY1S
     lisse UR-R2 en UR, le long de A/2 décalé 126 est 67 nord et A/3 décalé 126 est 138 sud, base -251; 0XxKJnWw0tZZ5JYRjkgR0g
     lisse UR-R3 en UR, le long de E/1 décalé 126 ouest 138 nord et E/2 décalé 126 ouest 67 sud, base -251; 2XHPQVevRZnn0UeFeW_qaX
     lisse UR-R4 en UR, le long de E/2 décalé 126 ouest 67 nord et E/3 décalé 126 ouest 138 sud, base -251; 0ihPrR2E2HoRdmUjZZmpsY
     dalle SP-R en SP, contour A/1, E/1, E/3 et A/3, dessus à 0; 1qy1X2ID6isq4T5WeafA92
         trémie TS-R, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
-            C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 35BPX2CIgShvnmSFXFjGK9
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 35BPX2CIgShvnmSFXFjGK9
     # Les lattes sous les solives du sous-sol, puis le parement qui descend devant la rive.
     dalle LC-1 en LC, contour A/1 décalé 200 est 200 nord, E/1 décalé 200 ouest 200 nord,
-        E/3 décalé 200 ouest 200 sud et A/3 décalé 200 est 200 sud, fourrures de A à E, dessus à -251; 2DIs2yYqmplrcdOlztv_lg
+            E/3 décalé 200 ouest 200 sud et A/3 décalé 200 est 200 sud, fourrures de A à E, dessus à -251; 2DIs2yYqmplrcdOlztv_lg
         trémie LT-1, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
-            C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 0M9ClS17ZvKsN0bUNSvins
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 0M9ClS17ZvKsN0bUNSvins
     mur MR-RS en MR, de A/1 à E/1, face intérieure sur l'axe, hauteur 300, base -300; 26VN_cRYiNvpKkryi60uii
     mur MR-RE en MR, de E/1 à E/3, face intérieure sur l'axe, hauteur 300, base -300; 1ws0nACKR5w6TJhkHdjE9d
     mur MR-RN en MR, de E/3 à A/3, face intérieure sur l'axe, hauteur 300, base -300; 0FpuaTscrOjg39qG2AEJiN
@@ -661,41 +661,41 @@ au rdc
     poteau PB-1 en PB, à D/2 décalé 1140 est, hauteur 2439; 0AYp$QLaGAXubVkt0czbaB
     # Les planchers finis et les plafonds, pièce par pièce, arrêtés contre les cloisons.
     dalle FR-salon en FE, contour A/1 décalé 173 est 173 nord, B/1 décalé 458 ouest 173 nord,
-        B/2 décalé 458 ouest 1800 sud, B/2 décalé 342 ouest 1800 sud, B/2 décalé 342 ouest 58 sud,
-        A/2 décalé 2100 est 58 sud, A/2 décalé 2100 est 58 nord, B/2 décalé 58 ouest 58 nord,
-        B/2 décalé 58 ouest 1342 nord, B/2 décalé 1728 ouest 1342 nord,
-        B/3 décalé 1728 ouest 173 sud et A/3 décalé 173 est 173 sud, dessus à 19; 1wHbUll7v2ZlbznSnlVrC$
+            B/2 décalé 458 ouest 1800 sud, B/2 décalé 342 ouest 1800 sud, B/2 décalé 342 ouest 58 sud,
+            A/2 décalé 2100 est 58 sud, A/2 décalé 2100 est 58 nord, B/2 décalé 58 ouest 58 nord,
+            B/2 décalé 58 ouest 1342 nord, B/2 décalé 1728 ouest 1342 nord,
+            B/3 décalé 1728 ouest 173 sud et A/3 décalé 173 est 173 sud, dessus à 19; 1wHbUll7v2ZlbznSnlVrC$
     dalle PR-salon en PF, contour A/1 décalé 173 est 173 nord, B/1 décalé 458 ouest 173 nord,
-        B/2 décalé 458 ouest 1800 sud, B/2 décalé 342 ouest 1800 sud, B/2 décalé 342 ouest 58 sud,
-        A/2 décalé 2100 est 58 sud, A/2 décalé 2100 est 58 nord, B/2 décalé 58 ouest 58 nord,
-        B/2 décalé 58 ouest 1342 nord, B/2 décalé 1728 ouest 1342 nord,
-        B/3 décalé 1728 ouest 173 sud et A/3 décalé 173 est 173 sud, fourrures de A à E, dessus à 2439; 0hA$cIpFgYiTjviL929pxw
+            B/2 décalé 458 ouest 1800 sud, B/2 décalé 342 ouest 1800 sud, B/2 décalé 342 ouest 58 sud,
+            A/2 décalé 2100 est 58 sud, A/2 décalé 2100 est 58 nord, B/2 décalé 58 ouest 58 nord,
+            B/2 décalé 58 ouest 1342 nord, B/2 décalé 1728 ouest 1342 nord,
+            B/3 décalé 1728 ouest 173 sud et A/3 décalé 173 est 173 sud, fourrures de A à E, dessus à 2439; 0hA$cIpFgYiTjviL929pxw
     dalle FR-entree en FC, contour B/1 décalé 342 ouest 173 nord, D/1 décalé 468 ouest 173 nord,
-        D/2 décalé 468 ouest 1800 sud,
-        D/2 décalé 468 ouest 58 sud et B/2 décalé 342 ouest 58 sud, dessus à 19; 3tTc0yy3TkBqwsQ7UcajLJ
+            D/2 décalé 468 ouest 1800 sud,
+            D/2 décalé 468 ouest 58 sud et B/2 décalé 342 ouest 58 sud, dessus à 19; 3tTc0yy3TkBqwsQ7UcajLJ
     dalle PR-entree en PF, contour B/1 décalé 342 ouest 173 nord, D/1 décalé 468 ouest 173 nord,
-        D/2 décalé 468 ouest 1800 sud,
-        D/2 décalé 468 ouest 58 sud et B/2 décalé 342 ouest 58 sud, fourrures de A à E, dessus à 2439; 3RVJSnBEGGifkIHcpnt0Ra
+            D/2 décalé 468 ouest 1800 sud,
+            D/2 décalé 468 ouest 58 sud et B/2 décalé 342 ouest 58 sud, fourrures de A à E, dessus à 2439; 3RVJSnBEGGifkIHcpnt0Ra
     dalle FR-repas en FE, contour D/1 décalé 352 ouest 173 nord, E/1 décalé 173 ouest 173 nord,
-        E/2 décalé 173 ouest 58 nord, C/2 décalé 58 est 58 nord, C/2 décalé 58 est 58 sud,
-        D/2 décalé 468 ouest 58 sud,
-        D/2 décalé 468 ouest 1800 sud et D/2 décalé 352 ouest 1800 sud, dessus à 19; 0SjvgLkO1ep55fyFKWLNxx
+            E/2 décalé 173 ouest 58 nord, C/2 décalé 58 est 58 nord, C/2 décalé 58 est 58 sud,
+            D/2 décalé 468 ouest 58 sud,
+            D/2 décalé 468 ouest 1800 sud et D/2 décalé 352 ouest 1800 sud, dessus à 19; 0SjvgLkO1ep55fyFKWLNxx
     dalle PR-repas en PF, contour D/1 décalé 352 ouest 173 nord, E/1 décalé 173 ouest 173 nord,
-        E/2 décalé 173 ouest 58 nord, C/2 décalé 58 est 58 nord, C/2 décalé 58 est 58 sud,
-        D/2 décalé 468 ouest 58 sud,
-        D/2 décalé 468 ouest 1800 sud et D/2 décalé 352 ouest 1800 sud, fourrures de A à E, dessus à 2439; 3kqYKRjNDGhS1Zfa2kuEuM
+            E/2 décalé 173 ouest 58 nord, C/2 décalé 58 est 58 nord, C/2 décalé 58 est 58 sud,
+            D/2 décalé 468 ouest 58 sud,
+            D/2 décalé 468 ouest 1800 sud et D/2 décalé 352 ouest 1800 sud, fourrures de A à E, dessus à 2439; 3kqYKRjNDGhS1Zfa2kuEuM
     dalle FR-cuisine en FC, contour C/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
-        E/3 décalé 173 ouest 173 sud, D/3 décalé 768 est 173 sud, D/3 décalé 768 est 800 sud,
-        D/3 décalé 282 est 800 sud, D/3 décalé 282 est 173 sud, B/3 décalé 58 est 173 sud,
-        B/3 décalé 58 est 966 sud et C/3 décalé 58 est 966 sud, dessus à 19; 0pbaRkD4KdackgsePtBNJE
+            E/3 décalé 173 ouest 173 sud, D/3 décalé 768 est 173 sud, D/3 décalé 768 est 800 sud,
+            D/3 décalé 282 est 800 sud, D/3 décalé 282 est 173 sud, B/3 décalé 58 est 173 sud,
+            B/3 décalé 58 est 966 sud et C/3 décalé 58 est 966 sud, dessus à 19; 0pbaRkD4KdackgsePtBNJE
     dalle PR-cuisine en PF, contour C/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
-        E/3 décalé 173 ouest 173 sud, D/3 décalé 768 est 173 sud, D/3 décalé 768 est 800 sud,
-        D/3 décalé 282 est 800 sud, D/3 décalé 282 est 173 sud, B/3 décalé 58 est 173 sud,
-        B/3 décalé 58 est 966 sud et C/3 décalé 58 est 966 sud, fourrures de A à E, dessus à 2439; 3fE61chtWQP8G5qBT7q4yk
+            E/3 décalé 173 ouest 173 sud, D/3 décalé 768 est 173 sud, D/3 décalé 768 est 800 sud,
+            D/3 décalé 282 est 800 sud, D/3 décalé 282 est 173 sud, B/3 décalé 58 est 173 sud,
+            B/3 décalé 58 est 966 sud et C/3 décalé 58 est 966 sud, fourrures de A à E, dessus à 2439; 3fE61chtWQP8G5qBT7q4yk
     dalle FR-eau en FC, contour B/2 décalé 1612 ouest 1458 nord, B/2 décalé 58 ouest 1458 nord,
-        B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, dessus à 19; 2JpAAbJ432Hm$nZewzCoGp
+            B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, dessus à 19; 2JpAAbJ432Hm$nZewzCoGp
     dalle PR-eau en PF, contour B/2 décalé 1612 ouest 1458 nord, B/2 décalé 58 ouest 1458 nord,
-        B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, fourrures de A à E, dessus à 2439; 0q9VR6r69t13m9YR9MxAYr
+            B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, fourrures de A à E, dessus à 2439; 0q9VR6r69t13m9YR9MxAYr
     escalier ES-2 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'à etage, 14 marches; 2ko7tF62eAjVljGDV6$orS
     escalier ES-3 en EX, de B/1 décalé 525 est 1300 sud à B/1 décalé 525 est 100 sud, hauteur 500, 3 marches, base -500; 1nhNONzVBjcK$h1w27dnPn
     # Les appareils sanitaires et la cuisine.
@@ -708,7 +708,7 @@ au rdc
     meuble FR-1 en FR, à C/2 décalé 450 est 1100 nord, tourné 90, base 19; 1k$vdUPQm_wjYp4a9HiGca
     appareil CH-1 en CH, à E/2 décalé 420 ouest 700 nord, base 1650, tourné 270; 14uZIB5qzMLtcqi3lMs76c
     conduit HT-1 en HT, le long de E/2 décalé 400 ouest 700 nord 1800 haut,
-        E/2 décalé 400 ouest 700 nord 2100 haut et E/2 décalé 150 est 700 nord 2100 haut; 09vCsUEVgz7MFx_SS$UEsZ
+            E/2 décalé 400 ouest 700 nord 2100 haut et E/2 décalé 150 est 700 nord 2100 haut; 09vCsUEVgz7MFx_SS$UEsZ
     appareil BE-3 en BE, à E/2 décalé 160 est 700 nord, base 2000, tourné 270; 0RxFKtRewvMFOrNTwsmm4p
     meuble SA-1 en SA, à A/2 décalé 2100 est 1000 sud, base 19; 3zuEdHYT_9b7eAtStTmzKJ
     meuble FA-1 en FA, à A/1 décalé 700 est 1400 nord, tourné 90, base 19; 30Lxh6zPV0jsL1yHzVBUcG
@@ -721,157 +721,157 @@ au rdc
     # La plomberie dans les cloisons : la colonne monte dans sa gaine, jusqu'au toit.
     tuyau CO-2 en AB1, le long de D/3 décalé 528 est 478 sud et D/3 décalé 528 est 478 sud 2690 haut; 0$DF0P62wyZ9rZaJWQM$iL
     tuyau EF-6 en EF2, le long de D/3 décalé 470 est 620 sud 2560 haut, D/3 décalé 1110 est 620 sud 2560 haut,
-        D/3 décalé 1110 est 220 sud 2560 haut et D/3 décalé 1110 est 220 sud 3240 haut; 3xcRWXFnoTKSEqsEafOMnW
+            D/3 décalé 1110 est 220 sud 2560 haut et D/3 décalé 1110 est 220 sud 3240 haut; 3xcRWXFnoTKSEqsEafOMnW
     tuyau EC-6 en EC2, le long de D/3 décalé 440 est 560 sud 2560 haut, D/3 décalé 1170 est 560 sud 2560 haut,
-        D/3 décalé 1170 est 220 sud 2560 haut et D/3 décalé 1170 est 220 sud 3240 haut; 0qZCYvENueyuzJf6k$vSwF
+            D/3 décalé 1170 est 220 sud 2560 haut et D/3 décalé 1170 est 220 sud 3240 haut; 0qZCYvENueyuzJf6k$vSwF
     # L'air frais monte aux chambres dans les cloisons ; l'air vicié vient des pièces d'eau.
     conduit AF-3 en AF, le long de B/2 décalé 1670 ouest 400 nord -690 haut et B/2 décalé 1670 ouest 1942 nord -690 haut; 03PPUBnIDM9aL5k7pTNWm_
     conduit AM-1 en AF1, le long de B/2 décalé 1670 ouest 1942 nord -690 haut,
-        B/2 décalé 1670 ouest 1942 nord 2560 haut,
-        B/2 décalé 1670 ouest 800 nord 2560 haut et B/2 décalé 1670 ouest 800 nord 2700 haut; 3yK0f$QY0r6TENRQwV2Pr7
+            B/2 décalé 1670 ouest 1942 nord 2560 haut,
+            B/2 décalé 1670 ouest 800 nord 2560 haut et B/2 décalé 1670 ouest 800 nord 2700 haut; 3yK0f$QY0r6TENRQwV2Pr7
     conduit AM-2 en AF1, le long de B/1 décalé 400 ouest 773 nord -690 haut,
-        B/1 décalé 400 ouest 773 nord 2560 haut,
-        B/2 décalé 400 ouest 1300 sud 2560 haut et B/2 décalé 400 ouest 1300 sud 2700 haut; 1QD6VQZhPbB1vt7vdclTZk
+            B/1 décalé 400 ouest 773 nord 2560 haut,
+            B/2 décalé 400 ouest 1300 sud 2560 haut et B/2 décalé 400 ouest 1300 sud 2700 haut; 1QD6VQZhPbB1vt7vdclTZk
     conduit AM-3 en AF1, le long de D/1 décalé 410 ouest 773 nord -690 haut,
-        D/1 décalé 410 ouest 773 nord 2560 haut,
-        D/1 décalé 410 ouest 1600 nord 2560 haut et D/1 décalé 410 ouest 1600 nord 2700 haut; 2WEoikz5i77My9LThpcq45
+            D/1 décalé 410 ouest 773 nord 2560 haut,
+            D/1 décalé 410 ouest 1600 nord 2560 haut et D/1 décalé 410 ouest 1600 nord 2700 haut; 2WEoikz5i77My9LThpcq45
     conduit AV-3 en AV1, le long de B/3 décalé 1670 ouest 1458 sud -340 haut,
-        B/3 décalé 1670 ouest 1458 sud 2250 haut et B/3 décalé 1600 ouest 1458 sud 2250 haut; 2NAzK7XlQbjNzYTx7A2GFD
+            B/3 décalé 1670 ouest 1458 sud 2250 haut et B/3 décalé 1600 ouest 1458 sud 2250 haut; 2NAzK7XlQbjNzYTx7A2GFD
     appareil GR-R1 en GR1, à B/3 décalé 1600 ouest 1458 sud, base 2175, tourné 90; 0PkQJuJk$YbgqZlqqlwySA
     # Les circuits : chacun part du panneau, passe sous les solives et monte dans le mur qu'il dessert.
     appareil CM-1 en CM, à A/1 décalé 170 ouest 700 nord, base 900, tourné 270; 1eioEbFeyQ8nVIfZEUIZLI
     câble BR-1 en BR, le long de A/1 décalé 170 ouest 700 nord 900 haut,
-        A/1 décalé 170 ouest 700 nord -700 haut,
-        A/1 décalé 420 est 700 nord -700 haut et A/1 décalé 420 est 1500 nord -700 haut; 0zaY9YI7lOscAYE77n5oI1
+            A/1 décalé 170 ouest 700 nord -700 haut,
+            A/1 décalé 420 est 700 nord -700 haut et A/1 décalé 420 est 1500 nord -700 haut; 0zaY9YI7lOscAYE77n5oI1
     câble E-1 en N14, le long de A/1 décalé 420 est 1500 nord -740 haut, A/1 décalé 420 est 1500 nord -330 haut,
-        A/2 décalé 420 est 300 sud -330 haut, B/2 décalé 900 ouest 300 sud -330 haut,
-        B/1 décalé 900 ouest 70 nord -330 haut, B/1 décalé 900 ouest 70 nord 358 haut,
-        A/1 décalé 650 est 70 nord 358 haut, A/1 décalé 70 est 70 nord 358 haut,
-        A/1 décalé 70 est 650 nord 358 haut et A/2 décalé 70 est 600 sud 358 haut; 0GeTE25EsMi3prWj7TFKAs
+            A/2 décalé 420 est 300 sud -330 haut, B/2 décalé 900 ouest 300 sud -330 haut,
+            B/1 décalé 900 ouest 70 nord -330 haut, B/1 décalé 900 ouest 70 nord 358 haut,
+            A/1 décalé 650 est 70 nord 358 haut, A/1 décalé 70 est 70 nord 358 haut,
+            A/1 décalé 70 est 650 nord 358 haut et A/2 décalé 70 est 600 sud 358 haut; 0GeTE25EsMi3prWj7TFKAs
     appareil PD-101 en PD, à B/1 décalé 900 ouest 196 nord, base 300, tourné 180; 1P_$$rk1l7RPo$JqZvC6Ui
     appareil PD-102 en PD, à A/1 décalé 650 est 196 nord, base 300, tourné 180; 20o_FXuMv82UtIRRmxTrPe
     appareil PD-103 en PD, à A/1 décalé 196 est 650 nord, base 300, tourné 90; 1asrx0CNzAfrWRaWIHZV8K
     appareil PD-104 en PD, à A/2 décalé 196 est 600 sud, base 300, tourné 90; 09ROuXe3Blw6FUQ2qM1158
     câble E-2 en N14, le long de A/1 décalé 420 est 1500 nord -752 haut, A/1 décalé 420 est 1500 nord -342 haut,
-        A/2 décalé 420 est 300 sud -342 haut, D/2 décalé 40 est 300 sud -342 haut,
-        D/1 décalé 40 est 70 nord -342 haut, D/1 décalé 40 est 70 nord 358 haut,
-        E/1 décalé 700 ouest 70 nord 358 haut, E/1 décalé 70 ouest 70 nord 358 haut,
-        E/1 décalé 70 ouest 900 nord 358 haut et E/2 décalé 70 ouest 600 sud 358 haut; 0nz2YXDWPtsYHFPDV6L7h5
+            A/2 décalé 420 est 300 sud -342 haut, D/2 décalé 40 est 300 sud -342 haut,
+            D/1 décalé 40 est 70 nord -342 haut, D/1 décalé 40 est 70 nord 358 haut,
+            E/1 décalé 700 ouest 70 nord 358 haut, E/1 décalé 70 ouest 70 nord 358 haut,
+            E/1 décalé 70 ouest 900 nord 358 haut et E/2 décalé 70 ouest 600 sud 358 haut; 0nz2YXDWPtsYHFPDV6L7h5
     appareil PD-105 en PD, à D/1 décalé 40 est 196 nord, base 300, tourné 180; 1zc2hNN_3oNKd7GodkLt2y
     appareil PD-106 en PD, à E/1 décalé 700 ouest 196 nord, base 300, tourné 180; 0rYPNPlxXZG0JykWCFfpf2
     appareil PD-107 en PD, à E/1 décalé 196 ouest 900 nord, base 300, tourné 270; 078$q3ZO9SFrzTb6Kjmwpg
     appareil PD-108 en PD, à E/2 décalé 196 ouest 600 sud, base 300, tourné 270; 1le7PZmPZchRbjflYxgBax
     câble E-3 en N12, le long de A/1 décalé 420 est 1500 nord -764 haut, A/1 décalé 420 est 1500 nord -354 haut,
-        A/2 décalé 420 est 300 sud -354 haut, E/2 décalé 70 ouest 300 sud -354 haut,
-        E/3 décalé 70 ouest 1200 sud -354 haut,
-        E/3 décalé 70 ouest 1200 sud 1058 haut et E/3 décalé 70 ouest 1800 sud 1058 haut; 0ydMHiANW3rXDMS5EIjtlZ
+            A/2 décalé 420 est 300 sud -354 haut, E/2 décalé 70 ouest 300 sud -354 haut,
+            E/3 décalé 70 ouest 1200 sud -354 haut,
+            E/3 décalé 70 ouest 1200 sud 1058 haut et E/3 décalé 70 ouest 1800 sud 1058 haut; 0ydMHiANW3rXDMS5EIjtlZ
     appareil PD-109 en PD, à E/3 décalé 196 ouest 1200 sud, base 1000, tourné 270; 1dV_Qwb$bBzPh3hAiO$Tbm
     appareil PD-110 en PD, à E/3 décalé 196 ouest 1800 sud, base 1000, tourné 270; 3mOV_cb4G3zX313olpSNDq
     câble E-4 en N12, le long de A/1 décalé 420 est 1500 nord -776 haut, A/1 décalé 420 est 1500 nord -366 haut,
-        A/2 décalé 420 est 300 sud -366 haut, E/2 décalé 70 ouest 300 sud -366 haut,
-        E/2 décalé 70 ouest 1140 nord -366 haut et E/2 décalé 70 ouest 1140 nord 1058 haut; 0RDSyFokJ3SoM6ymqlza9Z
+            A/2 décalé 420 est 300 sud -366 haut, E/2 décalé 70 ouest 300 sud -366 haut,
+            E/2 décalé 70 ouest 1140 nord -366 haut et E/2 décalé 70 ouest 1140 nord 1058 haut; 0RDSyFokJ3SoM6ymqlza9Z
     appareil PD-111 en PD, à E/2 décalé 196 ouest 1140 nord, base 1000, tourné 270; 21KZTG4kzQG0VlfplpN9cf
     câble E-5 en N14, le long de A/1 décalé 420 est 1500 nord -788 haut, A/1 décalé 420 est 1500 nord -378 haut,
-        A/2 décalé 420 est 300 sud -378 haut, A/2 décalé 70 est 300 sud -378 haut,
-        A/2 décalé 70 est 500 nord -378 haut,
-        A/2 décalé 70 est 500 nord 358 haut et A/3 décalé 70 est 600 sud 358 haut; 2iy9h2YfTbbnP8wjliPmMw
+            A/2 décalé 420 est 300 sud -378 haut, A/2 décalé 70 est 300 sud -378 haut,
+            A/2 décalé 70 est 500 nord -378 haut,
+            A/2 décalé 70 est 500 nord 358 haut et A/3 décalé 70 est 600 sud 358 haut; 2iy9h2YfTbbnP8wjliPmMw
     appareil PD-112 en PD, à A/2 décalé 196 est 500 nord, base 300, tourné 90; 2g4pB7pS373Zaz3L4M30lO
     appareil PD-113 en PD, à A/3 décalé 196 est 600 sud, base 300, tourné 90; 1Qx74qCO_iiuUvh_OeVxIH
     câble E-6 en N83, le long de A/1 décalé 420 est 1500 nord -800 haut, A/1 décalé 420 est 1500 nord -390 haut,
-        A/2 décalé 420 est 300 sud -390 haut, E/2 décalé 70 ouest 300 sud -390 haut,
-        E/2 décalé 70 ouest 600 nord -390 haut et E/2 décalé 70 ouest 600 nord 358 haut; 3a_6p37un53Mh_5qMHsTKp
+            A/2 décalé 420 est 300 sud -390 haut, E/2 décalé 70 ouest 300 sud -390 haut,
+            E/2 décalé 70 ouest 600 nord -390 haut et E/2 décalé 70 ouest 600 nord 358 haut; 3a_6p37un53Mh_5qMHsTKp
     câble E-7 en N103, le long de A/1 décalé 420 est 1500 nord -815 haut,
-        A/1 décalé 420 est 1500 nord -405 haut, A/2 décalé 420 est 300 sud -405 haut,
-        B/2 décalé 300 sud -405 haut,
-        B/2 décalé 1860 nord -405 haut et B/2 décalé 1860 nord 958 haut; 2TVklyeixDlVMJLOT2hU0U
+            A/1 décalé 420 est 1500 nord -405 haut, A/2 décalé 420 est 300 sud -405 haut,
+            B/2 décalé 300 sud -405 haut,
+            B/2 décalé 1860 nord -405 haut et B/2 décalé 1860 nord 958 haut; 2TVklyeixDlVMJLOT2hU0U
     appareil PE-101 en PE, à A/1 décalé 2100 est 210 nord, base 20, tourné 180; 33GhyZW3vewTGFhd8C85uK
     câble E-11 en N122, le long de A/1 décalé 420 est 1500 nord -830 haut,
-        A/1 décalé 420 est 1500 nord -420 haut, A/2 décalé 420 est 300 sud -420 haut,
-        B/2 décalé 1050 ouest 300 sud -420 haut, B/1 décalé 1050 ouest 70 nord -420 haut,
-        B/1 décalé 1050 ouest 70 nord 95 haut et A/1 décalé 2100 est 70 nord 95 haut; 1mCDQgnL6ikxzF$BFkm3Tp
+            A/1 décalé 420 est 1500 nord -420 haut, A/2 décalé 420 est 300 sud -420 haut,
+            B/2 décalé 1050 ouest 300 sud -420 haut, B/1 décalé 1050 ouest 70 nord -420 haut,
+            B/1 décalé 1050 ouest 70 nord 95 haut et A/1 décalé 2100 est 70 nord 95 haut; 1mCDQgnL6ikxzF$BFkm3Tp
     appareil PE-102 en PE, à A/2 décalé 210 est 1800 sud, base 20, tourné 90; 1gkAhnbpJyEBIFHfj4hzb5
     câble E-12 en N122, le long de A/1 décalé 420 est 1500 nord -842 haut,
-        A/1 décalé 420 est 1500 nord -432 haut, A/2 décalé 420 est 300 sud -432 haut,
-        A/2 décalé 70 est 300 sud -432 haut, A/2 décalé 70 est 750 sud -432 haut,
-        A/2 décalé 70 est 750 sud 95 haut et A/2 décalé 70 est 1800 sud 95 haut; 2LAkNFIGCOFCEcxaB3Z2DZ
+            A/1 décalé 420 est 1500 nord -432 haut, A/2 décalé 420 est 300 sud -432 haut,
+            A/2 décalé 70 est 300 sud -432 haut, A/2 décalé 70 est 750 sud -432 haut,
+            A/2 décalé 70 est 750 sud 95 haut et A/2 décalé 70 est 1800 sud 95 haut; 2LAkNFIGCOFCEcxaB3Z2DZ
     appareil PE-103 en PE, à D/1 décalé 1340 est 210 nord, base 20, tourné 180; 07cJ9r8H$gnS_2Kk0ZgbmR
     câble E-13 en N122, le long de A/1 décalé 420 est 1500 nord -854 haut,
-        A/1 décalé 420 est 1500 nord -444 haut, A/2 décalé 420 est 300 sud -444 haut,
-        E/2 décalé 950 ouest 300 sud -444 haut, E/1 décalé 950 ouest 70 nord -444 haut,
-        E/1 décalé 950 ouest 70 nord 95 haut et D/1 décalé 1340 est 70 nord 95 haut; 3ytxY$xG_oOsxUW_RDkndU
+            A/1 décalé 420 est 1500 nord -444 haut, A/2 décalé 420 est 300 sud -444 haut,
+            E/2 décalé 950 ouest 300 sud -444 haut, E/1 décalé 950 ouest 70 nord -444 haut,
+            E/1 décalé 950 ouest 70 nord 95 haut et D/1 décalé 1340 est 70 nord 95 haut; 3ytxY$xG_oOsxUW_RDkndU
     appareil PE-104 en PE, à E/2 décalé 210 ouest 1700 sud, base 20, tourné 270; 168GK13vXODWuza4elmVNv
     câble E-14 en N122, le long de A/1 décalé 420 est 1500 nord -866 haut,
-        A/1 décalé 420 est 1500 nord -456 haut, A/2 décalé 420 est 300 sud -456 haut,
-        E/2 décalé 70 ouest 300 sud -456 haut, E/2 décalé 70 ouest 850 sud -456 haut,
-        E/2 décalé 70 ouest 850 sud 95 haut et E/2 décalé 70 ouest 1700 sud 95 haut; 0oBhEDG4BznBPH6ozsQKoc
+            A/1 décalé 420 est 1500 nord -456 haut, A/2 décalé 420 est 300 sud -456 haut,
+            E/2 décalé 70 ouest 300 sud -456 haut, E/2 décalé 70 ouest 850 sud -456 haut,
+            E/2 décalé 70 ouest 850 sud 95 haut et E/2 décalé 70 ouest 1700 sud 95 haut; 0oBhEDG4BznBPH6ozsQKoc
     appareil PE-105 en PE, à A/2 décalé 210 est 2100 nord, base 20, tourné 90; 3Fz8ujSyis3hP09OPAt2Z6
     câble E-15 en N122, le long de A/1 décalé 420 est 1500 nord -878 haut,
-        A/1 décalé 420 est 1500 nord -468 haut, A/2 décalé 420 est 300 sud -468 haut,
-        A/2 décalé 70 est 300 sud -468 haut, A/3 décalé 70 est 1050 sud -468 haut,
-        A/3 décalé 70 est 1050 sud 95 haut et A/2 décalé 70 est 2100 nord 95 haut; 1slWa5Nj$wWCGCzwPABjCG
+            A/1 décalé 420 est 1500 nord -468 haut, A/2 décalé 420 est 300 sud -468 haut,
+            A/2 décalé 70 est 300 sud -468 haut, A/3 décalé 70 est 1050 sud -468 haut,
+            A/3 décalé 70 est 1050 sud 95 haut et A/2 décalé 70 est 2100 nord 95 haut; 1slWa5Nj$wWCGCzwPABjCG
     appareil PE-106 en PE, à C/3 décalé 95 est 1900 sud, base 20, tourné 90; 2X1A6KH6OdVQZ0jaYdIUwQ
     câble E-16 en N122, le long de A/1 décalé 420 est 1500 nord -890 haut,
-        A/1 décalé 420 est 1500 nord -480 haut, A/2 décalé 420 est 300 sud -480 haut,
-        C/2 décalé 300 sud -480 haut, C/3 décalé 1900 sud -480 haut,
-        C/3 décalé 1900 sud 95 haut et C/3 décalé 1900 sud 95 haut; 1bq5nFZbzxt0F1MGx192vp
+            A/1 décalé 420 est 1500 nord -480 haut, A/2 décalé 420 est 300 sud -480 haut,
+            C/2 décalé 300 sud -480 haut, C/3 décalé 1900 sud -480 haut,
+            C/3 décalé 1900 sud 95 haut et C/3 décalé 1900 sud 95 haut; 1bq5nFZbzxt0F1MGx192vp
     # L'éclairage : l'interrupteur, puis le plafonnier de la pièce, entre les solives.
     câble E-20 en N14, le long de A/1 décalé 420 est 1500 nord -910 haut,
-        A/1 décalé 420 est 1500 nord -500 haut,
-        A/2 décalé 420 est 300 sud -500 haut et B/2 décalé 200 ouest 300 sud -500 haut; 1WTtbw8F9WlPKdAiosb$et
+            A/1 décalé 420 est 1500 nord -500 haut,
+            A/2 décalé 420 est 300 sud -500 haut et B/2 décalé 200 ouest 300 sud -500 haut; 1WTtbw8F9WlPKdAiosb$et
     appareil IN-101 en IN, à B/2 décalé 80 ouest 400 nord, base 1100, tourné 270; 1SV8SfLUZBK3$vHZLHRpLW
     appareil LU-101 en LU, à A/2 décalé 2100 est 1700 sud, base 2357; 0gb_WLO6F3sHVLPRbjPOx4
     câble E-21 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut, B/2 décalé 32 ouest 300 sud -500 haut,
-        B/2 décalé 32 ouest 400 nord -500 haut, B/2 décalé 32 ouest 400 nord 2560 haut,
-        A/2 décalé 2100 est 400 nord 2560 haut,
-        A/2 décalé 2100 est 1700 sud 2560 haut et A/2 décalé 2100 est 1700 sud 2400 haut; 2C3yYmnZagBzzUI8T1RSPP
+            B/2 décalé 32 ouest 400 nord -500 haut, B/2 décalé 32 ouest 400 nord 2560 haut,
+            A/2 décalé 2100 est 400 nord 2560 haut,
+            A/2 décalé 2100 est 1700 sud 2560 haut et A/2 décalé 2100 est 1700 sud 2400 haut; 2C3yYmnZagBzzUI8T1RSPP
     appareil IN-102 en IN, à D/1 décalé 490 ouest 1500 nord, base 1100, tourné 270; 0Qs8qAxcZ8Wuko6nrxbWLc
     appareil LU-102 en LU, à C/1 décalé 450 ouest 1500 nord, base 2357; 2GwkyfIBate$oUe3F0q7LH
     câble E-22 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut,
-        D/2 décalé 410 ouest 300 sud -500 haut, D/1 décalé 410 ouest 1500 nord -500 haut,
-        D/1 décalé 410 ouest 1500 nord 2560 haut,
-        C/1 décalé 450 ouest 1500 nord 2560 haut et C/1 décalé 450 ouest 1500 nord 2400 haut; 0t4Rjb8B1cv_Gae3P2lf1r
+            D/2 décalé 410 ouest 300 sud -500 haut, D/1 décalé 410 ouest 1500 nord -500 haut,
+            D/1 décalé 410 ouest 1500 nord 2560 haut,
+            C/1 décalé 450 ouest 1500 nord 2560 haut et C/1 décalé 450 ouest 1500 nord 2400 haut; 0t4Rjb8B1cv_Gae3P2lf1r
     appareil IN-103 en IN, à D/1 décalé 330 ouest 1900 nord, base 1100, tourné 90; 23MgiLkzwv5g3x1JTMafEU
     appareil LU-103 en LU, à D/2 décalé 1340 est 1900 sud, base 2357; 13zDSkayEgXTHatPTGBGf4
     câble E-23 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut,
-        D/2 décalé 410 ouest 300 sud -500 haut, D/1 décalé 410 ouest 1900 nord -500 haut,
-        D/1 décalé 410 ouest 1900 nord 2560 haut, D/1 décalé 1340 est 1900 nord 2560 haut,
-        D/2 décalé 1340 est 1900 sud 2560 haut et D/2 décalé 1340 est 1900 sud 2400 haut; 2cTHLu2XUd_QIuTePEzr1d
+            D/2 décalé 410 ouest 300 sud -500 haut, D/1 décalé 410 ouest 1900 nord -500 haut,
+            D/1 décalé 410 ouest 1900 nord 2560 haut, D/1 décalé 1340 est 1900 nord 2560 haut,
+            D/2 décalé 1340 est 1900 sud 2560 haut et D/2 décalé 1340 est 1900 sud 2400 haut; 2cTHLu2XUd_QIuTePEzr1d
     appareil IN-104 en IN, à C/2 décalé 81 est 400 nord, base 1100, tourné 90; 2811UrFbLy_O9_w$auTcRc
     appareil LU-104 en LU, à D/2 décalé 1240 est 2000 nord, base 2357; 3fhUxJYNNdG$78eYxRXWE0
     câble E-24 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut, C/2 décalé 31 est 300 sud -500 haut,
-        C/2 décalé 31 est 400 nord -500 haut, C/2 décalé 31 est 400 nord 2560 haut,
-        D/2 décalé 1240 est 400 nord 2560 haut,
-        D/2 décalé 1240 est 2000 nord 2560 haut et D/2 décalé 1240 est 2000 nord 2400 haut; 3zgHGuvwc5DBcHXqV9kAeO
+            C/2 décalé 31 est 400 nord -500 haut, C/2 décalé 31 est 400 nord 2560 haut,
+            D/2 décalé 1240 est 400 nord 2560 haut,
+            D/2 décalé 1240 est 2000 nord 2560 haut et D/2 décalé 1240 est 2000 nord 2400 haut; 3zgHGuvwc5DBcHXqV9kAeO
     appareil IN-105 en IN, à B/3 décalé 80 ouest 1200 sud, base 1100, tourné 270; 1rfhu2IpcEwsyLzWxnotBi
     appareil LU-105 en LU, à B/3 décalé 800 ouest 1400 sud, base 2357; 2bVy4XuMOfCUOqwk35xYIV
     câble E-25 en N14, le long de B/2 décalé 200 ouest 300 sud -500 haut, B/2 décalé 32 ouest 300 sud -500 haut,
-        B/3 décalé 32 ouest 1200 sud -500 haut, B/3 décalé 32 ouest 1200 sud 2560 haut,
-        B/3 décalé 800 ouest 1200 sud 2560 haut,
-        B/3 décalé 800 ouest 1400 sud 2560 haut et B/3 décalé 800 ouest 1400 sud 2400 haut; 0jllRf$BZzQfmNkMo$wdJx
+            B/3 décalé 32 ouest 1200 sud -500 haut, B/3 décalé 32 ouest 1200 sud 2560 haut,
+            B/3 décalé 800 ouest 1200 sud 2560 haut,
+            B/3 décalé 800 ouest 1400 sud 2560 haut et B/3 décalé 800 ouest 1400 sud 2400 haut; 0jllRf$BZzQfmNkMo$wdJx
     appareil AU-101 en AU, à C/2 décalé 350 ouest 1300 sud, base 2362; 3HiszSC0Xp3Hu7p2cJjS7C
 
-au etage
+à etage
     # La charpente du plancher : rive, poutre affleurante, solives, puis le support collé et vissé.
     lisse SR-E en SR, le long de A/1, E/1, E/3,
-        A/3 et A/1, face extérieure sur l'axe, base -251; 01vBCnG6DDXSSyLF9K2RSx
+            A/3 et A/1, face extérieure sur l'axe, base -251; 01vBCnG6DDXSSyLF9K2RSx
     lisse PL-E en PL, le long de A/2 décalé 38 est et E/2 décalé 38 ouest, base -251; 3PjS0gvD0Kw9e4Y$0AsRlO
     dalle PS-E en PS, contour A/1 décalé 38 est 138 nord, E/1 décalé 38 ouest 138 nord,
-        E/2 décalé 38 ouest 67 sud et A/2 décalé 38 est 67 sud, solives de 1 à 3, dessus à -16; 3JBMegTyuxaimq02NTRtag
+            E/2 décalé 38 ouest 67 sud et A/2 décalé 38 est 67 sud, solives de 1 à 3, dessus à -16; 3JBMegTyuxaimq02NTRtag
     dalle PN-E en PN, contour A/2 décalé 38 est 67 nord, E/2 décalé 38 ouest 67 nord,
-        E/3 décalé 38 ouest 138 sud et A/3 décalé 38 est 138 sud, solives de 1 à 3, dessus à -16; 1oRZw_sbofgBKdHNCFkYtR
+            E/3 décalé 38 ouest 138 sud et A/3 décalé 38 est 138 sud, solives de 1 à 3, dessus à -16; 1oRZw_sbofgBKdHNCFkYtR
         trémie TR-E, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
-            C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 1fYj5r9tkE_ZhKpkXN0n29
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 1fYj5r9tkE_ZhKpkXN0n29
     dalle RS-E en PSR, contour A/1 décalé 38 est 38 nord, E/1 décalé 38 ouest 38 nord,
-        E/1 décalé 38 ouest 138 nord et A/1 décalé 38 est 138 nord, solives de 1 à 3, dessus à -16; 00_rFiVesCgwz1HnPEhc86
+            E/1 décalé 38 ouest 138 nord et A/1 décalé 38 est 138 nord, solives de 1 à 3, dessus à -16; 00_rFiVesCgwz1HnPEhc86
     dalle RN-E en PNR, contour A/3 décalé 38 est 138 sud, E/3 décalé 38 ouest 138 sud,
-        E/3 décalé 38 ouest 38 sud et A/3 décalé 38 est 38 sud, solives de 1 à 3, dessus à -16; 3Mph47rI0ETcfKVBXlG4LM
+            E/3 décalé 38 ouest 38 sud et A/3 décalé 38 est 38 sud, solives de 1 à 3, dessus à -16; 3Mph47rI0ETcfKVBXlG4LM
     lisse UR-E1 en UR, le long de A/1 décalé 126 est 138 nord et A/2 décalé 126 est 67 sud, base -251; 0Ws$8J8706AIt9v5sV9rVA
     lisse UR-E2 en UR, le long de A/2 décalé 126 est 67 nord et A/3 décalé 126 est 138 sud, base -251; 3P6j7mY$PLGe$cidPqsd7B
     lisse UR-E3 en UR, le long de E/1 décalé 126 ouest 138 nord et E/2 décalé 126 ouest 67 sud, base -251; 2h_51krGjjCtrVd5CPDWBg
     lisse UR-E4 en UR, le long de E/2 décalé 126 ouest 67 nord et E/3 décalé 126 ouest 138 sud, base -251; 38rXhy6fyVJMj9a3h1sd$S
     dalle SP-E en SP, contour A/1, E/1, E/3 et A/3, dessus à 0; 1u7dfZ4GRQetX4H3bdpvCR
         trémie TS-E, contour B/2 décalé 58 est 67 nord, C/2 décalé 58 ouest 67 nord,
-            C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 2e9MkLRb_N2MuNYkMKXoQx
+                C/3 décalé 58 ouest 1082 sud et B/3 décalé 58 est 1082 sud; 2e9MkLRb_N2MuNYkMKXoQx
     mur MR-ES en MR, de A/1 à E/1, face intérieure sur l'axe, hauteur 251, base -251; 1oNqdIwgp8B9Lk$UoMrsfP
     mur MR-EE en MR, de E/1 à E/3, face intérieure sur l'axe, hauteur 251, base -251; 1PsuotECFZd7vm2sCjc1WY
     mur MR-EN en MR, de E/3 à A/3, face intérieure sur l'axe, hauteur 251, base -251; 1rW7JGzLMiv3$bsHeLEmPN
@@ -920,45 +920,45 @@ au etage
     parapet GC-1 en GC, le long de C/2 décalé 28 ouest 58 nord et C/3 décalé 28 ouest 1082 sud, base 0; 0VEopfEuCeI3VCwMae5gWP
     # Les planchers finis et les plafonds de l'étage.
     dalle FE-chambre-1 en FE, contour A/1 décalé 173 est 173 nord, C/1 décalé 58 ouest 173 nord,
-        C/2 décalé 58 ouest 58 sud et A/2 décalé 173 est 58 sud, dessus à 19; 1s5RvaKZupXZZvf4YMTjUD
+            C/2 décalé 58 ouest 58 sud et A/2 décalé 173 est 58 sud, dessus à 19; 1s5RvaKZupXZZvf4YMTjUD
     dalle PE-chambre-1 en PT, contour A/1 décalé 173 est 173 nord, C/1 décalé 58 ouest 173 nord,
-        C/2 décalé 58 ouest 58 sud et A/2 décalé 173 est 58 sud, fourrures de A à E, dessus à 2439; 0O$$Sgy4xKnxBhp$gUC8Ou
+            C/2 décalé 58 ouest 58 sud et A/2 décalé 173 est 58 sud, fourrures de A à E, dessus à 2439; 0O$$Sgy4xKnxBhp$gUC8Ou
     dalle FE-chambre-2 en FE, contour C/1 décalé 58 est 173 nord, E/1 décalé 173 ouest 173 nord,
-        E/2 décalé 173 ouest 58 sud, D/2 décalé 58 est 58 sud,
-        D/2 décalé 58 est 1058 sud et C/2 décalé 58 est 1058 sud, dessus à 19; 2xK_Iuyn9bctQox8Jl24q5
+            E/2 décalé 173 ouest 58 sud, D/2 décalé 58 est 58 sud,
+            D/2 décalé 58 est 1058 sud et C/2 décalé 58 est 1058 sud, dessus à 19; 2xK_Iuyn9bctQox8Jl24q5
     dalle PE-chambre-2 en PT, contour C/1 décalé 58 est 173 nord, E/1 décalé 173 ouest 173 nord,
-        E/2 décalé 173 ouest 58 sud, D/2 décalé 58 est 58 sud,
-        D/2 décalé 58 est 1058 sud et C/2 décalé 58 est 1058 sud, fourrures de A à E, dessus à 2439; 2QlmJf36mvgK1Izkb7LB3o
+            E/2 décalé 173 ouest 58 sud, D/2 décalé 58 est 58 sud,
+            D/2 décalé 58 est 1058 sud et C/2 décalé 58 est 1058 sud, fourrures de A à E, dessus à 2439; 2QlmJf36mvgK1Izkb7LB3o
     dalle FE-chambre-3 en FE, contour A/2 décalé 173 est 58 nord, B/2 décalé 58 ouest 58 nord,
-        B/3 décalé 58 ouest 173 sud et A/3 décalé 173 est 173 sud, dessus à 19; 1MZtqhX9S3f7w9t29vplY3
+            B/3 décalé 58 ouest 173 sud et A/3 décalé 173 est 173 sud, dessus à 19; 1MZtqhX9S3f7w9t29vplY3
     dalle PE-chambre-3 en PT, contour A/2 décalé 173 est 58 nord, B/2 décalé 58 ouest 58 nord,
-        B/3 décalé 58 ouest 173 sud et A/3 décalé 173 est 173 sud, fourrures de A à E, dessus à 2439; 0RVeAR0wvN6kysbV4k4lij
+            B/3 décalé 58 ouest 173 sud et A/3 décalé 173 est 173 sud, fourrures de A à E, dessus à 2439; 0RVeAR0wvN6kysbV4k4lij
     dalle FE-bain en FC, contour D/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
-        E/3 décalé 173 ouest 173 sud et D/3 décalé 58 est 173 sud, dessus à 19; 2TjpdyGCuj_JtWHcLwAD5J
+            E/3 décalé 173 ouest 173 sud et D/3 décalé 58 est 173 sud, dessus à 19; 2TjpdyGCuj_JtWHcLwAD5J
     dalle PE-bain en PT, contour D/2 décalé 58 est 58 nord, E/2 décalé 173 ouest 58 nord,
-        E/3 décalé 173 ouest 173 sud et D/3 décalé 58 est 173 sud, fourrures de A à E, dessus à 2439; 1zeYH1AyWUgZdFM3ogYKhN
+            E/3 décalé 173 ouest 173 sud et D/3 décalé 58 est 173 sud, fourrures de A à E, dessus à 2439; 1zeYH1AyWUgZdFM3ogYKhN
     dalle FE-palier en FE, contour C/2 décalé 58 est 942 sud, D/2 décalé 58 ouest 942 sud,
-        D/3 décalé 58 ouest 173 sud, B/3 décalé 58 est 173 sud, B/3 décalé 58 est 1082 sud,
-        C/3 décalé 58 ouest 1082 sud,
-        C/2 décalé 58 ouest 67 nord et C/2 décalé 58 est 67 nord, dessus à 19; 0AEBiamczrz1$zT8_XPSWt
+            D/3 décalé 58 ouest 173 sud, B/3 décalé 58 est 173 sud, B/3 décalé 58 est 1082 sud,
+            C/3 décalé 58 ouest 1082 sud,
+            C/2 décalé 58 ouest 67 nord et C/2 décalé 58 est 67 nord, dessus à 19; 0AEBiamczrz1$zT8_XPSWt
     dalle PE-palier en PT, contour C/2 décalé 58 est 942 sud, D/2 décalé 58 ouest 942 sud,
-        D/3 décalé 58 ouest 173 sud, B/3 décalé 58 est 173 sud,
-        B/2 décalé 58 est 58 nord et C/2 décalé 58 est 58 nord, fourrures de A à E, dessus à 2439; 36FGS6NgVPNiJrhh5bFh5S
+            D/3 décalé 58 ouest 173 sud, B/3 décalé 58 est 173 sud,
+            B/2 décalé 58 est 58 nord et C/2 décalé 58 est 58 nord, fourrures de A à E, dessus à 2439; 36FGS6NgVPNiJrhh5bFh5S
     # La salle de bains, au-dessus de la gaine de la cuisine.
     appareil TO-2 en TO, à D/3 décalé 528 est 540 sud, base 19; 0QMVBw5Ec4NJ35JJiqYqvF
     appareil LV-2 en LV, à D/3 décalé 1140 est 420 sud, base 19; 1FAdeKVdrJPla8J84jXdWJ
     appareil BN-1 en BN, à E/3 décalé 560 ouest 950 sud, base 19, tourné 90; 149xstCr6oLHSSulNexezn
     tuyau EV-3 en AB2, le long de D/3 décalé 1140 est 250 sud 560 haut, D/3 décalé 1140 est 250 sud -120 haut,
-        D/3 décalé 528 est 250 sud -140 haut et D/3 décalé 528 est 478 sud -150 haut; 1KIW5H46LnHq8Wijjja4$m
+            D/3 décalé 528 est 250 sud -140 haut et D/3 décalé 528 est 478 sud -150 haut; 1KIW5H46LnHq8Wijjja4$m
     tuyau EV-4 en AB2, le long de E/3 décalé 560 ouest 360 sud 40 haut,
-        E/3 décalé 560 ouest 360 sud -90 haut et D/3 décalé 528 est 360 sud -145 haut; 2Oh52DbmvLkAqD4WWWJLYE
+            E/3 décalé 560 ouest 360 sud -90 haut et D/3 décalé 528 est 360 sud -145 haut; 2Oh52DbmvLkAqD4WWWJLYE
     tuyau CO-3 en AB1, le long de D/3 décalé 528 est 478 sud et D/3 décalé 528 est 478 sud 60 haut; 1_v5B09Db_UjjEhwoyMHzU
     tuyau EF-7 en EF2, le long de D/3 décalé 890 est 250 sud -130 haut,
-        E/3 décalé 560 ouest 250 sud -130 haut et E/3 décalé 560 ouest 250 sud 650 haut; 0oCje9E9Cd78$A1VmLGeVz
+            E/3 décalé 560 ouest 250 sud -130 haut et E/3 décalé 560 ouest 250 sud 650 haut; 0oCje9E9Cd78$A1VmLGeVz
     tuyau EC-7 en EC2, le long de D/3 décalé 1010 est 250 sud -130 haut,
-        E/3 décalé 500 ouest 250 sud -130 haut et E/3 décalé 500 ouest 250 sud 650 haut; 0UhLEw8cU$iKKlQ8bSgy7M
+            E/3 décalé 500 ouest 250 sud -130 haut et E/3 décalé 500 ouest 250 sud 650 haut; 0UhLEw8cU$iKKlQ8bSgy7M
     tuyau EVT-1 en AB2, le long de D/3 décalé 1140 est 80 sud 560 haut,
-        D/3 décalé 1140 est 80 sud 2700 haut et D/3 décalé 220 est 1100 sud 2750 haut; 0vjn7lTqs$dNhNE_mUicZF
+            D/3 décalé 1140 est 80 sud 2700 haut et D/3 décalé 220 est 1100 sud 2750 haut; 0vjn7lTqs$dNhNE_mUicZF
     tuyau EVT-2 en AB1, le long de D/3 décalé 220 est 1100 sud 2750 haut et D/3 décalé 220 est 1100 sud 4400 haut; 0YjDquvZF89iglck5vA8kH
     appareil GR-E1 en GR1, à B/2 décalé 1670 ouest 800 nord, base 19; 3mJo7PKKjjWSZfZK30ZZn_
     appareil GR-E2 en GR1, à B/2 décalé 400 ouest 1300 sud, base 19; 0p1meod4b$TtlNRLc_8sG0
@@ -968,80 +968,80 @@ au etage
     meuble LI-3 en LI, à A/2 décalé 1300 est 2100 nord, tourné 90, base 19; 36DzgIpvbIZPBD7K$9VbQ7
     # L'électricité de l'étage monte dans les murs extérieurs, à côté des fenêtres.
     câble E-31 en N14, le long de A/1 décalé 420 est 1500 nord -3620 haut,
-        A/1 décalé 420 est 1500 nord -3210 haut, A/2 décalé 420 est 300 sud -3210 haut,
-        B/2 décalé 700 ouest 300 sud -3210 haut, B/1 décalé 700 ouest 70 nord -3210 haut,
-        B/1 décalé 700 ouest 70 nord 358 haut, A/1 décalé 600 est 70 nord 358 haut,
-        A/1 décalé 70 est 70 nord 358 haut,
-        A/1 décalé 70 est 600 nord 358 haut et A/2 décalé 70 est 500 sud 358 haut; 3VTAbO0OcDr_tVXq2m1bcj
+            A/1 décalé 420 est 1500 nord -3210 haut, A/2 décalé 420 est 300 sud -3210 haut,
+            B/2 décalé 700 ouest 300 sud -3210 haut, B/1 décalé 700 ouest 70 nord -3210 haut,
+            B/1 décalé 700 ouest 70 nord 358 haut, A/1 décalé 600 est 70 nord 358 haut,
+            A/1 décalé 70 est 70 nord 358 haut,
+            A/1 décalé 70 est 600 nord 358 haut et A/2 décalé 70 est 500 sud 358 haut; 3VTAbO0OcDr_tVXq2m1bcj
     appareil PD-114 en PD, à B/1 décalé 700 ouest 196 nord, base 300, tourné 180; 2DAx1IOpRRP_licPRXdctm
     appareil PD-115 en PD, à A/1 décalé 600 est 196 nord, base 300, tourné 180; 3rt576MFN5Yxp8kG8iYSZn
     appareil PD-116 en PD, à A/1 décalé 196 est 600 nord, base 300, tourné 90; 00wlS8qzq2vw4KmphHp9bj
     appareil PD-117 en PD, à A/2 décalé 196 est 500 sud, base 300, tourné 90; 0T65Ih31BN6IGgv7AsrNG_
     câble E-32 en N14, le long de A/1 décalé 420 est 1500 nord -3632 haut,
-        A/1 décalé 420 est 1500 nord -3222 haut, A/2 décalé 420 est 300 sud -3222 haut,
-        D/2 décalé 60 ouest 300 sud -3222 haut, D/1 décalé 60 ouest 70 nord -3222 haut,
-        D/1 décalé 60 ouest 70 nord 358 haut, E/1 décalé 600 ouest 70 nord 358 haut,
-        E/1 décalé 70 ouest 70 nord 358 haut,
-        E/1 décalé 70 ouest 1000 nord 358 haut et E/2 décalé 70 ouest 500 sud 358 haut; 1jiWOLqJIf9UhKrCBBBvBC
+            A/1 décalé 420 est 1500 nord -3222 haut, A/2 décalé 420 est 300 sud -3222 haut,
+            D/2 décalé 60 ouest 300 sud -3222 haut, D/1 décalé 60 ouest 70 nord -3222 haut,
+            D/1 décalé 60 ouest 70 nord 358 haut, E/1 décalé 600 ouest 70 nord 358 haut,
+            E/1 décalé 70 ouest 70 nord 358 haut,
+            E/1 décalé 70 ouest 1000 nord 358 haut et E/2 décalé 70 ouest 500 sud 358 haut; 1jiWOLqJIf9UhKrCBBBvBC
     appareil PD-118 en PD, à D/1 décalé 60 ouest 196 nord, base 300, tourné 180; 1ZX2XgPOX5i7jBo3QajAwQ
     appareil PD-119 en PD, à E/1 décalé 600 ouest 196 nord, base 300, tourné 180; 3Dy7RCZ46KCmR13S796s6Q
     appareil PD-120 en PD, à E/1 décalé 196 ouest 1000 nord, base 300, tourné 270; 2XfjrOceYmTEaNPwgZaUQm
     appareil PD-121 en PD, à E/2 décalé 196 ouest 500 sud, base 300, tourné 270; 2H54UkDVyiIFVcinnuKVGp
     câble E-33 en N14, le long de A/1 décalé 420 est 1500 nord -3644 haut,
-        A/1 décalé 420 est 1500 nord -3234 haut, A/2 décalé 420 est 300 sud -3234 haut,
-        A/2 décalé 70 est 300 sud -3234 haut, A/2 décalé 70 est 800 nord -3234 haut,
-        A/2 décalé 70 est 800 nord 358 haut et A/3 décalé 70 est 800 sud 358 haut; 0Hpq6EFuLDbUgIdTWRLfAu
+            A/1 décalé 420 est 1500 nord -3234 haut, A/2 décalé 420 est 300 sud -3234 haut,
+            A/2 décalé 70 est 300 sud -3234 haut, A/2 décalé 70 est 800 nord -3234 haut,
+            A/2 décalé 70 est 800 nord 358 haut et A/3 décalé 70 est 800 sud 358 haut; 0Hpq6EFuLDbUgIdTWRLfAu
     appareil PD-122 en PD, à A/2 décalé 196 est 800 nord, base 300, tourné 90; 0UH6V8BHTwLxb$gzI5C3zh
     appareil PD-123 en PD, à A/3 décalé 196 est 800 sud, base 300, tourné 90; 3suN3oaPJEzoGaUtqQ63tr
     appareil PE-107 en PE, à A/1 décalé 2100 est 210 nord, base 20, tourné 180; 23EgfApmojVoG7P6XQpdzj
     câble E-34 en N122, le long de A/1 décalé 420 est 1500 nord -3656 haut,
-        A/1 décalé 420 est 1500 nord -3246 haut, A/2 décalé 420 est 300 sud -3246 haut,
-        B/2 décalé 950 ouest 300 sud -3246 haut, B/1 décalé 950 ouest 70 nord -3246 haut,
-        B/1 décalé 950 ouest 70 nord 95 haut et A/1 décalé 2100 est 70 nord 95 haut; 2FvPSlJD5AZ9yA1PN0veSd
+            A/1 décalé 420 est 1500 nord -3246 haut, A/2 décalé 420 est 300 sud -3246 haut,
+            B/2 décalé 950 ouest 300 sud -3246 haut, B/1 décalé 950 ouest 70 nord -3246 haut,
+            B/1 décalé 950 ouest 70 nord 95 haut et A/1 décalé 2100 est 70 nord 95 haut; 2FvPSlJD5AZ9yA1PN0veSd
     appareil PE-108 en PE, à D/1 décalé 1340 est 210 nord, base 20, tourné 180; 0qHMmJYn12RJV$mwXLksoD
     câble E-35 en N122, le long de A/1 décalé 420 est 1500 nord -3668 haut,
-        A/1 décalé 420 est 1500 nord -3258 haut, A/2 décalé 420 est 300 sud -3258 haut,
-        D/2 décalé 90 est 300 sud -3258 haut, D/1 décalé 90 est 70 nord -3258 haut,
-        D/1 décalé 90 est 70 nord 95 haut et D/1 décalé 1340 est 70 nord 95 haut; 0DeYlm35KZ0MmmN8WAjUX7
+            A/1 décalé 420 est 1500 nord -3258 haut, A/2 décalé 420 est 300 sud -3258 haut,
+            D/2 décalé 90 est 300 sud -3258 haut, D/1 décalé 90 est 70 nord -3258 haut,
+            D/1 décalé 90 est 70 nord 95 haut et D/1 décalé 1340 est 70 nord 95 haut; 0DeYlm35KZ0MmmN8WAjUX7
     appareil PE-109 en PE, à A/2 décalé 210 est 2100 nord, base 20, tourné 90; 1YdEfMIGGM4fyrBNZ_QTXq
     câble E-36 en N122, le long de A/1 décalé 420 est 1500 nord -3680 haut,
-        A/1 décalé 420 est 1500 nord -3270 haut, A/2 décalé 420 est 300 sud -3270 haut,
-        A/2 décalé 70 est 300 sud -3270 haut, A/3 décalé 70 est 1100 sud -3270 haut,
-        A/3 décalé 70 est 1100 sud 95 haut et A/2 décalé 70 est 2100 nord 95 haut; 2puD4dEpFnk5AYfHiLAJBB
+            A/1 décalé 420 est 1500 nord -3270 haut, A/2 décalé 420 est 300 sud -3270 haut,
+            A/2 décalé 70 est 300 sud -3270 haut, A/3 décalé 70 est 1100 sud -3270 haut,
+            A/3 décalé 70 est 1100 sud 95 haut et A/2 décalé 70 est 2100 nord 95 haut; 2puD4dEpFnk5AYfHiLAJBB
     appareil PE-110 en PE, à E/2 décalé 210 ouest 1500 nord, base 20, tourné 270; 0Zl9H3gFjtz5jMgMbgmUBo
     câble E-37 en N122, le long de A/1 décalé 420 est 1500 nord -3692 haut,
-        A/1 décalé 420 est 1500 nord -3282 haut, A/2 décalé 420 est 300 sud -3282 haut,
-        E/2 décalé 70 ouest 300 sud -3282 haut, E/3 décalé 70 ouest 1900 sud -3282 haut,
-        E/3 décalé 70 ouest 1900 sud 95 haut et E/2 décalé 70 ouest 1500 nord 95 haut; 03YqXeVMHXYXkWQMwtXhlz
+            A/1 décalé 420 est 1500 nord -3282 haut, A/2 décalé 420 est 300 sud -3282 haut,
+            E/2 décalé 70 ouest 300 sud -3282 haut, E/3 décalé 70 ouest 1900 sud -3282 haut,
+            E/3 décalé 70 ouest 1900 sud 95 haut et E/2 décalé 70 ouest 1500 nord 95 haut; 03YqXeVMHXYXkWQMwtXhlz
     appareil IN-106 en IN, à C/2 décalé 80 ouest 950 sud, base 1100, tourné 270; 3vqc4u2oCu9NvSwAAgkd_D
     appareil LU-106 en LU, à B/2 décalé 1500 ouest 1900 sud, base 2356; 0kBHktQs0bpebdqfwnukjC
     câble E-41 en N14, le long de C/2 décalé 950 sud 1158 haut, C/2 décalé 950 sud 2860 haut,
-        B/2 décalé 1500 ouest 1900 sud 2860 haut et B/2 décalé 1500 ouest 1900 sud 2400 haut; 32eUAwvbeGKiyyzqesZVu0
+            B/2 décalé 1500 ouest 1900 sud 2860 haut et B/2 décalé 1500 ouest 1900 sud 2400 haut; 32eUAwvbeGKiyyzqesZVu0
     appareil IN-107 en IN, à D/2 décalé 60 ouest 1080 sud, base 1100; 15fnBokkx4cVO2_I4$RJvH
     appareil LU-107 en LU, à D/1 décalé 1140 est 1700 nord, base 2356; 1B1W83WcX1oiGfaokkiREu
     câble E-42 en N14, le long de D/2 décalé 60 ouest 1000 sud 1158 haut,
-        D/2 décalé 60 ouest 1000 sud 2860 haut,
-        D/1 décalé 1140 est 1700 nord 2860 haut et D/1 décalé 1140 est 1700 nord 2400 haut; 1PIPpivLYoIh5jWIsThSzc
+            D/2 décalé 60 ouest 1000 sud 2860 haut,
+            D/1 décalé 1140 est 1700 nord 2860 haut et D/1 décalé 1140 est 1700 nord 2400 haut; 1PIPpivLYoIh5jWIsThSzc
     appareil IN-108 en IN, à B/3 décalé 80 ouest 1150 sud, base 1100, tourné 270; 3rPqwf9W9HF02J5qTs8jZS
     appareil LU-108 en LU, à A/2 décalé 2100 est 2000 nord, base 2356; 3zogq5CcqMd2xGDldwS9Eg
     câble E-43 en N14, le long de B/3 décalé 1150 sud 1158 haut, B/3 décalé 1150 sud 2860 haut,
-        A/2 décalé 2100 est 2000 nord 2860 haut et A/2 décalé 2100 est 2000 nord 2400 haut; 1HpADOuB0YOqsYfoKiyA16
+            A/2 décalé 2100 est 2000 nord 2860 haut et A/2 décalé 2100 est 2000 nord 2400 haut; 1HpADOuB0YOqsYfoKiyA16
     appareil IN-109 en IN, à D/2 décalé 80 est 1800 nord, base 1100, tourné 90; 3kQNl8Vydo3liq32Oyt2LB
     appareil LU-109 en LU, à D/2 décalé 1540 est 2000 nord, base 2356; 1lH3Zm5pmzObbQaYcW5Oi1
     câble E-44 en N14, le long de D/2 décalé 1800 nord 1158 haut, D/2 décalé 1800 nord 2860 haut,
-        D/2 décalé 1540 est 2000 nord 2860 haut et D/2 décalé 1540 est 2000 nord 2400 haut; 3reGNSF6BQ6IURrowdJvjv
+            D/2 décalé 1540 est 2000 nord 2860 haut et D/2 décalé 1540 est 2000 nord 2400 haut; 3reGNSF6BQ6IURrowdJvjv
     appareil IN-110 en IN, à D/2 décalé 80 ouest 300 sud, base 1100, tourné 270; 25V5PrRjzYQ19Lh1lYaFWR
     appareil LU-110 en LU, à C/2 décalé 450 est 1500 nord, base 2356; 00GtyURrMWIyjmqg6E8Bfu
     câble E-45 en N14, le long de D/2 décalé 300 sud 1158 haut, D/2 décalé 300 sud 2860 haut,
-        C/2 décalé 450 est 1500 nord 2860 haut et C/2 décalé 450 est 1500 nord 2400 haut; 1QBMX5mduhCJfKATJzhxXx
+            C/2 décalé 450 est 1500 nord 2860 haut et C/2 décalé 450 est 1500 nord 2400 haut; 1QBMX5mduhCJfKATJzhxXx
     câble E-40 en N14, le long de A/1 décalé 420 est 1500 nord -3710 haut,
-        A/1 décalé 420 est 1500 nord -3300 haut, A/2 décalé 420 est 300 sud -3300 haut,
-        D/2 décalé 410 ouest 300 sud -3300 haut, D/2 décalé 410 ouest 1900 sud -3300 haut,
-        D/2 décalé 410 ouest 1900 sud -130 haut, D/2 décalé 410 ouest 1000 sud -130 haut,
-        D/2 décalé 35 ouest 1000 sud -130 haut, D/2 décalé 35 ouest 1000 sud 2860 haut,
-        C/2 décalé 950 sud 2860 haut et B/3 décalé 1150 sud 2860 haut; 0V2P0VCbGwQE1bCN34uamJ
+            A/1 décalé 420 est 1500 nord -3300 haut, A/2 décalé 420 est 300 sud -3300 haut,
+            D/2 décalé 410 ouest 300 sud -3300 haut, D/2 décalé 410 ouest 1900 sud -3300 haut,
+            D/2 décalé 410 ouest 1900 sud -130 haut, D/2 décalé 410 ouest 1000 sud -130 haut,
+            D/2 décalé 35 ouest 1000 sud -130 haut, D/2 décalé 35 ouest 1000 sud 2860 haut,
+            C/2 décalé 950 sud 2860 haut et B/3 décalé 1150 sud 2860 haut; 0V2P0VCbGwQE1bCN34uamJ
     câble E-46 en N14, le long de D/2 décalé 35 ouest 1000 sud 2860 haut,
-        D/2 décalé 300 sud 2860 haut et D/2 décalé 1800 nord 2860 haut; 26Ro7Jeeaj4rJkDLg3SNMn
+            D/2 décalé 300 sud 2860 haut et D/2 décalé 1800 nord 2860 haut; 26Ro7Jeeaj4rJkDLg3SNMn
     appareil AU-102 en AU, à B/2 décalé 1500 ouest 700 sud, base 2361; 0AMWcTx0hQ$1jmbIr1O5HH
     appareil AU-103 en AU, à D/2 décalé 1140 est 900 sud, base 2361; 1vjikMrvYFkYTsAUfVqS5q
     appareil AU-104 en AU, à A/3 décalé 2100 est 1100 sud, base 2361; 22m8D0Jg2$k3MnWrlporRs
@@ -1059,13 +1059,13 @@ au toit
     lisse BF-S en BF, le long de A/1 décalé 538 ouest 538 sud et E/1 décalé 538 est 538 sud, face intérieure sur l'axe, base 100; 2IzAnUwPcCdQm2msd0X3cF
     lisse BF-N en BF, le long de E/3 décalé 538 est 538 nord et A/3 décalé 538 ouest 538 nord, face intérieure sur l'axe, base 100; 0lw0uNNgtuFRHXlAc5YF_j
     dalle SF-S en SF, contour A/1 décalé 538 ouest 538 sud, E/1 décalé 538 est 538 sud,
-        E/1 décalé 538 est 88 sud et A/1 décalé 538 ouest 88 sud, dessus à 110; 0z_EMtQ$KsAU6AbSkER0Y3
+            E/1 décalé 538 est 88 sud et A/1 décalé 538 ouest 88 sud, dessus à 110; 0z_EMtQ$KsAU6AbSkER0Y3
     dalle SF-N en SF, contour A/3 décalé 538 ouest 88 nord, E/3 décalé 538 est 88 nord,
-        E/3 décalé 538 est 538 nord et A/3 décalé 538 ouest 538 nord, dessus à 110; 0nzhoz45vKArEWTwq3J8Ti
+            E/3 décalé 538 est 538 nord et A/3 décalé 538 ouest 538 nord, dessus à 110; 0nzhoz45vKArEWTwq3J8Ti
 
 au rdc
     # Le sol autour : cacher « SO-1 » pour voir la fondation et le drain.
     dalle SO-1 en SO, contour A/1 décalé 3500 ouest 3500 sud, E/1 décalé 3500 est 3500 sud,
-        E/3 décalé 3500 est 3500 nord et A/3 décalé 3500 ouest 3500 nord, dessus à -500; 0gi1X3hhm3YgLjaq2Gu6wg
+            E/3 décalé 3500 est 3500 nord et A/3 décalé 3500 ouest 3500 nord, dessus à -500; 0gi1X3hhm3YgLjaq2Gu6wg
         trémie SO-T, contour A/1 décalé 2 ouest 2 sud, E/1 décalé 2 est 2 sud,
-            E/3 décalé 2 est 2 nord et A/3 décalé 2 ouest 2 nord; 2Kk6lpmPMXr6QA0Wif_4ma
+                E/3 décalé 2 est 2 nord et A/3 décalé 2 ouest 2 nord; 2Kk6lpmPMXr6QA0Wif_4ma

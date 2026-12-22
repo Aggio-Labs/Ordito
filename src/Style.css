@@ -302,6 +302,7 @@ select.button {
 
 .pane[hidden],
 .navigator[hidden],
+.text-tools[hidden],
 .editor[hidden] {
     display: none;
 }
@@ -446,6 +447,15 @@ select.button {
 .navigator button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: -2px;
+}
+
+/* What is done to the whole text, above it */
+.text-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .editor {

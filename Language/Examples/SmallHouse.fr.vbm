@@ -33,7 +33,7 @@ type mur M1 (Mur extérieur 2x6)
             entre les montants, isolation (Laine minérale)
         13 finition (Gypse)
     propriétés: extérieur, porteur, résistance au feu 45 min,
-        transmission thermique 0.28 W/m²K
+            transmission thermique 0.28 W/m²K
 
 type porte P1 (Porte d'entrée)
     géométrie: 914 x 2032

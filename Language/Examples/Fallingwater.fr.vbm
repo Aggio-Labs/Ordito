@@ -508,23 +508,23 @@ au ruisseau
         porte P-002 en PC, centrée à 900; 3VqsOt5c79QQmqgkRa4G7R
     mur bain-cave-ouest en CL, de D/7 décalé 2090 ouest 1110 sud à D/6 décalé 2090 ouest 420 nord, centré sur l'axe, hauteur 2150, base 280; 1A4q$oybi_ueOWhOz33vGP
     semelle SF-1 en SM, le long de C/5 décalé 450 est 670 nord, D/5 décalé 450 ouest 670 nord,
-        D/5 décalé 450 ouest 90 sud et E/5 décalé 490 ouest 90 sud, base -120; 3_zHrX$aNncOWmmfKmpmsI
+            D/5 décalé 450 ouest 90 sud et E/5 décalé 490 ouest 90 sud, base -120; 3_zHrX$aNncOWmmfKmpmsI
     semelle SF-2 en SM, le long de E/6 décalé 490 ouest 10 nord, D/6 décalé 450 ouest 10 nord,
-        D/7 décalé 450 ouest 960 sud, C/7 décalé 2080 est 960 sud,
-        C/7 décalé 2080 est 1270 nord, B/7 décalé 1870 ouest 1270 nord,
-        B/7 décalé 1870 ouest 430 sud,
-        C/7 décalé 450 est 430 sud et C/5 décalé 450 est 670 nord, base -120; 2n9RZgnWeUtC1eAHsxj7t8
+            D/7 décalé 450 ouest 960 sud, C/7 décalé 2080 est 960 sud,
+            C/7 décalé 2080 est 1270 nord, B/7 décalé 1870 ouest 1270 nord,
+            B/7 décalé 1870 ouest 430 sud,
+            C/7 décalé 450 est 430 sud et C/5 décalé 450 est 670 nord, base -120; 2n9RZgnWeUtC1eAHsxj7t8
     dalle sol-cave en DC, contour C/5 décalé 600 est 820 nord, D/5 décalé 200 est 820 nord,
-        D/6 décalé 200 est 140 sud, D/6 décalé 600 ouest 140 sud,
-        D/7 décalé 600 ouest 1110 sud, C/7 décalé 1930 est 1110 sud,
-        C/7 décalé 1930 est 410 nord, B/7 décalé 600 ouest 410 nord,
-        B/7 décalé 600 ouest 280 sud et C/7 décalé 600 est 280 sud, dessus à 280; 34gupll4ASal_hW6Uq1iYW
+            D/6 décalé 200 est 140 sud, D/6 décalé 600 ouest 140 sud,
+            D/7 décalé 600 ouest 1110 sud, C/7 décalé 1930 est 1110 sud,
+            C/7 décalé 1930 est 410 nord, B/7 décalé 600 ouest 410 nord,
+            B/7 décalé 600 ouest 280 sud et C/7 décalé 600 est 280 sud, dessus à 280; 34gupll4ASal_hW6Uq1iYW
     dalle sol-chaufferie en DC, contour D/5 décalé 200 est 60 nord,
-        E/5 décalé 490 ouest 60 nord,
-        E/6 décalé 490 ouest 140 sud et D/6 décalé 200 est 140 sud, dessus à 280; 0p0Rqnc4WEV380ut3AxQL$
+            E/5 décalé 490 ouest 60 nord,
+            E/6 décalé 490 ouest 140 sud et D/6 décalé 200 est 140 sud, dessus à 280; 0p0Rqnc4WEV380ut3AxQL$
     dalle palier-cave en DC, contour B/7 décalé 1720 ouest 280 sud,
-        B/7 décalé 600 ouest 280 sud,
-        B/7 décalé 600 ouest 1120 nord et B/7 décalé 1720 ouest 1120 nord, dessus à 850; 3G_18KOlQ9PH0IFOwOW41i
+            B/7 décalé 600 ouest 280 sud,
+            B/7 décalé 600 ouest 1120 nord et B/7 décalé 1720 ouest 1120 nord, dessus à 850; 3G_18KOlQ9PH0IFOwOW41i
     escalier escalier-cave-1 en EC, de B/7 décalé 150 est 70 nord à B/7 décalé 600 ouest 70 nord, hauteur 570, base 280, 3 marches; 15mBcRGm2iIJtIGyYCa5K3
     escalier escalier-cave-2 en EC, de B/7 décalé 600 ouest 770 nord à C/7 décalé 1850 est 770 nord, jusqu'au rdc, base 850, 11 marches; 2Ld7IzR1rMvXmyTJVG2Z9X
     meuble toilette-cave en WC, à D/6 décalé 1710 ouest 1080 nord, base 280; 0kZhqcnQJI8wF8tQ_nEoR9
@@ -535,9 +535,9 @@ au ruisseau
     appareil CE-1 en CE, à E/6 décalé 920 ouest 1210 sud, base 280; 0SrLraqbG5Y4Xgs0nAychV
     appareil TE-1 en TE, à D/5 décalé 255 est 510 nord, tourné 90, base 1100; 1_5B4yxpaB1S4KUn091D9q
     conduit FU-1 en FU, le long de D/6 décalé 1060 est 1010 sud 1500 haut,
-        D/6 décalé 1060 est 1010 sud 2150 haut, D/5 décalé 1060 est 760 nord 2150 haut,
-        D/5 décalé 40 ouest 760 nord 2150 haut,
-        D/5 décalé 40 ouest 390 sud 2300 haut et D/5 décalé 40 ouest 390 sud 5000 haut; 37KBd37kd7VDpbVwewy7Ia
+            D/6 décalé 1060 est 1010 sud 2150 haut, D/5 décalé 1060 est 760 nord 2150 haut,
+            D/5 décalé 40 ouest 760 nord 2150 haut,
+            D/5 décalé 40 ouest 390 sud 2300 haut et D/5 décalé 40 ouest 390 sud 5000 haut; 37KBd37kd7VDpbVwewy7Ia
     # L'escalier qui descend du salon jusqu'à l'eau
     dalle palier-eau en DL, contour G/2 décalé 260 ouest 2400 nord, G/2 décalé 1290 est 2400 nord,
             G/3 décalé 1290 est 420 sud et G/3 décalé 260 ouest 420 sud, dessus à 250; 3c0LmIuMe1wfKIjHwTHRgX
@@ -794,7 +794,7 @@ au rdc
     mur service-nord en MP, de C/7 décalé 2230 est 1720 nord à B/7 décalé 2320 ouest 1720 nord, face extérieure sur l'axe, hauteur 3275, base -490; 3AS3vpTuOcLgRDgEITy0j4
     mur service-ouest en MP, de B/7 décalé 2320 ouest 1720 nord à B/7 décalé 2320 ouest, face extérieure sur l'axe, hauteur 3275, base -490; 2vuAZKRn5bcX0OX8GvfQDG
     dalle sol-service en DD, contour C/7 décalé 1850 est, D/7 décalé 1340 ouest,
-        D/7 décalé 1340 ouest 1720 nord et C/7 décalé 1850 est 1720 nord, dessus à 0; 039TSDPFXShhAwTQxqwmM1
+            D/7 décalé 1340 ouest 1720 nord et C/7 décalé 1850 est 1720 nord, dessus à 0; 039TSDPFXShhAwTQxqwmM1
     massif foyer-bas en gres, contour D/4 décalé 1160 ouest, D/4 décalé 150 est,
             D/4 décalé 150 est 1060 nord, D/4 décalé 590 ouest 1060 nord,
             D/5 décalé 590 ouest 690 sud, D/5 décalé 150 est 690 sud,
@@ -900,83 +900,83 @@ au rdc
     appareil R-3 en RC, à F/3 décalé 1900 est 70 sud, base 60; 0VD8FSiTeE_buseZFbLt3V
     appareil R-4 en RD, à E/6 décalé 1770 est 670 sud, base 60; 18XnqJLz_ds5DJCeg7oGJq
     tuyau CA-1 en CA, le long de D/5 décalé 1310 est 1360 nord -1240 haut,
-        D/5 décalé 1310 est 1360 nord -600 haut, D/5 décalé 1310 est 760 nord -600 haut,
-        D/5 décalé 1310 est 760 nord -305 haut et D/2 décalé 1310 est 700 nord -305 haut; 2Tmy6sHZY4zFxzy095PMBB
+            D/5 décalé 1310 est 1360 nord -600 haut, D/5 décalé 1310 est 760 nord -600 haut,
+            D/5 décalé 1310 est 760 nord -305 haut et D/2 décalé 1310 est 700 nord -305 haut; 2Tmy6sHZY4zFxzy095PMBB
     tuyau CR-1 en CR, le long de D/2 décalé 1460 est 700 nord -350 haut,
-        D/5 décalé 1460 est 610 nord -350 haut, D/5 décalé 1460 est 610 nord -600 haut,
-        D/5 décalé 1530 est 610 nord -600 haut, D/5 décalé 1530 est 1360 nord -600 haut,
-        D/5 décalé 1530 est 1360 nord -2300 haut et D/5 décalé 1440 est 1360 nord -2300 haut; 2VrHKeTufjXx257_Lgik3C
+            D/5 décalé 1460 est 610 nord -350 haut, D/5 décalé 1460 est 610 nord -600 haut,
+            D/5 décalé 1530 est 610 nord -600 haut, D/5 décalé 1530 est 1360 nord -600 haut,
+            D/5 décalé 1530 est 1360 nord -2300 haut et D/5 décalé 1440 est 1360 nord -2300 haut; 2VrHKeTufjXx257_Lgik3C
     tuyau CB-1 en CB, le long de D/2 décalé 1310 est 700 nord -305 haut,
-        D/2 décalé 160 est 700 nord -305 haut,
-        D/2 décalé 160 est 255 nord -305 haut et D/2 décalé 160 est 255 nord 80 haut; 1yO_xU4Tgn_b69kbVcbVR8
+            D/2 décalé 160 est 700 nord -305 haut,
+            D/2 décalé 160 est 255 nord -305 haut et D/2 décalé 160 est 255 nord 80 haut; 1yO_xU4Tgn_b69kbVcbVR8
     tuyau CB-2 en CB, le long de D/3 décalé 1310 est 1130 nord -305 haut,
-        D/3 décalé 1370 ouest 1130 nord -305 haut et D/3 décalé 1370 ouest 1130 nord 80 haut; 2YsQuEXsaq_Qawq40bFI62
+            D/3 décalé 1370 ouest 1130 nord -305 haut et D/3 décalé 1370 ouest 1130 nord 80 haut; 2YsQuEXsaq_Qawq40bFI62
     tuyau CB-3 en CB, le long de D/3 décalé 1310 est 530 nord -305 haut,
-        F/3 décalé 640 est 530 nord -305 haut,
-        F/3 décalé 640 est 70 sud -305 haut et F/3 décalé 640 est 70 sud 80 haut; 1B74m87KP3pPOpedd1Rkta
+            F/3 décalé 640 est 530 nord -305 haut,
+            F/3 décalé 640 est 70 sud -305 haut et F/3 décalé 640 est 70 sud 80 haut; 1B74m87KP3pPOpedd1Rkta
     tuyau CB-4 en CB, le long de D/5 décalé 1310 est 160 nord -305 haut,
-        E/5 décalé 830 est 160 nord -305 haut,
-        E/6 décalé 830 est 670 sud -305 haut et E/6 décalé 830 est 670 sud 80 haut; 3svmOJWY6cIuHGTGrqYsA2
+            E/5 décalé 830 est 160 nord -305 haut,
+            E/6 décalé 830 est 670 sud -305 haut et E/6 décalé 830 est 670 sud 80 haut; 3svmOJWY6cIuHGTGrqYsA2
     tuyau CS-1 en CS, le long de D/2 décalé 1460 est 700 nord -350 haut,
-        F/2 décalé 1060 ouest 700 nord -350 haut,
-        F/2 décalé 1060 ouest 255 nord -350 haut et F/2 décalé 1060 ouest 255 nord 80 haut; 2lKibjrbY4XUTjWJLlLdzj
+            F/2 décalé 1060 ouest 700 nord -350 haut,
+            F/2 décalé 1060 ouest 255 nord -350 haut et F/2 décalé 1060 ouest 255 nord 80 haut; 2lKibjrbY4XUTjWJLlLdzj
     tuyau CS-2 en CS, le long de D/4 décalé 1460 est 590 sud -350 haut,
-        D/4 décalé 1370 ouest 590 sud -350 haut et D/4 décalé 1370 ouest 590 sud 80 haut; 23eQGQsfeRuEdvepaFcgxu
+            D/4 décalé 1370 ouest 590 sud -350 haut et D/4 décalé 1370 ouest 590 sud 80 haut; 23eQGQsfeRuEdvepaFcgxu
     tuyau CS-3 en CS, le long de D/3 décalé 1460 est 630 nord -350 haut,
-        G/3 décalé 860 ouest 630 nord -350 haut,
-        G/3 décalé 860 ouest 70 sud -350 haut et G/3 décalé 860 ouest 70 sud 80 haut; 3JG6nmAKSDVShbghtDhB$C
+            G/3 décalé 860 ouest 630 nord -350 haut,
+            G/3 décalé 860 ouest 70 sud -350 haut et G/3 décalé 860 ouest 70 sud 80 haut; 3JG6nmAKSDVShbghtDhB$C
     tuyau CS-4 en CS, le long de D/5 décalé 1460 est 260 nord -350 haut,
-        F/5 décalé 910 ouest 260 nord -350 haut,
-        F/6 décalé 910 ouest 670 sud -350 haut et F/6 décalé 910 ouest 670 sud 80 haut; 3SzXrPwDf5M1yT7s4KAprY
+            F/5 décalé 910 ouest 260 nord -350 haut,
+            F/6 décalé 910 ouest 670 sud -350 haut et F/6 décalé 910 ouest 670 sud 80 haut; 3SzXrPwDf5M1yT7s4KAprY
     # La montée vers l'étage, dans les deux piliers de pierre du salon.
     tuyau CB-5 en CB, le long de D/3 décalé 1310 est 170 sud -305 haut,
-        F/3 décalé 518 ouest 170 sud -305 haut et F/3 décalé 518 ouest 170 sud 2599 haut; 2KRllys0Yr9RdT36JnqT24
+            F/3 décalé 518 ouest 170 sud -305 haut et F/3 décalé 518 ouest 170 sud 2599 haut; 2KRllys0Yr9RdT36JnqT24
     tuyau CS-5 en CS, le long de F/3 décalé 568 ouest 20 sud 2599 haut,
-        F/3 décalé 568 ouest 20 sud -350 haut et D/3 décalé 1460 est 20 sud -350 haut; 0D0nqHn3pr5YcUSaFZlzaH
+            F/3 décalé 568 ouest 20 sud -350 haut et D/3 décalé 1460 est 20 sud -350 haut; 0D0nqHn3pr5YcUSaFZlzaH
     tuyau CB-6 en CB, le long de D/3 décalé 1310 est 270 sud -305 haut,
-        D/3 décalé 440 ouest 270 sud -305 haut et D/3 décalé 440 ouest 270 sud 2599 haut; 1AlpUNk1eto$e4fBdFsNm1
+            D/3 décalé 440 ouest 270 sud -305 haut et D/3 décalé 440 ouest 270 sud 2599 haut; 1AlpUNk1eto$e4fBdFsNm1
     tuyau CS-6 en CS, le long de D/3 décalé 340 ouest 120 sud 2599 haut,
-        D/3 décalé 340 ouest 120 sud -350 haut et D/3 décalé 1460 est 120 sud -350 haut; 00hldySJPMdKZX89bxu7jx
+            D/3 décalé 340 ouest 120 sud -350 haut et D/3 décalé 1460 est 120 sud -350 haut; 00hldySJPMdKZX89bxu7jx
     # La plomberie : la source arrive par la colline, les eaux usées partent sous la cave.
     appareil EI-1 en EI, à C/6 décalé 920 est 710 sud, tourné 90, base 710; 22Jegl9L1_7W9dJvR88N1F
     tuyau EF-1 en EF, le long de D/8 décalé 1660 est 1310 sud -900 haut,
-        D/6 décalé 1660 est 310 sud -900 haut, E/6 décalé 920 ouest 310 sud -900 haut,
-        E/6 décalé 920 ouest 1210 sud -900 haut et E/6 décalé 920 ouest 1210 sud -1140 haut; 2DoU1Pd52A$UrKI4_VrH2c
+            D/6 décalé 1660 est 310 sud -900 haut, E/6 décalé 920 ouest 310 sud -900 haut,
+            E/6 décalé 920 ouest 1210 sud -900 haut et E/6 décalé 920 ouest 1210 sud -1140 haut; 2DoU1Pd52A$UrKI4_VrH2c
     tuyau EF-2 en EF, le long de D/6 décalé 1660 est 310 sud -900 haut,
-        D/6 décalé 1660 est 710 sud -900 haut, D/6 décalé 1660 est 710 sud -560 haut,
-        C/6 décalé 850 est 710 sud -560 haut et C/6 décalé 850 est 710 sud 650 haut; 2g8PViFsvCW9OJFp1WbZ8I
+            D/6 décalé 1660 est 710 sud -900 haut, D/6 décalé 1660 est 710 sud -560 haut,
+            C/6 décalé 850 est 710 sud -560 haut et C/6 décalé 850 est 710 sud 650 haut; 2g8PViFsvCW9OJFp1WbZ8I
     tuyau EH-2 en EH, le long de E/6 décalé 1070 ouest 1210 sud -1140 haut,
-        E/6 décalé 1070 ouest 1210 sud -620 haut, E/6 décalé 1070 ouest 860 sud -620 haut,
-        C/6 décalé 700 est 860 sud -620 haut et C/6 décalé 700 est 860 sud 650 haut; 1kdBI4jDTjbAIrzWfb0uvF
+            E/6 décalé 1070 ouest 1210 sud -620 haut, E/6 décalé 1070 ouest 860 sud -620 haut,
+            C/6 décalé 700 est 860 sud -620 haut et C/6 décalé 700 est 860 sud 650 haut; 1kdBI4jDTjbAIrzWfb0uvF
     tuyau EF-3 en EF, le long de D/6 décalé 940 ouest 710 sud -560 haut,
-        D/6 décalé 940 ouest 1180 nord -560 haut et D/6 décalé 940 ouest 1180 nord -2100 haut; 0U0jqzsMo4asuSm7d43aGW
+            D/6 décalé 940 ouest 1180 nord -560 haut et D/6 décalé 940 ouest 1180 nord -2100 haut; 0U0jqzsMo4asuSm7d43aGW
     tuyau EH-3 en EH, le long de D/6 décalé 820 ouest 860 sud -620 haut,
-        D/6 décalé 820 ouest 1180 nord -620 haut et D/6 décalé 820 ouest 1180 nord -2100 haut; 2P$Tsr0r5X3MoKmiIznzmY
+            D/6 décalé 820 ouest 1180 nord -620 haut et D/6 décalé 820 ouest 1180 nord -2100 haut; 2P$Tsr0r5X3MoKmiIznzmY
     tuyau CO-1 en CO, le long de D/6 décalé 1210 est 710 nord 2645 haut,
-        D/6 décalé 1210 est 710 nord -3110 haut, D/6 décalé 940 ouest 710 nord -3130 haut,
-        D/6 décalé 1710 ouest 1410 sud -3160 haut et B/6 décalé 3500 ouest 1410 sud -3230 haut; 1NKhDALPNW9JoTSJFSBlkM
+            D/6 décalé 1210 est 710 nord -3110 haut, D/6 décalé 940 ouest 710 nord -3130 haut,
+            D/6 décalé 1710 ouest 1410 sud -3160 haut et B/6 décalé 3500 ouest 1410 sud -3230 haut; 1NKhDALPNW9JoTSJFSBlkM
     tuyau CO-2 en CO, le long de F/5 décalé 555 ouest 430 sud 2645 haut,
-        F/5 décalé 555 ouest 430 sud -2880 haut,
-        F/6 décalé 555 ouest 90 nord -2930 haut et D/6 décalé 1210 est 710 nord -3110 haut; 1t$bXjmM43Kw4ZHmrCPdG6
+            F/5 décalé 555 ouest 430 sud -2880 haut,
+            F/6 décalé 555 ouest 90 nord -2930 haut et D/6 décalé 1210 est 710 nord -3110 haut; 1t$bXjmM43Kw4ZHmrCPdG6
     tuyau EV-1 en EV, le long de C/6 décalé 1050 est 650 sud 650 haut,
-        C/6 décalé 1050 est 650 sud -700 haut,
-        C/6 décalé 1050 est 1410 sud -730 haut et C/6 décalé 1050 est 1410 sud -3160 haut; 0oQRg4ym3yjGf8nMx6Eo35
+            C/6 décalé 1050 est 650 sud -700 haut,
+            C/6 décalé 1050 est 1410 sud -730 haut et C/6 décalé 1050 est 1410 sud -3160 haut; 0oQRg4ym3yjGf8nMx6Eo35
     tuyau EV-2 en EV, le long de D/6 décalé 890 ouest 1180 nord -2100 haut,
-        D/6 décalé 890 ouest 1180 nord -2950 haut et D/6 décalé 940 ouest 710 nord -3130 haut; 0zExqOeyo$$QOQN9sIntOg
+            D/6 décalé 890 ouest 1180 nord -2950 haut et D/6 décalé 940 ouest 710 nord -3130 haut; 0zExqOeyo$$QOQN9sIntOg
     tuyau EV-3 en EV, le long de D/6 décalé 1710 ouest 1190 nord -2600 haut,
-        D/6 décalé 1710 ouest 1190 nord -2950 haut et D/6 décalé 940 ouest 710 nord -3130 haut; 2padMDqCx4cophaC39oxr6
+            D/6 décalé 1710 ouest 1190 nord -2950 haut et D/6 décalé 940 ouest 710 nord -3130 haut; 2padMDqCx4cophaC39oxr6
     tuyau EF-4 en EF, le long de D/6 décalé 1660 est 310 sud -900 haut,
-        D/6 décalé 1660 est 710 nord -900 haut et D/6 décalé 1660 est 710 nord 2705 haut; 3zX3Uu7MZsXWKZ5am0hQMT
+            D/6 décalé 1660 est 710 nord -900 haut et D/6 décalé 1660 est 710 nord 2705 haut; 3zX3Uu7MZsXWKZ5am0hQMT
     tuyau EH-4 en EH, le long de E/6 décalé 1070 ouest 860 sud -620 haut,
-        E/6 décalé 1370 ouest 260 sud -620 haut,
-        E/6 décalé 1370 ouest 710 nord -620 haut et E/6 décalé 1370 ouest 710 nord 2705 haut; 2HhnwoBOv96HX84QS8OMsk
+            E/6 décalé 1370 ouest 260 sud -620 haut,
+            E/6 décalé 1370 ouest 710 nord -620 haut et E/6 décalé 1370 ouest 710 nord 2705 haut; 2HhnwoBOv96HX84QS8OMsk
     tuyau EF-5 en EF, le long de D/6 décalé 1660 est 710 sud -560 haut,
-        E/6 décalé 670 ouest 710 sud -560 haut, E/5 décalé 670 ouest 660 nord -175 haut,
-        F/5 décalé 550 ouest 660 nord -175 haut,
-        F/5 décalé 550 ouest 350 sud -175 haut et F/5 décalé 550 ouest 350 sud 2705 haut; 1X7rRBmKq4jnCrpIAL5wD6
+            E/6 décalé 670 ouest 710 sud -560 haut, E/5 décalé 670 ouest 660 nord -175 haut,
+            F/5 décalé 550 ouest 660 nord -175 haut,
+            F/5 décalé 550 ouest 350 sud -175 haut et F/5 décalé 550 ouest 350 sud 2705 haut; 1X7rRBmKq4jnCrpIAL5wD6
     tuyau EH-5 en EH, le long de E/6 décalé 1070 ouest 1210 sud -620 haut,
-        E/5 décalé 1070 ouest 540 nord -175 haut, F/5 décalé 590 ouest 540 nord -175 haut,
-        F/5 décalé 590 ouest 350 sud -175 haut et F/5 décalé 590 ouest 350 sud 2705 haut; 05$8Hcr8rV36wBSXMriDza
+            E/5 décalé 1070 ouest 540 nord -175 haut, F/5 décalé 590 ouest 540 nord -175 haut,
+            F/5 décalé 590 ouest 350 sud -175 haut et F/5 décalé 590 ouest 350 sud 2705 haut; 05$8Hcr8rV36wBSXMriDza
     # Les avaloirs des terrasses, dans leurs coins, et leur tuyau à travers le plateau.
     appareil AV-1 en AV, à C/3 décalé 50 est 320 sud, base -8; 3cS8gBQUkimY5bQBQ_PPzJ
     tuyau DR-1 en DR, le long de C/3 décalé 50 est 320 sud -10 haut et C/3 décalé 50 est 320 sud -600 haut; 0z4JNXM$AEXdood1Gatkje
@@ -1006,45 +1006,45 @@ au rdc
     appareil PR-6 en PR, à G/4 décalé 655 ouest 840 sud, tourné 270, base 300; 2qKfvWyeAAfRbU$NSonae3
     appareil PR-7 en PR, à D/5 décalé 195 est 90 sud, tourné 90, base 300; 03lWAfEg7GOfJA0mgigcQZ
     câble E-1 en BX, le long de D/5 décalé 255 est 510 nord -1000 haut,
-        D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
-        D/5 décalé 660 est 510 nord -138 haut, D/3 décalé 660 est 110 sud -138 haut,
-        D/3 décalé 205 ouest 110 sud -138 haut et D/3 décalé 205 ouest 110 sud 300 haut; 0qo8rTQWKVZXLCm2SvNqmD
+            D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
+            D/5 décalé 660 est 510 nord -138 haut, D/3 décalé 660 est 110 sud -138 haut,
+            D/3 décalé 205 ouest 110 sud -138 haut et D/3 décalé 205 ouest 110 sud 300 haut; 0qo8rTQWKVZXLCm2SvNqmD
     câble E-2 en BX, le long de D/5 décalé 255 est 510 nord -1000 haut,
-        D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
-        D/5 décalé 660 est 510 nord -138 haut, D/3 décalé 660 est 430 nord -138 haut,
-        F/3 décalé 625 ouest 430 nord -138 haut,
-        F/3 décalé 625 ouest 110 sud -138 haut et F/3 décalé 625 ouest 110 sud 300 haut; 0dUf$NbRtNTi1bKcPdQRSf
+            D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
+            D/5 décalé 660 est 510 nord -138 haut, D/3 décalé 660 est 430 nord -138 haut,
+            F/3 décalé 625 ouest 430 nord -138 haut,
+            F/3 décalé 625 ouest 110 sud -138 haut et F/3 décalé 625 ouest 110 sud 300 haut; 0dUf$NbRtNTi1bKcPdQRSf
     câble E-3 en BX, le long de F/3 décalé 625 ouest 430 nord -138 haut,
-        F/3 décalé 375 est 430 nord -138 haut,
-        F/3 décalé 375 est 110 sud -138 haut et F/3 décalé 375 est 110 sud 300 haut; 2XSuEgMJOBc45EO7I4FtFH
+            F/3 décalé 375 est 430 nord -138 haut,
+            F/3 décalé 375 est 110 sud -138 haut et F/3 décalé 375 est 110 sud 300 haut; 2XSuEgMJOBc45EO7I4FtFH
     câble E-4 en BX, le long de D/5 décalé 255 est 510 nord -1000 haut,
-        D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
-        D/5 décalé 660 est 510 nord -138 haut, E/5 décalé 730 est 510 nord -138 haut,
-        E/6 décalé 730 est 645 sud -138 haut et E/6 décalé 730 est 645 sud 300 haut; 0Y8Ii4lYzTAkoB_zWz3UNs
+            D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
+            D/5 décalé 660 est 510 nord -138 haut, E/5 décalé 730 est 510 nord -138 haut,
+            E/6 décalé 730 est 645 sud -138 haut et E/6 décalé 730 est 645 sud 300 haut; 0Y8Ii4lYzTAkoB_zWz3UNs
     câble E-5 en BX, le long de E/5 décalé 730 est 510 nord -138 haut,
-        G/5 décalé 1160 ouest 510 nord -138 haut,
-        G/6 décalé 1160 ouest 645 sud -138 haut et G/6 décalé 1160 ouest 645 sud 300 haut; 1N13mzvqBJF3JFmZ$gjmsg
+            G/5 décalé 1160 ouest 510 nord -138 haut,
+            G/6 décalé 1160 ouest 645 sud -138 haut et G/6 décalé 1160 ouest 645 sud 300 haut; 1N13mzvqBJF3JFmZ$gjmsg
     câble E-6 en BX, le long de G/5 décalé 1160 ouest 510 nord -138 haut,
-        G/4 décalé 1160 ouest 840 sud -138 haut,
-        G/4 décalé 655 ouest 840 sud -138 haut et G/4 décalé 655 ouest 840 sud 300 haut; 2Bcrc2ddAYNgNVxuO$uhv_
+            G/4 décalé 1160 ouest 840 sud -138 haut,
+            G/4 décalé 655 ouest 840 sud -138 haut et G/4 décalé 655 ouest 840 sud 300 haut; 2Bcrc2ddAYNgNVxuO$uhv_
     # Les écrans du plafond : le câble monte dans le pilier du vestibule, l'interrupteur est à l'entrée.
     appareil IN-1 en IN, à F/5 décalé 625 ouest 340 sud, tourné 270, base 1200; 1McaYQXv5w_of0eeOa0jN4
     câble E-7 en BX, le long de D/5 décalé 255 est 510 nord -1000 haut,
-        D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
-        D/5 décalé 660 est 510 nord -138 haut, F/5 décalé 625 ouest 510 nord -138 haut,
-        F/5 décalé 625 ouest 340 sud -138 haut, F/5 décalé 625 ouest 340 sud 1200 haut,
-        F/5 décalé 625 ouest 340 sud 2683 haut,
-        E/5 décalé 1330 est 340 sud 2683 haut et E/3 décalé 1330 est 1530 nord 2683 haut; 2gyDE5VAyNe371rEBkQnpH
+            D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
+            D/5 décalé 660 est 510 nord -138 haut, F/5 décalé 625 ouest 510 nord -138 haut,
+            F/5 décalé 625 ouest 340 sud -138 haut, F/5 décalé 625 ouest 340 sud 1200 haut,
+            F/5 décalé 625 ouest 340 sud 2683 haut,
+            E/5 décalé 1330 est 340 sud 2683 haut et E/3 décalé 1330 est 1530 nord 2683 haut; 2gyDE5VAyNe371rEBkQnpH
     câble E-8 en BX, le long de E/3 décalé 1330 est 1530 nord 2683 haut,
-        E/3 décalé 1270 ouest 1530 nord 2683 haut et E/3 décalé 1270 ouest 1530 nord 2385 haut; 0UMrRxvktshT66Igm$zHGl
+            E/3 décalé 1270 ouest 1530 nord 2683 haut et E/3 décalé 1270 ouest 1530 nord 2385 haut; 0UMrRxvktshT66Igm$zHGl
     câble E-9 en BX, le long de E/4 décalé 1330 est 640 sud 2683 haut,
-        E/4 décalé 1270 ouest 640 sud 2683 haut et E/4 décalé 1270 ouest 640 sud 2385 haut; 3eh0cDNWiBiDn2y7W7OCCr
+            E/4 décalé 1270 ouest 640 sud 2683 haut et E/4 décalé 1270 ouest 640 sud 2385 haut; 3eh0cDNWiBiDn2y7W7OCCr
     câble E-10 en BX, le long de E/4 décalé 1330 est 660 nord 2683 haut,
-        E/4 décalé 1270 ouest 660 nord 2683 haut et E/4 décalé 1270 ouest 660 nord 2385 haut; 0PI2xS3Q05kXa$Bb$hPVPH
+            E/4 décalé 1270 ouest 660 nord 2683 haut et E/4 décalé 1270 ouest 660 nord 2385 haut; 0PI2xS3Q05kXa$Bb$hPVPH
     câble E-11 en BC, le long de D/5 décalé 255 est 510 nord -1000 haut,
-        D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
-        D/5 décalé 660 est 510 nord -138 haut, D/5 décalé 990 ouest 510 nord -138 haut,
-        D/5 décalé 990 ouest 710 nord -138 haut et D/5 décalé 990 ouest 710 nord 300 haut; 1$sC6oV$27pI0DCut7Iwt4
+            D/5 décalé 255 est 510 nord -560 haut, D/5 décalé 660 est 510 nord -560 haut,
+            D/5 décalé 660 est 510 nord -138 haut, D/5 décalé 990 ouest 510 nord -138 haut,
+            D/5 décalé 990 ouest 710 nord -138 haut et D/5 décalé 990 ouest 710 nord 300 haut; 1$sC6oV$27pI0DCut7Iwt4
     # Les escaliers et le vestibule
     escalier escalier-1 en EP, de F/6 décalé 660 ouest 1160 sud à G/6 décalé 1160 ouest 1160 sud,
             jusqu'au premier, 15 marches; 2V4u3piFYWKH$Y1P5UHWf0
@@ -1207,82 +1207,82 @@ au premier
     appareil R-6 en RF, à D/4 décalé 440 ouest 480 sud, tourné 90, base 60; 2I479XVWDUG5YsW0SROMH0
     appareil R-7 en RE, à F/4 décalé 205 est 640 sud, tourné 90, base 60; 3hgB_72Ei20m4pOraOb2vm
     tuyau CB-7 en CB, le long de F/3 décalé 518 ouest 170 sud -246 haut,
-        F/4 décalé 518 ouest 1040 sud -246 haut,
-        F/4 décalé 205 est 1040 sud -246 haut et F/4 décalé 205 est 1040 sud 80 haut; 2n1TlPjSUP0UMt2K_cVaTP
+            F/4 décalé 518 ouest 1040 sud -246 haut,
+            F/4 décalé 205 est 1040 sud -246 haut et F/4 décalé 205 est 1040 sud 80 haut; 2n1TlPjSUP0UMt2K_cVaTP
     tuyau CB-8 en CB, le long de F/4 décalé 205 est 240 sud 80 haut,
-        F/4 décalé 205 est 240 sud -246 haut,
-        E/4 décalé 1295 est 240 sud -246 haut et E/4 décalé 1295 est 240 sud 80 haut; 0DFX36jcdrUk3O_ByeK0T6
+            F/4 décalé 205 est 240 sud -246 haut,
+            E/4 décalé 1295 est 240 sud -246 haut et E/4 décalé 1295 est 240 sud 80 haut; 0DFX36jcdrUk3O_ByeK0T6
     tuyau CB-9 en CB, le long de D/3 décalé 440 ouest 270 sud -246 haut,
-        D/4 décalé 440 ouest 740 sud -246 haut et D/4 décalé 440 ouest 740 sud 80 haut; 2L_eee7LQHucrQoCkbn9y3
+            D/4 décalé 440 ouest 740 sud -246 haut et D/4 décalé 440 ouest 740 sud 80 haut; 2L_eee7LQHucrQoCkbn9y3
     tuyau CS-8 en CS, le long de E/4 décalé 1295 est 360 nord 80 haut,
-        E/4 décalé 1295 est 360 nord -246 haut, E/4 décalé 1030 est 360 nord -246 haut,
-        E/3 décalé 1030 est 20 sud -246 haut et F/3 décalé 568 ouest 20 sud -246 haut; 2gE$lBLwE3_u7Xt3kMJe31
+            E/4 décalé 1295 est 360 nord -246 haut, E/4 décalé 1030 est 360 nord -246 haut,
+            E/3 décalé 1030 est 20 sud -246 haut et F/3 décalé 568 ouest 20 sud -246 haut; 2gE$lBLwE3_u7Xt3kMJe31
     tuyau CS-9 en CS, le long de D/4 décalé 440 ouest 220 sud 80 haut,
-        D/4 décalé 440 ouest 220 sud -246 haut,
-        D/4 décalé 340 ouest 220 sud -246 haut et D/3 décalé 340 ouest 120 sud -246 haut; 3E8rLroVISGvYWjd_G0GYS
+            D/4 décalé 440 ouest 220 sud -246 haut,
+            D/4 décalé 340 ouest 220 sud -246 haut et D/3 décalé 340 ouest 120 sud -246 haut; 3E8rLroVISGvYWjd_G0GYS
     # La plomberie des salles de bains : les évacuations vont aux deux colonnes, l'évent monte dans la tour.
     tuyau CO-3 en CO, le long de D/6 décalé 1210 est 710 nord -200 haut,
-        D/6 décalé 300 ouest 710 nord -200 haut et D/6 décalé 300 ouest 710 nord 7300 haut; 2uWa4cTTSSOiSnp8HHGrXa
+            D/6 décalé 300 ouest 710 nord -200 haut et D/6 décalé 300 ouest 710 nord 7300 haut; 2uWa4cTTSSOiSnp8HHGrXa
     tuyau EV-4 en EV, le long de D/6 décalé 660 est 10 sud,
-        D/6 décalé 660 est 10 sud -200 haut et D/6 décalé 1210 est 710 nord -200 haut; 17iFwkpiDVjp8INQBVdbr3
+            D/6 décalé 660 est 10 sud -200 haut et D/6 décalé 1210 est 710 nord -200 haut; 17iFwkpiDVjp8INQBVdbr3
     tuyau EV-5 en EV, le long de E/6 décalé 1570 ouest 110 sud 300 haut,
-        E/6 décalé 1570 ouest 110 sud -200 haut et D/6 décalé 1210 est 710 nord -200 haut; 2ZwKhFNuw4gH7BNJqOjsxF
+            E/6 décalé 1570 ouest 110 sud -200 haut et D/6 décalé 1210 est 710 nord -200 haut; 2ZwKhFNuw4gH7BNJqOjsxF
     tuyau EV-6 en EV, le long de E/6 décalé 570 ouest 790 nord 40 haut,
-        E/6 décalé 570 ouest 790 nord -200 haut, E/6 décalé 570 ouest 990 nord -200 haut,
-        D/6 décalé 1210 est 990 nord -200 haut et D/6 décalé 1210 est 710 nord -200 haut; 2VSNAnbea4anIAJk0Nzp3T
+            E/6 décalé 570 ouest 790 nord -200 haut, E/6 décalé 570 ouest 990 nord -200 haut,
+            D/6 décalé 1210 est 990 nord -200 haut et D/6 décalé 1210 est 710 nord -200 haut; 2VSNAnbea4anIAJk0Nzp3T
     tuyau EV-7 en EV, le long de F/5 décalé 460 ouest 640 sud,
-        F/5 décalé 460 ouest 640 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2mtziT4vD2Dy1pdgO$0A7Z
+            F/5 décalé 460 ouest 640 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2mtziT4vD2Dy1pdgO$0A7Z
     tuyau EV-8 en EV, le long de F/5 décalé 1760 ouest 1540 sud,
-        F/5 décalé 1760 ouest 1540 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 0ZNfgQZjOmbBogvStAOXB0
+            F/5 décalé 1760 ouest 1540 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 0ZNfgQZjOmbBogvStAOXB0
     tuyau EV-9 en EV, le long de F/5 décalé 260 ouest 560 nord 300 haut,
-        F/5 décalé 260 ouest 560 nord -200 haut,
-        F/5 décalé 260 ouest 430 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2gbYUHXB5mitY6qph3w6Ls
+            F/5 décalé 260 ouest 560 nord -200 haut,
+            F/5 décalé 260 ouest 430 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2gbYUHXB5mitY6qph3w6Ls
     tuyau EV-10 en EV, le long de F/4 décalé 360 ouest 1140 sud 300 haut,
-        F/4 décalé 360 ouest 1140 sud -200 haut,
-        F/4 décalé 460 ouest 610 nord -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2GzIjvp_Dkib2zt$LPdmgQ
+            F/4 décalé 360 ouest 1140 sud -200 haut,
+            F/4 décalé 460 ouest 610 nord -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2GzIjvp_Dkib2zt$LPdmgQ
     tuyau EV-11 en EV, le long de F/5 décalé 1710 ouest 640 sud 40 haut,
-        F/5 décalé 1710 ouest 640 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2jbX4CAw4AxwpM3_8ZfVrK
+            F/5 décalé 1710 ouest 640 sud -200 haut et F/5 décalé 555 ouest 430 sud -200 haut; 2jbX4CAw4AxwpM3_8ZfVrK
     tuyau EV-12 en EV, le long de F/5 décalé 555 ouest 430 sud -200 haut,
-        F/5 décalé 90 est 430 sud -200 haut, F/5 décalé 90 est 430 sud 2290 haut,
-        F/5 décalé 90 est 1060 nord 2290 haut, D/5 décalé 260 est 1060 nord 2290 haut,
-        D/6 décalé 260 est 310 sud 2290 haut,
-        D/6 décalé 300 ouest 310 sud 2290 haut et D/6 décalé 300 ouest 710 nord 2290 haut; 0mr$$9QrPSsWRtnAIVq1YC
+            F/5 décalé 90 est 430 sud -200 haut, F/5 décalé 90 est 430 sud 2290 haut,
+            F/5 décalé 90 est 1060 nord 2290 haut, D/5 décalé 260 est 1060 nord 2290 haut,
+            D/6 décalé 260 est 310 sud 2290 haut,
+            D/6 décalé 300 ouest 310 sud 2290 haut et D/6 décalé 300 ouest 710 nord 2290 haut; 0mr$$9QrPSsWRtnAIVq1YC
     tuyau EV-13 en EV, le long de D/6 décalé 660 est 90 nord 2419 haut,
-        D/6 décalé 660 est 90 nord 2290 haut et D/6 décalé 300 ouest 710 nord 2290 haut; 0ZVWH5vbH3hJMAOR$KWaal
+            D/6 décalé 660 est 90 nord 2290 haut et D/6 décalé 300 ouest 710 nord 2290 haut; 0ZVWH5vbH3hJMAOR$KWaal
     tuyau EV-14 en EV, le long de E/6 décalé 1570 ouest 60 sud 2719 haut,
-        E/6 décalé 1570 ouest 60 sud 2290 haut et D/6 décalé 660 est 90 nord 2290 haut; 0TdNuA9orbxnlmv_xL07Af
+            E/6 décalé 1570 ouest 60 sud 2290 haut et D/6 décalé 660 est 90 nord 2290 haut; 0TdNuA9orbxnlmv_xL07Af
     tuyau EV-15 en EV, le long de E/6 décalé 570 ouest 790 nord 2459 haut,
-        E/6 décalé 570 ouest 790 nord 2290 haut et D/6 décalé 660 est 90 nord 2290 haut; 0qZWSQdY9I47hE_1LU9Q8c
+            E/6 décalé 570 ouest 790 nord 2290 haut et D/6 décalé 660 est 90 nord 2290 haut; 0qZWSQdY9I47hE_1LU9Q8c
     tuyau EF-6 en EF, le long de D/6 décalé 1660 est 710 nord -140 haut,
-        D/6 décalé 1660 est 200 sud -140 haut,
-        E/6 décalé 1600 ouest 200 sud -140 haut et E/6 décalé 1600 ouest 200 sud 500 haut; 3fxVfA_cNKa$5uxT6zZ_3R
+            D/6 décalé 1660 est 200 sud -140 haut,
+            E/6 décalé 1600 ouest 200 sud -140 haut et E/6 décalé 1600 ouest 200 sud 500 haut; 3fxVfA_cNKa$5uxT6zZ_3R
     tuyau EF-7 en EF, le long de D/6 décalé 1660 est 710 nord -140 haut,
-        D/7 décalé 1660 est 410 sud -140 haut,
-        E/7 décalé 510 ouest 410 sud -140 haut et E/7 décalé 510 ouest 410 sud 420 haut; 32ZmhrP_J8jJemykkQ1yUk
+            D/7 décalé 1660 est 410 sud -140 haut,
+            E/7 décalé 510 ouest 410 sud -140 haut et E/7 décalé 510 ouest 410 sud 420 haut; 32ZmhrP_J8jJemykkQ1yUk
     tuyau EF-8 en EF, le long de E/6 décalé 1600 ouest 200 sud -140 haut,
-        E/6 décalé 30 est 200 sud -140 haut, E/6 décalé 30 est 200 sud 2300 haut,
-        E/6 décalé 1600 ouest 200 sud 2300 haut et E/6 décalé 1600 ouest 200 sud 2900 haut; 0LazJuAsN1QD3hxVGdMjKS
+            E/6 décalé 30 est 200 sud -140 haut, E/6 décalé 30 est 200 sud 2300 haut,
+            E/6 décalé 1600 ouest 200 sud 2300 haut et E/6 décalé 1600 ouest 200 sud 2900 haut; 0LazJuAsN1QD3hxVGdMjKS
     tuyau EH-6 en EH, le long de E/6 décalé 1370 ouest 710 nord -140 haut,
-        E/6 décalé 1370 ouest 140 sud -140 haut,
-        E/6 décalé 1540 ouest 140 sud -140 haut et E/6 décalé 1540 ouest 140 sud 500 haut; 0QKuU9sKBFs8LO6CaPXp9U
+            E/6 décalé 1370 ouest 140 sud -140 haut,
+            E/6 décalé 1540 ouest 140 sud -140 haut et E/6 décalé 1540 ouest 140 sud 500 haut; 0QKuU9sKBFs8LO6CaPXp9U
     tuyau EH-7 en EH, le long de E/6 décalé 1370 ouest 710 nord -140 haut,
-        E/7 décalé 1370 ouest 470 sud -140 haut,
-        E/7 décalé 570 ouest 470 sud -140 haut et E/7 décalé 570 ouest 470 sud 420 haut; 1VPAv4GmQo3$_48iTgLLcF
+            E/7 décalé 1370 ouest 470 sud -140 haut,
+            E/7 décalé 570 ouest 470 sud -140 haut et E/7 décalé 570 ouest 470 sud 420 haut; 1VPAv4GmQo3$_48iTgLLcF
     tuyau EH-8 en EH, le long de E/6 décalé 1540 ouest 140 sud -140 haut,
-        E/6 décalé 50 est 140 sud -140 haut, E/6 décalé 50 est 140 sud 2300 haut,
-        E/6 décalé 1540 ouest 140 sud 2300 haut et E/6 décalé 1540 ouest 140 sud 2900 haut; 0bc2EcG_9dq4Tkxexyh5re
+            E/6 décalé 50 est 140 sud -140 haut, E/6 décalé 50 est 140 sud 2300 haut,
+            E/6 décalé 1540 ouest 140 sud 2300 haut et E/6 décalé 1540 ouest 140 sud 2900 haut; 0bc2EcG_9dq4Tkxexyh5re
     tuyau EF-9 en EF, le long de F/5 décalé 550 ouest 350 sud -140 haut,
-        F/5 décalé 550 ouest 440 nord -140 haut,
-        F/5 décalé 160 ouest 440 nord -140 haut et F/5 décalé 160 ouest 440 nord 500 haut; 2s4V0U_A4N2ADdNjPBW7Uh
+            F/5 décalé 550 ouest 440 nord -140 haut,
+            F/5 décalé 160 ouest 440 nord -140 haut et F/5 décalé 160 ouest 440 nord 500 haut; 2s4V0U_A4N2ADdNjPBW7Uh
     tuyau EF-10 en EF, le long de F/5 décalé 550 ouest 350 sud -140 haut,
-        F/4 décalé 550 ouest 660 nord -140 haut,
-        F/4 décalé 330 ouest 1100 sud -140 haut et F/4 décalé 330 ouest 1100 sud 500 haut; 11meF_c716ygOP9t4l9WM5
+            F/4 décalé 550 ouest 660 nord -140 haut,
+            F/4 décalé 330 ouest 1100 sud -140 haut et F/4 décalé 330 ouest 1100 sud 500 haut; 11meF_c716ygOP9t4l9WM5
     tuyau EH-9 en EH, le long de F/5 décalé 590 ouest 350 sud -140 haut,
-        F/5 décalé 590 ouest 500 nord -140 haut,
-        F/5 décalé 100 ouest 500 nord -140 haut et F/5 décalé 100 ouest 500 nord 500 haut; 3aQCX25u$cjF7V_vS7R5_w
+            F/5 décalé 590 ouest 500 nord -140 haut,
+            F/5 décalé 100 ouest 500 nord -140 haut et F/5 décalé 100 ouest 500 nord 500 haut; 3aQCX25u$cjF7V_vS7R5_w
     tuyau EH-10 en EH, le long de F/5 décalé 590 ouest 350 sud -140 haut,
-        F/4 décalé 590 ouest 660 nord -140 haut,
-        F/4 décalé 390 ouest 1100 sud -140 haut et F/4 décalé 390 ouest 1100 sud 500 haut; 0kqpTdCzR3UQgQ2pScUndX
+            F/4 décalé 590 ouest 660 nord -140 haut,
+            F/4 décalé 390 ouest 1100 sud -140 haut et F/4 décalé 390 ouest 1100 sud 500 haut; 0kqpTdCzR3UQgQ2pScUndX
     # L'électricité de l'étage.
     appareil EM-3 en EM, à D/4 décalé 200 est 660 nord, tourné 90, base 1700; 2AMq6yIjnNDkzi7s9_sEne
     appareil EM-4 en EM, à D/5 décalé 200 est 240 sud, tourné 90, base 1700; 2QW7umV3JdnBgsP_0KGorH
@@ -1291,17 +1291,17 @@ au premier
     appareil PR-9 en PR, à F/4 décalé 175 est 660 nord, tourné 90, base 300; 2_uuBF0UyBDlN3pLHwXWsn
     appareil PR-10 en PR, à D/5 décalé 175 est 640 sud, tourné 90, base 300; 1aenpE2_Z8qYsfn2kA0jIV
     câble E-12 en BX, le long de F/5 décalé 625 ouest 340 sud -162 haut,
-        E/5 décalé 1325 est 340 sud -162 haut,
-        E/5 décalé 1325 est 760 nord -162 haut et E/5 décalé 1325 est 760 nord 1200 haut; 3LGEJzyLiX2lZ_yfpTLI3f
+            E/5 décalé 1325 est 340 sud -162 haut,
+            E/5 décalé 1325 est 760 nord -162 haut et E/5 décalé 1325 est 760 nord 1200 haut; 3LGEJzyLiX2lZ_yfpTLI3f
     câble E-13 en BX, le long de E/5 décalé 1325 est 340 sud -162 haut,
-        D/5 décalé 175 est 340 sud -162 haut,
-        D/5 décalé 175 est 340 sud 1700 haut et D/4 décalé 175 est 660 nord 1700 haut; 1vdo_6QNexmkFztIWPyObc
+            D/5 décalé 175 est 340 sud -162 haut,
+            D/5 décalé 175 est 340 sud 1700 haut et D/4 décalé 175 est 660 nord 1700 haut; 1vdo_6QNexmkFztIWPyObc
     câble E-14 en BX, le long de D/5 décalé 175 est 640 sud -162 haut et D/5 décalé 175 est 640 sud 300 haut; 2R22OdGSTZjDKJRpb18SWv
     câble E-15 en BX, le long de E/5 décalé 1325 est 340 sud -162 haut,
-        E/4 décalé 1325 est 1060 nord -162 haut et E/4 décalé 1325 est 1060 nord 300 haut; 1WJrnbduXHgMFuLE7hWS9$
+            E/4 décalé 1325 est 1060 nord -162 haut et E/4 décalé 1325 est 1060 nord 300 haut; 1WJrnbduXHgMFuLE7hWS9$
     câble E-16 en BX, le long de F/5 décalé 625 ouest 340 sud -162 haut,
-        F/5 décalé 625 ouest 1340 sud -162 haut, F/5 décalé 175 est 1340 sud -162 haut,
-        F/4 décalé 175 est 660 nord -162 haut et F/4 décalé 175 est 660 nord 300 haut; 1svCXe9TYIHVNOd7czU_NT
+            F/5 décalé 625 ouest 1340 sud -162 haut, F/5 décalé 175 est 1340 sud -162 haut,
+            F/4 décalé 175 est 660 nord -162 haut et F/4 décalé 175 est 660 nord 300 haut; 1svCXe9TYIHVNOd7czU_NT
     appareil AV-5 en AV, à A/7 décalé 440 est 580 nord, base -8; 3vsWIswVatQOVE6dC_5$d8
     tuyau DR-5 en DR, le long de A/7 décalé 440 est 580 nord -10 haut et A/7 décalé 440 est 580 nord -560 haut; 1FYLFF5a5iHvuVw_hWmm7E
     appareil AV-6 en AV, à B/6 décalé 80 ouest 1250 sud, base -8; 0qR0BFIRGtUa8kCV3l1fUB

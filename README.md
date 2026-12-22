@@ -62,7 +62,9 @@ elements of each, the elements and the types. A click on one marks it in the 3D
 view, even behind a wall, and shows its data; a double click, there or in the
 view, brings the camera to it. The *Text* tab beside it holds the text of the
 project in [Voice Building Modeling](Language/README.md): each change shows in
-3D, and the problems found are listed under it. *Examples* also holds a
+3D, and the problems found are listed under it. *Format*, which *Save* does too,
+writes each line in its one form and gives an IFC guid to each new object, and
+*Translate* writes the project in the other language. *Examples* also holds a
 wood-frame house, detailed from its footings to its electrical circuits, and
 Fallingwater by Frank Lloyd Wright, with its site, its furniture, its concrete
 structure and its pipes and wiring, partly assumed; the list beside it cuts the

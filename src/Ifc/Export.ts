@@ -6,6 +6,7 @@
 import * as THREE from 'three'
 import { cutAround, frameWall, type Panel } from '../Language/Framing'
 import { buildWall, layOutWall, squareEnds, type Item, type WallLayout } from '../Language/Geometry'
+import { isGuid } from '../Language/Guid'
 import { layJoists, type Strip } from '../Language/Joists'
 import { finishOf, Palette } from '../Language/Materials'
 import {
@@ -33,7 +34,7 @@ import { layOutRoof, type Pushed } from '../Language/Roofs'
 import { frameOf, outwards, Pieces, push, raise, toScene, type Range } from '../Language/Shapes'
 import { addUnderSlopes } from '../Language/Slopes'
 import { classes, furniture, isAskable, propertySets, type IfcClass } from './Classes'
-import { guidFrom, isGuid, orditoGuid } from './Guid'
+import { guidFrom, orditoGuid } from './Guid'
 import { paintOf, ShapeWriter, type Body, type Box, type Frame, type Paint } from './Shape'
 import { derived, StepFile, typed, whole, word, type Ref, type Value } from './Step'
 

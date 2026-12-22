@@ -68,7 +68,10 @@ marque dans la vue 3D, même derrière un mur, et montre ses données ; un doubl
 clic, là ou dans la vue, en approche la caméra. L'onglet *Texte*, à côté,
 contient le texte du projet en
 [Voice Building Modeling](Language/README.fr.md) : chaque changement s'affiche
-en 3D, et les problèmes trouvés sont listés dessous. *Exemples* contient aussi
+en 3D, et les problèmes trouvés sont listés dessous. *Mettre en forme*, que
+*Enregistrer* fait aussi, écrit chaque ligne d'une seule façon et donne un guid
+IFC à chaque nouvel objet, et *Traduire* écrit le projet dans l'autre langue.
+*Exemples* contient aussi
 une maison à ossature de bois, détaillée de ses semelles à ses circuits
 électriques, et la Maison sur la cascade de Frank Lloyd Wright, avec son site,
 son mobilier, sa structure de béton, ses tuyaux et ses câbles, en partie
