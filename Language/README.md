@@ -252,6 +252,8 @@ type window F1 (Living room window)
 - A door is written the same way, without a sill.
 - `lintel 235` gives the height of the lintel over the opening, in a framed
   wall. Without it, the lintel is drawn as high as a stud is thick.
+- `doubled studs` puts two studs on each side of the opening: the one against it
+  carries the lintel, the other goes up to the top plate.
 
 ### The Other Types
 
@@ -272,7 +274,7 @@ type furniture TC (Three-legged stool)
 
 | Type | What `geometry:` says | `material:` |
 | --- | --- | --- |
-| `door`, `window` | width x height, `sill`, `lintel`, `divided in 2 x 4`, `frame` | the frame, then the glass |
+| `door`, `window` | width x height, `sill`, `lintel`, `doubled studs`, `divided in 2 x 4`, `frame` | the frame, then the glass |
 | `glazing` | `module`: the largest pane, `frame` | the frame, then the glass |
 | `slab` | `thickness` when it has no layers, `rounded edge` | the slab |
 | `parapet` | thickness x height, `rounded edge` | the parapet |
@@ -348,7 +350,8 @@ It is indented under its wall: `door` or `window`, its id, `of` and its type,
 then `centred at` and the distance from the start of the wall to its centre,
 along the path. A window may give its own sill (`sill 1000`), and a door or a
 window its own lintel (`lintel 286`), when it differs from the one of its type;
-the sill comes first.
+the sill comes first. `doubled studs`, after them, doubles the studs of this
+opening only.
 
 ### A Roof
 
@@ -483,6 +486,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `studs 38 every 400` | `montants 38 aux 400` |
 | `between the studs` | `entre les montants` |
 | `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
+| `doubled studs` | `montants doublés` |
 | `properties:` | `propriétés:` |
 | `exterior`, `interior`, `load-bearing` | `extérieur`, `intérieur`, `porteur` |
 | `fire rating` | `résistance au feu` |

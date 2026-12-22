@@ -252,6 +252,8 @@ type fenêtre F1 (Fenêtre du salon)
 - Une porte s'écrit de la même façon, sans allège.
 - `linteau 235` donne la hauteur du linteau au-dessus de l'ouverture, dans un
   mur à montants. Sans lui, le linteau est dessiné de l'épaisseur d'un montant.
+- `montants doublés` met deux montants de chaque côté de l'ouverture : celui qui
+  la touche porte le linteau, l'autre monte jusqu'à la sablière.
 
 ### Les autres types
 
@@ -272,7 +274,7 @@ type meuble TC (Tabouret à trois pieds)
 
 | Type | Ce que dit `géométrie:` | `matériau:` |
 | --- | --- | --- |
-| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
 | `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
 | `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
@@ -349,7 +351,8 @@ et son type, puis `centrée à` et la distance du début du mur jusqu'à son
 centre, le long du tracé. Une fenêtre peut donner sa propre allège
 (`allège 1000`), et une porte ou une fenêtre son propre linteau
 (`linteau 286`), quand ils diffèrent de ceux de son type ; l'allège vient en
-premier.
+premier. `montants doublés`, à la suite, double les montants de cette ouverture
+seulement.
 
 ### Un toit
 
@@ -484,6 +487,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `montants 38 aux 400` | `studs 38 every 400` |
 | `entre les montants` | `between the studs` |
 | `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
+| `montants doublés` | `doubled studs` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
 | `résistance au feu` | `fire rating` |
