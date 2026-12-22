@@ -8,6 +8,7 @@ import type { Item } from './Language/Geometry'
 import { cutColourOf } from './Language/Materials'
 import {
     thicknessOf,
+    typeKindOf,
     wallHeight,
     wallLength,
     type Layer,
@@ -344,7 +345,7 @@ function objectSheet(
     project: Project,
     levelOf: (name: string) => string,
 ): Sheet {
-    const type = project.types.find(({ kind, name }) => kind === object.kind && name === object.type)
+    const type = project.types.find(({ kind, name }) => kind === typeKindOf(object.kind) && name === object.type)
     const material = project.materials.find(({ name }) => name === (type ? type.material : object.type))
     const size = object.size ?? [type?.width, type?.height, type?.third].filter((length) => length !== undefined)
     const path = object.from && object.to ? `${object.from.text} → ${object.to.text}` : ''
@@ -358,6 +359,7 @@ function objectSheet(
         { label: words.thickness, value: type?.layers.length ? millimetres(thicknessOf(type)) : '' },
         { label: words.height, value: object.height === undefined ? '' : millimetres(object.height) },
         { label: words.top, value: object.topLevel === undefined ? '' : levelOf(object.topLevel) },
+        { label: words.pitch, value: object.descent ? `${round(object.descent.pitch * 12)}/12` : '' },
         { label: words.steps, value: String(object.steps ?? '') },
         { label: words.trees, value: String(object.trees ?? '') },
     ]

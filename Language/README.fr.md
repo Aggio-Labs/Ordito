@@ -264,8 +264,8 @@ type fenêtre F1 (Fenêtre du salon)
 ### Un type de toit et un type de dalle
 
 Leurs couches se lisent `de haut en bas`. La structure d'un toit peut être faite
-de fermes, et celle d'une dalle de solives, avec ce qui remplit l'espace entre
-elles :
+de fermes ou de chevrons, et celle d'une dalle de solives, avec ce qui remplit
+l'espace entre eux :
 
 ```text
 type toit TR (Toit sur fermes)
@@ -280,10 +280,18 @@ type dalle PB (Plancher sur solives)
         235 structure (Solives 2x10), solives 38 aux 400
             entre les solives, isolation (Laine minérale)
         19 structure (Fourrures 1x3), fourrures 64 aux 600
+
+type toit TC (Versant à chevrons)
+    couches, de haut en bas
+        6 revêtement (Bardeaux d'asphalte)
+        16 support (Contreplaqué)
+        286 structure (Chevrons 2x12), chevrons 38 aux 600
+            entre les chevrons, isolation (Cellulose soufflée)
 ```
 
 `talon` est la hauteur des fermes à la face des murs : il laisse la place de
-l'isolant au-dessus d'eux.
+l'isolant au-dessus d'eux. Les fermes portent un toit à deux versants ; les
+chevrons, un versant.
 
 ### Les autres types
 
@@ -375,7 +383,7 @@ au rdc
   `face intérieure sur l'axe`, `centré sur l'axe`, ou `structure sur l'axe` quand
   la face extérieure de sa structure suit le tracé ;
 - **son haut** : `jusqu'au toit`, le niveau où il s'arrête, ou une hauteur,
-  `hauteur 2400`.
+  `hauteur 2400`, ou `sous V-1 et V-2`, les versants jusqu'auxquels il monte.
 
 Le côté extérieur d'un mur est à sa droite, en regardant de son début vers sa
 fin. Une maison tracée dans le sens inverse des aiguilles d'une montre, comme
@@ -408,6 +416,41 @@ au toit
   fermes sont alors dessinées ; sans type, c'est un plein de son épaisseur.
 - `, pignons en MR` à la fin de la ligne ferme ses deux bouts avec des murs d'un
   type.
+
+### Un versant
+
+Un toit qui n'a pas deux versants pareils s'écrit versant par versant : un
+appentis, un toit asymétrique, une noue.
+
+```text
+au rdc
+    versant V-1 en TC, contour A/1, C/1, C/2 et A/2,
+            pente 4/12 vers le sud, pied à 2600
+    versant V-2 en TC, contour A/2, C/2, C/3 et A/3,
+            pente 9/12 vers le nord, pied à 2017
+        trémie T-1, contour B/3 décalé 2000 sud, B/3 décalé 1000 est 2000 sud,
+                B/3 décalé 1000 est 1000 sud et B/3 décalé 1000 sud
+    mur est en M1, de C/1 à C/3, structure sur l'axe, sous V-1 et V-2
+```
+
+- `contour` donne ses points vus en plan ; une `trémie` indentée dessous le perce.
+- `pente 4/12 vers le sud` donne sa pente et le côté vers lequel l'eau descend :
+  `vers le nord`, `vers le sud`, `vers l'est` ou `vers l'ouest`. Les chevrons
+  descendent du même côté.
+- `pied à 2600` est la hauteur de son dessous au point le plus bas de son
+  contour, mesurée depuis son niveau.
+- Son type est un type de toit, à chevrons ou plein. Ses épaisseurs se mesurent
+  d'équerre avec la pente.
+
+Un mur `sous` des versants est coupé en biais sous eux, et change de pente là où
+ils se rencontrent. Sa structure s'arrête sous les chevrons, avec deux sablières
+qui suivent la pente ; ce qui la couvre dehors monte jusqu'au support du toit,
+pour que l'isolant du mur rejoigne celui du toit. Si le versant dépasse le mur,
+tout s'arrête dessous.
+
+Un mur peut aussi se poser sur des versants : `base sur V-3 et V-4`, après son
+haut. Son bas suit alors le dessus de leur couverture, comme le pignon d'un étage
+au-dessus d'un toit bas : `mur P-1 en MC, de A/3 à A/1, sous V-1, base sur V-3`.
 
 ### Un point décalé
 
@@ -523,6 +566,7 @@ autre, on l'ajoute à la fin de la ligne, avant le guid :
 | `porte` | `IfcDoor` dans un `IfcOpeningElement` | `IfcDoorType` |
 | `fenêtre` | `IfcWindow` dans un `IfcOpeningElement` | `IfcWindowType` |
 | `toit` | `IfcRoof`, une `IfcSlab` par versant | `IfcRoofType` |
+| `versant` | `IfcSlab`, type prédéfini `ROOF` | `IfcSlabType` |
 | `dalle` | `IfcSlab` | `IfcSlabType` |
 | `vitrage` | `IfcCurtainWall` | `IfcCurtainWallType` |
 | `parapet` | `IfcRailing` | `IfcRailingType` |
@@ -564,6 +608,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `entre les montants` | `between the studs` |
 | `solives`, `entre les solives` | `joists`, `between the joists` |
 | `fermes`, `fourrures` | `trusses`, `furring` |
+| `chevrons`, `entre les chevrons` | `rafters`, `between the rafters` |
 | `talon`, `embrasure`, `limons` | `heel`, `lining`, `stringers` |
 | `solives de 1 à 3` | `joists from 1 to 3` |
 | `structure sur l'axe` | `structure on the axis` |
@@ -586,6 +631,10 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `jusqu'au toit`, `hauteur` | `up to toit`, `height` |
 | `porte`, `fenêtre`, `centrée à` | `door`, `window`, `centred at` |
 | `toit T1 à deux versants sur` | `roof T1 with two slopes over` |
+| `versant`, `pied à` | `slope`, `foot at` |
+| `pente 4/12 vers le nord` | `pitch 4/12 down to the north` |
+| `sous V-1 et V-2` | `under V-1 and V-2` |
+| `base sur V-3` | `base on V-3` |
 | `faîte de A à B` | `ridge from A to B` |
 | `pente`, `débord`, `épaisseur` | `pitch`, `overhang`, `thickness` |
 | `et` | `and` |

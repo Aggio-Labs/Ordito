@@ -265,7 +265,8 @@ type window F1 (Living room window)
 ### A Roof Type and a Slab Type
 
 Their layers are read `from the top down`. The structure of a roof may be
-trusses, and that of a slab joists, with what fills the room between them:
+trusses or rafters, and that of a slab joists, with what fills the room between
+them:
 
 ```text
 type roof TR (Trussed roof)
@@ -280,10 +281,18 @@ type slab PB (Floor on joists)
         235 structure (2x10 joists), joists 38 every 400
             between the joists, insulation (Mineral wool)
         19 structure (1x3 furring), furring 64 every 600
+
+type roof TC (Slope on rafters)
+    layers, from the top down
+        6 cladding (Asphalt shingles)
+        16 sheathing (Plywood)
+        286 structure (2x12 rafters), rafters 38 every 600
+            between the rafters, insulation (Blown cellulose)
 ```
 
 `heel` is the height of the trusses at the face of the walls: it leaves room for
-the insulation above them.
+the insulation above them. Trusses carry a roof with two slopes; rafters, a
+single slope.
 
 ### The Other Types
 
@@ -375,7 +384,7 @@ on rdc
   `interior face on the axis`, `centred on the axis`, or `structure on the axis`
   when the exterior face of its structure follows the path;
 - **its top**: `up to toit`, the level where it stops, or a height,
-  `height 2400`.
+  `height 2400`, or `under V-1 and V-2`, the slopes it goes up to.
 
 The exterior side of a wall is on its right, looking from its start to its
 end. A house drawn counterclockwise, like the example (sud, est, nord, ouest),
@@ -408,6 +417,41 @@ on toit
   then drawn; without one, it is a solid of its thickness.
 - `, gables of MR` at the end of the line closes its two ends with walls of a
   type.
+
+### A Slope
+
+A roof whose two slopes are not alike is written slope by slope: a lean-to, an
+asymmetric roof, a valley.
+
+```text
+on rdc
+    slope V-1 of TC, outline A/1, C/1, C/2 and A/2,
+            pitch 4/12 down to the south, foot at 2600
+    slope V-2 of TC, outline A/2, C/2, C/3 and A/3,
+            pitch 9/12 down to the north, foot at 2017
+        void T-1, outline B/3 offset 2000 south, B/3 offset 1000 east 2000 south,
+                B/3 offset 1000 east 1000 south and B/3 offset 1000 south
+    wall est of M1, from C/1 to C/3, structure on the axis, under V-1 and V-2
+```
+
+- `outline` gives its points as seen in plan; a `void` indented under it cuts a
+  hole.
+- `pitch 4/12 down to the south` gives its pitch and the side the water runs
+  down to: `north`, `south`, `east` or `west`. The rafters run the same way.
+- `foot at 2600` is the height of its underside at the lowest point of its
+  outline, measured from its level.
+- Its type is a roof type, with rafters or solid. Its thicknesses are measured
+  square to the pitch.
+
+A wall `under` slopes is cut on the rake below them, and changes pitch where
+they meet. Its structure stops under the rafters, with two top plates that follow
+the pitch; what covers it outside goes up to the sheathing of the roof, so that
+the insulation of the wall meets that of the roof. When the slope goes on past
+the wall, all of it stops below.
+
+A wall may also stand on slopes: `base on V-3 and V-4`, after its top. Its foot
+then follows the top of their roofing, as the gable of an upper floor over a
+lower roof: `wall P-1 of MC, from A/3 to A/1, under V-1, base on V-3`.
 
 ### A Point off the Grids
 
@@ -521,6 +565,7 @@ another, it is added at the end of the line, before the guid:
 | `door` | `IfcDoor` in an `IfcOpeningElement` | `IfcDoorType` |
 | `window` | `IfcWindow` in an `IfcOpeningElement` | `IfcWindowType` |
 | `roof` | `IfcRoof`, one `IfcSlab` a slope | `IfcRoofType` |
+| `slope` | `IfcSlab`, predefined type `ROOF` | `IfcSlabType` |
 | `slab` | `IfcSlab` | `IfcSlabType` |
 | `glazing` | `IfcCurtainWall` | `IfcCurtainWallType` |
 | `parapet` | `IfcRailing` | `IfcRailingType` |
@@ -562,6 +607,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `between the studs` | `entre les montants` |
 | `joists`, `between the joists` | `solives`, `entre les solives` |
 | `trusses`, `furring` | `fermes`, `fourrures` |
+| `rafters`, `between the rafters` | `chevrons`, `entre les chevrons` |
 | `heel`, `lining`, `stringers` | `talon`, `embrasure`, `limons` |
 | `joists from 1 to 3` | `solives de 1 à 3` |
 | `structure on the axis` | `structure sur l'axe` |
@@ -584,6 +630,10 @@ does not change: the ids, the numbers, the units and the guids.
 | `up to toit`, `height` | `jusqu'au toit`, `hauteur` |
 | `door`, `window`, `centred at` | `porte`, `fenêtre`, `centrée à` |
 | `roof T1 with two slopes over` | `toit T1 à deux versants sur` |
+| `slope`, `foot at` | `versant`, `pied à` |
+| `pitch 4/12 down to the north` | `pente 4/12 vers le nord` |
+| `under V-1 and V-2` | `sous V-1 et V-2` |
+| `base on V-3` | `base sur V-3` |
 | `ridge from A to B` | `faîte de A à B` |
 | `pitch`, `overhang`, `thickness` | `pente`, `débord`, `épaisseur` |
 | `and` | `et` |

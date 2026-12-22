@@ -14,6 +14,7 @@ import newEnglish from '../Language/Examples/New.en.vbm?raw'
 import { ask } from './Ask'
 import { ClaudeLink, type LinkState } from './Claude'
 import { recall, remember, type Current } from './Current'
+import { CutPanel } from './CutPanel'
 import { Details } from './Details'
 import { displayModes, type DisplayMode } from './Display'
 import { Editor } from './Editor'
@@ -44,6 +45,8 @@ const problemList = element<HTMLUListElement>('problems')
 const emptyBox = element<HTMLDivElement>('empty')
 const status = element<HTMLParagraphElement>('status')
 const cutButton = element<HTMLButtonElement>('cut')
+const cutsBox = element<HTMLDivElement>('cuts')
+const bubbleInput = element<HTMLInputElement>('has-bubble')
 const cutRange = element<HTMLDivElement>('cut-range')
 const radiusInput = element<HTMLInputElement>('radius')
 const radiusValue = element<HTMLOutputElement>('radius-value')
@@ -87,6 +90,9 @@ levelSelect.ariaLabel = text.levels
 saveButton.textContent = text.save
 cutButton.textContent = text.cut
 cutButton.title = text.cutHint
+element('has-bubble-label').textContent = text.bubble
+element('add-plane').textContent = text.cuts.addPlane
+element('add-box').textContent = text.cuts.addBox
 element('radius-label').textContent = text.cutRadius
 element('section-label').textContent = text.section
 ghostButton.textContent = text.ghost
@@ -156,6 +162,7 @@ const viewer = new Viewer(view, element('move-stick'), element('look-stick'), (p
     contents.follow(picked?.source === 'text' ? picked.item : undefined)
     if (picked) {
         letTouchesThrough()
+        showCuts(false)
         showVisibility(false)
         showSensitivity(false)
     }
@@ -182,6 +189,18 @@ const contents = new Navigator(
     choose,
     (items, isGroup) => void zoomTo(items, isGroup),
 )
+const cutPanel = new CutPanel(
+    element('cut-list'),
+    { plane: element('add-plane'), box: element('add-box') },
+    viewer.sections,
+    show,
+)
+viewer.sections.onChange = () => {
+    viewer.renewCuts()
+    cutPanel.renew()
+    showCutState()
+}
+viewer.sections.onPlace = (kind) => cutPanel.sayPlaced(kind)
 viewer.onDoublePick = () => void viewer.zoomTo(undefined, freeArea())
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
@@ -345,6 +364,26 @@ function showVisibility(isShown: boolean): void {
     visibilityBox.hidden = !isShown
     visibilityButton.setAttribute('aria-pressed', String(isShown))
     fillVisibility()
+}
+
+// Opens or closes the cuts; those placed stay when they are closed, without their handles.
+function showCuts(isShown: boolean): void {
+    cutsBox.hidden = !isShown
+    cutButton.setAttribute('aria-pressed', String(isShown))
+    if (viewer.sections.placing) {
+        viewer.sections.placing = undefined
+        cutPanel.renew()
+    }
+    if (viewer.sections.shown && !isShown) {
+        // What was said of the handles goes with them.
+        show('')
+    }
+    viewer.sections.shown = isShown
+}
+
+// Shows the dot that says something cuts the model.
+function showCutState(): void {
+    cutButton.classList.toggle('has-hidden', viewer.bubbleEnabled || viewer.sections.cuts.length > 0)
 }
 
 /** The two sections of the list of levels, by a value no level can have. */
@@ -525,6 +564,7 @@ function choose(items: Item[]): void {
     }
     // On a narrow view the data would hide the element: a touch of it in the view shows them.
     if (items.length === 1 && view.clientWidth >= 512) {
+        showCuts(false)
         showVisibility(false)
         showSensitivity(false)
         details.show({ source: 'text', item }, project)
@@ -533,6 +573,8 @@ function choose(items: Item[]): void {
         show(text.navigator.notDrawn, true)
     } else if (items.every((each) => viewer.visibility.hides(each))) {
         show(text.navigator.hidden)
+    } else if (viewer.isCutAway(items)) {
+        show(text.cutAway)
     } else {
         show('')
     }
@@ -729,9 +771,15 @@ fileInput.addEventListener('change', () => {
 
 fitButton.addEventListener('click', () => void setWalk(false).then(() => viewer.fitAll()))
 cutButton.addEventListener('click', () => {
-    viewer.bubbleEnabled = !viewer.bubbleEnabled
-    cutButton.setAttribute('aria-pressed', String(viewer.bubbleEnabled))
+    viewer.unpick()
+    showSensitivity(false)
+    showVisibility(false)
+    showCuts(cutsBox.hidden !== false)
+})
+bubbleInput.addEventListener('change', () => {
+    viewer.bubbleEnabled = bubbleInput.checked
     cutRange.hidden = !viewer.bubbleEnabled
+    showCutState()
     if (viewer.bubbleEnabled && !viewer.walking) {
         show(text.cutStarted)
     }
@@ -790,6 +838,7 @@ for (const reference of ['grids', 'levels'] as const) {
 }
 visibilityButton.addEventListener('click', () => {
     viewer.unpick()
+    showCuts(false)
     showSensitivity(false)
     showVisibility(visibilityBox.hidden !== false)
 })
@@ -798,6 +847,7 @@ element('visibility-close').addEventListener('click', () => showVisibility(false
 sensitivityButton.addEventListener('click', () => {
     // The sliders come where the data and the window of what is visible are.
     viewer.unpick()
+    showCuts(false)
     showVisibility(false)
     showSensitivity(sensitivityRange.hidden !== false)
 })
