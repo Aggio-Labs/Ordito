@@ -261,6 +261,18 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
         if (opening.doubled ?? type?.doubled) {
             rows.push({ label: words.doubled, value: words.yes })
         }
+        const madeOf = (name: string | undefined): string => {
+            const material = project.materials.find((candidate) => candidate.name === name)
+            return material ? `, ${material.text || material.name}` : ''
+        }
+        if (type?.casing) {
+            const { thickness, width, material } = type.casing
+            rows.push({ label: words.casing, value: `${round(thickness)} × ${round(width)} mm${madeOf(material)}` })
+        }
+        if (type?.lining) {
+            const { thickness, material } = type.lining
+            rows.push({ label: words.lining, value: `${millimetres(thickness)}${madeOf(material)}` })
+        }
         return {
             title: `${opening.kind === 'door' ? words.door : words.window} ${opening.name}`,
             subtitle: type?.text,

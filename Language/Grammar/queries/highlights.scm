@@ -56,6 +56,8 @@
 (between material: (identifier) @reference)
 (made_of material: (identifier) @reference)
 (made_of second: (identifier) @reference)
+(casing material: (identifier) @reference)
+(lining material: (identifier) @reference)
 
 ; The values.
 (number) @value

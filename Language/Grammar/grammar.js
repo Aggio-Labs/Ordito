@@ -241,6 +241,8 @@ export default grammar({
                 $.sill,
                 $.lintel,
                 $.doubled,
+                $.casing,
+                $.lining,
                 $.pitch,
                 $.overhang,
                 $.thickness,
@@ -311,6 +313,24 @@ export default grammar({
 
         // Two studs on each side of a door or a window, in place of one.
         doubled: (_) => word('montants doublés', 'doubled studs'),
+
+        // The boards around an opening, on the interior face of its wall: thickness x width.
+        casing: ($) =>
+            seq(
+                word('encadrement', 'casing'),
+                field('thickness', $.length),
+                'x',
+                field('width', $.length),
+                optional(seq(word('en', 'of'), field('material', $.identifier))),
+            ),
+
+        // The boards that line an opening, from its frame to the interior face of its wall.
+        lining: ($) =>
+            seq(
+                word('soufflage', 'jamb extension'),
+                field('thickness', $.length),
+                optional(seq(word('en', 'of'), field('material', $.identifier))),
+            ),
 
         pitch: ($) => seq(word('pente', 'pitch'), choice($.slope, $.length)),
 

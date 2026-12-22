@@ -48,7 +48,7 @@ type fenêtre F1 (Fenêtre du salon)
     propriétés: extérieure, transmission thermique 1.22 W/m²K
 
 type fenêtre F2 (Fenêtre de la cuisine)
-    géométrie: 1200 x 1000, allège 1000
+    géométrie: 1200 x 1000, allège 1000, encadrement 19 x 89, soufflage 19
     propriétés: extérieure, transmission thermique 1.22 W/m²K
 
 type fenêtre F3 (Fenêtre de la chambre)

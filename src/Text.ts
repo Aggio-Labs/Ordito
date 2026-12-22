@@ -29,6 +29,8 @@ interface DetailWords {
     sill: string
     lintel: string
     doubled: string
+    casing: string
+    lining: string
     pitch: string
     overhang: string
     ridge: string
@@ -484,6 +486,8 @@ const french: Words = {
         sill: 'Allège',
         lintel: 'Linteau',
         doubled: 'Montants doublés',
+        casing: 'Encadrement',
+        lining: 'Soufflage',
         pitch: 'Pente',
         overhang: 'Débord',
         ridge: 'Faîte',
@@ -802,6 +806,8 @@ const english: Words = {
         sill: 'Sill',
         lintel: 'Lintel',
         doubled: 'Doubled studs',
+        casing: 'Casing',
+        lining: 'Jamb extension',
         pitch: 'Pitch',
         overhang: 'Overhang',
         ridge: 'Ridge',

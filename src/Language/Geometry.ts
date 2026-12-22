@@ -4,7 +4,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import { cutAround, frameWall, type FramedHole, type Panel } from './Framing'
+import { cutAround, frameWall, trimOpenings, type FramedHole, type Panel, type Trim } from './Framing'
 import { cutColourOf, finishOf, Palette } from './Materials'
 import {
     pointOf,
@@ -158,6 +158,21 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
     const object = pieces.build(wall.name)
     object.userData.item = { kind: 'wall', wall } satisfies Item
     fillings.forEach((filling) => object.add(filling))
+    const trims = trimOpenings(
+        face,
+        holes.map(({ along, up, type: { casing, lining } }) => ({
+            along,
+            up,
+            casing: casing?.width,
+            lining: lining?.thickness,
+        })),
+    )
+    holes.forEach((hole, index) => {
+        const trim = buildTrim(palette, wall, frame, hole, trims[index], across)
+        if (trim) {
+            object.add(trim)
+        }
+    })
     return object
 }
 
@@ -232,6 +247,36 @@ function buildFilling(palette: Palette, wall: Wall, frame: THREE.Matrix4, hole: 
             frame.clone().multiply(new THREE.Matrix4().makeTranslation(hole.along[0] / 1000, 0, middle / 1000)),
         )
     }
+    return object
+}
+
+/** The casing and the lining of a hole, apart from its door, which swings without them. */
+function buildTrim(
+    palette: Palette,
+    wall: Wall,
+    frame: THREE.Matrix4,
+    { opening, type }: Hole,
+    trim: Trim,
+    across: Range,
+): THREE.Object3D | undefined {
+    if (trim.casing.length + trim.lining.length === 0) {
+        return undefined
+    }
+    const pieces = new Pieces()
+    const put = (panels: Panel[], slice: Range, material: string | undefined): void =>
+        panels.forEach(({ along, up }) =>
+            pieces.add(box(frame, along, slice, up), palette.get(material, 'plain', 0xf5f5f4)),
+        )
+    const interior = across[0]
+    put(trim.casing, [interior - (type.casing?.thickness ?? 0), interior], type.casing?.material)
+    const filling = opening.kind === 'door' && !type.second ? leafThickness : (type.frame ?? usualFrame)
+    const back = (across[0] + across[1] - filling) / 2
+    if (back > interior) {
+        put(trim.lining, [interior, back], type.lining?.material)
+    }
+    const object = pieces.build(opening.name)
+    object.userData.item = { kind: 'opening', wall, opening } satisfies Item
+    object.userData.isPassable = true
     return object
 }
 

@@ -254,6 +254,14 @@ type window F1 (Living room window)
   wall. Without it, the lintel is drawn as high as a stud is thick.
 - `doubled studs` puts two studs on each side of the opening: the one against it
   carries the lintel, the other goes up to the top plate.
+- `casing 19 x 89 of pine` puts boards around the opening, on the interior face
+  of the wall: their thickness, their width, and their material when it has one.
+- `jamb extension 19 of pine` lines the opening with boards, from its frame to
+  the interior face of the wall.
+
+Openings that touch, such as a door, the window beside it and the transom over
+them, are trimmed as one, with nothing between them. A door has no board under
+it. Without a material, the boards are white.
 
 ### The Other Types
 
@@ -274,7 +282,7 @@ type furniture TC (Three-legged stool)
 
 | Type | What `geometry:` says | `material:` |
 | --- | --- | --- |
-| `door`, `window` | width x height, `sill`, `lintel`, `doubled studs`, `divided in 2 x 4`, `frame` | the frame, then the glass |
+| `door`, `window` | width x height, `sill`, `lintel`, `doubled studs`, `casing`, `jamb extension`, `divided in 2 x 4`, `frame` | the frame, then the glass |
 | `glazing` | `module`: the largest pane, `frame` | the frame, then the glass |
 | `slab` | `thickness` when it has no layers, `rounded edge` | the slab |
 | `parapet` | thickness x height, `rounded edge` | the parapet |
@@ -487,6 +495,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `between the studs` | `entre les montants` |
 | `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
 | `doubled studs` | `montants doublés` |
+| `casing`, `jamb extension` | `encadrement`, `soufflage` |
 | `properties:` | `propriétés:` |
 | `exterior`, `interior`, `load-bearing` | `extérieur`, `intérieur`, `porteur` |
 | `fire rating` | `résistance au feu` |
