@@ -18,6 +18,8 @@
     "grammar:generate": "cd Language/Grammar && tree-sitter generate",
     "grammar:test": "cd Language/Grammar && tree-sitter generate && tree-sitter test && tree-sitter parse --quiet ../Examples/SmallHouse.fr.vbm ../Examples/SmallHouse.en.vbm ../Examples/Fallingwater.fr.vbm ../Examples/Fallingwater.en.vbm ../Examples/New.fr.vbm ../Examples/New.en.vbm ../Examples/WoodHouse.fr.vbm ../Examples/WoodHouse.en.vbm",
     "grammar:wasm": "cd Language/Grammar && tree-sitter generate && tree-sitter build --wasm -o ../../public/tree-sitter-vbm.wasm",
+    "ifc:test": "node --test src/Ifc/Test/Export.test.ts",
+    "preifc:test": "npm run grammar:wasm",
     "connector:test": "node --test Connector/Test/Connector.test.ts Connector/Test/GitHub.test.ts",
     "preconnector:test": "npm run grammar:wasm",
     "preconnector:publish": "npm run grammar:wasm",

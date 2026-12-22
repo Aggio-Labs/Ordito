@@ -13,6 +13,7 @@ import {
     wallHeight,
     wallTops,
     type Layer,
+    type Millimetres,
     type ObjectType,
     type Opening,
     type PlacedObject,
@@ -20,6 +21,7 @@ import {
     type Project,
     type Roof,
     type Wall,
+    type WallTop,
 } from './Model'
 import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
 import { buildReferences } from './References'
@@ -80,8 +82,34 @@ export interface Slice {
     across: Range
 }
 
-/** A wall, cut around its openings, with its doors and windows. */
-function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object3D | undefined {
+/** Where a wall is, and how it is made: its layers across it, its holes, the way its ends are cut. */
+export interface WallLayout {
+    from: Point
+    to: Point
+    /** The elevation of its bottom. */
+    elevation: Millimetres
+    length: Millimetres
+    height: Millimetres
+    type?: ObjectType
+    /** Its two faces across its path, the exterior one last. */
+    across: Range
+    /** Its layers, from the exterior face inwards; one solid when its type has none. */
+    slices: Slice[]
+    holes: Hole[]
+    /** How far each end moves along the wall for a step across it. */
+    corners: [number, number]
+    /** Its top, part by part, when it goes up to slopes of a roof or stands on some. */
+    tops: WallTop[]
+}
+
+/**
+ * Works out where a wall is and how it is made, or nothing when a grid or a level it needs is
+ * unknown.
+ *
+ * @param project - The project.
+ * @param wall - The wall.
+ */
+export function layOutWall(project: Project, wall: Wall): WallLayout | undefined {
     const from = pointOf(project, wall.from)
     const to = pointOf(project, wall.to)
     const level = project.levels.find((candidate) => candidate.name === wall.level)
@@ -95,10 +123,7 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
     }
     const type = project.types.find((candidate) => candidate.name === wall.type)
     const across = acrossOf(wall.justify, thicknessOf(type), depthToStructure(type))
-    const frame = frameOf(from, to, level.elevation + wall.base)
-    const pieces = new Pieces()
 
-    // The layers, from the exterior face inwards; a type with none is one solid.
     const slices: Slice[] = []
     let outer = across[1]
     for (const layer of type?.layers ?? []) {
@@ -128,14 +153,31 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
             return along[1] > along[0] ? [{ opening, type: openingType, along, up, lintel, doubled }] : []
         })
         .sort((a, b) => a.along[0] - b.along[0])
-
+    const [elevation, corners] = [level.elevation + wall.base, cornersOf(project, wall)]
     const tops = wallTops(project, wall)
+    return { from, to, elevation, length, height, type, across, slices, holes, corners, tops }
+}
+
+/**
+ * Draws a wall, cut around its openings, with its doors and windows.
+ *
+ * @param project - The project.
+ * @param palette - Its materials.
+ * @param wall - The wall.
+ */
+export function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object3D | undefined {
+    const layout = layOutWall(project, wall)
+    if (!layout) {
+        return undefined
+    }
+    const { length, height, type, across, slices, holes, corners, tops } = layout
+    const frame = frameOf(layout.from, layout.to, layout.elevation)
+    const pieces = new Pieces()
     if (tops.length > 0) {
-        addUnderSlopes(pieces, palette, { type, slices, holes, tops, frame, length, corners: cornersOf(project, wall) })
+        addUnderSlopes(pieces, palette, { ...layout, frame })
         return finishWall(pieces, wall, palette, frame, holes, across)
     }
     const face: Panel = { along: [0, length], up: [0, height] }
-    const corners = cornersOf(project, wall)
     for (const { layer, across: slice } of slices) {
         const put = (panels: Panel[], part: Layer | undefined, slopes: [number, number], isEnclosed = false): void => {
             const [look, colour] = finishOf(part)
@@ -225,6 +267,10 @@ function cornersOf(project: Project, wall: Wall): [number, number] {
 /**
  * The ends of a framed layer, which are square: at a corner, the wall that comes to it goes through,
  * and the one that leaves it stops against the first.
+ *
+ * @param length - The length of the wall.
+ * @param across - The two faces of the layer.
+ * @param corners - How far each end of the wall moves along it for a step across it.
  */
 export function squareEnds(length: number, across: Range, corners: [number, number]): Range {
     return [Math.max(...across.map((at) => at * corners[0])), length + Math.max(...across.map((at) => at * corners[1]))]
