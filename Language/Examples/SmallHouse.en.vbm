@@ -16,6 +16,20 @@
 
 project (Small house), in English; 3r13O7VsPB2wPI1xLFT5qY
     building (House); 2SkQU6Ii9BLBxOjmyMgmDz
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (Country road between fields and woods), in the country
+        address (4155 chemin du Rouet), town (Sherbrooke), region (Quebec), country (Canada)
+        position: latitude 45.37, longitude -71.8, elevation 223 m
+        orientation: true north at 12 degrees to the east
+        climate (Lennoxville, snow at Bromptonville, winds at Sherbrooke, 1991 to 2020)
+            temperatures: mean 5.9 °C, January -9.4 °C, July 19.7 °C
+            precipitation: 1017 mm a year, snow 196 cm a year
+            winds: 10 km/h, mostly from the west
+        design data (National Building Code 2020, table C-2, Lennoxville)
+            heating: -28 °C, 4700 degree-days
+            cooling: 29 °C, wet bulb 22 °C
+            loads: snow 2.1 kPa, rain 0.6 kPa, wind 0.32 kPa
 
 grids
     A at x 0

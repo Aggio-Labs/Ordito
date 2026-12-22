@@ -6,6 +6,20 @@
 
 project (Elementary school), in English; 3myMu1hs01jLd5T1MaLID_
     building (School); 0ZMjbNdhTWBdT9OBK8EyYe
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (Residential neighbourhood, school park to the north), in the city
+        address (1200 rue du Métier-à-Tisser), town (Sherbrooke), region (Quebec), country (Canada)
+        position: latitude 45.385, longitude -71.925, elevation 224 m
+        orientation: true north at 15 degrees to the east
+        climate (Lennoxville, snow at Bromptonville, winds at Sherbrooke, 1991 to 2020)
+            temperatures: mean 5.9 °C, January -9.4 °C, July 19.7 °C
+            precipitation: 1017 mm a year, snow 196 cm a year
+            winds: 10 km/h, mostly from the west
+        design data (National Building Code 2020, table C-2, Sherbrooke)
+            heating: -28 °C, 4700 degree-days
+            cooling: 29 °C, wet bulb 23 °C
+            loads: snow 2.2 kPa, rain 0.6 kPa, wind 0.32 kPa
 
 grids
     1 at x 0

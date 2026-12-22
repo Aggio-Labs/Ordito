@@ -6,6 +6,20 @@
 
 projet (Maison de plain-pied avec garage), en français; 3Yu6nqN70wPSlDQaZqB9Rd
     bâtiment (Maison); 1TVvDEQkzSHyS$DTYC9RL_
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Rue résidentielle au nord, jardin au sud), en banlieue
+        adresse (1890, rue de la Quenouille), ville (Trois-Rivières), région (Québec), pays (Canada)
+        position: latitude 46.36, longitude -72.6, élévation 51 m
+        orientation: vrai nord à 8 degrés vers l'est
+        climat (Trois-Rivières, neige à Nicolet, 1991 à 2020)
+            températures: moyenne 6.2 °C, janvier -10.0 °C, juillet 20.8 °C
+            précipitations: 933 mm par an, neige 211 cm par an
+            vents: 13 km/h, surtout du sud-ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Trois-Rivières)
+            chauffage: -25 °C, 4900 degrés-jours
+            climatisation: 29 °C, bulbe humide 23 °C
+            charges: neige 2.8 kPa, pluie 0.4 kPa, vent 0.43 kPa
 
 grilles
     A à x 0

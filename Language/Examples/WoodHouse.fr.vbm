@@ -8,6 +8,20 @@
 
 projet (Maison à ossature de bois), en français; 1FZ2Gphe0GI3NRDGptXMH1
     bâtiment (Maison); 1Hh9AvQqd32YaMiG9f6IZx
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Rue tranquille d'une petite ville, bordée de maisons), en ville
+        adresse (312, rue de la Navette), ville (Granby), région (Québec), pays (Canada)
+        position: latitude 45.395, longitude -72.72, élévation 136 m
+        orientation: vrai nord à 20 degrés vers l'ouest
+        climat (Granby, vents à Sherbrooke, 1991 à 2020)
+            températures: moyenne 6.7 °C, janvier -9.0 °C, juillet 20.6 °C
+            précipitations: 1231 mm par an, neige 266 cm par an
+            vents: 10 km/h, surtout de l'ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Granby)
+            chauffage: -25 °C, 4500 degrés-jours
+            climatisation: 29 °C, bulbe humide 23 °C
+            charges: neige 2.3 kPa, pluie 0.4 kPa, vent 0.35 kPa
 
 grilles
     A à x 0

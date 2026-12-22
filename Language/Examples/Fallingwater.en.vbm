@@ -12,6 +12,16 @@
 
 project (Fallingwater), in English; 3NZOxC7fA9gEu4Z8VcnBAe
     building (Kaufmann residence); 19X9NWPAteyHfalBHgl_iu
+    # The address, the elevation and the orientation (the front faces 150 degrees) are those of the real place.
+    # Climate: normals of NOAA; the winds are worked out from its hourly records (ISD).
+    site (Wooded valley of Bear Run), in the forest
+        address (1491 Mill Run Road), town (Mill Run), region (Pennsylvania), postal code (15464), country (United States)
+        position: latitude 39.9063, longitude -79.4678, elevation 395.6 m
+        orientation: true north at 30 degrees to the east
+        climate (Confluence, normals 1991 to 2020; winds at Latrobe, 2006 to 2020)
+            temperatures: mean 10.2 °C, January -2.3 °C, July 22.0 °C
+            precipitation: 1199 mm a year, snow 155 cm a year
+            winds: 12 km/h, mostly from the south-west
 
 grids
     A at x -8440

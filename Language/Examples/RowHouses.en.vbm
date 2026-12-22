@@ -7,6 +7,20 @@
 
 project (Row houses), in English; 3fxwHgShdG5qbjuvJ87tYp
     building (Row houses); 2nFUrouH2IGG2kyN17ShaS
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (New neighbourhood of town houses), in the city
+        address (71 to 79 rue du Fuseau), town (Longueuil), region (Quebec), country (Canada)
+        position: latitude 45.505, longitude -73.42, elevation 26 m
+        orientation: true north at 35 degrees to the east
+        climate (Saint-Hubert, 1991 to 2020)
+            temperatures: mean 6.6 °C, January -9.5 °C, July 21.0 °C
+            precipitation: 1045 mm a year, snow 223 cm a year
+            winds: 15 km/h, mostly from the south-west
+        design data (National Building Code 2020, table C-2, Saint-Hubert)
+            heating: -24 °C, 4490 degree-days
+            cooling: 30 °C, wet bulb 23 °C
+            loads: snow 2.5 kPa, rain 0.4 kPa, wind 0.44 kPa
 
 grids
     A at x 0

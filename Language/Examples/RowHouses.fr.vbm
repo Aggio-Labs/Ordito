@@ -7,6 +7,20 @@
 
 projet (Maisons en rangée), en français; 3fxwHgShdG5qbjuvJ87tYp
     bâtiment (Maisons en rangée); 2nFUrouH2IGG2kyN17ShaS
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Nouveau quartier de maisons de ville), en ville
+        adresse (71 à 79, rue du Fuseau), ville (Longueuil), région (Québec), pays (Canada)
+        position: latitude 45.505, longitude -73.42, élévation 26 m
+        orientation: vrai nord à 35 degrés vers l'est
+        climat (Saint-Hubert, 1991 à 2020)
+            températures: moyenne 6.6 °C, janvier -9.5 °C, juillet 21.0 °C
+            précipitations: 1045 mm par an, neige 223 cm par an
+            vents: 15 km/h, surtout du sud-ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Saint-Hubert)
+            chauffage: -24 °C, 4490 degrés-jours
+            climatisation: 30 °C, bulbe humide 23 °C
+            charges: neige 2.5 kPa, pluie 0.4 kPa, vent 0.44 kPa
 
 grilles
     A à x 0

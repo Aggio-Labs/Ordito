@@ -8,6 +8,20 @@
 
 project (Wood-frame house), in English; 1FZ2Gphe0GI3NRDGptXMH1
     building (House); 1Hh9AvQqd32YaMiG9f6IZx
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (Quiet street of a small town, lined with houses), in the city
+        address (312 rue de la Navette), town (Granby), region (Quebec), country (Canada)
+        position: latitude 45.395, longitude -72.72, elevation 136 m
+        orientation: true north at 20 degrees to the west
+        climate (Granby, winds at Sherbrooke, 1991 to 2020)
+            temperatures: mean 6.7 °C, January -9.0 °C, July 20.6 °C
+            precipitation: 1231 mm a year, snow 266 cm a year
+            winds: 10 km/h, mostly from the west
+        design data (National Building Code 2020, table C-2, Granby)
+            heating: -25 °C, 4500 degree-days
+            cooling: 29 °C, wet bulb 23 °C
+            loads: snow 2.3 kPa, rain 0.4 kPa, wind 0.35 kPa
 
 grids
     A at x 0
