@@ -1,5 +1,6 @@
 // Language/Runs.ts - draws what is laid along a path in a project of Voice Building Modeling: the
-// footings, the plates, the flashings and the anchors of its joints, its pipes, its ducts and its cables
+// footings, the plates, the flashings and the anchors of its joints, its pipes, its ducts and its cables,
+// the curbs and the markings of its street
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
@@ -14,6 +15,9 @@ export interface RunPoint extends Point {
 /** How far the first and the last anchor of a line are from its ends. */
 const anchorMargin = 300
 
+/** How high the paint of a marking stands, so that it is seen over what it is laid on. */
+const paintThickness = 4
+
 /**
  * Adds a run to pieces.
  *
@@ -22,7 +26,7 @@ const anchorMargin = 300
  * @param type - Its type, which gives its section.
  * @param points - The points of its path; only the pipes, the ducts and the cables change height.
  * @param across - Its two faces across the path, its right first towards the positive.
- * @param every - The step between its pieces, for the anchors.
+ * @param every - The step between its pieces, for the anchors and the strokes of a marking.
  * @param material - What it is made of.
  */
 export function addRun(
@@ -40,6 +44,12 @@ export function addRun(
         case 'footing':
         case 'plate':
             pieces.add(sweep(points, rectangle(across, [0, height]), base), material)
+            break
+        case 'curb':
+            pieces.add(sweep(points, curbProfile(across, height), base), material)
+            break
+        case 'marking':
+            addMarking(pieces, points, [width, height], every, base, material)
             break
         case 'flashing': {
             // An upright leg on the path, and one that goes out under it, to the right.
@@ -123,6 +133,45 @@ function addNetwork(pieces: Pieces, type: ObjectType, points: RunPoint[], materi
         const along: Range = [index > 0 ? -width / 2 : 0, length * 1000 + (index < places.length - 2 ? width / 2 : 0)]
         pieces.add(box(frame, along, [-width / 2, width / 2], [-height / 2, height / 2]), material)
     }
+}
+
+/** The section of a curb: its two upper edges are blunt, so no wheel or ice breaks them. */
+function curbProfile([inner, outer]: Range, height: Millimetres): [number, number][] {
+    const edge = Math.min(20, (outer - inner) / 4, height / 4)
+    return [
+        [inner, 0],
+        [outer, 0],
+        [outer, height - edge],
+        [outer - edge, height],
+        [inner + edge, height],
+        [inner, height - edge],
+    ]
+}
+
+/**
+ * Paint on the ground: one line along the path, or, with a step, strokes laid at that step from its
+ * start: as long along the path and across it as its type says.
+ */
+function addMarking(
+    pieces: Pieces,
+    points: RunPoint[],
+    [along, across]: [Millimetres, Millimetres],
+    every: Millimetres,
+    base: Millimetres,
+    material: THREE.Material,
+): void {
+    const up: Range = [0, paintThickness]
+    if (every <= 0) {
+        pieces.add(sweep(points, rectangle([-along / 2, along / 2], up), base), material)
+        return
+    }
+    eachSpan(points, (from, to, length) => {
+        const frame = frameOf(from, to, base)
+        for (let index = 0; index <= Math.floor(length / every + 0.01); index++) {
+            const at = index * every
+            pieces.add(box(frame, [at - along / 2, at + along / 2], [-across / 2, across / 2], up), material)
+        }
+    })
 }
 
 /** The points around a rectangle. */

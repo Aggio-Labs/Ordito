@@ -7,6 +7,7 @@ import { materialOf, type Palette } from './Materials'
 import type { FurnitureShape, Millimetres, ObjectType, Point } from './Model'
 import { randomFrom } from './Random'
 import { box, Pieces, toScene, type Range } from './Shapes'
+import { addStreetShape, isStreetShape, streetSizes } from './Street'
 
 /** The size of each shape when its type gives none: its width, its depth and its height. */
 const usualSizes: Record<FurnitureShape, [Millimetres, Millimetres, Millimetres]> = {
@@ -28,6 +29,7 @@ const usualSizes: Record<FurnitureShape, [Millimetres, Millimetres, Millimetres]
     bathtub: [1600, 750, 520],
     toilet: [380, 680, 760],
     sink: [560, 460, 850],
+    ...streetSizes,
 }
 
 /** The colours of the books on the shelves. */
@@ -62,6 +64,12 @@ export function buildFurniture(
         .makeRotationY((turned * Math.PI) / 180)
         .setPosition(toScene(at.x, at.y, elevation))
     const pieces = new Pieces()
+    if (isStreetShape(shape)) {
+        const steel = palette.get(type.material, 'metal', 0x6d7276)
+        const second = type.second === undefined ? undefined : soft
+        addStreetShape(shape, { pieces, frame, size: [width, depth, height], main: steel, second })
+        return pieces.build(name)
+    }
     const [halfWidth, halfDepth] = [width / 2, depth / 2]
     const put = (along: Range, across: Range, up: Range, material: THREE.Material = main): void => {
         if (along[1] > along[0] && across[1] > across[0] && up[1] > up[0]) {

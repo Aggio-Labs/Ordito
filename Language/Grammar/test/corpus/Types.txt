@@ -544,3 +544,67 @@ matériaux
     name: (identifier)
     text: (text)
     look: (look)))
+
+================================================================================
+The types of a street
+================================================================================
+
+type bordure BO (Bordure)
+    géométrie: 150 x 450
+
+type marking CA (Lines of the stalls)
+    geometry: 100 x 5500
+
+type appareil BI (Borne)
+    géométrie: forme borne d'incendie, 400 x 400 x 900
+
+type device PR (Reserved stall)
+    geometry: shape reserved parking sign, 300 x 60 x 2400
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (size
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (shape
+      (shape_name))
+    (size
+      (length
+        (number))
+      (length
+        (number))
+      (length
+        (number))))
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (shape
+      (shape_name))
+    (size
+      (length
+        (number))
+      (length
+        (number))
+      (length
+        (number)))))

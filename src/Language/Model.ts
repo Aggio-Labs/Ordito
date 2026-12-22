@@ -104,8 +104,24 @@ export type TypeKind =
     | RunKind
     | 'device'
 
-/** The kinds of objects laid along a path: those of the structure and of the joints, then those of the networks. */
-export type RunKind = 'footing' | 'plate' | 'flashing' | 'anchor' | 'pipe' | 'duct' | 'cable'
+/** The kinds of objects laid along a path: those of the structure and of the joints, those of the networks,
+ * then those of the street. */
+export type RunKind = 'footing' | 'plate' | 'flashing' | 'anchor' | 'pipe' | 'duct' | 'cable' | 'curb' | 'marking'
+
+/** The shapes of what stands along a street or in a parking lot, drawn by Street.ts. */
+export type StreetShape =
+    | 'streetLight'
+    | 'hydrant'
+    | 'manhole'
+    | 'catchBasin'
+    | 'utilityPole'
+    | 'sign'
+    | 'stopSign'
+    | 'reservedSign'
+    | 'noParkingSign'
+    | 'treeGrate'
+    | 'parkBench'
+    | 'bikeRack'
 
 /** The shapes of furniture Ordito draws. */
 export type FurnitureShape =
@@ -127,6 +143,7 @@ export type FurnitureShape =
     | 'bathtub'
     | 'toilet'
     | 'sink'
+    | StreetShape
 
 /** A type of object: its layers, or its measures and what it is made of. */
 export interface ObjectType {
@@ -422,6 +439,10 @@ const laidKinds: Record<string, RunKind | 'device'> = {
     cable: 'cable',
     appareil: 'device',
     device: 'device',
+    bordure: 'curb',
+    curb: 'curb',
+    marquage: 'marking',
+    marking: 'marking',
 }
 
 /** The word of the pieces of a framed layer, by the kind of type it is in. */
@@ -530,6 +551,8 @@ const neededParts: Record<
     duct: ['type', 'along'],
     cable: ['type', 'along'],
     device: ['type', 'place'],
+    curb: ['type', 'along'],
+    marking: ['type', 'along'],
 }
 
 /** The kinds that name a type; the others name a material. */
@@ -554,6 +577,8 @@ const runSizes: Record<RunKind, ('width' | 'round')[]> = {
     pipe: ['round'],
     duct: ['width', 'round'],
     cable: ['round'],
+    curb: ['width'],
+    marking: ['width'],
 }
 
 /** The kinds that run from one height to another. */
@@ -596,6 +621,30 @@ const shapes: Record<string, FurnitureShape> = {
     toilet: 'toilet',
     lavabo: 'sink',
     sink: 'sink',
+    lampadaire: 'streetLight',
+    'street light': 'streetLight',
+    "borne d'incendie": 'hydrant',
+    'fire hydrant': 'hydrant',
+    regard: 'manhole',
+    manhole: 'manhole',
+    puisard: 'catchBasin',
+    'catch basin': 'catchBasin',
+    'poteau électrique': 'utilityPole',
+    'utility pole': 'utilityPole',
+    panneau: 'sign',
+    sign: 'sign',
+    "panneau d'arrêt": 'stopSign',
+    'stop sign': 'stopSign',
+    'panneau réservé': 'reservedSign',
+    'reserved parking sign': 'reservedSign',
+    "panneau d'interdiction": 'noParkingSign',
+    'no parking sign': 'noParkingSign',
+    "grille d'arbre": 'treeGrate',
+    'tree grate': 'treeGrate',
+    banc: 'parkBench',
+    'park bench': 'parkBench',
+    'support à vélos': 'bikeRack',
+    'bike rack': 'bikeRack',
 }
 
 /** The species of trees, by their words in either language. */

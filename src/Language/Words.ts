@@ -71,6 +71,8 @@ const everywhere: Pair[] = [
     ['conduit', 'duct'],
     ['câble', 'cable'],
     ['appareil', 'device'],
+    ['bordure', 'curb'],
+    ['marquage', 'marking'],
     ['note', 'note'],
     // The layers.
     ['couches', 'layers'],
@@ -133,6 +135,18 @@ const everywhere: Pair[] = [
     ['baignoire', 'bathtub'],
     ['toilette', 'toilet'],
     ['lavabo', 'sink'],
+    ['lampadaire', 'street light'],
+    ["borne d'incendie", 'fire hydrant'],
+    ['regard', 'manhole'],
+    ['puisard', 'catch basin'],
+    ['poteau électrique', 'utility pole'],
+    ['panneau', 'sign'],
+    ["panneau d'arrêt", 'stop sign'],
+    ['panneau réservé', 'reserved parking sign'],
+    ["panneau d'interdiction", 'no parking sign'],
+    ["grille d'arbre", 'tree grate'],
+    ['banc', 'park bench'],
+    ['support à vélos', 'bike rack'],
     // The properties.
     ['propriétés:', 'properties:'],
     ['résistance au feu', 'fire rating'],
@@ -226,7 +240,17 @@ const variants: Record<string, string> = {
 }
 
 /** The kinds that are feminine in French. */
-const feminine = new Set(['porte', 'fenêtre', 'dalle', 'poutre', 'semelle', 'lisse', 'trémie', "chute d'eau"])
+const feminine = new Set([
+    'porte',
+    'fenêtre',
+    'dalle',
+    'poutre',
+    'semelle',
+    'lisse',
+    'bordure',
+    'trémie',
+    "chute d'eau",
+])
 
 /** The number of words of the longest phrase. */
 export const longestPhrase = 5
