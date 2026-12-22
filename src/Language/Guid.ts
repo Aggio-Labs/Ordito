@@ -2,15 +2,15 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 /** The 64 digits of a guid of IFC. */
-const digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$'
+export const digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$'
 
 /**
  * Whether a text is a guid IFC can hold: its first character only has room for two bits.
  *
  * @param text - The guid as it is written.
  */
-export function isGuid(text: string): boolean {
-    return /^[0-3][0-9A-Za-z_$]{21}$/.test(text)
+export function isGuid(text: string | undefined): text is string {
+    return text !== undefined && /^[0-3][0-9A-Za-z_$]{21}$/.test(text)
 }
 
 /** Makes a new guid, like no other: a UUID of version 4, drawn by chance. */

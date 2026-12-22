@@ -4,6 +4,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { Node, Tree } from 'web-tree-sitter'
+import { isAskable } from '../Ifc/Classes'
 import { colourOf, type Shade } from './Colours'
 
 /** A length, in millimetres. */
@@ -38,6 +39,7 @@ export interface Level {
     name: string
     text: string
     elevation: Millimetres
+    guid?: string
 }
 
 /** What a surface may look like. */
@@ -171,6 +173,8 @@ export interface ObjectType {
     material?: string
     second?: string
     properties: Property[]
+    /** The IFC class of its objects, when it is not the one of their kind. */
+    ifcClass?: string
     line: number
 }
 
@@ -179,6 +183,8 @@ export interface Opening {
     kind: 'door' | 'window'
     name: string
     type: string
+    /** The level it opens on, worked out from its height: a tall wall holds those of several levels. */
+    level: string
     /** The distance from the start of the wall to its centre, along the wall. */
     at: Millimetres
     sill?: Millimetres
@@ -187,6 +193,8 @@ export interface Opening {
     /** Its studs are doubled, even when those of its type are not. */
     doubled?: boolean
     properties: Property[]
+    /** Its IFC class, when it is not the one of its kind. */
+    ifcClass?: string
     guid?: string
     line: number
 }
@@ -212,6 +220,8 @@ export interface Wall {
     base: Millimetres
     openings: Opening[]
     properties: Property[]
+    /** Its IFC class, when it is not the one of its kind. */
+    ifcClass?: string
     guid?: string
     line: number
 }
@@ -262,6 +272,13 @@ export type Side = 'north' | 'south' | 'east' | 'west'
 /** The species of a tree, by its shape. */
 export type Species = 'broadleaf' | 'conifer' | 'shrub'
 
+/** A hole through a slab. */
+export interface Void {
+    name: string
+    outline: Place[]
+    guid?: string
+}
+
 /** A line of equal height of a terrain. */
 export interface Contour {
     elevation: Millimetres
@@ -300,9 +317,11 @@ export interface PlacedObject {
     foot?: Millimetres
     /** The step between the pieces laid along its path. */
     every?: Millimetres
-    voids: Place[][]
+    voids: Void[]
     contours: Contour[]
     properties: Property[]
+    /** Its IFC class, when it is not the one of its kind. */
+    ifcClass?: string
     guid?: string
     line: number
 }
@@ -310,6 +329,8 @@ export interface PlacedObject {
 /** The project a .vbm file describes. */
 export interface Project {
     name: string
+    guid?: string
+    building?: { name: string; guid?: string }
     language: 'fr' | 'en'
     grids: Grid[]
     levels: Level[]
@@ -343,6 +364,7 @@ export type ProblemCode =
     | 'missingPart'
     | 'noContours'
     | 'studsTooClose'
+    | 'unknownClass'
 
 /** A problem found by the check, on a line of the text (from 0). */
 export interface Problem {
@@ -639,6 +661,10 @@ export function read(tree: Tree): Reading {
         stack.push({ column, node, object })
     }
 
+    // Once every level and every type is read, wherever they are in the text.
+    for (const wall of project.walls) {
+        wall.openings.forEach((opening) => (opening.level = openingLevel(project, wall, opening)))
+    }
     checkReferences(project, tree, report)
     return { project, problems }
 }
@@ -674,6 +700,10 @@ function readStatement(
         case 'project':
             project.name = textOf(field('text'))
             project.language = field('language')?.text === 'in English' ? 'en' : 'fr'
+            project.guid = guidOf(node)
+            return undefined
+        case 'building':
+            project.building = { name: textOf(field('text')), guid: guidOf(node) }
             return undefined
         case 'grid':
             project.grids.push({
@@ -687,6 +717,7 @@ function readStatement(
                 name: field('name')?.text ?? '',
                 text: textOf(field('text')),
                 elevation: lengthOf(field('elevation')),
+                guid: guidOf(node),
             })
             return undefined
         case 'material': {
@@ -716,6 +747,7 @@ function readStatement(
                 text: textOf(field('text')),
                 layers: [],
                 properties: [],
+                ifcClass: classOf(node),
                 line: node.startPosition.row,
             }
             project.types.push(type)
@@ -848,6 +880,7 @@ function readStatement(
                 on: slopesOf(standing, 'on'),
                 openings: [],
                 properties: [],
+                ifcClass: classOf(node),
                 guid: guidOf(node),
                 line: node.startPosition.row,
             }
@@ -867,11 +900,13 @@ function readStatement(
                 kind: kinds[field('kind')?.text ?? ''] === 'window' ? 'window' : 'door',
                 name: field('name')?.text ?? '',
                 type: field('type')?.text ?? '',
+                level: (parent?.object as Wall).level,
                 at: lengthOf(field('at')),
                 sill: part('sill'),
                 lintel: part('lintel'),
                 doubled: node.namedChildren.some((child) => child.type === 'doubled') || undefined,
                 properties: [],
+                ifcClass: classOf(node),
                 guid: guidOf(node),
                 line: node.startPosition.row,
             }
@@ -920,7 +955,11 @@ function readStatement(
                 return undefined
             }
             const outline = node.namedChildren.find((child) => child.type === 'outline')
-            slab.voids.push(outline ? placesOf(outline) : [])
+            slab.voids.push({
+                name: field('name')?.text ?? '',
+                outline: outline ? placesOf(outline) : [],
+                guid: guidOf(node),
+            })
             return undefined
         }
         case 'contour': {
@@ -1009,6 +1048,7 @@ function readObject(node: Node, level: string): PlacedObject {
         voids: [],
         contours: [],
         properties: [],
+        ifcClass: classOf(node),
         guid: guidOf(node),
         line: node.startPosition.row,
     }
@@ -1123,6 +1163,15 @@ function checkReferences(
             report('unknownMaterial', lineNode(line), name)
         }
     }
+
+    const askedClass = (item: { ifcClass?: string; line: number; kind?: string }): void => {
+        const isOpening = item.kind === 'door' || item.kind === 'window'
+        if (item.ifcClass !== undefined && !isAskable(item.ifcClass, isOpening)) {
+            report('unknownClass', lineNode(item.line), item.ifcClass)
+        }
+    }
+    const { types: allTypes, walls: allWalls, objects } = project
+    ;[...allTypes, ...allWalls, ...allWalls.flatMap((wall) => wall.openings), ...objects].forEach(askedClass)
 
     for (const type of project.types) {
         material(type.material, type.line)
@@ -1242,7 +1291,7 @@ function checkReferences(
             }
         }
         const places = [object.from, object.to, object.place].filter((place) => place !== undefined)
-        const lists = [object.outline ?? [], object.along ?? [], ...object.voids]
+        const lists = [object.outline ?? [], object.along ?? [], ...object.voids.map((hole) => hole.outline)]
         for (const place of [...places, ...lists.flat(), ...object.contours.flatMap((contour) => contour.points)]) {
             point(place, node)
             if (place.up !== 0 && !risingKinds.has(object.kind)) {
@@ -1343,6 +1392,21 @@ export function wallHeight(project: Project, wall: Wall): Millimetres | undefine
     }
     const top = project.levels.find((level) => level.name === wall.topLevel)
     return base && top ? top.elevation - base.elevation - wall.base : undefined
+}
+
+// The level an opening of a wall is on: the highest one its foot reaches, and never under the level
+// of its wall, whose foot may go down below its floor.
+function openingLevel(project: Project, wall: Wall, opening: Opening): string {
+    const base = project.levels.find((level) => level.name === wall.level)
+    if (!base) {
+        return wall.level
+    }
+    const type = project.types.find(({ kind, name }) => kind === opening.kind && name === opening.type)
+    const sill = opening.kind === 'window' ? (opening.sill ?? type?.sill ?? 0) : 0
+    const foot = base.elevation + wall.base + sill
+    return project.levels
+        .filter((level) => level.elevation > base.elevation && level.elevation <= foot)
+        .reduce((highest, level) => (level.elevation > highest.elevation ? level : highest), base).name
 }
 
 /** The kind of type an object of a kind names: a slope is of a type of roof. */
@@ -1579,6 +1643,11 @@ function textOf(node: Node | null): string {
 /** The guid written at the end of a line, after its semicolon. */
 function guidOf(node: Node): string | undefined {
     return node.namedChildren.find((child) => child.type === 'guid')?.childForFieldName('value')?.text
+}
+
+/** The IFC class written at the end of a line, in place of the one of its kind. */
+function classOf(node: Node): string | undefined {
+    return node.namedChildren.find((child) => child.type === 'ifc_class')?.childForFieldName('class')?.text
 }
 
 /** The properties of a line `propriétés:`, in its own words. */
