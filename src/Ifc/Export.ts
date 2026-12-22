@@ -407,7 +407,9 @@ class Exporter {
                 'IfcRelFillsElement',
                 ...[this.guidOf(undefined, guid, 'fills'), null, null, null, cut, filling.ref],
             )
-            link(this.contents, storey.ref, storey.guid, filling.ref)
+            // A tall wall holds the openings of several levels.
+            const own = this.storeys.get(opening.level) ?? storey
+            link(this.contents, own.ref, own.guid, filling.ref)
             this.count++
         }
     }
