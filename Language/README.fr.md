@@ -237,8 +237,7 @@ Une couche peut avoir des montants : `montants 38 aux 400` donne leur
 épaisseur et leur espacement, d'axe en axe. La ligne indentée dessous,
 `entre les montants`, dit ce qui remplit l'espace entre eux ; elle n'ajoute rien
 à l'épaisseur du mur. Ordito dessine les montants, les lisses, la sablière
-double, et les pièces autour des ouvertures. Le linteau est dessiné de
-l'épaisseur d'un montant : le texte n'en donne pas encore la taille.
+double, et les pièces autour des ouvertures.
 
 ### Un type de porte ou de fenêtre
 
@@ -251,6 +250,10 @@ type fenêtre F1 (Fenêtre du salon)
 - `géométrie:` donne la largeur puis la hauteur, et pour une fenêtre son
   allège, la hauteur de son appui au-dessus du niveau.
 - Une porte s'écrit de la même façon, sans allège.
+- `linteau 235` donne la hauteur du linteau au-dessus de l'ouverture, dans un
+  mur à montants. Sans lui, le linteau est dessiné de l'épaisseur d'un montant.
+- `montants doublés` met deux montants de chaque côté de l'ouverture : celui qui
+  la touche porte le linteau, l'autre monte jusqu'à la sablière.
 
 ### Les autres types
 
@@ -271,7 +274,7 @@ type meuble TC (Tabouret à trois pieds)
 
 | Type | Ce que dit `géométrie:` | `matériau:` |
 | --- | --- | --- |
-| `porte`, `fenêtre` | largeur x hauteur, `allège`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
 | `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
 | `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
@@ -346,7 +349,10 @@ l'exemple (sud, est, nord, ouest), a donc son extérieur dehors.
 Elle est indentée sous son mur : `porte` ou `fenêtre`, son identifiant, `en`
 et son type, puis `centrée à` et la distance du début du mur jusqu'à son
 centre, le long du tracé. Une fenêtre peut donner sa propre allège
-(`allège 1000`) quand elle diffère de celle de son type.
+(`allège 1000`), et une porte ou une fenêtre son propre linteau
+(`linteau 286`), quand ils diffèrent de ceux de son type ; l'allège vient en
+premier. `montants doublés`, à la suite, double les montants de cette ouverture
+seulement.
 
 ### Un toit
 
@@ -480,7 +486,8 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `isolation`, `membrane`, `finition` | `insulation`, `membrane`, `finish` |
 | `montants 38 aux 400` | `studs 38 every 400` |
 | `entre les montants` | `between the studs` |
-| `géométrie:`, `allège` | `geometry:`, `sill` |
+| `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
+| `montants doublés` | `doubled studs` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
 | `résistance au feu` | `fire rating` |

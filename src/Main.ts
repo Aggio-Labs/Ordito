@@ -18,23 +18,26 @@ import { Editor } from './Editor'
 import { element } from './Element'
 import { GitHub, GitHubError, type Place } from './GitHub'
 import { Home, sayProblem } from './Home'
-import { build } from './Language/Geometry'
+import { build, type Item } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
 import { groundOf } from './Language/References'
 import { VbmParser } from './Language/Parser'
+import { Navigator } from './Navigator'
 import { language, text } from './Text'
-import { Viewer } from './Viewer'
+import { Viewer, type Area } from './Viewer'
 import { VisibilityPanel } from './VisibilityPanel'
 
 const view = element<HTMLDivElement>('view')
 const fileInput = element<HTMLInputElement>('file')
 const openLabel = element<HTMLLabelElement>('open')
 const fitButton = element<HTMLButtonElement>('fit')
-const textButton = element<HTMLButtonElement>('toggle-text')
+const paneButton = element<HTMLButtonElement>('toggle-pane')
+const navigatorTab = element<HTMLButtonElement>('navigator-tab')
+const textTab = element<HTMLButtonElement>('text-tab')
 const exampleSelect = element<HTMLSelectElement>('example')
 const levelSelect = element<HTMLSelectElement>('levels')
 const saveButton = element<HTMLButtonElement>('save')
-const textPane = element<HTMLElement>('text-pane')
+const pane = element<HTMLElement>('pane')
 const problemList = element<HTMLUListElement>('problems')
 const emptyBox = element<HTMLDivElement>('empty')
 const status = element<HTMLParagraphElement>('status')
@@ -67,8 +70,11 @@ element('to-home').title = text.home.hint
 element('open-text').textContent = text.open
 openLabel.title = text.openHint
 fitButton.textContent = text.fit
-textButton.textContent = text.text
-textButton.title = text.textHint
+paneButton.textContent = text.navigator.title
+paneButton.title = text.navigator.hint
+navigatorTab.textContent = text.navigator.title
+textTab.textContent = text.text
+textTab.title = text.textHint
 exampleSelect.title = text.exampleHint
 exampleSelect.ariaLabel = text.example
 levelSelect.title = text.levelsHint
@@ -140,7 +146,9 @@ let project: Project | undefined
 
 const viewer = new Viewer(view, element('move-stick'), element('look-stick'), (picked) => {
     details.show(picked, project)
+    contents.follow(picked?.source === 'text' ? picked.item : undefined)
     if (picked) {
+        letTouchesThrough()
         showVisibility(false)
         showSensitivity(false)
     }
@@ -149,8 +157,7 @@ const details = new Details(
     element('details'),
     element('details-content'),
     (line) => {
-        showText(true)
-        editor.goToLine(line)
+        showText(line)
     },
     viewer.visibility,
     renewVisibility,
@@ -162,6 +169,13 @@ const visibilityPanel = new VisibilityPanel(
     renewVisibility,
     renewAppearance,
 )
+const contents = new Navigator(
+    element('navigator'),
+    viewer.visibility,
+    choose,
+    (items, isGroup) => void zoomTo(items, isGroup),
+)
+viewer.onDoublePick = () => void viewer.zoomTo(undefined, freeArea())
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
 const cutHeight = 1800
@@ -255,7 +269,7 @@ async function update(source: string): Promise<void> {
         ...messages.map((problem) => {
             const item = document.createElement('li')
             item.textContent = problem.message
-            item.addEventListener('click', () => editor.goToLine(problem.line))
+            item.addEventListener('click', () => showText(problem.line))
             return item
         }),
     )
@@ -272,6 +286,7 @@ async function update(source: string): Promise<void> {
         found.objects.some((object) => object.kind === 'terrain'),
     )
     framed ||= drawn
+    contents.fill(found)
     renewVisibility()
     fillVisibility()
     emptyBox.hidden = source.trim() !== ''
@@ -291,6 +306,7 @@ async function update(source: string): Promise<void> {
 // Shows the model as what is ticked now says, and the button that shows everything again.
 function renewVisibility(): void {
     void viewer.renewVisibility()
+    contents.renewHidden()
     showVisibilityState()
     // An element that has just been hidden is no longer the one touched.
     details.closeIfHidden(() => viewer.unpick())
@@ -456,10 +472,87 @@ function setViewButtons(isShown: boolean): void {
     }
 }
 
-// Shows or hides the text of the project; the view takes the room left.
-function showText(isShown: boolean): void {
-    textPane.hidden = !isShown
-    textButton.setAttribute('aria-pressed', String(isShown))
+// Marks elements chosen in the navigator, and shows the data of one alone.
+function choose(items: Item[]): void {
+    const isDrawn = viewer.select(items)
+    const [item] = items
+    if (viewer.isCutAway(items)) {
+        // Above the level the project is cut at, there would be nothing to see.
+        levelSelect.value = ''
+        offerLevels(project?.levels ?? [])
+    }
+    // On a narrow view the data would hide the element: a touch of it in the view shows them.
+    if (items.length === 1 && view.clientWidth >= 512) {
+        showVisibility(false)
+        showSensitivity(false)
+        details.show({ source: 'text', item }, project)
+    }
+    if (!isDrawn) {
+        show(text.navigator.notDrawn, true)
+    } else if (items.every((each) => viewer.visibility.hides(each))) {
+        show(text.navigator.hidden)
+    } else {
+        show('')
+    }
+}
+
+// Marks what is touched twice in the navigator, and brings the camera to it; a group is not marked.
+async function zoomTo(items: Item[], isGroup: boolean): Promise<void> {
+    if (isGroup) {
+        viewer.unpick()
+        show('')
+    } else {
+        choose(items)
+    }
+    await setWalk(false)
+    await viewer.zoomTo(items, freeArea())
+}
+
+// The largest part of the view that its buttons and the data leave free.
+function freeArea(): Area {
+    const whole = view.getBoundingClientRect()
+    const top = element('ghost').parentElement!.getBoundingClientRect().bottom - whole.top
+    const free: Area = { x: 0, y: top, width: whole.width, height: whole.height - top }
+    const panel = element('details')
+    if (panel.hidden) {
+        return free
+    }
+    const box = panel.getBoundingClientRect()
+    const below = box.bottom - whole.top
+    const beside: Area = { ...free, width: box.left - whole.left }
+    const under: Area = { ...free, y: below, height: whole.height - below }
+    const above: Area = { ...free, height: box.top - whole.top - top }
+    const room = ({ width, height }: Area): number => Math.min(width, height)
+    return [beside, under, above].reduce((best, area) => (room(area) > room(best) ? area : best))
+}
+
+// Lets the second touch of a double one reach the view, when the data come under the finger.
+function letTouchesThrough(): void {
+    const panel = element('details')
+    panel.classList.add('is-new')
+    window.setTimeout(() => panel.classList.remove('is-new'), 400)
+}
+
+// Shows the text of the project at a line (from 0), in the pane.
+function showText(line: number): void {
+    showPane(true)
+    showTab('text')
+    editor.goToLine(line)
+}
+
+// Shows the navigator or the text in the pane.
+function showTab(tab: 'navigator' | 'text'): void {
+    element('navigator').hidden = tab !== 'navigator'
+    element('editor').hidden = tab !== 'text'
+    navigatorTab.setAttribute('aria-pressed', String(tab === 'navigator'))
+    textTab.setAttribute('aria-pressed', String(tab === 'text'))
+    window.dispatchEvent(new Event('resize'))
+}
+
+// Shows or hides the pane; the view takes the room left.
+function showPane(isShown: boolean): void {
+    pane.hidden = !isShown
+    paneButton.setAttribute('aria-pressed', String(isShown))
     // The renderer follows the size of its element.
     window.dispatchEvent(new Event('resize'))
 }
@@ -722,7 +815,9 @@ exampleSelect.addEventListener('change', () => {
 levelSelect.addEventListener('change', () => offerLevels(project?.levels ?? []))
 element('home-open').addEventListener('click', () => fileInput.click())
 window.addEventListener('hashchange', showPage)
-textButton.addEventListener('click', () => showText(textPane.hidden !== false))
+paneButton.addEventListener('click', () => showPane(pane.hidden !== false))
+navigatorTab.addEventListener('click', () => showTab('navigator'))
+textTab.addEventListener('click', () => showTab('text'))
 
 // A file dropped anywhere on the page is opened.
 document.addEventListener('dragover', (event) => event.preventDefault())
