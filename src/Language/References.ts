@@ -16,9 +16,15 @@ const colours: Record<Reference, string> = { grids: '#0f766e', levels: '#1d4ed8'
 const margins: Record<Reference, Millimetres> = { grids: 2000, levels: 4000 }
 
 /** The height of a name, as a share of the distance to the camera: it is as large near and far. */
-const nameHeight = 0.045
+const nameHeight: Record<Reference, number> = { grids: 0.038, levels: 0.04 }
 
-/** The lines of each: plain where they are seen, faint where something hides them. */
+/**
+ * When the lines and the names are drawn: after the solids, which hide the names behind them, but
+ * before the see-through ones (see Display.ts), through which they are seen.
+ */
+const order = { lines: 4, names: 5 }
+
+/** The lines of each: light where they are seen, barely drawn where something hides them. */
 const lineMaterials = {
     grids: linesOf(colours.grids),
     levels: linesOf(colours.levels),
@@ -82,7 +88,7 @@ function buildLevels(levels: Level[], x: [number, number], y: [number, number]):
     object.name = object.userData.reference = 'levels' satisfies Reference
     const [west, east] = [x[0] - margins.levels, x[1] + margins.levels]
     const [south, north] = [y[0] - margins.levels, y[1] + margins.levels]
-    for (const { name, text, elevation } of levels) {
+    for (const { name, elevation } of levels) {
         const corners = [
             toScene(west, south, elevation),
             toScene(east, south, elevation),
@@ -90,34 +96,33 @@ function buildLevels(levels: Level[], x: [number, number], y: [number, number]):
             toScene(west, north, elevation),
         ]
         addLine(object, [...corners, corners[0]], 'levels')
-        // The name in the text comes first, then what it stands for when it says more.
-        const says = text.toLowerCase() === name.toLowerCase() ? '' : text
-        const words = [name, says, String(elevation)].filter(Boolean).join(' · ')
+        const words = `${name} · ${elevation}`
         object.add(nameAt(corners[0], words, 'levels'), nameAt(corners[2], words, 'levels'))
     }
     return object
 }
 
-// Adds a line, drawn twice: plain where it is seen, faint through what hides it.
+// Adds a line, drawn twice: light where it is seen, fainter through what hides it.
 function addLine(object: THREE.Object3D, points: THREE.Vector3[], reference: Reference): void {
     for (const material of lineMaterials[reference]) {
         const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material)
         line.computeLineDistances()
-        line.renderOrder = 900
+        line.renderOrder = order.lines
         object.add(line)
     }
 }
 
 // The two materials of lines of a colour.
 function linesOf(color: string): THREE.LineDashedMaterial[] {
-    const look = { color, dashSize: 0.4, gapSize: 0.2, toneMapped: false }
+    const look = { color, dashSize: 0.4, gapSize: 0.2, toneMapped: false, transparent: true, depthWrite: false }
     return [
-        new THREE.LineDashedMaterial(look),
-        new THREE.LineDashedMaterial({ ...look, transparent: true, opacity: 0.3, depthTest: false }),
+        new THREE.LineDashedMaterial({ ...look, opacity: 0.45 }),
+        new THREE.LineDashedMaterial({ ...look, opacity: 0.12, depthTest: false }),
     ]
 }
 
-// A name that faces the camera, over everything: in a circle for a grid line, as on a plan.
+// A name that faces the camera, hidden by what is in front of it: in a circle for a grid line, as on
+// a plan. It stands on its place, so that the ground at that height does not cut it.
 function nameAt(place: THREE.Vector3, words: string, reference: Reference): THREE.Sprite {
     const key = `${reference} ${words}`
     let material = names.get(key)
@@ -128,16 +133,17 @@ function nameAt(place: THREE.Vector3, words: string, reference: Reference): THRE
     const sprite = new THREE.Sprite(material)
     const { width, height } = material.map!.image as HTMLCanvasElement
     sprite.position.copy(place)
-    sprite.scale.set((nameHeight * width) / height, nameHeight, 1)
-    sprite.renderOrder = 1000
+    sprite.center.set(0.5, 0)
+    sprite.scale.set((nameHeight[reference] * width) / height, nameHeight[reference], 1)
+    sprite.renderOrder = order.names
     return sprite
 }
 
-// Draws a name on a white tag.
+// Draws a name: in a thin circle for a grid line, on its own with a pale edge for a level.
 function drawName(words: string, reference: Reference): THREE.SpriteMaterial {
     const height = 96
     const canvas = document.createElement('canvas')
-    const font = `600 ${reference === 'grids' ? 54 : 44}px system-ui, sans-serif`
+    const font = `600 ${reference === 'grids' ? 58 : 60}px system-ui, sans-serif`
     const measure = canvas.getContext('2d')
     if (measure) {
         measure.font = font
@@ -149,17 +155,30 @@ function drawName(words: string, reference: Reference): THREE.SpriteMaterial {
         pen.font = font
         pen.textAlign = 'center'
         pen.textBaseline = 'middle'
-        pen.fillStyle = '#ffffff'
-        pen.strokeStyle = colours[reference]
-        pen.lineWidth = 6
-        pen.beginPath()
-        pen.roundRect(4, 4, canvas.width - 8, height - 8, reference === 'grids' ? height / 2 : 16)
-        pen.fill()
-        pen.stroke()
+        pen.lineJoin = 'round'
+        if (reference === 'grids') {
+            pen.fillStyle = '#ffffff'
+            pen.strokeStyle = colours.grids
+            pen.lineWidth = 4
+            pen.beginPath()
+            pen.roundRect(4, 4, canvas.width - 8, height - 8, height / 2)
+            pen.fill()
+            pen.stroke()
+        } else {
+            pen.strokeStyle = 'rgb(255 255 255 / 0.85)'
+            pen.lineWidth = 8
+            pen.strokeText(words, canvas.width / 2, height / 2 + 3)
+        }
         pen.fillStyle = colours[reference]
         pen.fillText(words, canvas.width / 2, height / 2 + 3)
     }
     const map = new THREE.CanvasTexture(canvas)
     map.colorSpace = THREE.SRGBColorSpace
-    return new THREE.SpriteMaterial({ map, depthTest: false, sizeAttenuation: false, toneMapped: false })
+    return new THREE.SpriteMaterial({
+        map,
+        opacity: 0.9,
+        depthWrite: false,
+        sizeAttenuation: false,
+        toneMapped: false,
+    })
 }
