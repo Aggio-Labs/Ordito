@@ -11,6 +11,7 @@ import {
     pointOf,
     thicknessOf,
     wallHeight,
+    wallTops,
     type Layer,
     type ObjectType,
     type Opening,
@@ -23,6 +24,7 @@ import {
 import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
 import { buildReferences } from './References'
 import { buildRoof } from './Roofs'
+import { addUnderSlopes } from './Slopes'
 import { box, frameOf, Pieces, slopedBox, type Range } from './Shapes'
 
 /** What a 3D object stands for, kept in its `userData.item`. */
@@ -67,9 +69,15 @@ export function build(project: Project): THREE.Group {
 }
 
 /** The part of a wall one of its openings takes, along the wall and up. */
-interface Hole extends FramedHole {
+export interface Hole extends FramedHole {
     opening: Opening
     type: ObjectType
+}
+
+/** A layer of a wall and its two faces, across the wall. */
+export interface Slice {
+    layer?: Layer
+    across: Range
 }
 
 /** A wall, cut around its openings, with its doors and windows. */
@@ -91,7 +99,7 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
     const pieces = new Pieces()
 
     // The layers, from the exterior face inwards; a type with none is one solid.
-    const slices: { layer?: Layer; across: Range }[] = []
+    const slices: Slice[] = []
     let outer = across[1]
     for (const layer of type?.layers ?? []) {
         if (layer.thickness > 0) {
@@ -121,6 +129,11 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
         })
         .sort((a, b) => a.along[0] - b.along[0])
 
+    const tops = wallTops(project, wall)
+    if (tops.length > 0) {
+        addUnderSlopes(pieces, palette, { type, slices, holes, tops, frame, length, corners: cornersOf(project, wall) })
+        return finishWall(pieces, wall, palette, frame, holes, across)
+    }
     const face: Panel = { along: [0, length], up: [0, height] }
     const corners = cornersOf(project, wall)
     for (const { layer, across: slice } of slices) {
@@ -148,6 +161,18 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
         }
     }
 
+    return finishWall(pieces, wall, palette, frame, holes, across)
+}
+
+/** Puts the pieces of a wall together, with what fills its openings. */
+function finishWall(
+    pieces: Pieces,
+    wall: Wall,
+    palette: Palette,
+    frame: THREE.Matrix4,
+    holes: Hole[],
+    across: Range,
+): THREE.Object3D {
     const fillings = holes.flatMap((hole) => buildFilling(palette, wall, frame, hole, across))
     const object = pieces.build(wall.name)
     object.userData.item = { kind: 'wall', wall } satisfies Item
@@ -179,7 +204,9 @@ function cornersOf(project: Project, wall: Wall): [number, number] {
                 other.justify === wall.justify &&
                 other.base === wall.base &&
                 thickness(other) === thickness(wall) &&
-                wallHeight(project, other) === wallHeight(project, wall)
+                (other.under.length > 0 ||
+                    wall.under.length > 0 ||
+                    wallHeight(project, other) === wallHeight(project, wall))
             return other !== wall && other.level === wall.level && touches && isLike
                 ? [[ends[0]!, ends[1]!, other]]
                 : []
@@ -199,7 +226,7 @@ function cornersOf(project: Project, wall: Wall): [number, number] {
  * The ends of a framed layer, which are square: at a corner, the wall that comes to it goes through,
  * and the one that leaves it stops against the first.
  */
-function squareEnds(length: number, across: Range, corners: [number, number]): Range {
+export function squareEnds(length: number, across: Range, corners: [number, number]): Range {
     return [Math.max(...across.map((at) => at * corners[0])), length + Math.max(...across.map((at) => at * corners[1]))]
 }
 
