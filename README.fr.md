@@ -47,6 +47,13 @@ changement de `main` : ouvrez-le sur n'importe quel appareil, et ajoutez-le à
 l'écran d'accueil d'une tablette ou d'un téléphone pour l'utiliser comme une
 application.
 
+Chaque *pull request* ouverte s'essaie avant sa fusion à
+<https://ordito-dev.aggiolabs.app>, qui en donne la liste ; un menu
+dans le coin de chacune mène aux autres. Le site est publié de
+nouveau quelques minutes après chaque changement ; les projets qui y sont
+gardés sur l'appareil sont séparés de ceux du site principal. Le connecteur de
+Claude n'a pas de version d'essai : les deux sites utilisent celui de `main`.
+
 Pour le lancer sur un ordinateur, Ordito demande
 [Node.js](https://nodejs.org) 22 ou plus récent.
 
@@ -139,7 +146,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | [CodeMirror](https://codemirror.net) | Marijn Haverbeke et les auteurs de CodeMirror, MIT | L'éditeur du texte d'un projet |
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, l'essaie, et lit le texte dans le navigateur (web-tree-sitter) |
 | [Model Context Protocol](https://modelcontextprotocol.io) et [Zod](https://zod.dev) | Anthropic et les contributeurs de MCP, MIT; Colin McDonnell, MIT | Donnent à Claude les outils du connecteur, et vérifient ce qu'il envoie |
-| [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur ; Wrangler le publie et l'essaie |
+| [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur et le site d'essai ; Wrangler le publie et l'essaie |
 | [GitHub](https://docs.github.com/fr/rest) | GitHub | Connecte la personne, et garde les projets et leurs versions dans les dépôts choisis |
 | [undici](https://undici.nodejs.org) | L'équipe de Node.js, MIT | Ouvre le projet comme une page, dans les essais du connecteur |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |

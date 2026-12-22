@@ -4,7 +4,7 @@
 
 /** What the sign-in is given by the settings of the Worker (wrangler.jsonc) and its secrets. */
 export interface GitHubEnv {
-    /** The pages that may ask for the token, parted by spaces; the first one is where a sign-in ends. */
+    /** The pages that may ask for the token, parted by spaces; the first one is where a sign-in ends by default. */
     ORIGINS: string
     /** The address of GitHub, another one only in the tests. */
     GITHUB_SITE: string
@@ -27,12 +27,13 @@ interface TokenAnswer {
     error?: string
 }
 
-/** The cookies: the token and what renews it, then the two secrets of a sign-in under way. */
+/** The cookies: the token and what renews it, then the two secrets of a sign-in under way and its page. */
 const cookies = {
     access: '__Host-github-access',
     refresh: '__Host-github-refresh',
     state: '__Host-github-state',
     verifier: '__Host-github-verifier',
+    from: '__Host-github-from',
 }
 
 /** How long a cookie lives, in seconds: a sign-in under way, and a token GitHub gives no end to. */
@@ -74,8 +75,9 @@ export async function signIn(door: string, request: Request, env: GitHubEnv): Pr
 
 // Sends the browser to GitHub, which asks the person, with the two secrets that prove the way back.
 async function connect(request: Request, env: GitHubEnv): Promise<Response> {
+    const from = pageOf(env, new URL(request.url).searchParams.get('from'))
     if (!isReady(env)) {
-        return back(env, 'failed')
+        return back(from, 'failed')
     }
     const state = randomText()
     const verifier = randomText()
@@ -92,22 +94,24 @@ async function connect(request: Request, env: GitHubEnv): Promise<Response> {
     return redirect(address.href, [
         cookie(cookies.state, state, lives.signIn, 'Lax'),
         cookie(cookies.verifier, verifier, lives.signIn, 'Lax'),
+        cookie(cookies.from, encodeURIComponent(from), lives.signIn, 'Lax'),
     ])
 }
 
 // Receives the browser back from GitHub, and exchanges the code it brings for a token.
 async function callback(request: Request, env: GitHubEnv): Promise<Response> {
-    const done = [cookie(cookies.state, '', 0, 'Lax'), cookie(cookies.verifier, '', 0, 'Lax')]
+    const done = [cookies.state, cookies.verifier, cookies.from].map((name) => cookie(name, '', 0, 'Lax'))
+    const from = pageOf(env, decodeURIComponent(readCookie(request, cookies.from) ?? ''))
     const answer = new URL(request.url).searchParams
     const code = answer.get('code')
     const state = readCookie(request, cookies.state)
     const verifier = readCookie(request, cookies.verifier)
     if (!code || !state || !verifier || answer.get('state') !== state) {
         // The person said no, or this way back was not started here.
-        return back(env, answer.get('error') === 'access_denied' ? 'refused' : 'failed', done)
+        return back(from, answer.get('error') === 'access_denied' ? 'refused' : 'failed', done)
     }
     const given = await exchange(env, { code, code_verifier: verifier, redirect_uri: callbackOf(request) })
-    return given?.access_token ? back(env, 'connected', [...done, ...keep(given)]) : back(env, 'failed', done)
+    return given?.access_token ? back(from, 'connected', [...done, ...keep(given)]) : back(from, 'failed', done)
 }
 
 // Gives the page its token, renewed when it is over or when the page says GitHub refuses it (?renew).
@@ -208,9 +212,16 @@ function readCookie(request: Request, name: string): string | undefined {
     return pairs.find((pair) => pair.startsWith(`${name}=`))?.slice(name.length + 1) || undefined
 }
 
-// Sends the browser back to Ordito, which says how the sign-in ended.
-function back(env: GitHubEnv, outcome: 'connected' | 'refused' | 'failed', kept: string[] = []): Response {
-    return redirect(`${env.ORIGINS.split(' ')[0]}/?github=${outcome}`, kept)
+// Gives the page a sign-in ends on: the one it started from when it is a page of Ordito, or the main one.
+function pageOf(env: GitHubEnv, from: string | null): string {
+    const origins = env.ORIGINS.split(' ')
+    const page = from ? URL.parse(from) : null
+    return page && origins.includes(page.origin) ? page.origin + page.pathname : `${origins[0]}/`
+}
+
+// Sends the browser back to the page of Ordito, which says how the sign-in ended.
+function back(page: string, outcome: 'connected' | 'refused' | 'failed', kept: string[] = []): Response {
+    return redirect(`${page}?github=${outcome}`, kept)
 }
 
 // Sends the browser to another address.

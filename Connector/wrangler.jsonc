@@ -13,8 +13,9 @@
   // The address of a project holds its key, so the requests are not kept in the logs.
   "observability": { "enabled": false },
   "vars": {
-    // The pages that may open a project or sign in with GitHub, parted by spaces.
-    "ORIGINS": "https://ordito.aggiolabs.app",
+    // The pages that may open a project or sign in with GitHub, parted by spaces: Ordito, then the
+    // site where its pull requests are tried (Preview).
+    "ORIGINS": "https://ordito.aggiolabs.app https://ordito-dev.aggiolabs.app",
     "GITHUB_SITE": "https://github.com",
     "GITHUB_API": "https://api.github.com",
     // The GitHub App of Ordito: its name in github.com/apps/<name>, and its client id, which is not

@@ -1,0 +1,128 @@
+# Preview: publishes each open pull request on Cloudflare Workers, to try it on any device before it
+# is merged, at https://ordito-dev.aggiolabs.app/pr-<number>/; the first page of the site lists them.
+# On each change of a pull request and of main, or by hand from the Actions tab. All are built again
+# each time, so the site always holds the open ones only, each with main merged into it. It needs
+# the secret CLOUDFLARE_API_TOKEN and the variable CLOUDFLARE_ACCOUNT_ID of connector.yml; without the
+# token, nothing is published. A pull request from a fork is never published: its code is a
+# stranger's, and the site may use the sign-in with GitHub.
+# Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+name: Preview
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Each run publishes every pull request, so a newer one takes the place of the one running.
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  list:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # Listing the pull requests reads them.
+    permissions:
+      pull-requests: read
+    outputs:
+      pulls: ${{ steps.list.outputs.pulls }}
+    steps:
+      - name: List the open pull requests
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          pulls=$(gh api "repos/$REPOSITORY/pulls?state=open&per_page=100" | jq -c --arg repository "$REPOSITORY" \
+            '[.[] | select(.head.repo.full_name == $repository) | {number, title, sha: .head.sha, address: .html_url}]')
+          echo "pulls=$pulls" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: list
+    if: needs.list.outputs.pulls != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      # One that does not build does not keep the others from being published.
+      fail-fast: false
+      matrix:
+        pull: ${{ fromJSON(needs.list.outputs.pulls) }}
+    # Only its number: the rest of the matrix holds a title that anyone writes.
+    name: build (${{ matrix.pull.number }})
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.pull.sha }}
+          fetch-depth: 0
+      # What is tried is what main will be once it is merged.
+      - name: Merge main into it
+        run: |
+          git config user.name preview
+          git config user.email preview@localhost
+          if ! git merge --no-edit origin/main; then
+            git merge --abort
+            echo "::warning::It conflicts with main, so it is built without it."
+          fi
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the packages
+        run: npm ci
+      - name: Build the application
+        run: npm run build
+        env:
+          ORDITO_BASE: /pr-${{ matrix.pull.number }}/
+          ORDITO_PREVIEW: 'true'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr-${{ matrix.pull.number }}
+          path: dist
+          retention-days: 1
+
+  publish:
+    needs: [list, build]
+    if: ${{ !cancelled() && needs.list.result == 'success' }}
+    runs-on: ubuntu-latest
+    # GitHub shows this address on the pull request.
+    environment:
+      name: preview
+      url: https://ordito-dev.aggiolabs.app/${{ github.event_name == 'pull_request' && github.event.action != 'closed' && format('pr-{0}/', github.event.number) || '' }}
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Say that the token is missing
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::The previews are not published, the secret CLOUDFLARE_API_TOKEN is missing."
+      - uses: actions/checkout@v5
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-node@v5
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the packages
+        if: env.HAS_TOKEN == 'true'
+        run: npm ci
+      # Each artifact goes in the folder of its name, dist/pr-<number>.
+      - uses: actions/download-artifact@v5
+        if: env.HAS_TOKEN == 'true'
+        with:
+          pattern: pr-*
+          path: dist
+      - name: Write the page that lists them
+        if: env.HAS_TOKEN == 'true'
+        run: node Preview/Page.ts dist
+        env:
+          PULLS: ${{ needs.list.outputs.pulls }}
+      - name: Publish on Cloudflare
+        if: env.HAS_TOKEN == 'true'
+        run: npx wrangler deploy --config Preview/wrangler.jsonc
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
