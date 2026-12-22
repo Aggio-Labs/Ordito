@@ -137,7 +137,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | [CodeMirror](https://codemirror.net) | Marijn Haverbeke et les auteurs de CodeMirror, MIT | L'éditeur du texte d'un projet |
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, l'essaie, et lit le texte dans le navigateur (web-tree-sitter) |
 | [Model Context Protocol](https://modelcontextprotocol.io) et [Zod](https://zod.dev) | Anthropic et les contributeurs de MCP, MIT; Colin McDonnell, MIT | Donnent à Claude les outils du connecteur, et vérifient ce qu'il envoie |
-| [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur ; Wrangler le publie et l'essaie |
+| [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur et le site d'essai ; Wrangler le publie et l'essaie |
 | [GitHub](https://docs.github.com/fr/rest) | GitHub | Connecte la personne, et garde les projets et leurs versions dans les dépôts choisis |
 | [undici](https://undici.nodejs.org) | L'équipe de Node.js, MIT | Ouvre le projet comme une page, dans les essais du connecteur |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |

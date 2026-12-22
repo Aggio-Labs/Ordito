@@ -128,7 +128,7 @@ The first start downloads the tools that build the grammar in WebAssembly
 | [CodeMirror](https://codemirror.net) | Marijn Haverbeke and the CodeMirror authors, MIT | The editor of the text of a project |
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld and the Tree-sitter authors, MIT | Makes the parser of Voice Building Modeling from its grammar, tries it, and reads the text in the browser (web-tree-sitter) |
 | [Model Context Protocol](https://modelcontextprotocol.io) and [Zod](https://zod.dev) | Anthropic and the MCP contributors, MIT; Colin McDonnell, MIT | Give Claude the tools of the connector, and check what it sends |
-| [Cloudflare Workers](https://workers.cloudflare.com), with Wrangler | Cloudflare, MIT or Apache 2.0 for Wrangler | Runs the connector; Wrangler publishes and tries it |
+| [Cloudflare Workers](https://workers.cloudflare.com), with Wrangler | Cloudflare, MIT or Apache 2.0 for Wrangler | Runs the connector and the preview site; Wrangler publishes and tries it |
 | [GitHub](https://docs.github.com/rest) | GitHub | Signs in the person, and keeps the projects and their versions in the repositories chosen |
 | [undici](https://undici.nodejs.org) | The Node.js team, MIT | Opens the project as a page does, in the tests of the connector |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | The language of the application |
