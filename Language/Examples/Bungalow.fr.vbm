@@ -1,0 +1,478 @@
+# Maison de plain-pied avec garage, en Voice Building Modeling, version française.
+# Bungalow.en.vbm est le même projet en anglais : chaque ligne y a sa jumelle.
+# Une maison inventée : tout sur un plancher, un seul versant qui monte vers le jardin au sud, un garage.
+# Les axes suivent la face extérieure de la charpente et du béton. La rue est au nord.
+# Ce n'est pas un plan de construction : un architecte et un ingénieur doivent tout vérifier.
+
+projet (Maison de plain-pied avec garage), en français; 3Yu6nqN70wPSlDQaZqB9Rd
+    bâtiment (Maison); 1TVvDEQkzSHyS$DTYC9RL_
+
+grilles
+    A à x 0
+    B à x 4200
+    C à x 8600
+    D à x 13200
+    E à x 19800
+    1 à y 0
+    2 à y 2400
+    3 à y 4500
+    4 à y 6800
+    5 à y 9600
+
+niveaux
+    rdc (Rez-de-chaussée) à 0; 1BQaOHm_7v3WQG57zhdTQl
+    toiture (Bas du toit) à 3000; 2_fZbnhDCOl1KUKpC1mJJi
+
+matériaux
+    beton (Béton) aspect béton, couleur gris clair
+    acier (Acier peint) aspect métal, couleur 4A4F55
+    inox (Acier inoxydable) aspect métal, couleur C4C8CB
+    garniture (Bois peint blanc) aspect uni, couleur F4F3EF
+    epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
+    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    chene (Chêne) aspect bois, couleur C79A63
+    noyer-fonce (Noyer) aspect bois, couleur 6E4A33
+    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
+    laine (Laine minérale) aspect tissu, couleur EAA9B4
+    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
+    caillou (Pierre nette compactée) aspect gravier, couleur gris
+    gazon (Terre végétale et gazon) aspect herbe, couleur vert
+    asphalte (Asphalte) aspect gravier, couleur 45474A
+    pave (Pavé de béton) aspect dallage, couleur B7B2A8
+    vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
+    email (Porcelaine émaillée) aspect uni, couleur FAFAF8
+    etoffe (Tissu gris) aspect tissu, couleur 8C8F94
+    comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
+    cedre (Clin de cèdre huilé) aspect bois, couleur B47B4C
+    fibrociment (Panneaux de fibrociment) aspect uni, couleur 3F464C
+    toile (Tôle d'acier à joints debout) aspect métal, couleur 53585E
+    poli (Béton poli) aspect béton, couleur C9C5BC
+
+# Les murs, les planchers et le toit.
+
+type mur MC (Mur extérieur, cèdre)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de cèdre) en cedre
+        19 support (Fourrures 19x64 et lame d'air) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+        140 structure (Montants 38x140) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale, RSI 3.87) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur, transmission thermique 0.2 W/m²K
+
+type mur MP (Mur extérieur, fibrociment)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Panneaux de fibrociment) en fibrociment
+        19 support (Fourrures 19x64 et lame d'air) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+        140 structure (Montants 38x140) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale, RSI 3.87) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur, transmission thermique 0.2 W/m²K
+
+type mur MF (Mur de fondation)
+    couches, de l'extérieur vers l'intérieur
+        200 structure (Béton 25 MPa) en beton
+        51 isolation (Polystyrène extrudé) en xps
+    propriétés: extérieur, porteur
+
+type mur C1 (Cloison 38x89)
+    couches, de l'extérieur vers l'intérieur
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+        89 structure (Montants 38x89) en epinette, montants 38 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: intérieur
+
+type dalle DS (Dalle sur sol chauffante)
+    couches, de haut en bas
+        100 structure (Béton poli, tuyaux chauffants) en poli
+        1 membrane (Polyéthylène 0.15 mm)
+        102 isolation (Polystyrène extrudé, RSI 3.5) en xps
+        150 support (Pierre nette) en caillou
+
+type dalle DG (Dalle du garage)
+    couches, de haut en bas
+        125 structure (Béton armé) en beton
+        200 support (Pierre nette) en caillou
+
+type dalle TG (Toit plat du garage)
+    couches, de haut en bas
+        6 membrane (Membrane élastomère) en toile
+        75 isolation (Polyisocyanurate en pente) en laine
+        16 support (Contreplaqué)
+        235 structure (Solives 38x235) en epinette, solives 38 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+
+type dalle TE (Terrasse de cèdre)
+    couches, de haut en bas
+        32 revêtement (Planches de cèdre 32x140) en cedre
+        140 structure (Solives 38x140 traitées) en epinette, solives 38 aux 400
+
+type dalle BP (Bordure de pierre nette)
+    géométrie: épaisseur 200
+    matériau: caillou
+
+type dalle AS (Entrée de garage en asphalte)
+    géométrie: épaisseur 160
+    matériau: asphalte
+
+type dalle PV (Allée de pavés)
+    géométrie: épaisseur 160
+    matériau: pave
+
+type dalle FC (Plancher de céramique)
+    couches, de haut en bas
+        10 finition (Carreaux et mortier-colle) en carreau
+
+type toit TC (Versant sur poutrelles en I)
+    couches, de haut en bas
+        25 revêtement (Tôle à joints debout) en toile
+        1 membrane (Membrane autocollante)
+        16 support (Contreplaqué)
+        302 structure (Poutrelles en I 302 mm) en epinette, chevrons 45 aux 400
+            entre les chevrons, isolation (Laine minérale, RSI 7.7) en laine
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+
+type semelle SE (Semelle filante)
+    géométrie: 500 x 200
+    matériau: beton
+
+type lisse BT (Bordure du toit)
+    géométrie: 25 x 340
+    matériau: toile
+
+type lisse CO (Couronnement des murs)
+    géométrie: 290 x 30
+    matériau: toile
+
+type poteau PB (Poteau de cèdre)
+    géométrie: 140 x 140
+    matériau: cedre
+
+type poutre PL (Poutre lamellée-collée)
+    géométrie: 130 x 342
+    matériau: cedre
+
+type porte P1 (Porte d'entrée)
+    géométrie: 965 x 2134, embrasure 30, linteau 235, montants doublés
+    matériau: cedre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type porte P2 (Porte coulissante du jardin)
+    géométrie: 3600 x 2400, divisée en 3 x 1, cadre 70, embrasure 30, linteau 286, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type porte PG (Porte de garage)
+    géométrie: 4880 x 2134, linteau 286, montants doublés
+    matériau: garniture
+    propriétés: extérieure
+
+type porte PX (Porte du garage à la maison)
+    géométrie: 864 x 2032, embrasure 25
+    matériau: garniture
+    propriétés: extérieure, résistance au feu 20 min
+
+type porte P3 (Porte intérieure)
+    géométrie: 762 x 2032, embrasure 19
+    matériau: garniture
+    propriétés: intérieure
+
+type porte P4 (Porte de salle de bains)
+    géométrie: 711 x 2032, embrasure 19
+    matériau: garniture
+    propriétés: intérieure
+
+type fenêtre F1 (Grande fenêtre du séjour)
+    géométrie: 2400 x 2400, allège 0, divisée en 2 x 1, cadre 60, embrasure 19, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F2 (Fenêtre haute)
+    géométrie: 1800 x 700, allège 2900, divisée en 2 x 1, cadre 60, embrasure 19, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F3 (Fenêtre de chambre)
+    géométrie: 1800 x 1500, allège 700, divisée en 2 x 1, cadre 60, embrasure 19, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F4 (Fenêtre étroite)
+    géométrie: 600 x 1500, allège 900, divisée en 1 x 1, cadre 60, embrasure 19, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F5 (Fenêtre en bandeau)
+    géométrie: 1500 x 600, allège 1500, divisée en 2 x 1, cadre 60, embrasure 19, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+# Les meubles.
+
+type meuble LD (Lit double)
+    géométrie: forme lit, 1600 x 2050 x 520
+    matériau: chene et etoffe
+
+type meuble LS (Lit simple)
+    géométrie: forme lit, 1000 x 2000 x 500
+    matériau: chene et etoffe
+
+type meuble GR (Garde-robe)
+    géométrie: forme armoire, 1800 x 600 x 2100
+    matériau: garniture
+
+type meuble CV (Chevet)
+    géométrie: forme boîte, 420 x 380 x 480
+    matériau: chene
+
+type meuble CA (Canapé)
+    géométrie: forme banquette, 2200 x 900 x 750
+    matériau: chene et etoffe
+
+type meuble FA (Fauteuil)
+    géométrie: forme fauteuil, 800 x 820 x 780
+    matériau: chene et etoffe
+
+type meuble TB (Table basse)
+    géométrie: forme table, 1100 x 600 x 380
+    matériau: noyer-fonce
+
+type meuble TP (Tapis)
+    géométrie: forme tapis, 2800 x 2000 x 12
+    matériau: etoffe et etoffe
+
+type meuble TM (Table à manger)
+    géométrie: forme table, 1800 x 900 x 740
+    matériau: noyer-fonce
+
+type meuble CH (Chaise)
+    géométrie: forme chaise, 450 x 480 x 850
+    matériau: noyer-fonce et etoffe
+
+type meuble CC (Comptoir de cuisine)
+    géométrie: forme comptoir, 2400 x 640 x 910
+    matériau: garniture et comptoir-pierre
+
+type meuble AC (Armoires hautes)
+    géométrie: forme armoire, 2400 x 350 x 750
+    matériau: garniture
+
+type meuble IL (Îlot)
+    géométrie: forme comptoir, 1800 x 900 x 910
+    matériau: chene et comptoir-pierre
+
+type meuble RF (Réfrigérateur)
+    géométrie: forme boîte, 800 x 700 x 1780
+    matériau: inox
+
+type meuble CU (Cuisinière)
+    géométrie: forme boîte, 760 x 660 x 920
+    matériau: inox
+
+type meuble BA (Baignoire)
+    géométrie: forme baignoire, 1520 x 760 x 520
+    matériau: email
+
+type meuble WC (Toilette)
+    géométrie: forme toilette, 380 x 680 x 760
+    matériau: email
+
+type meuble LV (Lavabo)
+    géométrie: forme lavabo, 600 x 470 x 860
+    matériau: email
+
+type meuble LG (Laveuse et sécheuse)
+    géométrie: forme boîte, 1380 x 720 x 950
+    matériau: email
+
+type meuble BU (Bureau)
+    géométrie: forme bureau, 1400 x 650 x 740
+    matériau: chene
+
+type meuble ET (Bibliothèque)
+    géométrie: forme étagère, 1200 x 300 x 1900
+    matériau: chene
+
+type meuble ET2 (Rangement du garage)
+    géométrie: forme armoire, 2400 x 500 x 2000
+    matériau: acier
+
+type appareil CE (Chauffe-eau et chaudière électrique)
+    géométrie: forme cylindre, 600 x 600 x 1500
+    matériau: email
+
+au rdc
+    # La fondation : semelles sous le gel, murs et dalles isolées dessous.
+    semelle SE-1 en SE, le long de A/1 décalé 100 est 100 nord, D/1 décalé 100 ouest 100 nord,
+            D/5 décalé 100 ouest 100 sud,
+            A/5 décalé 100 est 100 sud et A/1 décalé 100 est 100 nord, centrée sur l'axe,
+            base -1700; 2EN30F5Xl1CK_1Oy9SShNd
+    semelle SE-2 en SE, le long de D/2 décalé 100 ouest 100 nord, E/2 décalé 100 ouest 100 nord,
+            E/5 décalé 100 ouest 100 sud et D/5 décalé 100 ouest 100 sud, centrée sur l'axe,
+            base -1700; 2b39eXKUnbh6JXOydZZR5t
+    mur MF-S en MF, de A/1 à D/1, structure sur l'axe, hauteur 1490, base -1500; 0TixD6k9ugOWggkvi$2Xus
+    mur MF-E en MF, de D/1 à D/5, structure sur l'axe, hauteur 1490, base -1500; 3dJO8SU3rKmavcUyheU2NX
+    mur MF-N en MF, de D/5 à A/5, structure sur l'axe, hauteur 1490, base -1500; 3YO5NtSUbYM5l2s2awikEX
+    mur MF-O en MF, de A/5 à A/1, structure sur l'axe, hauteur 1490, base -1500; 3d6cGK521T4PDkG4HLRZv0
+    mur MF-GS en MF, de D/2 à E/2, structure sur l'axe, hauteur 1490, base -1500; 1tEnoQ1T8hRnyhVV8_gFsV
+    mur MF-GE en MF, de E/2 à E/5, structure sur l'axe, hauteur 1490, base -1500; 0ABP$7faPz5rtO$ewqMJlc
+    mur MF-GN en MF, de E/5 à D/5, structure sur l'axe, hauteur 1490, base -1500; 2EB8lIwaB3LD7oFtPMSXw5
+    dalle DS-1 en DS, contour A/1 décalé 251 est 251 nord, D/1 décalé 251 ouest 251 nord,
+            D/5 décalé 251 ouest 251 sud et A/5 décalé 251 est 251 sud,
+            dessus à 0; 2jxxt_bfbir2L4jF2bRmDU
+    dalle DG-1 en DG, contour D/2 décalé 260 est 251 nord, E/2 décalé 251 ouest 251 nord,
+            E/5 décalé 251 ouest 251 sud et D/5 décalé 260 est 251 sud,
+            dessus à -50; 0d_lgniRz7bsT5fv4BzHaS
+    # L'enveloppe : le séjour s'ouvre au sud, sous la partie haute du toit.
+    mur M-S en MC, de A/1 à D/1, structure sur l'axe, sous V-1; 2tLnZXjbn7z0XdEfC58IJE
+        fenêtre F-1 en F3, centrée à 2100; 2BMeTT_$35X$1DuHPQVBpE
+        fenêtre F-2 en F2, centrée à 6000; 0PaMIB5RvIREaFoKByj0Op
+        porte P-1 en P2, centrée à 6900; 0vGfZk8FWh8FiMH3VQ$tM0
+        fenêtre F-3 en F2, centrée à 7950; 1df73somWeHrKCfib$M$O9
+        fenêtre F-4 en F1, centrée à 10900; 2Y0l43CXQH9l0tfCup13yn
+        fenêtre F-5 en F2, centrée à 10900; 1i1Gv5UycEVJbJ5Cw6HrmH
+    mur M-E en MP, de D/1 à D/5, structure sur l'axe, sous V-1; 2b_ZjRtGTLdE922K_u0Rgq
+        fenêtre F-6 en F4, centrée à 1200; 20J_$4aDgywee53kFGTyge
+        porte P-2 en PX, centrée à 8200; 2HSpbBh6hS6atEZQaBxBvL
+    mur M-N en MC, de D/5 à A/5, structure sur l'axe, sous V-1; 1gjEoIlrDMjbLmRmL11w8y
+        fenêtre F-7 en F5, centrée à 3450; 0FYaXkf_LNDLtI$yfMyfwZ
+        porte P-3 en P1, centrée à 5600; 2Rq8AE3fyHMQhFQ8MrB9wU
+        fenêtre F-8 en F4, centrée à 6700; 1obpgSeuxEun$8hoQCx0ug
+        fenêtre F-9 en F5, centrée à 11100; 2v1ArLkx0lRiYT1b1P3CkJ
+    mur M-O en MP, de A/5 à A/1, structure sur l'axe, sous V-1; 27zfx83sxFefn31h_7Mcc$
+        fenêtre F-10 en F4, centrée à 1300; 37CIg5SZvjLiNK5WaIuYQC
+        fenêtre F-11 en F5, centrée à 4050; 177x7KhijgqtLmP0_uCDLQ
+        fenêtre F-12 en F4, centrée à 8100; 3GhXdUbu6B3sUEx_t_fWfh
+    mur G-S en MP, de D/2 à E/2, structure sur l'axe, hauteur 2950; 2Y4ufW3YpCa66uFc5VAOgg
+        fenêtre F-13 en F5, centrée à 3300; 0mtJWJKQxRVaWBGKGN0dpG
+    mur G-E en MP, de E/2 à E/5, structure sur l'axe, hauteur 2950; 1Z87IDDMS4YAz$uc$LTszL
+        fenêtre F-14 en F5, centrée à 3600; 1cYvfqOrvUTiujf3G5Stdd
+    mur G-N en MP, de E/5 à D/5, structure sur l'axe, hauteur 2950; 0yKPloBkLocwynxIx_RZfg
+        porte P-4 en PG, centrée à 3300; 1p_JMJFvO56JSaS4$1TVTr
+    # Les cloisons montent jusqu'au plafond en pente.
+    mur C-1 en C1, de B/1 décalé 160 nord à B/5 décalé 160 sud, centré sur l'axe, sous V-1; 0F$w8RjdoQDwPLMfNfi8cN
+        porte P-5 en P3, centrée à 3790; 1HEsIfE4WDJBYwTvjUQrCu
+        porte P-6 en P4, centrée à 5440; 3TIDOL4bPniqRnp31oI$vg
+        porte P-7 en P3, centrée à 7140; 26a3Yi0fTN_N6F5BXIZpNq
+    mur C-2 en C1, de A/3 décalé 160 est à B/3 décalé 60 ouest, centré sur l'axe, sous V-1; 3bWGLfJYb5CGyBImihxkwt
+    mur C-3 en C1, de A/4 décalé 160 est 200 sud à B/4 décalé 60 ouest 200 sud, centré sur l'axe, sous V-1; 1SQE5INKORpvWjhzn5E_vY
+    mur C-4 en C1, de B/3 décalé 1300 est 1000 sud à B/4 décalé 1300 est 100 nord, centré sur l'axe, sous V-1; 02emQnKPJfrYFHBMa1HWHu
+    mur C-5 en C1, de C/4 à C/5 décalé 160 sud, centré sur l'axe, sous V-1; 18limPxK1ZXrtoVoyshHXP
+    mur C-6 en C1, de C/4 décalé 60 est à D/4 décalé 160 ouest, centré sur l'axe, sous V-1; 19LXF3mwIjpHL7xpSUNv91
+        porte P-8 en P4, centrée à 1040; 223_d4LdYXw25S6R1VCAE5
+        porte P-9 en P3, centrée à 3340; 2bUHPwXwL6EWaSnf4Hv1Ld
+    mur C-7 en C1, de C/4 décalé 2300 est 60 nord à C/5 décalé 2300 est 160 sud, centré sur l'axe, sous V-1; 2xCILKl2UbrtQ6jM3ap033
+    # Le mobilier : les deux chambres et la salle de bains à l'ouest.
+    dalle FC-1 en FC, contour A/3 décalé 170 est 70 nord, B/3 décalé 70 ouest 70 nord,
+            B/4 décalé 70 ouest 270 sud et A/4 décalé 170 est 270 sud,
+            dessus à 10; 1sG6xDV$5aR94sVrehbolQ
+    dalle FC-2 en FC, contour C/4 décalé 70 est 70 nord, C/4 décalé 2230 est 70 nord,
+            C/5 décalé 2230 est 170 sud et C/5 décalé 70 est 170 sud,
+            dessus à 10; 1aVf7DT8Qc4_7yQV_TPshd
+    meuble LD-1 en LD, à A/2 décalé 1200 est, tourné 90; 2QpaBiA3MqR1AfGOoxZWRU
+    meuble CV-1 en CV, à A/2 décalé 400 est 1100 sud, tourné 90; 1wZ8AupVmRFr0eePYYJBJn
+    meuble CV-2 en CV, à A/3 décalé 400 est 1000 sud, tourné 90; 3G254UeSCV4s1nzpLrU9we
+    meuble GR-1 en GR, à B/2 décalé 380 ouest 400 sud, tourné 270; 0L0cH_5cI9aWJgZfSxUkiN
+    meuble TP-1 en TP, à B/2 décalé 1900 ouest, tourné 90; 1SK7qrzgZs6rvKBCICNlaA
+    meuble BA-1 en BA, à A/4 décalé 1070 est 660 sud; 387tAADd3q1yIgANlME$jQ
+    meuble WC-1 en WC, à B/4 décalé 1950 ouest 620 sud; 0GAsKjJjklo8dYCedRXOay
+    meuble LV-1 en LV, à B/4 décalé 1200 ouest 515 sud; 3p8JXmnm82V93F_n3TNqjV
+    meuble LS-1 en LS, à A/5 décalé 700 est 1250 sud; 2Zn6DI31JDQo6KCcEgGpsg
+    meuble BU-1 en BU, à B/4 décalé 1900 ouest 180 nord, tourné 180; 3xTztYDJyyFquT94G3EIxx
+    meuble CH-1 en CH, à B/4 décalé 1900 ouest 700 nord; 2ZbBHI4GN06nTxIhG6pm$w
+    meuble GR-2 en GR, à B/5 décalé 1200 ouest 500 sud; 2KoNbQ8ePymVkTJyqefpub
+    # Le séjour, la salle à manger et la cuisine.
+    meuble ET-1 en ET, à B/3 décalé 1520 est 200 sud, tourné 90; 3FhopVyxPV4JkB94qxNZAw
+    meuble ET-2 en ET, à B/3 décalé 1520 est 1050 nord, tourné 90; 0k$5qHtxj21mqGd5LTYACl
+    meuble TP-2 en TP, à C/2 décalé 1700 ouest 100 sud; 0Mw24aXFzSxOBrKNR68L4x
+    meuble CA-1 en CA, à C/3 décalé 1700 ouest 1000 sud; 3g_orkWqDLczavTIlZYEGp
+    meuble TB-1 en TB, à C/2 décalé 1700 ouest 100 sud; 2_S5jGw1zMMnqLzjDIeCgX
+    meuble FA-1 en FA, à B/2 décalé 1100 est 500 sud, tourné 90; 2Pqrn2hDIXqjcmCYjZD1Ri
+    meuble TM-1 en TM, à C/2 décalé 2300 est 500 sud; 05ka683Asb_xEbCAuidBAZ
+    meuble CH-2 en CH, à C/2 décalé 1692 est 1120 sud, tourné 180; 3yWp9icfMiWRDoB_8ix$1v
+    meuble CH-3 en CH, à C/2 décalé 1692 est 120 nord; 07AoTclCuS5dffy51u9$7x
+    meuble CH-4 en CH, à C/2 décalé 2300 est 1120 sud, tourné 180; 1UsrsaaGAjXEOFJSt1mqH3
+    meuble CH-5 en CH, à C/2 décalé 2300 est 120 nord; 3IT9OuwDdREytyiRKVjvap
+    meuble CH-6 en CH, à D/2 décalé 1692 ouest 1120 sud, tourné 180; 0fEjPyFOjZzlocabF44EDk
+    meuble CH-7 en CH, à D/2 décalé 1692 ouest 120 nord; 0kX6tjPX5TIAYrm_7imNLQ
+    meuble RF-1 en RF, à C/4 décalé 700 est 430 sud; 3shNCzhOSsvNPrPQBUP_Cp
+    meuble CC-1 en CC, à C/4 décalé 2300 est 390 sud; 1litztNFPwlnm_KOFtnpaX
+    meuble CU-1 en CU, à D/4 décalé 710 ouest 400 sud; 3l2FANM1vbocWcfTsKMaeW
+    meuble AC-1 en AC, à C/4 décalé 2300 est 245 sud, base 1450; 3zS7jHst5fOi_EcLYiqgmj
+    meuble IL-1 en IL, à C/3 décalé 2300 est 100 nord; 0Mly7hd0XV1vtqFqzEgyI5
+    meuble CH-8 en CH, à C/3 décalé 1900 est 650 sud, tourné 180; 2uCktMGrfbG1Y$I4DmfSu4
+    meuble CH-9 en CH, à D/3 décalé 1900 ouest 650 sud, tourné 180; 3lr3IEiF8ieyKLxKk7v7wg
+    # La buanderie, le local technique et le garage.
+    meuble LG-1 en LG, à C/5 décalé 900 est 540 sud; 1O9l6xNeIJb$Op$JUK_jNB
+    meuble WC-2 en WC, à C/4 décalé 410 est 900 nord, tourné 90; 2pFEKK61I1TSd$vWZUCTjA
+    meuble LV-2 en LV, à C/4 décalé 1980 est 900 nord, tourné 270; 1Gtahf9wW2U6UGpKjXL17c
+    appareil CE-1 en CE, à D/5 décalé 1850 ouest 500 sud; 0MfpvHgeTAnBIeWPacYY3d
+    meuble ET2-1 en ET2, à E/3 décalé 450 ouest 700 nord, tourné 270; 2HTy2Wm2D2qEjQbHwCvOsp
+    # La terrasse sous l'avant-toit, l'entrée et le terrain.
+    dalle TE-1 en TE, contour B/1 décalé 400 est 3400 sud, D/1 décalé 200 ouest 3400 sud,
+            D/1 décalé 200 ouest 120 sud et B/1 décalé 400 est 120 sud, dessus à -20,
+            solives de 1 à 5; 0kK_pk7$66i5BmF48GZZfd
+    poteau PB-1 en PB, à B/1 décalé 700 est 1900 sud, hauteur 4326,
+            base -172; 0F_MyIGYr9nny1RIdCqz8D
+    poteau PB-2 en PB, à C/1 décalé 200 est 1900 sud, hauteur 4326,
+            base -172; 0cQ8A6tWggn5gQ81RuKqXA
+    poteau PB-3 en PB, à D/1 décalé 500 ouest 1900 sud, hauteur 4326,
+            base -172; 3Zliw2aSJWYvl$ZOIRRxse
+    poutre PL-1 en PL, de B/1 décalé 400 est 1900 sud à D/1 décalé 200 ouest 1900 sud,
+            dessus à 4496; 3J4NsDG4LZGIFZgSw7bJoJ
+    dalle PV-1 en PV, contour C/5 décalé 2000 ouest 130 nord, C/5 décalé 130 nord,
+            C/5 décalé 6000 nord et C/5 décalé 2000 ouest 6000 nord,
+            dessus à -40; 1BI7FAMTv9tOqD9DcHABN4
+    dalle AS-1 en AS, contour D/5 décalé 500 est 150 nord, E/5 décalé 500 ouest 150 nord,
+            E/5 décalé 500 ouest 6000 nord et D/5 décalé 500 est 6000 nord,
+            dessus à -80; 2gEcG2bMTKh7q_Mz_NolRN
+    terrain TER en gazon, contour A/1 décalé 9000 ouest 11000 sud,
+            E/1 décalé 7200 est 11000 sud, E/5 décalé 7200 est 6000 nord,
+            A/5 décalé 9000 ouest 6000 nord, A/1 décalé 9000 ouest 11000 sud,
+            A/1 décalé 120 est 120 nord, A/5 décalé 120 est 120 sud,
+            E/5 décalé 120 ouest 120 sud, E/2 décalé 120 ouest 120 nord,
+            D/2 décalé 120 ouest 120 nord,
+            D/1 décalé 120 ouest 120 nord et A/1 décalé 120 est 120 nord; 2qPuz6MV8t0meHQ$CtCIcq
+        courbe à -210, par A/1 décalé 9000 ouest 11000 sud, E/1 décalé 7200 est 11000 sud,
+                E/5 décalé 7200 est 6000 nord,
+                A/5 décalé 9000 ouest 6000 nord et A/1 décalé 9000 ouest 11000 sud
+    dalle BP-1 en BP, contour A/1 décalé 500 ouest 500 sud, D/1 décalé 500 est 500 sud,
+            D/2 décalé 500 est 500 sud, E/2 décalé 500 est 500 sud,
+            E/5 décalé 500 est 500 nord et A/5 décalé 500 ouest 500 nord,
+            dessus à -130; 312c3qIYaUJhjWFnZLbqXq
+        trémie BP-1-T1, contour A/1 décalé 5 ouest 5 sud, D/1 décalé 5 est 5 sud,
+                D/2 décalé 5 est 5 sud, E/2 décalé 5 est 5 sud,
+                E/5 décalé 5 est 5 nord et A/5 décalé 5 ouest 5 nord; 0OvP$eKSQqV58HJnsJxn_F
+    arbre AR-1, feuillu, à A/1 décalé 6000 ouest 4500 sud, hauteur 9 m; 1zJj4_CIpOcI1$FSdtvgAt
+    arbre AR-2, conifère, à E/1 décalé 2700 est 4500 sud, hauteur 11 m; 3RSbpo0RuMaNFLiec1LjAm
+    arbre AR-3, feuillu, à B/5 décalé 900 ouest 3400 nord, hauteur 7 m; 3kToL6A5NeUY3ig$Wc$3MC
+    arbre AR-4, feuillu, à E/4 décalé 3400 est 300 sud, hauteur 8 m; 1lVGs7dmrZSDEEbDVGUZ0v
+    arbre AR-5, conifère, à A/4 décalé 4000 ouest 800 sud, hauteur 10 m; 0mKpp6XgvdgrDDh8DP9bKR
+    arbre AR-6, feuillu, à D/1 décalé 2300 est 6500 sud, hauteur 6 m; 2xIl7cWP1nMJulG8SH0HBV
+    arbre AR-7, arbuste, à A/5 décalé 900 est 1100 nord, hauteur 0.9 m; 0fTGPb0Cl7RpNme1Xw76Cm
+    arbre AR-8, arbuste, à A/5 décalé 2100 est 1100 nord, hauteur 0.9 m; 0UMzHuqR6eOVLBLzhefsK8
+    arbre AR-9, arbuste, à B/5 décalé 900 ouest 1100 nord, hauteur 0.9 m; 0XzUbJx93S8Kz6klbnGs0b
+    arbre AR-10, arbuste, à B/5 décalé 300 est 1100 nord, hauteur 0.9 m; 3687uAvLr25kXvZpN6ek6E
+
+au toiture
+    # Un seul versant, plus haut au sud, et le toit plat du garage.
+    versant V-1 en TC, contour A/1 décalé 600 ouest 2100 sud, D/1 décalé 300 est 2100 sud,
+            D/5 décalé 300 est 600 nord et A/5 décalé 600 ouest 600 nord,
+            pente 1.5/12 vers le nord, pied à 0; 3JloCyeo2OYkVCYjUdV4z1
+    dalle TG-1 en TG, contour D/2 décalé 120 est 60 nord, E/2 décalé 60 ouest 60 nord,
+            E/5 décalé 60 ouest 60 sud et D/5 décalé 120 est 60 sud, dessus à -110,
+            solives de 1 à 5; 2EDu7_WZTl7AHOe46yZo7c
+    lisse BT-1 en BT, le long de A/1 décalé 600 ouest 2100 sud et D/1 décalé 300 est 2100 sud,
+            face intérieure sur l'axe, base 1536; 11Xm24H5M4En538iHUH2uN
+    lisse BT-2 en BT, le long de D/5 décalé 300 est 600 nord et A/5 décalé 600 ouest 600 nord,
+            face intérieure sur l'axe; 0F9eqqkwHMIwcWW_0sD1C0
+    lisse CO-1 en CO, le long de D/2 décalé 120 est 90 sud, E/2 décalé 90 est 90 sud,
+            E/5 décalé 90 est 90 nord et D/5 décalé 120 est 90 nord, face extérieure sur l'axe,
+            base -52; 3g6kZScX$IpacWvTB0ZY1l

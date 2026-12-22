@@ -20,14 +20,14 @@ au rdc
 > **Version 0.1, une ébauche.** Elle décrit le projet, les grilles, les niveaux,
 > les matériaux, les types, les murs avec leurs ouvertures, les toits à deux
 > versants, les dalles, les vitrages, les escaliers, le mobilier, le site, les
-> jonctions, et les tuyaux, conduits et câbles. Elle remplacera le format YAML
-> décrit dans [Format](../Format/README.fr.md). La grammaire est dans
-> [Grammar](Grammar), et trois maisons, dans les deux langues, dans
+> jonctions, et les tuyaux, conduits et câbles. La grammaire est dans
+> [Grammar](Grammar), et dix projets, dans les deux langues, dans
 > [Examples](Examples) : une petite maison, une maison à ossature de bois
-> détaillée de ses semelles à ses circuits électriques, et la Maison sur la
-> cascade de Frank Lloyd Wright. Ordito lit le texte, le vérifie et l'affiche en
-> 3D à mesure qu'il est écrit (`src/Language`) , et l'exporte en IFC
-> (`src/Ifc`) ; le formateur vient ensuite.
+> détaillée de ses semelles à ses circuits électriques, la Maison sur la
+> cascade de Frank Lloyd Wright, et sept bâtiments inventés, de la maison de
+> plain-pied à l'usine. Ordito lit le texte, le vérifie, l'affiche en
+> 3D à mesure qu'il est écrit, le met en forme et le traduit (`src/Language`),
+> et l'exporte en IFC (`src/Ifc`).
 
 &nbsp;
 
@@ -82,8 +82,9 @@ Tous les mots du langage d'un fichier sont dans cette langue.
 - **Une ligne, une chose.** Un objet, une couche ou une liste de propriétés.
 - **L'indentation dit ce qui appartient à quoi** : 4 espaces par niveau,
   jamais de tabulation. Une porte indentée sous un mur est dans ce mur.
-- **Une ligne trop longue continue** sur la suivante, indentée de 4 espaces
-  de plus. Seules les lignes `propriétés:` en ont besoin pour l'instant.
+- **Une ligne trop longue continue** sur la suivante, indentée de 8 espaces
+  de plus : avec 4, elle aurait l'air d'une ligne qui lui appartient. On la coupe
+  après une virgule ou après `et`, là où on le veut.
 - **Une virgule sépare les parties d'une ligne.** Dans une liste, le dernier
   élément vient après `et` (`and`) : `sud, est, nord et ouest`.
 
@@ -133,16 +134,17 @@ l'autre. Il suit un **point-virgule** à la fin de la ligne de l'objet :
 ```
 
 - **Il est écrit** sur ce qu'on désigne et suit dans le temps : le projet, le
-  bâtiment, les niveaux, les murs, les portes, les fenêtres et les toits.
+  bâtiment, les niveaux, et tout ce qui y est posé, avec les ouvertures et les
+  trémies.
 - **Il est calculé** pour le reste : un type à partir du guid du projet et de
   son identifiant, un versant de toit à partir du guid du toit, un montant
   à partir du guid du mur et de sa place dans ce mur. Il reste le même tant qu'on
   ne renomme pas le type ou qu'on ne déplace pas le montant. C'est un UUID de
   version 5, dont l'espace de noms est le guid de ce à quoi la chose appartient.
-- **Un objet sans guid en reçoit un** du formateur, à la première écriture.
-  Personne n'a à le taper ni à le dicter. D'ici là, l'export en calcule un à
-  partir du guid du projet, ou de son nom, et de l'identifiant de l'objet. Un
-  guid copié avec sa ligne reste au premier des deux.
+- **Un objet sans guid en reçoit un** du formateur, tiré au hasard, quand le
+  projet est enregistré ou exporté pour la première fois. Personne n'a à le
+  taper ni à le dicter. Une ligne copiée avec son guid en reçoit un autre : la
+  première des deux le garde.
 - L'éditeur l'affiche en pâle, comme un commentaire.
 
 ### Les commentaires
@@ -153,6 +155,26 @@ de la ligne. Ordito l'ignore et le garde à sa place.
 ```text
     # Porte arrière à confirmer avec le client.
 ```
+
+### Le formateur
+
+*Mettre en forme*, au-dessus du texte, écrit chaque ligne d'une seule façon ;
+*Enregistrer* et *Exporter* le font aussi, pour qu'un changement ne montre dans
+Git que les lignes qu'il touche. Il règle :
+
+- l'indentation, les espaces, et une ligne vide avant chaque partie du projet ;
+- les longueurs : `0900`, `900.0` et `900 mm` deviennent `900` ;
+- les mots : une apostrophe typographique devient droite, et un mot s'accorde
+  avec ce dont il parle (`porte …, centrée à`, `mur extérieur`, `à etage`) ;
+  en anglais, `centered` devient `centred` ;
+- les guid qui manquent.
+
+Il garde les commentaires, les textes entre parenthèses, l'ordre des lignes et
+les endroits où une longue ligne est coupée. Une ligne qu'Ordito ne peut pas
+lire garde ses mots jusqu'à ce qu'on la corrige.
+
+`npm run vbm:format -- <fichiers>` fait la même chose sur un ordinateur, et
+`npm run language:test` l'essaie sur les exemples.
 
 &nbsp;
 
@@ -230,7 +252,7 @@ type mur M1 (Mur extérieur 2x6)
             entre les montants, isolation (Laine minérale)
         13 finition (Gypse)
     propriétés: extérieur, porteur, résistance au feu 45 min,
-        transmission thermique 0.28 W/m²K
+            transmission thermique 0.28 W/m²K
 ```
 
 Une couche se lit « 19 mm de revêtement », suivie de sa description :
@@ -511,7 +533,7 @@ au rdc
     ancrage BA-1 en BA, le long de A/1 et E/1, base -500, aux 1700
     solin SO-1 en SL, le long de A/1 et E/1, base 2100
     tuyau EF-1 en EF, le long de A/1 décalé 300 est,
-        A/1 décalé 300 est 2400 haut et B/1 décalé 2400 haut
+            A/1 décalé 300 est 2400 haut et B/1 décalé 2400 haut
     appareil PR-1 en PD, à A/1 décalé 600 est, base 300
 ```
 
@@ -548,6 +570,24 @@ au rdc
   boisé plante ses arbres au hasard dans son contour, toujours aux mêmes
   places, loin des dalles, des massifs et de l'eau. Un arbre est `feuillu`,
   `conifère` ou `arbuste` ; `en` et un matériau donnent la couleur des feuilles.
+
+&nbsp;
+
+## Un changement, de la voix à Git
+
+À la demande « déplace la fenêtre F-101 de 300 mm vers l'est », une personne ou
+une IA change une ligne :
+
+```diff
+-        fenêtre F-101 en F1, centrée à 5750; 28xOADLVnBTv0As74UPxbm
++        fenêtre F-101 en F1, centrée à 6050; 28xOADLVnBTv0As74UPxbm
+```
+
+- **Une demande, un commit**, dont le message dit ce qui a changé dans les mots
+  du dessin : « Mur sud : fenêtre F-101 déplacée de 300 mm vers l'est ».
+- **Seulement ce qui est demandé** : les lignes autour restent telles quelles.
+- **Ordito ne trouve aucun problème** dans le texte avant le commit ; sinon, le
+  changement n'est pas fait et la raison est donnée.
 
 &nbsp;
 
@@ -685,9 +725,11 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `suspendu`, `forme` | `hanging`, `shape` |
 | `classe IFC` | `IFC class` |
 
-Ordito traduit les mots du langage tout seul. Les textes entre parenthèses se
-traduisent à la main ou par l'IA ; les deux fichiers de [Examples](Examples)
-sont le même projet, ligne pour ligne.
+*Traduire*, au-dessus du texte, écrit le projet dans l'autre langue : Ordito
+connaît le jumeau de chaque mot (`src/Language/Words.ts`), et les guid restent,
+donc c'est toujours le même projet. Les commentaires et les textes entre
+parenthèses se traduisent à la main ou par l'IA ; les deux fichiers de
+[Examples](Examples) sont le même projet, ligne pour ligne.
 
 &nbsp;
 
@@ -719,7 +761,7 @@ Ces points seront fixés avec la grammaire, avant la version 1 :
 
 - **La version du langage** dans la première ligne du projet, pour que chaque
   changement du langage ait son script de migration.
-- **Les unités impériales** (`3'-6"`, `36"`), que le format YAML accepte.
+- **Les unités impériales** (`3'-6"`, `36"`).
 - **Un projet en plusieurs fichiers**, un par niveau par exemple, quand il
   devient long.
 - **Les courbes** : un mur, un parapet ou un vitrage arrondi, un escalier
@@ -731,5 +773,7 @@ Ces points seront fixés avec la grammaire, avant la version 1 :
 - **Les circuits** : quel disjoncteur alimente quel appareil, et quel appareil
   sanitaire un tuyau dessert.
 - **La répétition** : huit poutres au même écart, écrites en une ligne.
-- La suite des objets : pièces, plafonds, murs joints entre eux, cotes, et les
-  détails 2D.
+- La suite des objets : pièces, plafonds, murs joints entre eux, et les détails
+  2D.
+- **Les cotes**, qui nomment ce qu'elles mesurent (la face d'un mur, le centre
+  d'une porte, une grille) et bougent avec.

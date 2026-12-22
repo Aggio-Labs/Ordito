@@ -3,12 +3,8 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import './Style.css'
-import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
-import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
-import woodHouseEnglish from '../Language/Examples/WoodHouse.en.vbm?raw'
-import woodHouseFrench from '../Language/Examples/WoodHouse.fr.vbm?raw'
 import newFrench from '../Language/Examples/New.fr.vbm?raw'
 import newEnglish from '../Language/Examples/New.en.vbm?raw'
 import { ask } from './Ask'
@@ -22,6 +18,7 @@ import { element } from './Element'
 import { GitHub, GitHubError, type Place } from './GitHub'
 import { Home, sayProblem } from './Home'
 import { exportIfc } from './Ifc/Export'
+import { format, languageOf } from './Language/Format'
 import { build, type Item } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
 import { groundOf } from './Language/References'
@@ -43,6 +40,8 @@ const levelSelect = element<HTMLSelectElement>('levels')
 const saveButton = element<HTMLButtonElement>('save')
 const exportButton = element<HTMLButtonElement>('export')
 const pane = element<HTMLElement>('pane')
+const formatButton = element<HTMLButtonElement>('format')
+const translateButton = element<HTMLButtonElement>('translate')
 const problemList = element<HTMLUListElement>('problems')
 const emptyBox = element<HTMLDivElement>('empty')
 const status = element<HTMLParagraphElement>('status')
@@ -85,6 +84,9 @@ paneButton.title = text.navigator.hint
 navigatorTab.textContent = text.navigator.title
 textTab.textContent = text.text
 textTab.title = text.textHint
+formatButton.textContent = text.format
+formatButton.title = text.formatHint
+translateButton.title = text.translateHint
 exampleSelect.title = text.exampleHint
 exampleSelect.ariaLabel = text.example
 levelSelect.title = text.levelsHint
@@ -145,17 +147,30 @@ element('claude-steps').replaceChildren(
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
 
-/** The projects given as examples: the name of their file, and their text. */
-const examples = {
-    SmallHouse: { label: text.smallHouse, source: language === 'fr' ? smallHouseFrench : smallHouseEnglish },
-    WoodHouse: { label: text.woodHouse, source: language === 'fr' ? woodHouseFrench : woodHouseEnglish },
-    Fallingwater: { label: text.fallingwater, source: language === 'fr' ? fallingwaterFrench : fallingwaterEnglish },
+/** The project shown the first time, which is there with the page. */
+const firstExample = language === 'fr' ? smallHouseFrench : smallHouseEnglish
+
+/** The texts of the other examples, each loaded only when it is opened: they are long. */
+const exampleFiles = import.meta.glob<string>(['../Language/Examples/*.vbm', '!**/SmallHouse.*.vbm', '!**/New.*.vbm'], {
+    query: '?raw',
+    import: 'default',
+})
+
+// Opens an example, by the name of its file.
+async function openExample(name: string): Promise<void> {
+    const file = `${name}.${language}.vbm`
+    try {
+        const source = name === 'SmallHouse' ? firstExample : await exampleFiles[`../Language/Examples/${file}`]()
+        await openProject(source, file)
+    } catch (error) {
+        show(text.failed(error instanceof Error ? error.message : String(error)), true)
+    }
 }
 
 // The list says what it is for, then goes back to it once an example is chosen.
 exampleSelect.add(new Option(text.example, ''))
-for (const [name, example] of Object.entries(examples)) {
-    exampleSelect.add(new Option(example.label, name))
+for (const [name, label] of Object.entries(text.examples)) {
+    exampleSelect.add(new Option(label, name))
 }
 
 /** The project last read from the text. */
@@ -242,17 +257,20 @@ const home = new Home(
     {
         resume: () => showEditor(),
         open: openProject,
-        openExample: async (name) => {
-            const { source } = examples[name as keyof typeof examples]
-            await openProject(source, `${name}.${language}.vbm`)
-        },
-        startOf: (name) =>
-            (language === 'fr' ? newFrench : newEnglish).replaceAll(
+        openExample,
+        startOf: async (name) => {
+            const source = (language === 'fr' ? newFrench : newEnglish).replaceAll(
                 /\((Nouveau projet|New project)\)/g,
                 () => `(${name})`,
-            ),
+            )
+            // Each project has guids of its own, from its first version on.
+            const tree = (await parser).parse(source)
+            const tidied = format(tree, source)
+            tree.delete()
+            return tidied
+        },
     },
-    Object.fromEntries(Object.entries(examples).map(([name, { label }]) => [name, label])),
+    text.examples,
 )
 
 const claude = new ClaudeLink({
@@ -293,6 +311,7 @@ async function update(source: string): Promise<void> {
         message: text.problem(problem.code, problem.words, problem.line + 1),
     }))
     editor.show(vbm.runs(tree, source.length), messages)
+    offerTranslation(languageOf(tree))
     tree.delete()
 
     problemList.replaceChildren(
@@ -330,6 +349,47 @@ async function update(source: string): Promise<void> {
         show(said)
     } else if (source.trim() !== '') {
         show(text.projectFine(found.walls.length, openings, found.objects.length + found.roofs.length))
+    }
+}
+
+/** The language the button of the translation writes the project in. */
+let otherLanguage: 'fr' | 'en' = 'en'
+
+// Offers to write the project in the language it is not in.
+function offerTranslation(own: 'fr' | 'en'): void {
+    otherLanguage = own === 'fr' ? 'en' : 'fr'
+    translateButton.textContent = text.translate[otherLanguage]
+}
+
+// Writes the text in its one form, in its language or in another one; gives whether it changed.
+async function tidy(to?: 'fr' | 'en'): Promise<boolean> {
+    const vbm = await parser
+    const source = editor.text
+    if (source.trim() === '') {
+        return false
+    }
+    const tree = vbm.parse(source)
+    const tidied = format(tree, source, to)
+    tree.delete()
+    if (tidied === source) {
+        return false
+    }
+    editor.revise(tidied)
+    return true
+}
+
+// Formats or translates the text for a button, and says what came of it.
+async function tidyFor(done: string, unchanged: string, to?: 'fr' | 'en'): Promise<void> {
+    try {
+        const isTidied = await tidy(to)
+        // The reading that follows a change says it, with the problems found if any.
+        if (isTidied) {
+            news = done
+        } else {
+            show(unchanged)
+        }
+    } catch (error) {
+        show(text.grammarFailed(error instanceof Error ? error.message : String(error)), true)
     }
 }
 
@@ -632,6 +692,7 @@ function showText(line: number): void {
 function showTab(tab: 'navigator' | 'text'): void {
     element('navigator').hidden = tab !== 'navigator'
     element('editor').hidden = tab !== 'text'
+    element('text-tools').hidden = tab !== 'text'
     navigatorTab.setAttribute('aria-pressed', String(tab === 'navigator'))
     textTab.setAttribute('aria-pressed', String(tab === 'text'))
     window.dispatchEvent(new Event('resize'))
@@ -702,6 +763,10 @@ async function setWalk(isWalking: boolean): Promise<void> {
 
 // Saves the project where it comes from: on GitHub, or in a file. Gives whether it is saved.
 async function save(): Promise<boolean> {
+    if (!current.place || isChanged()) {
+        // Without the grammar, the text is saved as it is.
+        await tidy().catch(() => false)
+    }
     if (!current.place) {
         download(editor.text, current.name, 'text/plain;charset=utf-8')
         setSaved(editor.text, current.name)
@@ -758,6 +823,8 @@ async function saveOnGitHub(place: Place): Promise<boolean> {
 // Exports the project as it is written now to an IFC file, downloaded by the browser.
 async function exportProject(): Promise<void> {
     try {
+        // The guids given to the new objects stay in the text, so the next export has the same.
+        await tidy()
         const tree = (await parser).parse(editor.text)
         const { project: found } = read(tree)
         tree.delete()
@@ -921,11 +988,15 @@ claudeCopy.addEventListener('click', () => {
         () => undefined,
     )
 })
+formatButton.addEventListener('click', () => void tidyFor(text.formatted, text.formattedAlready))
+translateButton.addEventListener(
+    'click',
+    () => void tidyFor(text.translated[otherLanguage], text.formattedAlready, otherLanguage),
+)
 exportButton.addEventListener('click', () => void exportProject())
 saveButton.addEventListener('click', () => void save())
 exampleSelect.addEventListener('change', () => {
-    const name = exampleSelect.value as keyof typeof examples
-    void openProject(examples[name].source, `${name}.${language}.vbm`)
+    void openExample(exampleSelect.value)
     exampleSelect.value = ''
 })
 levelSelect.addEventListener('change', () => {
@@ -959,7 +1030,7 @@ updateRadius()
 
 // The text of the last visit, or the example the first time.
 const lastText = localStorage.getItem(storageKey)
-load(lastText ?? examples.SmallHouse.source)
+load(lastText ?? firstExample)
 if (lastText === null) {
     setSaved(editor.text, `SmallHouse.${language}.vbm`)
 }

@@ -10,7 +10,7 @@
 Ordito is a free, open source drawing and BIM application for architects and
 builders, by Aggio Labs. It runs in a web browser on any device (computer,
 tablet, phone), and later as an app for Mac and Windows. A project is kept as
-[plain text](Format/README.md) that a person can read and ask changes of by
+[plain text](Language/README.md) that a person can read and ask changes of by
 voice, its versions kept with Git; IFC, the open format of BIM, is read and
 written to share it.
 
@@ -68,10 +68,14 @@ elements of each, the elements and the types. A click on one marks it in the 3D
 view, even behind a wall, and shows its data; a double click, there or in the
 view, brings the camera to it. The *Text* tab beside it holds the text of the
 project in [Voice Building Modeling](Language/README.md): each change shows in
-3D, and the problems found are listed under it. *Examples* also holds a
+3D, and the problems found are listed under it. *Format*, which *Save* does too,
+writes each line in its one form and gives an IFC guid to each new object, and
+*Translate* writes the project in the other language. *Examples* also holds a
 wood-frame house, detailed from its footings to its electrical circuits, and
 Fallingwater by Frank Lloyd Wright, with its site, its furniture, its concrete
-structure and its pipes and wiring, partly assumed; the list beside it cuts the
+structure and its pipes and wiring, partly assumed, then seven made-up
+buildings: a bungalow, a triplex, row houses, a school, a condo tower, a mass
+timber office tower and an industrial building; the list beside it cuts the
 house at a level, or from top to bottom to show its joints. *Open* takes a
 `.vbm` project or an IFC model, *Save* downloads the text of one kept on the
 device, *Export* gives the project as an IFC model for another BIM tool, and
@@ -108,7 +112,6 @@ The first start downloads the tools that build the grammar in WebAssembly
 | `public` | The files served as they are (the icons) |
 | `Language` | Voice Building Modeling: its description, grammar and examples |
 | `Connector` | The connector that lets Claude change a project open in Ordito, and the sign-in with GitHub |
-| `Format` | The YAML format of a project, which the language replaces |
 | `Conventions` | The rules of this repository |
 | `.github` | The workflows and the settings of the linters |
 

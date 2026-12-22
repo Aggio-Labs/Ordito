@@ -35,7 +35,7 @@ type wall M1 (Exterior wall 2x6)
             between the studs, insulation (Mineral wool)
         13 finish (Gypsum board)
     properties: exterior, load-bearing, fire rating 45 min,
-        thermal transmittance 0.28 W/m²K
+            thermal transmittance 0.28 W/m²K
 
 type door P1 (Front door)
     geometry: 914 x 2032

@@ -18,18 +18,15 @@ place costs a person working alone far less than three apps.*
 
 ## The Text Format Is the Model
 
-- A project is kept in the text format of Ordito (see
-  [Format/README.md](../Format/README.md)): one YAML file per element, which
-  says what the drawing means, never the geometry worked out from it. A change
-  of the format changes its README, its schemas, its example and its check
-  together, and `npm run check:format` passes on the examples.
-- Its successor, the language Voice Building Modeling (files `.vbm`), is
-  described in [Language/README.md](../Language/README.md), with its grammar
-  for Tree-sitter in `Language/Grammar`, read and checked by `src/Language`;
-  the YAML format and its check stay until the language takes its place
-  everywhere. A change of the language changes its
-  README in both languages, its grammar, its tests and its examples together,
-  and `npm run grammar:test` passes.
+- A project is kept in the language Voice Building Modeling (files `.vbm`),
+  described in [Language/README.md](../Language/README.md): it says what the
+  drawing means, never the geometry worked out from it. Its grammar for
+  Tree-sitter is in `Language/Grammar`, and `src/Language` reads it and checks
+  it.
+- A change of the language changes its README in both languages, its grammar, its
+  words (`src/Language/Words.ts`), its tests and its examples together, and
+  `npm run grammar:test` and `npm run language:test` pass;
+  `npm run vbm:format -- <files>` formats the examples.
 - IFC is the format of exchange: read to show a model on a site, written to
   give a model to another tool. Its vocabulary (the classes, the `GlobalId`) is
   the one of the format, so the export loses as little as it can. It is
@@ -46,7 +43,7 @@ reviewed in Git.*
   ESLint, Prettier, comments): `npm run check` and `npm run lint` pass before
   each commit that changes it. This repository adds only:
 - One file a part of the application, named after it in PascalCase
-  (`Viewer.ts`, `Format/Check.ts`).
+  (`Viewer.ts`, `Language/Format.ts`).
 - The words shown to the user are in French and in English, never written in
   the code itself: they come from `src/Text.ts`.
 

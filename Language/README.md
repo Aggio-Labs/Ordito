@@ -20,14 +20,13 @@ on rdc
 > **Version 0.1, a draft.** It describes the project, the grids, the levels,
 > the materials, the types, walls with their openings, roofs with two slopes,
 > slabs, glazings, stairs, furniture, the site, the joints, and the pipes, ducts
-> and cables. It will take the place of the
-> YAML format described in [Format](../Format/README.md). The grammar is in
-> [Grammar](Grammar), and three houses, in both languages, in
+> and cables. The grammar is in
+> [Grammar](Grammar), and ten projects, in both languages, in
 > [Examples](Examples): a small house, a wood-frame house detailed from its
-> footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright.
-> Ordito reads the text, checks it
-> and shows it in 3D as it is written (`src/Language`), and exports it to IFC
-> (`src/Ifc`); the formatter comes next.
+> footings to its electrical circuits, Fallingwater by Frank Lloyd Wright, and
+> seven made-up buildings, from a bungalow to a factory.
+> Ordito reads the text, checks it, shows it in 3D as it is written, formats it
+> and translates it (`src/Language`), and exports it to IFC (`src/Ifc`).
 
 &nbsp;
 
@@ -82,8 +81,9 @@ All the words of the language in a file are in that language.
 - **One line, one thing.** An object, a layer or a list of properties.
 - **The indentation says what belongs to what**: 4 spaces a level, never a
   tab. A door indented under a wall is in that wall.
-- **A line too long goes on** over the next one, indented by 4 more spaces.
-  Only the `properties:` lines need it for now.
+- **A line too long goes on** over the next one, indented by 8 more
+  spaces: 4 more would make it look like a line that belongs to it. It is cut
+  after a comma or after `and`, where the one who writes chooses.
 - **A comma parts the pieces of a line.** In a list, the last item comes after
   `and` (`et`): `sud, est, nord and ouest`.
 
@@ -134,16 +134,16 @@ object:
 ```
 
 - **It is written** on what is pointed at and followed in time: the project,
-  the building, the levels, the walls, the doors, the windows and the roofs.
+  the building, the levels, and all that is placed on them, with the openings and
+  the voids.
 - **It is worked out** for the rest: a type from the guid of the project and
   its id, a slope of a roof from the guid of the roof, a stud from the guid of
   the wall and its place in it. It stays the same as long as the type is not
   renamed or the stud moved. It is a UUID of version 5, whose namespace is the
   guid of what the thing belongs to.
-- **An object without a guid gets one** from the formatter, when it is first
-  written. No one has to type or dictate it. Until then, the export works one out
-  from the guid of the project, or its name, and the id of the object. A guid
-  copied with its line stays with the first of the two.
+- **An object without a guid gets one** from the formatter, drawn by chance, when
+  the project is first saved or exported. No one has to type or dictate it. A
+  line copied with its guid gets another one: the first of the two keeps it.
 - The editor shows it pale, like a comment.
 
 ### Comments
@@ -154,6 +154,26 @@ line. Ordito ignores it and keeps it in its place.
 ```text
     # Back door to confirm with the client.
 ```
+
+### The Formatter
+
+*Format*, above the text, writes each line in its one form; *Save* and
+*Export* do it too, so a change shows in Git as the lines it touches. It sets:
+
+- the indentation, the spaces, and one empty line before each part of the
+  project;
+- the lengths: `0900`, `900.0` and `900 mm` become `900`;
+- the words: `centered` becomes `centred`, a typographic apostrophe becomes a
+  straight one, and a French word agrees with what it is said of (`porte …,
+  centrée à`, `mur extérieur`, `à etage`);
+- the guids that are missing.
+
+It keeps the comments, the texts between parentheses, the order of the lines and
+the places where a long line is cut. A line that Ordito cannot read keeps its
+words until it is corrected.
+
+`npm run vbm:format -- <files>` does the same on a computer, and
+`npm run language:test` tries it on the examples.
 
 &nbsp;
 
@@ -231,7 +251,7 @@ type wall M1 (Exterior wall 2x6)
             between the studs, insulation (Mineral wool)
         13 finish (Gypsum board)
     properties: exterior, load-bearing, fire rating 45 min,
-        thermal transmittance 0.28 W/m²K
+            thermal transmittance 0.28 W/m²K
 ```
 
 A layer reads "19 mm of cladding", followed by its description: the thickness,
@@ -511,7 +531,7 @@ on rdc
     anchor BA-1 of BA, along A/1 and E/1, base -500, every 1700
     flashing SO-1 of SL, along A/1 and E/1, base 2100
     pipe EF-1 of EF, along A/1 offset 300 east,
-        A/1 offset 300 east 2400 up and B/1 offset 2400 up
+            A/1 offset 300 east 2400 up and B/1 offset 2400 up
     device PR-1 of PD, at A/1 offset 600 east, base 300
 ```
 
@@ -547,6 +567,23 @@ on rdc
   its trees by chance in its outline, always at the same places, away from the
   slabs, the masses and the water. A tree is `broadleaf`, `conifer` or `shrub`;
   `of` and a material give the colour of the leaves.
+
+&nbsp;
+
+## A Change, From the Voice to Git
+
+Asked to move the window F-101 300 mm east, a person or an AI changes one line:
+
+```diff
+-        window F-101 of F1, centred at 5750; 28xOADLVnBTv0As74UPxbm
++        window F-101 of F1, centred at 6050; 28xOADLVnBTv0As74UPxbm
+```
+
+- **One request, one commit**, its message saying what changed in the words of
+  the drawing: "South wall: window F-101 moved 300 mm east".
+- **Only what was asked**: the lines around it stay as they are.
+- **Ordito finds no problem** in the text before the commit; when it does, the
+  change is not made and the reason is said.
 
 &nbsp;
 
@@ -680,8 +717,10 @@ does not change: the ids, the numbers, the units and the guids.
 | `hanging`, `shape` | `suspendu`, `forme` |
 | `IFC class` | `classe IFC` |
 
-Ordito translates the words of the language by itself. The texts between
-parentheses are translated by hand or by the AI; the two files of
+*Translate*, above the text, writes the project in the other language: Ordito
+knows the twin of each word (`src/Language/Words.ts`), and the guids stay, so it
+is still the same project. The comments and the texts between parentheses are
+translated by hand or by the AI; the two files of
 [Examples](Examples) are the same project, line for line.
 
 &nbsp;
@@ -714,7 +753,7 @@ These points will be settled with the grammar, before version 1:
 
 - **The version of the language** in the first line of the project, so that
   each change of the language has its migration script.
-- **Imperial units** (`3'-6"`, `36"`), which the YAML format takes.
+- **Imperial units** (`3'-6"`, `36"`).
 - **A project in several files**, one a level for instance, when it grows
   long.
 - **Curves**: a rounded wall, parapet or glazing, a winding stair.
@@ -724,5 +763,7 @@ These points will be settled with the grammar, before version 1:
   gutters.
 - **Circuits**: which breaker feeds which device, and which fixture a pipe serves.
 - **Repetition**: eight beams at the same spacing, written in one line.
-- The objects to come: rooms, ceilings, walls joined together, dimensions, and
-  the 2D details.
+- The objects to come: rooms, ceilings, walls joined together, and the 2D
+  details.
+- **Dimensions**, which name what they measure (the face of a wall, the centre of
+  a door, a grid) and move with it.
