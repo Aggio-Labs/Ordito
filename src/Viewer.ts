@@ -17,6 +17,7 @@ import type { Layer } from './Language/Model'
 import type { Reference } from './Language/References'
 import { Fly } from './Fly'
 import { Pilot } from './Pilot'
+import { Sections } from './Sections'
 import { Stick } from './Stick'
 import { nameOf, Visibility } from './Visibility'
 import { makeObstacle, Walk } from './Walk'
@@ -52,6 +53,9 @@ const notObstacles = [/^IFCDOOR/, /^IFCOPENING/, /^IFCSPACE$/, /^IFCSPATIALZONE$
 /** What is seen at a point: a solid of the text or an element of an IFC model, and its distance. */
 interface Found {
     distance: number
+    point: THREE.Vector3
+    /** The way the surface faces, when it is known. */
+    normal?: THREE.Vector3
     solid?: THREE.Object3D
     ifc?: FRAGS.RaycastResult
 }
@@ -78,6 +82,12 @@ export class Viewer {
     private readonly sun = new THREE.DirectionalLight(0xfff1dc, 2.6)
     /** Hides what is above the height a project is cut at. */
     private readonly cutPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)
+    /** All that cuts the models: the plane of a level, and the cuts one places. The renderer and the IFC models share this list, which is changed in place. */
+    private readonly cuts: THREE.Plane[] = []
+    /** Whether the project is cut at a height or across. */
+    private hasCutPlane = false
+    /** The cuts one places in the models. */
+    readonly sections: Sections
     /** The grid of the floor, hidden under a model that has its own ground. */
     private readonly grid: OBC.SimpleGrid
     /** The model worked out from the text of a .vbm project, replaced at each change. */
@@ -160,6 +170,7 @@ export class Viewer {
         this.world.camera.controls.addEventListener('rest', () => void this.fragments.core.update(true))
         this.fragments.list.onItemSet.add(({ value: model }) => {
             model.useCamera(this.world.camera.three)
+            model.useClippingPlanes(this.cuts)
             this.world.scene.three.add(model.object)
             void this.fragments.core.update(true)
         })
@@ -179,6 +190,9 @@ export class Viewer {
             void this.find(x, y).then((found) => found && this.fly.aimAt(found.distance))
         }
         this.world.renderer.onBeforeUpdate.add(() => this.step())
+        this.world.renderer.three.clippingPlanes = this.cuts
+        this.sections = new Sections(container, this.world.scene.three, () => this.house.clone())
+        this.world.renderer.onAfterUpdate.add(() => this.sections.layHandles(this.world.camera.threePersp))
         this.listenToTouches(canvas)
 
         this.ifcLoader = this.components.get(OBC.IfcLoader)
@@ -274,11 +288,17 @@ export class Viewer {
 
     /** Starts or ends the cut by the plane, once it is in its place. */
     private setPlane(isCut: boolean): void {
-        const renderer = this.world.renderer?.three
-        if (renderer) {
-            renderer.clippingPlanes = isCut ? [this.cutPlane] : []
-            this.bubble.planeEnabled = isCut
-            void this.renewVisibility()
+        this.hasCutPlane = isCut
+        this.renewCuts()
+    }
+
+    /** Cuts the models as the level and the cuts placed now say, when some are added or taken away. */
+    renewCuts(): void {
+        this.cuts.splice(0, Infinity, ...(this.hasCutPlane ? [this.cutPlane] : []), ...this.sections.planes)
+        this.bubble.planeEnabled = this.cuts.length > 0
+        void this.renewVisibility()
+        if (this.fragments.list.size > 0) {
+            void this.fragments.core.update(true)
         }
     }
 
@@ -327,6 +347,7 @@ export class Viewer {
         if (frame) {
             this.visibility.clear()
             this.visibility.clearAppearances()
+            this.sections.clear()
         }
         model.traverse((object) => {
             if (object instanceof THREE.Mesh) {
@@ -574,14 +595,20 @@ export class Viewer {
     }
 
     /**
-     * Whether the cut at a level leaves nothing to see of some elements.
+     * Whether the cuts leave nothing to see of some elements.
      *
      * @param items - The elements.
      */
     isCutAway(items: Item[]): boolean {
         const box = boxOf(this.objectsOf(items))
-        const cuts = this.world.renderer?.three.clippingPlanes ?? []
-        return !box.isEmpty() && cuts.some((plane) => plane.distanceToPoint(box.min) <= 0)
+        // The corner of the box that is the farthest on the side a plane leaves.
+        const farthest = ({ normal }: THREE.Plane): THREE.Vector3 =>
+            new THREE.Vector3(
+                normal.x > 0 ? box.max.x : box.min.x,
+                normal.y > 0 ? box.max.y : box.min.y,
+                normal.z > 0 ? box.max.z : box.min.z,
+            )
+        return !box.isEmpty() && this.cuts.some((plane) => plane.distanceToPoint(farthest(plane)) <= 0)
     }
 
     /**
@@ -703,14 +730,17 @@ export class Viewer {
         return solids
     }
 
-    /** Whether nothing solid stands between two points; glass and wires do not hide, nor what a level cuts. */
+    /** Whether nothing solid stands between two points; glass and wires do not hide, nor what is cut away. */
     private isClear(from: THREE.Vector3, to: THREE.Vector3, solids: THREE.Object3D[]): boolean {
         const way = to.clone().sub(from)
         const caster = new THREE.Raycaster(from, way.clone().normalize(), 0, way.length())
-        const cuts = this.world.renderer?.three.clippingPlanes ?? []
         return !caster.intersectObjects(solids, false).some(({ object, point }) => {
             const material = (object as THREE.Mesh).material as THREE.Material
-            return material.visible && !material.transparent && cuts.every((plane) => plane.distanceToPoint(point) >= 0)
+            return (
+                material.visible &&
+                !material.transparent &&
+                this.cuts.every((plane) => plane.distanceToPoint(point) >= 0)
+            )
         })
     }
 
@@ -719,7 +749,8 @@ export class Viewer {
         const now = performance.now()
         const elapsed = Math.min((now - this.times.frame) / 1000, 0.1)
         this.times.frame = now
-        const hasMoved = this.walk.active ? this.stepWalk(elapsed) : this.stepFly(elapsed)
+        const isCutMoved = this.sections.takeMoved()
+        const hasMoved = (this.walk.active ? this.stepWalk(elapsed) : this.stepFly(elapsed)) || isCutMoved
         // The fragments choose what they draw by the camera: a few times a second while it moves,
         // and once it has stopped.
         const isDue = hasMoved ? now - this.times.fragments > 200 : this.isMoving
@@ -855,6 +886,14 @@ export class Viewer {
                 const isDouble =
                     event.timeStamp - last.time < doubleTouch.time &&
                     Math.hypot(event.clientX - last.x, event.clientY - last.y) < doubleTouch.distance
+                start = undefined
+                if (this.sections.placing) {
+                    void this.placeCut(event.clientX, event.clientY)
+                    return
+                }
+                if (this.sections.isNearHandle(event.clientX, event.clientY)) {
+                    return
+                }
                 last = { x: event.clientX, y: event.clientY, time: isDouble ? -Infinity : event.timeStamp }
                 void this.pick(event.clientX, event.clientY).then(() => {
                     // The visitor stays on their feet.
@@ -865,6 +904,18 @@ export class Viewer {
             }
             start = undefined
         })
+    }
+
+    /** Places the cut one asked for on what is seen at a point of the page, if there is something. */
+    private async placeCut(x: number, y: number): Promise<void> {
+        const found = await this.find(x, y)
+        if (!found) {
+            return
+        }
+        const eye = this.world.camera.threePersp.position
+        const facing = eye.clone().sub(found.point).normalize()
+        const normal = found.normal?.lengthSq() ? found.normal.clone().normalize() : facing
+        this.sections.place(found.point, normal.dot(facing) < 0 ? normal.negate() : normal, eye)
     }
 
     /** Marks the element at a point of the page, past the bubble, and gives it to onPick. */
@@ -896,11 +947,10 @@ export class Viewer {
         caster.near = this.bubble.enabled ? this.bubble.radius : 0
 
         const solids = this.solids()
-        // What the cut at a level hides is not touched.
-        const cuts = this.world.renderer!.three.clippingPlanes
+        // What is cut away is not touched.
         const hits = caster
             .intersectObjects(solids, false)
-            .filter((hit) => cuts.every((plane) => plane.distanceToPoint(hit.point) >= 0))
+            .filter((hit) => this.cuts.every((plane) => plane.distanceToPoint(hit.point) >= 0))
         // Where a solid is cut one sees its inside: of two layers that touch each other, the one the
         // ray comes out of is the one seen.
         const textHit =
@@ -920,9 +970,28 @@ export class Viewer {
         }
         const ifcDistance = ifcHit ? caster.near + ifcHit.point.distanceTo(edge.position) : Infinity
         if (ifcHit && ifcDistance <= (textHit?.distance ?? Infinity)) {
-            return { distance: ifcDistance, ifc: ifcHit }
+            return { distance: ifcDistance, point: ifcHit.point, normal: ifcHit.normal, ifc: ifcHit }
         }
-        return textHit && { distance: textHit.distance, solid: textHit.object }
+        if (!textHit) {
+            return undefined
+        }
+        const found = {
+            distance: textHit.distance,
+            point: textHit.point,
+            normal: normalOf(textHit),
+            solid: textHit.object,
+        }
+        return isFromInside(textHit, caster) ? { ...found, ...this.cutFace(caster.ray) } : found
+    }
+
+    /** Where a ray goes through the last plane that cuts what is before it: the cut face one sees there. */
+    private cutFace(ray: THREE.Ray): { point: THREE.Vector3; normal: THREE.Vector3 } | undefined {
+        const met = this.cuts
+            .filter((plane) => plane.normal.dot(ray.direction) > 0 && plane.distanceToPoint(ray.origin) < 0)
+            .map((plane) => ({ plane, distance: ray.distanceToPlane(plane) ?? 0 }))
+            .sort((a, b) => b.distance - a.distance)
+            .at(0)
+        return met && { point: ray.at(met.distance, new THREE.Vector3()), normal: met.plane.normal.clone().negate() }
     }
 
     /** Marks an element of the text, and gives it to onPick. */
@@ -1053,8 +1122,19 @@ function copiesOf(mesh: THREE.InstancedMesh): THREE.InstancedMesh {
 
 // Whether a ray comes out of a solid where it hits it.
 function isFromInside(hit: THREE.Intersection, caster: THREE.Raycaster): boolean {
-    const normal = hit.face?.normal.clone().transformDirection(hit.object.matrixWorld)
+    const normal = normalOf(hit)
     return normal !== undefined && normal.dot(caster.ray.direction) > 0
+}
+
+// The way the surface a ray hits faces, on the copy it hits when there are some.
+function normalOf({ face, object, instanceId }: THREE.Intersection): THREE.Vector3 | undefined {
+    const place = object.matrixWorld.clone()
+    if (object instanceof THREE.InstancedMesh && instanceId !== undefined) {
+        const copy = new THREE.Matrix4()
+        object.getMatrixAt(instanceId, copy)
+        place.multiply(copy)
+    }
+    return face?.normal.clone().applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(place))
 }
 
 // Where a solid is drawn: once, or at each of its copies.

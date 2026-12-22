@@ -6,6 +6,7 @@ import type { DisplayMode } from './Display'
 import type { GitHubProblem } from './GitHub'
 import type { Reference } from './Language/References'
 import type { ObjectKind, ProblemCode, Wall } from './Language/Model'
+import type { CutKind } from './Sections'
 import type { Facet, ItemKind } from './Visibility'
 
 /** The words of the panel that shows the data of an element. */
@@ -158,6 +159,23 @@ interface VisibilityWords {
     kinds: Record<ItemKind, string>
 }
 
+/** The words of the cuts one places in the model. */
+interface CutWords {
+    addPlane: string
+    addBox: string
+    /** What to do once a button that places a cut is pressed, and once it is placed. */
+    touch: Record<CutKind, string>
+    placed: Record<CutKind, string>
+    planeNumber: (number: number) => string
+    box: string
+    turn: string
+    flip: string
+    remove: string
+    movePlane: string
+    moveFace: string
+    moveBox: string
+}
+
 /** The words of the navigator, the list of what the project holds. */
 interface NavigatorWords {
     title: string
@@ -209,6 +227,9 @@ interface Words {
     cutHint: string
     cutRadius: string
     cutStarted: string
+    bubble: string
+    cutAway: string
+    cuts: CutWords
     navigator: NavigatorWords
     visibility: VisibilityWords
     walk: string
@@ -295,9 +316,31 @@ const french: Words = {
         `${objects} autre${objects > 1 ? 's' : ''} objet${objects > 1 ? 's' : ''}, aucun problème`,
     projectProblems: (count) => `${count} problème${count > 1 ? 's' : ''} dans le texte`,
     cut: 'Coupe',
-    cutHint: 'Couper le modèle autour de la caméra, pour voir dans les murs',
+    cutHint: 'Couper le modèle : autour de la caméra, par des plans ou par une boîte',
     cutRadius: 'Portée',
     cutStarted: 'Coupe : approchez la caméra du modèle, ou augmentez la portée.',
+    bubble: 'Bulle autour de la caméra',
+    cutAway: 'Une coupe cache cet élément : déplacez-la ou retirez-la, sous le bouton Coupe.',
+    cuts: {
+        addPlane: 'Ajouter un plan',
+        addBox: 'Ajouter une boîte',
+        touch: {
+            plane: 'Plan de coupe : touchez le modèle là où le placer.',
+            box: 'Boîte de coupe : touchez le modèle là où la placer.',
+        },
+        placed: {
+            plane: 'Glissez la poignée pour déplacer le plan. Tourner le pose en travers, puis à plat.',
+            box: "Glissez la poignée d'une face pour la déplacer, ou celle du milieu pour toute la boîte.",
+        },
+        planeNumber: (number) => `Plan ${number}`,
+        box: 'Boîte',
+        turn: 'Tourner',
+        flip: 'Inverser',
+        remove: 'Retirer cette coupe',
+        movePlane: 'Déplacer le plan de coupe',
+        moveFace: 'Déplacer cette face de la boîte',
+        moveBox: 'Déplacer la boîte',
+    },
     navigator: {
         title: 'Navigateur',
         hint: 'Montrer ou cacher ce que contient le projet',
@@ -654,9 +697,31 @@ const english: Words = {
         `${objects} other object${objects === 1 ? '' : 's'}, no problem`,
     projectProblems: (count) => `${count} problem${count === 1 ? '' : 's'} in the text`,
     cut: 'Cut',
-    cutHint: 'Cut the model around the camera, to see into the walls',
+    cutHint: 'Cut the model: around the camera, by planes or by a box',
     cutRadius: 'Range',
     cutStarted: 'Cut: bring the camera close to the model, or raise the range.',
+    bubble: 'Bubble around the camera',
+    cutAway: 'A cut hides this element: move it or remove it, under the Cut button.',
+    cuts: {
+        addPlane: 'Add a plane',
+        addBox: 'Add a box',
+        touch: {
+            plane: 'Cutting plane: touch the model where to place it.',
+            box: 'Cutting box: touch the model where to place it.',
+        },
+        placed: {
+            plane: 'Drag the handle to move the plane. Turn lays it across, then level.',
+            box: 'Drag the handle of a face to move it, or the middle one for the whole box.',
+        },
+        planeNumber: (number) => `Plane ${number}`,
+        box: 'Box',
+        turn: 'Turn',
+        flip: 'Flip',
+        remove: 'Remove this cut',
+        movePlane: 'Move the cutting plane',
+        moveFace: 'Move this face of the box',
+        moveBox: 'Move the box',
+    },
     navigator: {
         title: 'Navigator',
         hint: 'Show or hide what the project holds',
