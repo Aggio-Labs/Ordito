@@ -176,6 +176,45 @@ interface CutWords {
     moveBox: string
 }
 
+/** The words of the measures. */
+interface MeasureWords {
+    title: string
+    hint: string
+    /** What the next touch does. */
+    first: string
+    second: string
+    /** A length, in millimetres. */
+    length: (millimetres: number) => string
+    /** How much of a slanted measure is level, and how much is upright. */
+    parts: (level: number, upright: number) => string
+    square: string
+    moveEnd: string
+    remove: string
+    clear: string
+}
+
+/** The words of the notes. */
+interface NoteWords {
+    title: string
+    hint: string
+    add: string
+    touch: string
+    none: string
+    field: string
+    save: string
+    remove: string
+    cancel: string
+    show: string
+    added: string
+    /** Said of a note on an IFC model, which has no text to hold it. */
+    addedOnIfc: string
+    changed: string
+    removed: string
+    /** Said when the project has no grids or no level to place a note by. */
+    noGrids: string
+    notKept: string
+}
+
 /** The words of the navigator, the list of what the project holds. */
 interface NavigatorWords {
     title: string
@@ -242,6 +281,8 @@ interface Words {
     bubble: string
     cutAway: string
     cuts: CutWords
+    measures: MeasureWords
+    notes: NoteWords
     navigator: NavigatorWords
     visibility: VisibilityWords
     walk: string
@@ -383,6 +424,36 @@ const french: Words = {
         movePlane: 'Déplacer le plan de coupe',
         moveFace: 'Déplacer cette face de la boîte',
         moveBox: 'Déplacer la boîte',
+    },
+    measures: {
+        title: 'Mesure',
+        hint: 'Mesurer une distance dans le modèle',
+        first: 'Touchez le modèle à un bout de la mesure.',
+        second: "Touchez l'autre bout.",
+        length: (millimetres) => `${Math.round(millimetres)} mm`,
+        parts: (level, upright) => `${Math.round(level)} à plat, ${Math.round(upright)} en hauteur`,
+        square: "d'équerre entre deux faces",
+        moveEnd: 'Déplacer ce bout de la mesure',
+        remove: 'Retirer cette mesure',
+        clear: 'Tout effacer',
+    },
+    notes: {
+        title: 'Notes',
+        hint: 'Lire et laisser des notes sur le modèle',
+        add: 'Ajouter une note',
+        touch: "Touchez le modèle à l'endroit de la note.",
+        none: 'Aucune note.',
+        field: 'Texte de la note',
+        save: 'Garder',
+        remove: 'Supprimer',
+        cancel: 'Annuler',
+        show: 'Montrer les notes sur le modèle',
+        added: 'La note est dans le texte du projet : Enregistrer la garde avec lui.',
+        addedOnIfc: 'La note est gardée sur cet appareil, et revient quand ce modèle est ouvert.',
+        changed: 'La note est changée.',
+        removed: 'La note est supprimée.',
+        noGrids: "Le projet n'a pas de grilles ou de niveau pour placer une note.",
+        notKept: "La note n'a pas pu être gardée sur cet appareil.",
     },
     navigator: {
         title: 'Navigateur',
@@ -798,6 +869,36 @@ const english: Words = {
         movePlane: 'Move the cutting plane',
         moveFace: 'Move this face of the box',
         moveBox: 'Move the box',
+    },
+    measures: {
+        title: 'Measure',
+        hint: 'Measure a distance in the model',
+        first: 'Touch the model at one end of the measure.',
+        second: 'Touch the other end.',
+        length: (millimetres) => `${Math.round(millimetres)} mm`,
+        parts: (level, upright) => `${Math.round(level)} level, ${Math.round(upright)} upright`,
+        square: 'square between two faces',
+        moveEnd: 'Move this end of the measure',
+        remove: 'Remove this measure',
+        clear: 'Clear all',
+    },
+    notes: {
+        title: 'Notes',
+        hint: 'Read and leave notes on the model',
+        add: 'Add a note',
+        touch: 'Touch the model where the note goes.',
+        none: 'No notes.',
+        field: 'Text of the note',
+        save: 'Keep',
+        remove: 'Delete',
+        cancel: 'Cancel',
+        show: 'Show the notes on the model',
+        added: 'The note is in the text of the project: Save keeps it with it.',
+        addedOnIfc: 'The note is kept on this device, and comes back when this model is opened.',
+        changed: 'The note is changed.',
+        removed: 'The note is deleted.',
+        noGrids: 'The project has no grids or no level to place a note by.',
+        notKept: 'The note could not be kept on this device.',
     },
     navigator: {
         title: 'Navigator',

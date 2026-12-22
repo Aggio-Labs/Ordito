@@ -568,6 +568,21 @@ on rdc
   slabs, the masses and the water. A tree is `broadleaf`, `conifer` or `shrub`;
   `of` and a material give the colour of the leaves.
 
+### The Notes
+
+```text
+on rdc
+    note N-1 (Sill to confirm), at A/1 offset 5750 east 900 up
+```
+
+A note is a remark left at a place of the building: its id, its text between
+parentheses, then `at` and a point, with its height above the level when needed.
+It is not built, and is not exported to IFC. *Notes*, over the 3D view, writes
+the line of the place touched.
+
+*Why: a comment after `#` speaks of a line of the text; a note speaks of a place
+of the building, so it shows there and moves with the grids.*
+
 &nbsp;
 
 ## A Change, From the Voice to Git
@@ -715,6 +730,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `rounded edge`, `round`, `width` | `bord arrondi`, `rond`, `largeur` |
 | `divided in`, `module`, `frame` | `divisée en`, `module`, `cadre` |
 | `hanging`, `shape` | `suspendu`, `forme` |
+| `note` | `note` |
 | `IFC class` | `classe IFC` |
 
 *Translate*, above the text, writes the project in the other language: Ordito

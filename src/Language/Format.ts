@@ -30,7 +30,7 @@ interface Row {
 const written = new Set(['identifier', 'text', 'comment', 'number', 'slope', 'unit', 'guid_value'])
 
 /** The statements that take a guid. */
-const identified = new Set(['project', 'building', 'level', 'wall', 'opening', 'roof', 'object', 'void'])
+const identified = new Set(['project', 'building', 'level', 'wall', 'opening', 'roof', 'object', 'note', 'void'])
 
 /**
  * Gives the language of a project, French when its first line does not say it.
@@ -80,6 +80,15 @@ export function format(tree: Tree, source: string, language: Language = language
         lines.push(indent + (row.raw ?? join(inLanguage(row.tokens, language, isFeminine(kind)))))
     }
     return `${spaced(lines).join('\n')}\n`
+}
+
+/**
+ * Whether a French word before this one is written for a vowel: `à etage`, but `au rdc`.
+ *
+ * @param word - The word after it.
+ */
+export function startsWithVowel(word: string): boolean {
+    return /^[aeiouyàâéèêëîïôûœ]/i.test(word)
 }
 
 // Reads the lines of a text, with the pieces of each one.
@@ -239,13 +248,12 @@ function inLanguage(tokens: Token[], language: Language, isOwnerFeminine: boolea
 
 // Makes a French word agree with what it is said of, and with the word after it.
 function agree(word: string, token: Token, next: string, isOwnerFeminine: boolean): string {
-    const startsWithVowel = /^[aeiouyàâéèêëîïôûœ]/i.test(next)
     switch (word) {
         case 'au':
             // `au rdc`, `à etage`; a person may also have written `à mezzanine`.
-            return startsWithVowel || token.text === 'à' ? 'à' : word
+            return startsWithVowel(next) || token.text === 'à' ? 'à' : word
         case "jusqu'au":
-            return startsWithVowel || token.text === "jusqu'à" ? "jusqu'à" : word
+            return startsWithVowel(next) || token.text === "jusqu'à" ? "jusqu'à" : word
         case 'vers le':
             return /^(est|ouest|east|west)$/.test(next) ? "vers l'" : word
         case 'extérieur':

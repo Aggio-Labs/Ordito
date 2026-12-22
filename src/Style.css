@@ -28,7 +28,12 @@ body {
 body {
     display: grid;
     grid-template-rows: auto 1fr auto;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
     color: var(--ink);
     background: var(--paper);
 }
@@ -323,7 +328,7 @@ select.button {
     background: transparent;
 }
 
-.tabs button[aria-pressed="true"] {
+.tabs button[aria-pressed='true'] {
     border-bottom-color: var(--accent);
     font-weight: 600;
     color: var(--ink);
@@ -382,7 +387,7 @@ select.button {
     margin: 0 0.2rem;
     border: solid var(--ink-soft);
     border-width: 0 2px 2px 0;
-    content: "";
+    content: '';
     transform: rotate(-45deg);
 }
 
@@ -615,14 +620,14 @@ select.button {
 .tools .button.has-hidden::after {
     margin-left: 0.4rem;
     color: var(--accent);
-    content: "●";
+    content: '●';
 }
 
-.tools .button.has-hidden[aria-pressed="true"]::after {
+.tools .button.has-hidden[aria-pressed='true']::after {
     color: inherit;
 }
 
-.tools .button[aria-pressed="true"] {
+.tools .button[aria-pressed='true'] {
     border-color: var(--accent);
     color: #fff;
     background: var(--accent);
@@ -666,7 +671,7 @@ select.button {
     cursor: pointer;
 }
 
-.range input[type="range"] {
+.range input[type='range'] {
     min-width: 0;
     width: 100%;
     height: 2.5rem;
@@ -674,7 +679,7 @@ select.button {
     accent-color: var(--accent);
 }
 
-.range input[type="checkbox"] {
+.range input[type='checkbox'] {
     width: 1.25rem;
     height: 1.25rem;
     margin: 0;
@@ -689,6 +694,12 @@ select.button {
 .range[hidden],
 .cut-range[hidden],
 .cut-handle[hidden],
+.measure-end[hidden],
+.measure-label[hidden],
+.note-pin[hidden],
+.cut-list[hidden],
+.cuts .button[hidden],
+.note-form[hidden],
 .stick[hidden],
 #show-all[hidden],
 #clear-looks[hidden],
@@ -751,7 +762,8 @@ select.button {
     padding: 0 0.4rem;
 }
 
-.cut-buttons .button[aria-pressed="true"] {
+.cut-buttons .button[aria-pressed='true'],
+#note-add[aria-pressed='true'] {
     border-color: var(--accent);
     color: #fff;
     background: var(--accent);
@@ -781,12 +793,12 @@ select.button {
 }
 
 .cut-handle::before {
-    content: "↔";
+    content: '↔';
     rotate: var(--way);
 }
 
 .cut-handle.whole::before {
-    content: "✥";
+    content: '✥';
 }
 
 /* A face of the box one sees from behind */
@@ -807,6 +819,132 @@ select.button {
     color: #fff;
     content: attr(data-number);
     background: #16191f;
+}
+
+/* What the next touch of the model does */
+.hint {
+    margin: 0;
+    padding: 0.7rem 0;
+}
+
+.cut-list small {
+    display: block;
+    color: var(--ink-soft);
+}
+
+/* An end of a measure: a ring, or a square on a corner, with room around it for a finger */
+.measure-end {
+    position: absolute;
+    top: -1.375rem;
+    left: -1.375rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    cursor: grab;
+    background: none;
+    touch-action: none;
+}
+
+.measure-end::before {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 3px solid #e8590c;
+    border-radius: 50%;
+    content: '';
+    background: #fff;
+}
+
+.measure-end[data-snapped='corner']::before {
+    border-radius: 0;
+}
+
+.measure-end[data-snapped='edge']::before {
+    border-radius: 0;
+    rotate: 45deg;
+}
+
+/* The length, over the middle of its line; the ends stay under the finger */
+.measure-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    background: #b8440a;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* The pin of a note, its point at the place */
+.note-pin {
+    position: absolute;
+    top: -2.75rem;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50% 50% 50% 0;
+    overflow: hidden;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #16191f;
+    cursor: pointer;
+    background: #ffd43b;
+    scale: 0.8;
+    transform-origin: bottom left;
+}
+
+.note-pin.chosen {
+    z-index: 2;
+    color: #fff;
+    background: var(--accent);
+}
+
+.note-list {
+    max-height: 14rem;
+}
+
+.note-list .button {
+    display: flex;
+    flex: 1;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+}
+
+.note-form {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.note-form .field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem;
+    resize: vertical;
+}
+
+.note-buttons {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.note-buttons .button {
+    flex: 1;
 }
 
 /* The dot under a finger that moves the camera or turns it */
@@ -1091,7 +1229,7 @@ select.button {
     box-shadow: inset 0 0 0 2px var(--accent);
 }
 
-.look[aria-expanded="true"] {
+.look[aria-expanded='true'] {
     background: var(--paper);
 }
 
@@ -1165,7 +1303,7 @@ input.tint:not(.chosen)::-moz-color-swatch {
     opacity: 0;
 }
 
-.tint[aria-pressed="true"],
+.tint[aria-pressed='true'],
 .tint.chosen {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
@@ -1182,7 +1320,7 @@ input.tint:not(.chosen)::-moz-color-swatch {
 }
 
 /* The button lit while Claude sees the project, and the window that connects it */
-#claude[aria-pressed="true"] {
+#claude[aria-pressed='true'] {
     border-color: var(--accent);
     color: #fff;
     background: var(--accent);
@@ -1307,17 +1445,17 @@ input.tint:not(.chosen)::-moz-color-swatch {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    /* The data under the range of the cut, with room left below for the thumbs */
+    /* The data under the two rows of buttons, with room left below for the thumbs */
     .details {
-        top: 7rem;
+        top: 10.25rem;
         bottom: auto;
-        max-height: max(9rem, calc(100% - 19rem));
+        max-height: max(9rem, calc(100% - 22.25rem));
     }
 
-    /* The button that goes through the walls takes a second row */
+    /* The button that goes through the walls takes another row */
     .controls:has(#ghost:not([hidden])) ~ .details {
-        top: 10.25rem;
-        max-height: max(9rem, calc(100% - 22.25rem));
+        top: 13.5rem;
+        max-height: max(9rem, calc(100% - 25.5rem));
     }
 }
 

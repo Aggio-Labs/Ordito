@@ -490,3 +490,31 @@ on toit
     (overhang
       (length
         (number)))))
+
+================================================================================
+A note at a place, above its level
+================================================================================
+
+au rdc
+    note N-1 (Fissure (à suivre)), à A/1 décalé 5750 est 900 haut; 2Tgm86dQDbijTx4Hb9xMwh
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (note
+    (identifier)
+    (text)
+    (place
+      (point
+        (identifier)
+        (identifier)
+        (offset
+          (length
+            (number)))
+        (offset
+          (length
+            (number)))))
+    (guid
+      (guid_value))))

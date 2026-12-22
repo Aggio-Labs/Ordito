@@ -326,6 +326,16 @@ export interface PlacedObject {
     line: number
 }
 
+/** A remark left at a place of the building; it is not built, and says nothing of the shape. */
+export interface Note {
+    name: string
+    text: string
+    level: string
+    place: Place
+    guid?: string
+    line: number
+}
+
 /** The project a .vbm file describes. */
 export interface Project {
     name: string
@@ -339,6 +349,7 @@ export interface Project {
     walls: Wall[]
     roofs: Roof[]
     objects: PlacedObject[]
+    notes: Note[]
 }
 
 /** What the check found wrong, by its code; Text.ts gives the sentence of each. */
@@ -637,6 +648,7 @@ export function read(tree: Tree): Reading {
         walls: [],
         roofs: [],
         objects: [],
+        notes: [],
     }
     const problems: Problem[] = []
     const report = (code: ProblemCode, node: Node, ...words: string[]): void => {
@@ -948,6 +960,22 @@ function readStatement(
             project.objects.push(object)
             return object
         }
+        case 'note': {
+            if (parentType !== 'placement') {
+                report('misplaced', node, firstLine(node.text))
+                return undefined
+            }
+            const place = node.namedChildren.find((child) => child.type === 'place')
+            project.notes.push({
+                name: field('name')?.text ?? '',
+                text: textOf(field('text')),
+                level: (parent?.object as { level: string }).level,
+                place: placeOf(place?.namedChildren.find((child) => child.type === 'point') ?? null),
+                guid: guidOf(node),
+                line: node.startPosition.row,
+            })
+            return undefined
+        }
         case 'void': {
             const slab = parentType === 'object' ? (parent?.object as PlacedObject | undefined) : undefined
             if (slab?.kind !== 'slab' && slab?.kind !== 'slope') {
@@ -1144,6 +1172,7 @@ function checkReferences(
     once(project.types)
     once(project.materials)
     once([...project.walls, ...project.walls.flatMap((wall) => wall.openings), ...project.roofs, ...project.objects])
+    once(project.notes)
 
     const grids = new Set(project.grids.map((grid) => grid.name))
     const levels = new Set(project.levels.map((level) => level.name))
@@ -1320,6 +1349,14 @@ function checkReferences(
         } else {
             material(object.type, object.line)
         }
+    }
+
+    for (const note of project.notes) {
+        const node = lineNode(note.line)
+        if (!levels.has(note.level)) {
+            report('unknownLevel', node, note.level)
+        }
+        point(note.place, node)
     }
 
     for (const roof of project.roofs) {
