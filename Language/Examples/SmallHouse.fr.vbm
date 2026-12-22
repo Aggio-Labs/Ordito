@@ -40,7 +40,7 @@ type porte P1 (Porte d'entrée)
     propriétés: extérieure, transmission thermique 1.8 W/m²K
 
 type porte P2 (Porte arrière)
-    géométrie: 864 x 2032, seuil 25
+    géométrie: 914 x 2032, seuil 25
     propriétés: extérieure, transmission thermique 1.8 W/m²K
 
 type fenêtre F1 (Fenêtre du salon)

@@ -49,8 +49,8 @@ materials
     comptoir-pierre (Quartz) look stone, colour E8E6E0
     brique-grise (Grey clay brick) look brick, colour 9A958D
     brique-rouge (Brown clay brick) look brick, colour 8E6350
-    clin-blanc (White fibre cement siding) look wood, colour E9E7E0
-    clin-bleu (Blue fibre cement siding) look wood, colour 5A6E7F
+    clin-blanc (White fibre cement siding) look siding, colour E9E7E0
+    clin-bleu (Blue fibre cement siding) look siding, colour 5A6E7F
     noir-air (Air space) look plain, colour 55524E
     bardeau (Asphalt shingles) look gravel, colour 4B4C50
     cedre (Cedar) look wood, colour B08457
@@ -229,8 +229,8 @@ type slab IC (Insulated ceiling under the attic)
 
 type slab TE (Cedar deck)
     layers, from the top down
-        32 cladding (Boards 32x140, gaps of 5 mm) of platelage
-        140 structure (Treated joists 38x140) of cedre, joists 38 every 400
+        32 cladding (Boards 32x114, gaps of 5 mm) of platelage
+        184 structure (Treated joists 38x184) of cedre, joists 38 every 400, rim joist 76
 
 type slab PB (Concrete stoop)
     geometry: thickness 200
@@ -267,6 +267,10 @@ type beam PL (Beam 3 LVL 45x235)
     geometry: 134 x 235
     material: epinette
 
+type column PI (Concrete pier poured below the frost, 250)
+    geometry: round 250
+    material: beton
+
 type column PT (Adjustable steel post)
     geometry: round 89
     material: acier
@@ -277,7 +281,7 @@ type parapet GC (Guard)
 
 type parapet CL (Cedar fence)
     geometry: 40 x 1800
-    material: cedre
+    material: platelage
 
 type stair EI (Inside stair)
     geometry: width 900, thickness 32, stringers 38
@@ -287,12 +291,12 @@ type stair EX (Concrete steps)
     geometry: width 1500
     material: beton
 
-type stair ET1 (Deck steps)
+type stair ET1 (Concrete steps of the deck)
     geometry: width 1500
-    material: cedre
+    material: beton
 
 type door P1 (Entrance door)
-    geometry: 914 x 2083, lining 30, lintel 235, doubled studs, threshold 25
+    geometry: 974 x 2083, lining 30, lintel 235, doubled studs, threshold 25
     material: cedre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -691,9 +695,12 @@ on rdc
             top at -385; 0LskznWQEEMEyuU_X9izGl
     slab TE-a of TE, outline A/5 offset 300 east 130 north, B/5 offset 1700 west 130 north,
             B/5 offset 1700 west 3300 north and A/5 offset 300 east 3300 north, top at -40,
-            joists from A to F; 0Nv1GNw43QpAcpiBybbgQT
-    stair EST-a of ET1, from A/5 offset 2300 east 3900 north to A/5 offset 2300 east 3300 north,
-            height 390, 2 steps, base -450; 2QOky$re3vCFlrAKindY6U
+            joists from 1 to 5; 0Nv1GNw43QpAcpiBybbgQT
+    column PI-a1 of PI, at A/5 offset 450 east 3260 north, height 1754, base -2010; 0W3oCJSEKeNm0WYaulcQbq
+    column PI-a2 of PI, at A/5 offset 2300 east 3260 north, height 1754, base -2010; 08rpdgPYBGDNUGXKhJOQlW
+    column PI-a3 of PI, at B/5 offset 1850 west 3260 north, height 1754, base -2010; 24Iue54HfrTG$5VUzdsREh
+    stair EST-a of ET1, from A/5 offset 2300 east 4140 north to A/5 offset 2300 east 3300 north,
+            height 470, 3 steps, base -510; 2QOky$re3vCFlrAKindY6U
     parapet CL-a of CL, along B/5 offset 1070 north and B/5 offset 9500 north, centred on the axis,
             base -450; 0F0naB_wwEsLnBSbXKT8uR
     # House b.
@@ -791,9 +798,12 @@ on rdc
             top at -385; 18rt2jVqG8yRWKERqiM1_K
     slab TE-b of TE, outline B/5 offset 300 east 1030 north, C/5 offset 1700 west 1030 north,
             C/5 offset 1700 west 4200 north and B/5 offset 300 east 4200 north, top at -40,
-            joists from A to F; 3JoRtIP9NSrYGs5SUEKXLg
-    stair EST-b of ET1, from B/5 offset 2300 east 4800 north to B/5 offset 2300 east 4200 north,
-            height 390, 2 steps, base -450; 2N3Dv030ieQSc34LluKtn1
+            joists from 1 to 5; 3JoRtIP9NSrYGs5SUEKXLg
+    column PI-b1 of PI, at B/5 offset 450 east 4160 north, height 1754, base -2010; 0PWxRYD7gBL4eEcEpFtCXt
+    column PI-b2 of PI, at B/5 offset 2300 east 4160 north, height 1754, base -2010; 0sObmGNjob3oeswXDPELNs
+    column PI-b3 of PI, at C/5 offset 1850 west 4160 north, height 1754, base -2010; 2c6zfEFH$Ex4OVygmV8nwf
+    stair EST-b of ET1, from B/5 offset 2300 east 5040 north to B/5 offset 2300 east 4200 north,
+            height 470, 3 steps, base -510; 2N3Dv030ieQSc34LluKtn1
     parapet CL-b of CL, along C/5 offset 1070 north and C/5 offset 9500 north, centred on the axis,
             base -450; 1Ug9AogbZwzcc9kTMXWQ_i
     # House c.
@@ -891,9 +901,12 @@ on rdc
             top at -385; 3GxqOzV26QJvsrqvIadTd2
     slab TE-c of TE, outline C/5 offset 300 east 130 north, D/5 offset 1700 west 130 north,
             D/5 offset 1700 west 3300 north and C/5 offset 300 east 3300 north, top at -40,
-            joists from A to F; 23QhaWZ1w2exT0Tb1kCL9H
-    stair EST-c of ET1, from C/5 offset 2300 east 3900 north to C/5 offset 2300 east 3300 north,
-            height 390, 2 steps, base -450; 0agK2ECn4qDo$f5BmwEO9X
+            joists from 1 to 5; 23QhaWZ1w2exT0Tb1kCL9H
+    column PI-c1 of PI, at C/5 offset 450 east 3260 north, height 1754, base -2010; 1HpxCgwRoETZk7BliOoWSo
+    column PI-c2 of PI, at C/5 offset 2300 east 3260 north, height 1754, base -2010; 1EZV_3MMyOLtXsi_WkYFiM
+    column PI-c3 of PI, at D/5 offset 1850 west 3260 north, height 1754, base -2010; 3UxXAbLmyYujZqY8KtMPNd
+    stair EST-c of ET1, from C/5 offset 2300 east 4140 north to C/5 offset 2300 east 3300 north,
+            height 470, 3 steps, base -510; 0agK2ECn4qDo$f5BmwEO9X
     parapet CL-c of CL, along D/5 offset 1070 north and D/5 offset 9500 north, centred on the axis,
             base -450; 3zty7koLAXl5CU$PZqODU5
     # House d.
@@ -991,9 +1004,12 @@ on rdc
             top at -385; 2_9QKRj96IAyQ$DC9yGaC0
     slab TE-d of TE, outline D/5 offset 300 east 1030 north, E/5 offset 1700 west 1030 north,
             E/5 offset 1700 west 4200 north and D/5 offset 300 east 4200 north, top at -40,
-            joists from A to F; 27UJQSaSOGR49gQVnOn6RB
-    stair EST-d of ET1, from D/5 offset 2300 east 4800 north to D/5 offset 2300 east 4200 north,
-            height 390, 2 steps, base -450; 3RTTnG7mcxmeBZc1ejeC0K
+            joists from 1 to 5; 27UJQSaSOGR49gQVnOn6RB
+    column PI-d1 of PI, at D/5 offset 450 east 4160 north, height 1754, base -2010; 2_FVc2bpYVxtZaViX7TXYv
+    column PI-d2 of PI, at D/5 offset 2300 east 4160 north, height 1754, base -2010; 2sTPwzOvRfKAcbtHgltrky
+    column PI-d3 of PI, at E/5 offset 1850 west 4160 north, height 1754, base -2010; 0PmJUqBDRPqjTeeWuklpRa
+    stair EST-d of ET1, from D/5 offset 2300 east 5040 north to D/5 offset 2300 east 4200 north,
+            height 470, 3 steps, base -510; 3RTTnG7mcxmeBZc1ejeC0K
     parapet CL-d of CL, along E/5 offset 1070 north and E/5 offset 9500 north, centred on the axis,
             base -450; 0zQCnmvf1ST7omZd79VH20
     # House e.
@@ -1090,9 +1106,12 @@ on rdc
             top at -385; 1dgskY2NQh8pkBZGhUyGSn
     slab TE-e of TE, outline E/5 offset 300 east 130 north, F/5 offset 1700 west 130 north,
             F/5 offset 1700 west 3300 north and E/5 offset 300 east 3300 north, top at -40,
-            joists from A to F; 2xnHTsrCOgRwQC$MYmLNXK
-    stair EST-e of ET1, from E/5 offset 2300 east 3900 north to E/5 offset 2300 east 3300 north,
-            height 390, 2 steps, base -450; 34Q4DtzH5OQaxBtKr8n40A
+            joists from 1 to 5; 2xnHTsrCOgRwQC$MYmLNXK
+    column PI-e1 of PI, at E/5 offset 450 east 3260 north, height 1754, base -2010; 0GXHZepdY84EY4BFjEaq0A
+    column PI-e2 of PI, at E/5 offset 2300 east 3260 north, height 1754, base -2010; 2uyGGWX5HJQmigfdh0E_yJ
+    column PI-e3 of PI, at F/5 offset 1850 west 3260 north, height 1754, base -2010; 3T4EcSwh6AdmWWkCXwVx95
+    stair EST-e of ET1, from E/5 offset 2300 east 4140 north to E/5 offset 2300 east 3300 north,
+            height 470, 3 steps, base -510; 34Q4DtzH5OQaxBtKr8n40A
 
 on etage
     # House a.

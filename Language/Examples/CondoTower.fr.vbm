@@ -218,7 +218,7 @@ type porte P3 (Porte de chambre)
     propriétés: intérieure
 
 type porte P5 (Porte d'appartement)
-    géométrie: 914 x 2134, embrasure 30
+    géométrie: 974 x 2134, embrasure 30
     matériau: noyer-fonce
     propriétés: intérieure, résistance au feu 45 min
 

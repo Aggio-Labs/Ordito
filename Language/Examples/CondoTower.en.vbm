@@ -218,7 +218,7 @@ type door P3 (Bedroom door)
     properties: interior
 
 type door P5 (Flat entrance door)
-    geometry: 914 x 2134, lining 30
+    geometry: 974 x 2134, lining 30
     material: noyer-fonce
     properties: interior, fire rating 45 min
 
