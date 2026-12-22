@@ -23,10 +23,20 @@ import { addIfcNote, changeIfcNote, notesOf } from './IfcNotes'
 import { format, languageOf } from './Language/Format'
 import { build, type Item } from './Language/Geometry'
 import { pointOf, read, type Level, type Project } from './Language/Model'
+import {
+    addMaterial,
+    changeMaterial,
+    isUsed,
+    placeMaterial,
+    placesOf,
+    removeMaterial,
+    wordsOfMaterial,
+} from './Language/MaterialLines'
 import { addNote, changeNote, removeNote } from './Language/Notes'
 import { groundOf } from './Language/References'
 import { VbmParser } from './Language/Parser'
 import { toScene } from './Language/Shapes'
+import { MaterialPanel } from './MaterialPanel'
 import { MeasurePanel } from './MeasurePanel'
 import { Navigator } from './Navigator'
 import { NotePanel } from './NotePanel'
@@ -74,6 +84,8 @@ const eyeValue = element<HTMLOutputElement>('eye-height-value')
 const showAllButton = element<HTMLButtonElement>('show-all')
 const clearLooksButton = element<HTMLButtonElement>('clear-looks')
 const modeGroup = element<HTMLDivElement>('display-modes')
+const materialsButton = element<HTMLButtonElement>('materials-button')
+const materialsBox = element<HTMLElement>('materials')
 const visibilityButton = element<HTMLButtonElement>('visibility-button')
 const visibilityBox = element<HTMLElement>('visibility')
 const sensitivityButton = element<HTMLButtonElement>('sensitivity')
@@ -137,6 +149,10 @@ showAllButton.title = text.visibility.showAllHint
 clearLooksButton.textContent = text.visibility.clearAppearances
 clearLooksButton.title = text.visibility.clearAppearancesHint
 modeGroup.ariaLabel = text.visibility.display
+materialsButton.textContent = text.materials.title
+materialsButton.title = text.materials.hint
+element('materials-title').textContent = text.materials.title
+element('materials-close').ariaLabel = text.details.close
 visibilityButton.textContent = text.visibility.title
 visibilityButton.title = text.visibility.hint
 element('visibility-title').textContent = text.visibility.title
@@ -288,6 +304,22 @@ const notePanel = new NotePanel(
         goTo: (note) => void setWalk(false).then(() => viewer.zoomToPlace(note.place, freeArea())),
     },
 )
+const materialPanel = new MaterialPanel(element('materials-content'), {
+    change: (name, said) =>
+        void reviseText((tree, source) => changeMaterial(tree, source, name, said), text.materials.changed),
+    add: async (said) => {
+        let name: string | undefined
+        await reviseText((tree, source) => {
+            const made = addMaterial(tree, source, said)
+            name = made.name
+            return made.source
+        }, text.materials.added)
+        return name
+    },
+    place: ({ row }, name) =>
+        void reviseText((tree, source) => placeMaterial(tree, source, row, name), text.materials.changed),
+    remove: (name) => void reviseText((tree, source) => removeMaterial(tree, source, name), text.materials.removed),
+})
 viewer.sections.onPlace = (kind) => cutPanel.sayPlaced(kind)
 viewer.onDoublePick = () => void viewer.zoomTo(undefined, freeArea())
 
@@ -381,6 +413,16 @@ async function update(source: string): Promise<void> {
     }))
     editor.show(vbm.runs(tree, source.length), messages)
     offerTranslation(languageOf(tree))
+    // Two materials of the same name are a problem of the text: the first one is shown.
+    const names = new Map(found.materials.map((material) => [material.name, material]))
+    materialPanel.fill(
+        [...names.values()].flatMap((material) => {
+            const words = wordsOfMaterial(tree, material.name)
+            return words ? [{ material, words, isUsed: isUsed(tree, material.name) }] : []
+        }),
+        placesOf(tree),
+        languageOf(tree),
+    )
     tree.delete()
 
     problemList.replaceChildren(
@@ -541,9 +583,16 @@ function showNoteList(isShown: boolean): void {
     notePanel.close()
 }
 
+// Opens or closes the window of the materials.
+function showMaterials(isShown: boolean): void {
+    materialsBox.hidden = !isShown
+    materialsButton.setAttribute('aria-pressed', String(isShown))
+}
+
 /** The windows of the view, by what each opens or closes; one is open at most. */
 const panels = {
     cuts: showCuts,
+    materials: showMaterials,
     measures: showMeasures,
     notes: showNoteList,
     sensitivity: showSensitivity,
@@ -836,7 +885,15 @@ async function openFile(file: File): Promise<void> {
 
 // Lets the buttons of the view be used when there is something to see.
 function setViewButtons(isShown: boolean): void {
-    for (const button of [fitButton, cutButton, measureButton, notesButton, walkButton, visibilityButton]) {
+    for (const button of [
+        fitButton,
+        cutButton,
+        measureButton,
+        notesButton,
+        walkButton,
+        materialsButton,
+        visibilityButton,
+    ]) {
         button.disabled = !isShown
     }
 }
@@ -1168,6 +1225,8 @@ for (const reference of ['grids', 'levels'] as const) {
         renewAppearance()
     })
 }
+materialsButton.addEventListener('click', () => togglePanel('materials', materialsBox))
+element('materials-close').addEventListener('click', () => showMaterials(false))
 visibilityButton.addEventListener('click', () => togglePanel('visibility', visibilityBox))
 element('visibility-close').addEventListener('click', () => showVisibility(false))
 

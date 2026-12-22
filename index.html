@@ -102,6 +102,7 @@
                         <button id="measure" class="button" type="button" aria-pressed="false" disabled>Mesure</button>
                         <button id="notes-button" class="button" type="button" aria-pressed="false" disabled>Notes</button>
                         <button id="walk" class="button" type="button" aria-pressed="false" disabled>Visite</button>
+                        <button id="materials-button" class="button" type="button" aria-pressed="false" disabled>Matériaux</button>
                         <button id="visibility-button" class="button" type="button" aria-pressed="false" disabled>Visibilité</button>
                         <button id="sensitivity" class="button icon-button" type="button" aria-pressed="false">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -184,6 +185,11 @@
                     <button id="show-all" class="button" type="button" hidden>Tout montrer</button>
                     <button id="clear-looks" class="button" type="button" hidden>Apparence d'origine</button>
                     <div id="visibility-content"></div>
+                </aside>
+                <aside id="materials" class="details" aria-labelledby="materials-title" hidden>
+                    <button id="materials-close" class="details-close" type="button">×</button>
+                    <h2 id="materials-title">Matériaux</h2>
+                    <div id="materials-content" class="materials"></div>
                 </aside>
                 <aside id="details" class="details" aria-label="Données" hidden>
                     <button id="details-close" class="details-close" type="button">×</button>

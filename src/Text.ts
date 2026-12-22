@@ -197,6 +197,49 @@ interface MeasureWords {
     clear: string
 }
 
+/** The words of the window of the materials. */
+interface MaterialPanelWords {
+    title: string
+    hint: string
+    add: string
+    none: string
+    back: string
+    choose: string
+    description: string
+    look: string
+    colour: string
+    palette: string
+    finish: string
+    /** What leaves a choice to the look. */
+    usual: string
+    usualFinish: string
+    noColour: string
+    pattern: string
+    length: string
+    height: string
+    joint: string
+    jointColour: string
+    laying: string
+    direction: string
+    otherColour: string
+    undo: string
+    remove: string
+    places: string
+    /** Said of a material nothing names yet, and of one only objects of the site name. */
+    unused: string
+    usedBySite: string
+    useElsewhere: string
+    /** The place of a type made of one material. */
+    whole: string
+    search: string
+    family: string
+    allFamilies: (count: number) => string
+    notFound: string
+    changed: string
+    added: string
+    removed: string
+}
+
 /** The words of the notes. */
 interface NoteWords {
     title: string
@@ -286,6 +329,7 @@ interface Words {
     cutAway: string
     cuts: CutWords
     measures: MeasureWords
+    materials: MaterialPanelWords
     notes: NoteWords
     navigator: NavigatorWords
     visibility: VisibilityWords
@@ -440,6 +484,44 @@ const french: Words = {
         moveEnd: 'Déplacer ce bout de la mesure',
         remove: 'Retirer cette mesure',
         clear: 'Tout effacer',
+    },
+    materials: {
+        title: 'Matériaux',
+        hint: 'Changer les matériaux du projet, ou en ajouter',
+        add: 'Ajouter un matériau',
+        none: "Le projet n'a pas encore de matériau.",
+        back: 'Retour',
+        choose: 'Toucher pour en choisir un autre',
+        description: 'Description',
+        look: 'Aspect',
+        colour: 'Couleur',
+        palette: 'Choisir une autre couleur',
+        finish: 'Fini',
+        usual: 'Habituelle',
+        usualFinish: 'Habituel',
+        noColour: 'Aucune',
+        pattern: 'Dimensions et pose',
+        length: 'Longueur (mm)',
+        height: 'Hauteur (mm)',
+        joint: 'Joint (mm)',
+        jointColour: 'Couleur du joint',
+        laying: 'Pose',
+        direction: 'Sens des rangs',
+        otherColour: 'Damier, deuxième couleur',
+        undo: 'Annuler les changements',
+        remove: 'Supprimer',
+        places: 'Où il sert',
+        unused: "Rien ne l'emploie encore.",
+        usedBySite: 'Des objets du projet, placés un à un.',
+        useElsewhere: "L'employer ailleurs…",
+        whole: "tout l'objet",
+        search: 'Chercher : chêne, mosaïque, verre…',
+        family: 'Famille',
+        allFamilies: (count) => `Toutes les familles (${count})`,
+        notFound: 'Aucun matériau de ce nom.',
+        changed: 'Le matériau est changé dans le texte du projet.',
+        added: 'Le matériau est ajouté au texte du projet.',
+        removed: 'Le matériau est supprimé.',
     },
     notes: {
         title: 'Notes',
@@ -889,6 +971,44 @@ const english: Words = {
         moveEnd: 'Move this end of the measure',
         remove: 'Remove this measure',
         clear: 'Clear all',
+    },
+    materials: {
+        title: 'Materials',
+        hint: 'Change the materials of the project, or add one',
+        add: 'Add a material',
+        none: 'The project has no material yet.',
+        back: 'Back',
+        choose: 'Touch to choose another one',
+        description: 'Description',
+        look: 'Look',
+        colour: 'Colour',
+        palette: 'Choose another colour',
+        finish: 'Finish',
+        usual: 'Usual',
+        usualFinish: 'Usual',
+        noColour: 'None',
+        pattern: 'Sizes and laying',
+        length: 'Length (mm)',
+        height: 'Height (mm)',
+        joint: 'Joint (mm)',
+        jointColour: 'Colour of the joint',
+        laying: 'Laying',
+        direction: 'Way of the courses',
+        otherColour: 'Chessboard, second colour',
+        undo: 'Undo the changes',
+        remove: 'Delete',
+        places: 'Where it is used',
+        unused: 'Nothing uses it yet.',
+        usedBySite: 'Objects of the project, placed one by one.',
+        useElsewhere: 'Use it elsewhere…',
+        whole: 'the whole object',
+        search: 'Search: oak, mosaic, glass…',
+        family: 'Family',
+        allFamilies: (count) => `Every family (${count})`,
+        notFound: 'No material of that name.',
+        changed: 'The material is changed in the text of the project.',
+        added: 'The material is added to the text of the project.',
+        removed: 'The material is deleted.',
     },
     notes: {
         title: 'Notes',
