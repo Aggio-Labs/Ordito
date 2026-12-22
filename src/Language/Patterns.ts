@@ -107,7 +107,10 @@ const layers: Record<Courses, Layer> = {
     scale: drawScales,
 }
 
-/** The grains drawn so far. */
+/** How many grains are kept: a tablet has little room for drawings. */
+const keptGrains = 12
+
+/** The grains last drawn, from the oldest. */
 const drawnGrains = new Map<Grain, HTMLCanvasElement>()
 
 /**
@@ -170,8 +173,15 @@ function grainOf(grain: Grain): HTMLCanvasElement {
         if (pen) {
             grains[grain][1](pen, side)
         }
-        drawnGrains.set(grain, canvas)
+        const [oldest] = drawnGrains
+        if (drawnGrains.size >= keptGrains) {
+            drawnGrains.delete(oldest[0])
+            oldest[1].width = oldest[1].height = 0
+        }
     }
+    // The one just used is the last to go.
+    drawnGrains.delete(grain)
+    drawnGrains.set(grain, canvas)
     return canvas
 }
 

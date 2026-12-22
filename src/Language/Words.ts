@@ -12,6 +12,26 @@ export type Language = 'fr' | 'en'
 /** A word or a phrase of the language, in French then in English. */
 type Pair = readonly [french: string, english: string]
 
+/** How the joints of a material fall. */
+export const layingNames: Pair[] = [
+    ['joints alignés', 'aligned joints'],
+    ['joints décalés', 'staggered joints'],
+    ['joints au tiers', 'joints at a third'],
+    ['joints au hasard', 'random joints'],
+    ['en bâtons rompus', 'in herringbone'],
+    ['en chevrons', 'in chevrons'],
+    ['en panier', 'in basket weave'],
+    ['en hexagones', 'in hexagons'],
+    ['en pastilles', 'in rounds'],
+    ['en écailles', 'in scales'],
+]
+
+/** The way the courses of a material run. */
+export const directionNames: Pair[] = [
+    ['vertical', 'vertical'],
+    ['horizontal', 'horizontal'],
+]
+
 /**
  * The words that mean one thing wherever they are. Of the masculine and the feminine, the masculine
  * is here; Format.ts makes it agree.
@@ -30,19 +50,9 @@ const everywhere: Pair[] = [
     ['foncé', 'dark'],
     // How a material is laid.
     ['joint', 'joint'],
-    ['joints alignés', 'aligned joints'],
-    ['joints décalés', 'staggered joints'],
-    ['joints au tiers', 'joints at a third'],
-    ['joints au hasard', 'random joints'],
-    ['en bâtons rompus', 'in herringbone'],
-    ['en chevrons', 'in chevrons'],
-    ['en panier', 'in basket weave'],
-    ['en hexagones', 'in hexagons'],
-    ['en pastilles', 'in rounds'],
-    ['en écailles', 'in scales'],
+    ...layingNames,
     ['damier', 'chequered'],
-    ['vertical', 'vertical'],
-    ['horizontal', 'horizontal'],
+    ...directionNames,
     // The kinds.
     ['type', 'type'],
     ['mur', 'wall'],

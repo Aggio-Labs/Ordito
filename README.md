@@ -97,13 +97,14 @@ at the place touched: it is a line of the text of the project, kept with it, or
 stays on the device for an IFC model. *Walk* visits the model on foot, at the
 eye height you set, with the sticks or with the keyboard and the mouse, and *Go
 through* lets one pass the walls where there is no door; a touch on an element
-shows its data and its layers, each of which can be hidden. *Visibility* ticks
-what is shown, by kind, level, layer or type, and the round button of each line
-makes it see-through or tints it. It also draws the grid lines and the levels
-with the names the text gives them, and chooses how the models are drawn: with
-their materials, in plain colours, with hidden lines, or as wires one sees
-through. On a tablet or a phone on the same network, `npm run dev -- --host`
-gives an address to open there.
+shows its data and its layers, each of which can be hidden. *Materials* changes
+the look, the colour, the finish and the laying of a material, or adds one of
+nearly 500, without writing a line. *Visibility* ticks what is shown, by kind,
+level, layer or type, and the round button of each line makes it see-through or
+tints it. It also draws the grid lines and the levels with the names the text
+gives them, and chooses how the models are drawn: with their materials, in plain
+colours, with hidden lines, or as wires one sees through. On a tablet or a phone
+on the same network, `npm run dev -- --host` gives an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).

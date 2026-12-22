@@ -73,47 +73,47 @@ Dans un projet, la gauche contient son navigateur : ses étages, les genres
 d'éléments de chacun, les éléments et les types. Un clic sur l'un d'eux le
 marque dans la vue 3D, même derrière un mur, et montre ses données ; un double
 clic, là ou dans la vue, en approche la caméra. L'onglet *Texte*, à côté,
-contient le texte du projet en
-[Voice Building Modeling](Language/README.fr.md) : chaque changement s'affiche
-en 3D, et les problèmes trouvés sont listés dessous. *Mettre en forme*, que
-*Enregistrer* fait aussi, écrit chaque ligne d'une seule façon et donne un guid
-IFC à chaque nouvel objet, et *Traduire* écrit le projet dans l'autre langue.
-*Exemples* contient aussi une maison à ossature de bois, détaillée de ses
-semelles à ses circuits électriques, la Maison sur la cascade de Frank Lloyd
-Wright, avec son site, son mobilier, sa structure de béton, ses tuyaux et ses
-câbles, en partie supposés, puis sept bâtiments inventés : une maison de
-plain-pied, un triplex, des maisons en rangée, une école, une tour à condos, une
-tour à bureaux en gros bois et un bâtiment industriel ; la liste à côté coupe la
-maison à un étage, ou de haut en bas pour montrer ses jonctions. *Ouvrir* prend
-un projet `.vbm` ou un modèle IFC, *Enregistrer* télécharge le texte de celui
-gardé sur l'appareil, *Exporter* donne le projet en modèle IFC pour un autre
-logiciel BIM, et *Claude* laisse [Claude modifier le
-projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la vue 3D, un
-doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le bouton
-droit la font glisser, un pincement ou la molette l'approche, et le clavier la
-fait voler à travers tout. Les réglages sur la vue allument deux manettes : un
-doigt sur la moitié gauche déplace alors la caméra et un doigt sur la moitié
-droite la tourne, chacun à partir de l'endroit touché, de la sensibilité voulue,
-et le pincement est coupé. *Coupe* ouvre autour de la caméra une bulle, de la
-portée voulue, qui montre l'intérieur des murs qu'elle traverse, couche par
-couche. Elle place aussi des plans de coupe et une boîte là où l'on touche le
-modèle, déplacés par les poignées posées sur la vue : un plan suit d'abord la
-surface touchée, puis se tourne en travers ou à plat. *Mesure* donne la distance
-entre deux endroits touchés : un bout se pose sur le coin ou l'arête à côté du
-doigt, se glisse pour être corrigé, et deux faces parallèles se mesurent
-d'équerre. *Notes* laisse une remarque sur le modèle, une épingle à l'endroit
-touché : c'est une ligne du texte du projet, gardée avec lui, ou elle reste sur
-l'appareil pour un modèle IFC. *Visite* parcourt le modèle à pied, à la hauteur
-des yeux voulue, avec les manettes ou avec le clavier et la souris, et
-*Traverser* laisse passer à travers les murs là où il n'y a pas de porte ;
+contient le texte du projet en [Voice Building Modeling](Language/README.fr.md)
+: chaque changement s'affiche en 3D, et les problèmes trouvés sont listés
+dessous. *Mettre en forme*, que *Enregistrer* fait aussi, écrit chaque ligne
+d'une seule façon et donne un guid IFC à chaque nouvel objet, et *Traduire*
+écrit le projet dans l'autre langue. *Exemples* contient aussi une maison à
+ossature de bois, détaillée de ses semelles à ses circuits électriques, la
+Maison sur la cascade de Frank Lloyd Wright, avec son site, son mobilier, sa
+structure de béton, ses tuyaux et ses câbles, en partie supposés, puis sept
+bâtiments inventés : une maison de plain-pied, un triplex, des maisons en
+rangée, une école, une tour à condos, une tour à bureaux en gros bois et un
+bâtiment industriel ; la liste à côté coupe la maison à un étage, ou de haut en
+bas pour montrer ses jonctions. *Ouvrir* prend un projet `.vbm` ou un modèle
+IFC, *Enregistrer* télécharge le texte de celui gardé sur l'appareil, *Exporter*
+donne le projet en modèle IFC pour un autre logiciel BIM, et *Claude* laisse
+[Claude modifier le projet](Connector/README.fr.md) pendant que la vue 3D suit.
+Sur la vue 3D, un doigt ou la souris tourne la caméra sur elle-même, deux doigts
+ou le bouton droit la font glisser, un pincement ou la molette l'approche, et le
+clavier la fait voler à travers tout. Les réglages sur la vue allument deux
+manettes : un doigt sur la moitié gauche déplace alors la caméra et un doigt sur
+la moitié droite la tourne, chacun à partir de l'endroit touché, de la
+sensibilité voulue, et le pincement est coupé. *Coupe* ouvre autour de la caméra
+une bulle, de la portée voulue, qui montre l'intérieur des murs qu'elle
+traverse, couche par couche. Elle place aussi des plans de coupe et une boîte là
+où l'on touche le modèle, déplacés par les poignées posées sur la vue : un plan
+suit d'abord la surface touchée, puis se tourne en travers ou à plat. *Mesure*
+donne la distance entre deux endroits touchés : un bout se pose sur le coin ou
+l'arête à côté du doigt, se glisse pour être corrigé, et deux faces parallèles
+se mesurent d'équerre. *Notes* laisse une remarque sur le modèle, une épingle à
+l'endroit touché : c'est une ligne du texte du projet, gardée avec lui, ou elle
+reste sur l'appareil pour un modèle IFC. *Visite* parcourt le modèle à pied, à
+la hauteur des yeux voulue, avec les manettes ou avec le clavier et la souris,
+et *Traverser* laisse passer à travers les murs là où il n'y a pas de porte ;
 toucher un élément montre ses données et ses couches, que l'on peut cacher une à
-une. *Visibilité* coche ce qui est montré, par genre, étage, couche ou type, et
-le bouton rond de chaque ligne la rend transparente ou la teinte. Elle montre
-aussi les grilles et les niveaux, avec les noms que le texte leur donne, et
-choisit comment les modèles sont dessinés : avec leurs matériaux, en simples
-couleurs, en lignes cachées, ou en filaire, à travers les surfaces. Pour une
-tablette ou un téléphone sur le même réseau, `npm run dev -- --host` donne une
-adresse à ouvrir sur l'appareil.
+une. *Matériaux* change l'aspect, la couleur, le fini et la pose d'un matériau,
+ou en ajoute un parmi près de 500, sans écrire une ligne. *Visibilité* coche ce
+qui est montré, par genre, étage, couche ou type, et le bouton rond de chaque
+ligne la rend transparente ou la teinte. Elle montre aussi les grilles et les
+niveaux, avec les noms que le texte leur donne, et choisit comment les modèles
+sont dessinés : avec leurs matériaux, en simples couleurs, en lignes cachées, ou
+en filaire, à travers les surfaces. Pour une tablette ou un téléphone sur le
+même réseau, `npm run dev -- --host` donne une adresse à ouvrir sur l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en
 WebAssembly (environ 110 Mo, une seule fois).
