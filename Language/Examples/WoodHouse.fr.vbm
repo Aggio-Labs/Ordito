@@ -259,12 +259,12 @@ type escalier EX (Perron de béton)
 # Les portes et les fenêtres.
 
 type porte P1 (Porte d'entrée isolée)
-    géométrie: 914 x 2083, embrasure 30, linteau 235
+    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés
     matériau: garniture
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type porte P2 (Porte-fenêtre de la cuisine)
-    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235
+    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -274,17 +274,17 @@ type porte P3 (Porte intérieure)
     propriétés: intérieure
 
 type fenêtre F1 (Fenêtre double)
-    géométrie: 1800 x 1400, allège 700, divisée en 2 x 1, cadre 60, embrasure 19, linteau 235
+    géométrie: 1800 x 1400, allège 700, divisée en 2 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type fenêtre F2 (Fenêtre à battants)
-    géométrie: 1200 x 1300, allège 800, divisée en 2 x 1, cadre 60, embrasure 19, linteau 235
+    géométrie: 1200 x 1300, allège 800, divisée en 2 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type fenêtre F3 (Fenêtre de cuisine et de salle de bains)
-    géométrie: 1000 x 1000, allège 1100, divisée en 1 x 1, cadre 60, embrasure 19, linteau 235
+    géométrie: 1000 x 1000, allège 1100, divisée en 1 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -647,7 +647,7 @@ au rdc
     solin SA-F-107 en SB, le long de A/2 décalé 50 ouest 900 sud et A/1 décalé 50 ouest 1200 nord, base 675; 3gD4xR9nM8xJypgPbc_bjz
     mur CR-1 en C2, de A/2 décalé 2100 est à B/2 décalé 58 ouest, centré sur l'axe, hauteur 2439; 2tmv9JL6B$ZskDOQdtDtkJ
     mur CR-2 en C2, de B/2 décalé 58 sud à B/3 décalé 173 sud, centré sur l'axe, hauteur 2439; 1QZVd0nMLe3TDThFaZoVmj
-        porte P-111 en P3, centrée à 3700, linteau 184; 1LsfZ91cuNPb1sxwuizfZi
+        porte P-111 en P3, centrée à 3700, linteau 184, montants doublés; 1LsfZ91cuNPb1sxwuizfZi
     mur CR-3 en C2, de C/2 décalé 58 sud à C/3 décalé 1024 sud, centré sur l'axe, hauteur 2439; 0MvSZEflvPYT5T0h0V9G72
     mur CR-4 en C1, de B/3 décalé 58 est 1024 sud à C/3 décalé 58 ouest 1024 sud, centré sur l'axe, hauteur 2439; 3QFpHhrJwCJzc$xFpho7Bt
         porte P-112 en P3, centrée à 467; 2Y2rsZLm7DJksz_zH9tZwV

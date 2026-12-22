@@ -11,9 +11,10 @@ export interface Panel {
     up: Range
 }
 
-/** The hole of an opening, with the height of its lintel when the text gives it. */
+/** The hole of an opening, with the height of its lintel when the text gives it, and whether its studs are doubled. */
 export interface FramedHole extends Panel {
     lintel?: Millimetres
+    doubled?: boolean
 }
 
 /** The parts of a framed layer. */
@@ -77,9 +78,10 @@ export function cutAround(face: Panel, taken: Panel[]): Panel[] {
 /**
  * Works out a framed layer, as a carpenter lays it out: a plate at the bottom and two at the top, a
  * stud at each step from the start of the wall and one at its end, and around each opening a stud
- * on each side, a lintel, and a sill under a window. The lintel is one piece as thick as a stud, unless
- * the text gives its height: it then rests on that stud, and a second one goes up beside it. Furring is
- * only its strips: the air goes up between them.
+ * on each side, a lintel, and a sill under a window. The lintel is one piece, as high as the text
+ * says, or as a stud is thick when it does not. Where the studs are doubled, the one against the
+ * opening stops under the lintel, which rests on it, and the other goes up beside them. Furring is only
+ * its strips: the air goes up between them.
  *
  * @param face - The whole face of the layer.
  * @param holes - The holes of the openings.
@@ -91,25 +93,33 @@ export function frameWall(face: Panel, holes: FramedHole[], studs: Studs): Frami
     const [bottom, top] = face.up
     const free = isFurring ? [bottom, top] : [bottom + width, top - 2 * width]
 
+    /** The ends of a lintel, which rests on the studs against the opening when they are doubled. */
+    const lintelOf = ({ along, doubled }: FramedHole): Range =>
+        doubled && !isFurring ? [along[0] - width, along[1] + width] : [...along]
+
     // The studs that hold something come first; a stud of the step gives way to them.
     const upright: Range[] = [
         [start, start + width],
         [end - width, end],
-        ...holes.flatMap(({ along, lintel }): Range[] => [
-            [along[0] - width, along[0]],
-            [along[1], along[1] + width],
-            ...(lintel === undefined
-                ? []
-                : ([
-                      [along[0] - 2 * width, along[0] - width],
-                      [along[1] + width, along[1] + 2 * width],
-                  ] as Range[])),
-        ]),
+        ...holes.flatMap((hole): Range[] => {
+            const [left, right] = lintelOf(hole)
+            return [
+                [left - width, left],
+                [right, right + width],
+            ]
+        }),
     ]
+    const carrying: Panel[] = holes
+        .filter((hole) => hole.doubled && !isFurring)
+        .flatMap(({ along, up }): Panel[] => [
+            { along: [along[0] - width, along[0]], up: [free[0], up[1]] },
+            { along: [along[1], along[1] + width], up: [free[0], up[1]] },
+        ])
+    const kept = [...upright, ...carrying.map((stud) => stud.along)]
     const steps: Range[] = []
     for (let at = start + studs.spacing; at < end - width; at += studs.spacing) {
         const stud: Range = [at - width / 2, at + width / 2]
-        if (!upright.some((other) => other[0] < stud[1] && other[1] > stud[0])) {
+        if (!kept.some((other) => other[0] < stud[1] && other[1] > stud[0])) {
             steps.push(stud)
         }
     }
@@ -119,13 +129,13 @@ export function frameWall(face: Panel, holes: FramedHole[], studs: Studs): Frami
         { along: [start, end], up: [top - 2 * width, top - width] },
         { along: [start, end], up: [top - width, top] },
     ]
-    const around: Panel[] = holes.flatMap(({ along, up, lintel }) => [
-        // A lintel with a height rests on the first stud of each side.
-        lintel === undefined
-            ? { along: [...along], up: [up[1], up[1] + width] }
-            : { along: [along[0] - width, along[1] + width], up: [up[1], Math.min(up[1] + lintel, free[1])] },
-        ...(up[0] - width > free[0] ? [{ along: [...along] as Range, up: [up[0] - width, up[0]] as Range }] : []),
-    ])
+    const around: Panel[] = holes.flatMap((hole) => {
+        const { along, up, lintel = width } = hole
+        return [
+            { along: lintelOf(hole), up: [up[1], Math.min(up[1] + lintel, free[1])] as Range },
+            ...(up[0] - width > free[0] ? [{ along: [...along] as Range, up: [up[0] - width, up[0]] as Range }] : []),
+        ]
+    })
     const standing = (along: Range): Panel => ({ along, up: [free[0], free[1]] })
 
     // Each piece is cut where another one, laid before it, already is: nothing is drawn twice.
@@ -140,7 +150,8 @@ export function frameWall(face: Panel, holes: FramedHole[], studs: Studs): Frami
             laid.push(...cutAround(held, [...holes, ...members, ...stepped]))
         }
     }
-    ;[...(isFurring ? [] : [...plates, ...around]), ...upright.map(standing)].forEach((piece) => lay(piece, members))
+    const pieces = [...(isFurring ? [] : [...plates, ...around, ...carrying]), ...upright.map(standing)]
+    pieces.forEach((piece) => lay(piece, members))
     steps.map(standing).forEach((piece) => lay(piece, stepped))
     return { members, studs: stepped, between: cutAround(face, [...holes, ...members, ...stepped]) }
 }

@@ -258,6 +258,7 @@ export default grammar({
                 $.round,
                 $.sill,
                 $.lintel,
+                $.doubled,
                 $.pitch,
                 $.overhang,
                 $.thickness,
@@ -337,6 +338,9 @@ export default grammar({
 
         // The height of the lintel over a door or a window.
         lintel: ($) => seq(word('linteau', 'lintel'), $.length),
+
+        // Two studs on each side of a door or a window, in place of one.
+        doubled: (_) => word('montants doublés', 'doubled studs'),
 
         pitch: ($) => seq(word('pente', 'pitch'), choice($.slope, $.length)),
 
@@ -428,6 +432,7 @@ export default grammar({
                 field('at', $.length),
                 optional(seq(',', $.sill)),
                 optional(seq(',', $.lintel)),
+                optional(seq(',', $.doubled)),
                 optional(seq(',', $.ifc_class)),
                 optional($.guid),
             ),

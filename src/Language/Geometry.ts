@@ -120,7 +120,8 @@ function buildWall(project: Project, palette: Palette, wall: Wall): THREE.Object
             ]
             const up: Range = [bottom, Math.min(height, bottom + openingType.height)]
             const lintel = opening.lintel ?? openingType.lintel
-            return along[1] > along[0] ? [{ opening, type: openingType, along, up, lintel }] : []
+            const doubled = opening.doubled ?? openingType.doubled
+            return along[1] > along[0] ? [{ opening, type: openingType, along, up, lintel, doubled }] : []
         })
         .sort((a, b) => a.along[0] - b.along[0])
 

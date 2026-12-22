@@ -143,6 +143,8 @@ export interface ObjectType {
     sill?: Millimetres
     /** The height of the lintel over a door or a window; the thickness of a stud when not written. */
     lintel?: Millimetres
+    /** Two studs on each side of a door or a window: one that carries its lintel, one beside it. */
+    doubled?: boolean
     /** The third measure of a size: the height of a piece of furniture. */
     third?: Millimetres
     /** The diameter of a round column. */
@@ -180,6 +182,8 @@ export interface Opening {
     sill?: Millimetres
     /** The height of its lintel, when not the one of its type. */
     lintel?: Millimetres
+    /** Its studs are doubled, even when those of its type are not. */
+    doubled?: boolean
     properties: Property[]
     guid?: string
     line: number
@@ -825,6 +829,7 @@ function readStatement(
                 at: lengthOf(field('at')),
                 sill: part('sill'),
                 lintel: part('lintel'),
+                doubled: node.namedChildren.some((child) => child.type === 'doubled') || undefined,
                 properties: [],
                 guid: guidOf(node),
                 line: node.startPosition.row,
@@ -907,6 +912,9 @@ function readTypeGeometry(node: Node, type: ObjectType): void {
                 break
             case 'lintel':
                 type.lintel = value
+                break
+            case 'doubled':
+                type.doubled = true
                 break
             case 'round':
                 type.round = value

@@ -28,6 +28,7 @@ interface DetailWords {
     inWall: string
     sill: string
     lintel: string
+    doubled: string
     pitch: string
     overhang: string
     ridge: string
@@ -518,6 +519,7 @@ const french: Words = {
         inWall: 'Dans le mur',
         sill: 'Allège',
         lintel: 'Linteau',
+        doubled: 'Montants doublés',
         pitch: 'Pente',
         overhang: 'Débord',
         ridge: 'Faîte',
@@ -863,6 +865,7 @@ const english: Words = {
         inWall: 'In the wall',
         sill: 'Sill',
         lintel: 'Lintel',
+        doubled: 'Doubled studs',
         pitch: 'Pitch',
         overhang: 'Overhang',
         ridge: 'Ridge',

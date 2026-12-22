@@ -159,7 +159,7 @@ void test('A lintel has its height, and one that does not fit is said', async ()
     const client = await claude(key)
     const change = (from: string, to: string): Promise<{ text: string }> =>
         call(client, 'edit_project', { edits: [{ old_text: from, new_text: to }] })
-    const fits = await change('centrée à 5750', 'centrée à 5750, linteau 286')
+    const fits = await change('centrée à 5750', 'centrée à 5750, linteau 286, montants doublés')
     assert.match(fits.text, /No problem found/)
     const high = await change('linteau 286', 'linteau 600')
     assert.match(high.text, /line \d+: lintelTooHigh \(F-101, sud\)/)

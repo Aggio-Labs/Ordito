@@ -46,7 +46,7 @@ type door P2 (Back door)
     properties: exterior, thermal transmittance 1.8 W/m²K
 
 type window F1 (Living room window)
-    geometry: 1500 x 1200, sill 900, lintel 235
+    geometry: 1500 x 1200, sill 900, lintel 235, doubled studs
     properties: exterior, thermal transmittance 1.22 W/m²K
 
 type window F2 (Kitchen window)
