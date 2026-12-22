@@ -201,6 +201,11 @@ interface Words {
     save: string
     saveHint: string
     notProject: string
+    export: string
+    exportHint: string
+    exported: (name: string, count: number, missing: string[]) => string
+    exportEmpty: string
+    exportFailed: (reason: string) => string
     projectOpen: (name: string) => string
     projectFine: (walls: number, openings: number, objects: number) => string
     projectProblems: (count: number) => string
@@ -288,6 +293,13 @@ const french: Words = {
     levelsHint: 'Couper la maison à un étage, ou de haut en bas pour voir ses jonctions',
     save: 'Enregistrer',
     saveHint: 'Enregistrer le texte du projet dans un fichier .vbm',
+    export: 'Exporter',
+    exportHint: 'Exporter le projet dans un fichier IFC, pour un autre logiciel BIM',
+    exported: (name, count, missing) =>
+        `${name} exporté : ${count} ${count > 1 ? 'objets' : 'objet'}` +
+        (missing.length > 0 ? `, sans ${missing.join(', ')}, à corriger dans le texte` : ''),
+    exportEmpty: "Il n'y a rien à exporter : le projet n'a pas encore d'objet.",
+    exportFailed: (reason) => `Le projet n'a pas pu être exporté : ${reason}`,
     notProject: "Ce fichier n'est ni un projet .vbm ni un IFC.",
     projectOpen: (name) => `${name} ouvert`,
     projectFine: (walls, openings, objects) =>
@@ -616,6 +628,7 @@ const french: Words = {
             missingPart: `il manque à ${first} ${partsFrench[second] ?? second}`,
             noContours: `le terrain ${first} n'a aucune courbe de niveau`,
             studsTooClose: `ces pièces se touchent : « ${first} »`,
+            unknownClass: `je ne peux pas exporter cet objet dans la classe ${first}`,
         }
         return `Ligne ${line} : ${sentences[code]}`
     },
@@ -647,6 +660,13 @@ const english: Words = {
     levelsHint: 'Cut the house at a level, or from top to bottom to see its joints',
     save: 'Save',
     saveHint: 'Save the text of the project in a .vbm file',
+    export: 'Export',
+    exportHint: 'Export the project to an IFC file, for another BIM tool',
+    exported: (name, count, missing) =>
+        `${name} exported: ${count} ${count > 1 ? 'objects' : 'object'}` +
+        (missing.length > 0 ? `, without ${missing.join(', ')}, to correct in the text` : ''),
+    exportEmpty: 'There is nothing to export: the project has no object yet.',
+    exportFailed: (reason) => `The project could not be exported: ${reason}`,
     notProject: 'This file is neither a .vbm project nor an IFC.',
     projectOpen: (name) => `${name} open`,
     projectFine: (walls, openings, objects) =>
@@ -974,6 +994,7 @@ const english: Words = {
             missingPart: `${first} is missing ${partsEnglish[second] ?? second}`,
             noContours: `the terrain ${first} has no contour line`,
             studsTooClose: `these pieces touch each other: "${first}"`,
+            unknownClass: `I cannot export this object in the class ${first}`,
         }
         return `Line ${line}: ${sentences[code]}`
     },

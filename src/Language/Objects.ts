@@ -275,8 +275,13 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
     return pieces.build(object.name)
 }
 
-// The points of places, or undefined when there are none or one is unknown.
-function pointsOf(project: Project, places: Place[] | undefined): Point[] | undefined {
+/**
+ * The points of places, or undefined when there are none or one is unknown.
+ *
+ * @param project - The project and its grids.
+ * @param places - The places.
+ */
+export function pointsOf(project: Project, places: Place[] | undefined): Point[] | undefined {
     const points = places?.map((place) => pointOf(project, place))
     return points && points.length > 0 && points.every((point) => point !== undefined) ? points : undefined
 }
@@ -306,8 +311,8 @@ function buildSlab(
     top: Millimetres,
 ): THREE.Object3D {
     const pieces = new Pieces()
-    const holes = object.voids.flatMap((places) => {
-        const points = pointsOf(drawing.project, places)
+    const holes = object.voids.flatMap((hole) => {
+        const points = pointsOf(drawing.project, hole.outline)
         return points ? [points] : []
     })
     const layers = type.layers.length > 0 ? type.layers : [undefined]

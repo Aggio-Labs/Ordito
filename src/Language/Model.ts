@@ -4,6 +4,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { Node, Tree } from 'web-tree-sitter'
+import { isAskable } from '../Ifc/Classes'
 import { colourOf, type Shade } from './Colours'
 
 /** A length, in millimetres. */
@@ -38,6 +39,7 @@ export interface Level {
     name: string
     text: string
     elevation: Millimetres
+    guid?: string
 }
 
 /** What a surface may look like. */
@@ -169,6 +171,8 @@ export interface ObjectType {
     material?: string
     second?: string
     properties: Property[]
+    /** The IFC class of its objects, when it is not the one of their kind. */
+    ifcClass?: string
     line: number
 }
 
@@ -185,6 +189,8 @@ export interface Opening {
     /** Its studs are doubled, even when those of its type are not. */
     doubled?: boolean
     properties: Property[]
+    /** Its IFC class, when it is not the one of its kind. */
+    ifcClass?: string
     guid?: string
     line: number
 }
@@ -206,6 +212,8 @@ export interface Wall {
     base: Millimetres
     openings: Opening[]
     properties: Property[]
+    /** Its IFC class, when it is not the one of its kind. */
+    ifcClass?: string
     guid?: string
     line: number
 }
@@ -252,6 +260,13 @@ export type ObjectKind =
 /** The species of a tree, by its shape. */
 export type Species = 'broadleaf' | 'conifer' | 'shrub'
 
+/** A hole through a slab. */
+export interface Void {
+    name: string
+    outline: Place[]
+    guid?: string
+}
+
 /** A line of equal height of a terrain. */
 export interface Contour {
     elevation: Millimetres
@@ -286,9 +301,11 @@ export interface PlacedObject {
     joists?: [string, string]
     /** The step between the pieces laid along its path. */
     every?: Millimetres
-    voids: Place[][]
+    voids: Void[]
     contours: Contour[]
     properties: Property[]
+    /** Its IFC class, when it is not the one of its kind. */
+    ifcClass?: string
     guid?: string
     line: number
 }
@@ -296,6 +313,8 @@ export interface PlacedObject {
 /** The project a .vbm file describes. */
 export interface Project {
     name: string
+    guid?: string
+    building?: { name: string; guid?: string }
     language: 'fr' | 'en'
     grids: Grid[]
     levels: Level[]
@@ -327,6 +346,7 @@ export type ProblemCode =
     | 'missingPart'
     | 'noContours'
     | 'studsTooClose'
+    | 'unknownClass'
 
 /** A problem found by the check, on a line of the text (from 0). */
 export interface Problem {
@@ -642,6 +662,10 @@ function readStatement(
         case 'project':
             project.name = textOf(field('text'))
             project.language = field('language')?.text === 'in English' ? 'en' : 'fr'
+            project.guid = guidOf(node)
+            return undefined
+        case 'building':
+            project.building = { name: textOf(field('text')), guid: guidOf(node) }
             return undefined
         case 'grid':
             project.grids.push({
@@ -655,6 +679,7 @@ function readStatement(
                 name: field('name')?.text ?? '',
                 text: textOf(field('text')),
                 elevation: lengthOf(field('elevation')),
+                guid: guidOf(node),
             })
             return undefined
         case 'material': {
@@ -684,6 +709,7 @@ function readStatement(
                 text: textOf(field('text')),
                 layers: [],
                 properties: [],
+                ifcClass: classOf(node),
                 line: node.startPosition.row,
             }
             project.types.push(type)
@@ -807,6 +833,7 @@ function readStatement(
                 height: top?.childForFieldName('height') ? lengthOf(top.childForFieldName('height')) : undefined,
                 openings: [],
                 properties: [],
+                ifcClass: classOf(node),
                 guid: guidOf(node),
                 line: node.startPosition.row,
             }
@@ -831,6 +858,7 @@ function readStatement(
                 lintel: part('lintel'),
                 doubled: node.namedChildren.some((child) => child.type === 'doubled') || undefined,
                 properties: [],
+                ifcClass: classOf(node),
                 guid: guidOf(node),
                 line: node.startPosition.row,
             }
@@ -879,7 +907,11 @@ function readStatement(
                 return undefined
             }
             const outline = node.namedChildren.find((child) => child.type === 'outline')
-            slab.voids.push(outline ? placesOf(outline) : [])
+            slab.voids.push({
+                name: field('name')?.text ?? '',
+                outline: outline ? placesOf(outline) : [],
+                guid: guidOf(node),
+            })
             return undefined
         }
         case 'contour': {
@@ -968,6 +1000,7 @@ function readObject(node: Node, level: string): PlacedObject {
         voids: [],
         contours: [],
         properties: [],
+        ifcClass: classOf(node),
         guid: guidOf(node),
         line: node.startPosition.row,
     }
@@ -1074,6 +1107,15 @@ function checkReferences(
         }
     }
 
+    const askedClass = (item: { ifcClass?: string; line: number; kind?: string }): void => {
+        const isOpening = item.kind === 'door' || item.kind === 'window'
+        if (item.ifcClass !== undefined && !isAskable(item.ifcClass, isOpening)) {
+            report('unknownClass', lineNode(item.line), item.ifcClass)
+        }
+    }
+    const { types: allTypes, walls: allWalls, objects } = project
+    ;[...allTypes, ...allWalls, ...allWalls.flatMap((wall) => wall.openings), ...objects].forEach(askedClass)
+
     for (const type of project.types) {
         material(type.material, type.line)
         material(type.second, type.line)
@@ -1174,7 +1216,7 @@ function checkReferences(
             }
         }
         const places = [object.from, object.to, object.place].filter((place) => place !== undefined)
-        const lists = [object.outline ?? [], object.along ?? [], ...object.voids]
+        const lists = [object.outline ?? [], object.along ?? [], ...object.voids.map((hole) => hole.outline)]
         for (const place of [...places, ...lists.flat(), ...object.contours.flatMap((contour) => contour.points)]) {
             point(place, node)
             if (place.up !== 0 && !risingKinds.has(object.kind)) {
@@ -1329,6 +1371,11 @@ function textOf(node: Node | null): string {
 /** The guid written at the end of a line, after its semicolon. */
 function guidOf(node: Node): string | undefined {
     return node.namedChildren.find((child) => child.type === 'guid')?.childForFieldName('value')?.text
+}
+
+/** The IFC class written at the end of a line, in place of the one of its kind. */
+function classOf(node: Node): string | undefined {
+    return node.namedChildren.find((child) => child.type === 'ifc_class')?.childForFieldName('class')?.text
 }
 
 /** The properties of a line `propriétés:`, in its own words. */

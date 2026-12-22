@@ -47,7 +47,8 @@ export class Pieces {
 
     /**
      * Puts the pieces together in an object; each mesh keeps its layer in `userData.layer`, and
-     * `userData.isEnclosed`, by which Visibility.ts draws it only when something shows it.
+     * `userData.isEnclosed`, by which Visibility.ts draws it only when something shows it, and the number
+     * of corners of each piece in `userData.pieces`, by which the export tells them apart.
      *
      * @param name - The name of the object.
      */
@@ -56,6 +57,7 @@ export class Pieces {
         object.name = name
         for (const { material, layer, isEnclosed, shapes } of this.groups) {
             const mesh = new THREE.Mesh(mergeGeometries(shapes), material)
+            mesh.userData.pieces = shapes.map((shape) => shape.getAttribute('position').count)
             shapes.forEach((shape) => shape.dispose())
             mesh.name = name
             mesh.castShadow = !material.transparent

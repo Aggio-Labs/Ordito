@@ -1138,6 +1138,14 @@ input.tint:not(.chosen)::-moz-color-swatch {
 
 /* A narrow screen, a phone held upright: the pane above the view, and the bar wraps */
 
+/* A tablet held sideways: the buttons are closer, on one row. */
+@media (width <= 80rem) {
+    .bar .button {
+        padding: 0 0.65rem;
+        white-space: nowrap;
+    }
+}
+
 /* A tablet held upright: the buttons that do not fit go on a second row. */
 @media (width <= 70rem) {
     .bar {

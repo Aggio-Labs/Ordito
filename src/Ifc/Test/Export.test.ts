@@ -1,0 +1,138 @@
+// Export.test.ts - tries the export to IFC on the example projects: opens each model with web-ifc,
+// as another tool would, and checks what is in it and that its guids stay the same (npm run ifc:test)
+// Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { after, test } from 'node:test'
+import { createServer } from 'vite'
+import * as WebIfc from 'web-ifc'
+import { Language, Parser } from 'web-tree-sitter'
+import type { exportIfc, IfcModel } from '../Export'
+import type { read } from '../../Language/Model'
+
+// The textures are drawn on a canvas, which only a browser has: the export does not use them.
+Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => null }) } })
+
+const root = new URL('../../../', import.meta.url)
+// Vite reads the code of the application as the page does.
+const server = await createServer({
+    root: root.pathname,
+    configFile: false,
+    server: { middlewareMode: true, ws: false },
+    appType: 'custom',
+    logLevel: 'error',
+})
+after(() => server.close())
+const model = (await server.ssrLoadModule('/src/Language/Model.ts')) as { read: typeof read }
+const exporter = (await server.ssrLoadModule('/src/Ifc/Export.ts')) as { exportIfc: typeof exportIfc }
+
+await Parser.init()
+const parser = new Parser()
+parser.setLanguage(await Language.load(new URL('public/tree-sitter-vbm.wasm', root).pathname))
+
+const api = new WebIfc.IfcAPI()
+await api.Init()
+
+/** The text of an example. */
+const example = (name: string): Promise<string> =>
+    readFile(new URL(`Language/Examples/${name}.vbm`, root), 'utf8').then((text) => text.replaceAll('\r\n', '\n'))
+
+// Exports the project of a text, always at the same date.
+function exported(source: string): IfcModel {
+    const tree = parser.parse(source)
+    assert.ok(tree)
+    return exporter.exportIfc(model.read(tree).project, 'test.ifc', new Date(0))
+}
+
+// The guids of a model, each with its class and its name.
+function guidsOf(text: string): Map<string, string> {
+    const lines = [...text.matchAll(/^#\d+=(IFC\w+)\('([0-3][\w$]{21})',\$,('(?:[^']|'')*'|\$)/gm)]
+    const guids = new Map(lines.map(([, entity, guid, name]) => [guid, `${entity} ${name}`]))
+    assert.equal(guids.size, lines.length, 'each guid is used once')
+    return guids
+}
+
+// How many lines of a class a model has, once opened by web-ifc.
+function countIn(text: string, ...types: number[]): number[] {
+    const id = api.OpenModel(new TextEncoder().encode(text))
+    const counts = types.map((type) => api.GetLineIDsWithType(id, type).size())
+    api.CloseModel(id)
+    return counts
+}
+
+void test('the examples open in another reader, with every object', async () => {
+    const wanted = {
+        SmallHouse: { walls: 4, doors: 2, windows: 3, storeys: 2 },
+        WoodHouse: { walls: 50, doors: 8, windows: 15, storeys: 4 },
+        Fallingwater: { walls: 23, doors: 9, windows: 2, storeys: 6 },
+    }
+    for (const [name, { walls, doors, windows, storeys }] of Object.entries(wanted)) {
+        const { text, missing } = exported(await example(`${name}.fr`))
+        assert.deepEqual(missing, [], name)
+        const counts = countIn(
+            text,
+            ...[WebIfc.IFCWALL, WebIfc.IFCDOOR, WebIfc.IFCWINDOW, WebIfc.IFCOPENINGELEMENT, WebIfc.IFCBUILDINGSTOREY],
+        )
+        const [foundWalls, foundDoors, foundWindows, openings, foundStoreys] = counts
+        assert.deepEqual([foundWalls, foundDoors, foundWindows, foundStoreys], [walls, doors, windows, storeys], name)
+        assert.ok(openings >= doors + windows, name)
+    }
+})
+
+void test('a guid is the same at each export, in French and in English', async () => {
+    for (const name of ['SmallHouse', 'WoodHouse', 'Fallingwater']) {
+        const [french, english] = [await example(`${name}.fr`), await example(`${name}.en`)]
+        assert.equal(exported(french).text, exported(french).text)
+        // What says that things are made of a material without a name is known by its words, which are translated.
+        const [ours, theirs] = [french, english].map((source) =>
+            [...guidsOf(exported(source).text)]
+                .filter(([, name]) => !name.startsWith('IFCRELASSOCIATESMATERIAL'))
+                .map(([guid]) => guid)
+                .sort(),
+        )
+        assert.deepEqual(ours, theirs, name)
+    }
+})
+
+void test('the guids of the text are those of the model', async () => {
+    const source = await example('WoodHouse.fr')
+    const guids = guidsOf(exported(source).text)
+    const written = [...source.matchAll(/; ([0-3][\w$]{21})$/gm)].map(([, guid]) => guid)
+    assert.ok(written.length > 300)
+    assert.deepEqual(
+        written.filter((guid) => !guids.has(guid)),
+        [],
+    )
+})
+
+void test('a change leaves the guids of the rest as they were', async () => {
+    const source = await example('SmallHouse.fr')
+    const before = guidsOf(exported(source).text)
+    const longer = source.replace('B à x 10000', 'B à x 12000')
+    assert.notEqual(longer, source)
+    const after = guidsOf(exported(longer).text)
+    const named = [...before].filter(([, name]) => /^IFC(WALL|DOOR|WINDOW|SLAB|ROOF|WALLTYPE) /.test(name))
+    assert.ok(named.length > 10)
+    for (const [guid, name] of named) {
+        assert.equal(after.get(guid), name)
+    }
+})
+
+void test('a line may ask for its class, and a guid copied is replaced', () => {
+    const wall = (name: string, end: string): string =>
+        `    wall ${name} of M, from A/1 to B/1, height 2400${end}; 2Tgm86dQDbijTx4Hb9xMwh`
+    const { text, count } = exported(
+        [
+            "project (Client's café), in English",
+            'grids\n    A at x 0\n    B at x 4000\n    1 at y 0\n    2 at y 3000',
+            'levels\n    rdc (Ground) at 0',
+            'type wall M (Glass)\n    layers, from the outside in\n        24 finish (Glass)\n    properties: exterior',
+            `on rdc\n${wall('one', '')}\n${wall('two', ', IFC class IfcCurtainWall')}\n`,
+        ].join('\n'),
+    )
+    assert.equal(count, 2)
+    assert.deepEqual(countIn(text, WebIfc.IFCWALL, WebIfc.IFCCURTAINWALL, WebIfc.IFCCURTAINWALLTYPE), [1, 1, 1])
+    assert.match(text, /IFCPROJECT\('[^']+',\$,'Client''s caf\\X2\\00E9\\X0\\'/)
+    assert.match(guidsOf(text).get('2Tgm86dQDbijTx4Hb9xMwh') ?? '', /'one'/)
+})
