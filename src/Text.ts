@@ -267,6 +267,8 @@ const partsFrench: Record<string, string> = {
     type: 'son type ou son matériau (en)',
     joists: 'le sens de ses solives (solives de, à)',
     every: 'son espacement (aux)',
+    descent: 'sa pente (pente 4/12 vers le nord)',
+    foot: 'la hauteur de son pied (pied à)',
 }
 
 /** The parts an object may miss, in English. */
@@ -281,6 +283,8 @@ const partsEnglish: Record<string, string> = {
     type: 'its type or material (of)',
     joists: 'which way its joists run (joists from, to)',
     every: 'its spacing (every)',
+    descent: 'its pitch (pitch 4/12 down to the north)',
+    foot: 'the height of its foot (foot at)',
 }
 
 const french: Words = {
@@ -359,6 +363,7 @@ const french: Words = {
             parapet: 'Parapets',
             column: 'Poteaux',
             beam: 'Poutres',
+            slope: 'Versants',
             stair: 'Escaliers',
             footing: 'Semelles',
             plate: 'Lisses',
@@ -413,6 +418,7 @@ const french: Words = {
             parapet: 'Parapet',
             column: 'Poteau',
             beam: 'Poutre',
+            slope: 'Versant',
             stair: 'Escalier',
             furniture: 'Meuble',
             mass: 'Massif',
@@ -560,6 +566,7 @@ const french: Words = {
             parapet: 'Parapet',
             column: 'Poteau',
             beam: 'Poutre',
+            slope: 'Versant',
             stair: 'Escalier',
             furniture: 'Meuble',
             mass: 'Massif',
@@ -648,6 +655,8 @@ const french: Words = {
             unknownType: `le type ${first} n'existe pas`,
             wrongType: `le type ${first} n'est pas du bon genre`,
             unknownWall: `le mur ${first} n'existe pas`,
+            unknownSlope: `le versant ${first} n'existe pas`,
+            noSlopeAbove: `aucun des versants nommés ne passe au-dessus du mur ${first}`,
             misplaced: `cette ligne n'est pas à sa place ici : « ${first} »`,
             emptyWall: `le mur ${first} a une longueur nulle`,
             openingOutside: `${first} dépasse du mur ${second}`,
@@ -740,6 +749,7 @@ const english: Words = {
             parapet: 'Parapets',
             column: 'Columns',
             beam: 'Beams',
+            slope: 'Slopes',
             stair: 'Stairs',
             footing: 'Footings',
             plate: 'Plates',
@@ -794,6 +804,7 @@ const english: Words = {
             parapet: 'Parapet',
             column: 'Column',
             beam: 'Beam',
+            slope: 'Slope',
             stair: 'Stair',
             furniture: 'Furniture',
             mass: 'Mass',
@@ -940,6 +951,7 @@ const english: Words = {
             parapet: 'Parapet',
             column: 'Column',
             beam: 'Beam',
+            slope: 'Slope',
             stair: 'Stair',
             furniture: 'Furniture',
             mass: 'Mass',
@@ -1028,6 +1040,8 @@ const english: Words = {
             unknownType: `there is no type ${first}`,
             wrongType: `the type ${first} is not of the right kind`,
             unknownWall: `there is no wall ${first}`,
+            unknownSlope: `there is no slope ${first}`,
+            noSlopeAbove: `none of the slopes named passes over the wall ${first}`,
             misplaced: `this line is not in its place here: "${first}"`,
             emptyWall: `the wall ${first} has no length`,
             openingOutside: `${first} goes past the wall ${second}`,
