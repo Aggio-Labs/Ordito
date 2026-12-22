@@ -103,8 +103,12 @@ interface Words {
     exampleHint: string
     smallHouse: string
     fallingwater: string
+    woodHouse: string
     levels: string
     levelsAll: string
+    section: string
+    sectionNorth: string
+    sectionEast: string
     levelsHint: string
     save: string
     saveHint: string
@@ -150,6 +154,8 @@ const partsFrench: Record<string, string> = {
     steps: 'son nombre de marches',
     size: 'ses dimensions',
     type: 'son type ou son matériau (en)',
+    joists: 'le sens de ses solives (solives de, à)',
+    every: 'son espacement (aux)',
 }
 
 /** The parts an object may miss, in English. */
@@ -162,6 +168,8 @@ const partsEnglish: Record<string, string> = {
     steps: 'its number of steps',
     size: 'its size',
     type: 'its type or material (of)',
+    joists: 'which way its joists run (joists from, to)',
+    every: 'its spacing (every)',
 }
 
 const french: Words = {
@@ -181,9 +189,13 @@ const french: Words = {
     exampleHint: "Remplacer le texte par un projet d'exemple",
     smallHouse: 'Petite maison',
     fallingwater: 'Maison sur la cascade',
+    woodHouse: 'Maison à ossature de bois',
     levels: 'Étages',
     levelsAll: 'Tous les étages',
-    levelsHint: "Couper la maison à un étage, pour voir les pièces d'en haut",
+    section: 'Position',
+    sectionNorth: 'Coupe vers le nord',
+    sectionEast: "Coupe vers l'est",
+    levelsHint: 'Couper la maison à un étage, ou de haut en bas pour voir ses jonctions',
     save: 'Enregistrer',
     saveHint: 'Enregistrer le texte du projet dans un fichier .vbm',
     notProject: "Ce fichier n'est ni un projet .vbm ni un IFC.",
@@ -229,6 +241,14 @@ const french: Words = {
             rock: 'Rocher',
             tree: 'Arbre',
             woods: 'Boisé',
+            footing: 'Semelle',
+            plate: 'Lisse',
+            flashing: 'Solin',
+            anchor: 'Ancrage',
+            pipe: 'Tuyau',
+            duct: 'Conduit',
+            cable: 'Câble',
+            device: 'Appareil',
         },
     },
     walk: 'Visite',
@@ -297,6 +317,14 @@ const french: Words = {
             rock: 'Rocher',
             tree: 'Arbre',
             woods: 'Boisé',
+            footing: 'Semelle',
+            plate: 'Lisse',
+            flashing: 'Solin',
+            anchor: 'Ancrage',
+            pipe: 'Tuyau',
+            duct: 'Conduit',
+            cable: 'Câble',
+            device: 'Appareil',
         },
         type: 'Type',
         level: 'Niveau',
@@ -306,7 +334,7 @@ const french: Words = {
         thickness: 'Épaisseur',
         path: 'Tracé',
         axis: "Sur l'axe",
-        justify: { exterior: 'face extérieure', interior: 'face intérieure', centre: 'centre' },
+        justify: { exterior: 'face extérieure', interior: 'face intérieure', centre: 'centre', structure: 'structure' },
         inWall: 'Dans le mur',
         sill: 'Allège',
         pitch: 'Pente',
@@ -374,7 +402,7 @@ const french: Words = {
             unknownColour: `je ne connais pas la couleur ${first}`,
             missingPart: `il manque à ${first} ${partsFrench[second] ?? second}`,
             noContours: `le terrain ${first} n'a aucune courbe de niveau`,
-            studsTooClose: `ces montants se touchent : « ${first} »`,
+            studsTooClose: `ces pièces se touchent : « ${first} »`,
         }
         return `Ligne ${line} : ${sentences[code]}`
     },
@@ -397,9 +425,13 @@ const english: Words = {
     exampleHint: 'Replace the text with an example project',
     smallHouse: 'Small house',
     fallingwater: 'Fallingwater',
+    woodHouse: 'Wood-frame house',
     levels: 'Levels',
     levelsAll: 'All levels',
-    levelsHint: 'Cut the house at a level, to see its rooms from above',
+    section: 'Position',
+    sectionNorth: 'Section looking north',
+    sectionEast: 'Section looking east',
+    levelsHint: 'Cut the house at a level, or from top to bottom to see its joints',
     save: 'Save',
     saveHint: 'Save the text of the project in a .vbm file',
     notProject: 'This file is neither a .vbm project nor an IFC.',
@@ -445,6 +477,14 @@ const english: Words = {
             rock: 'Rock',
             tree: 'Tree',
             woods: 'Woods',
+            footing: 'Footing',
+            plate: 'Plate',
+            flashing: 'Flashing',
+            anchor: 'Anchor',
+            pipe: 'Pipe',
+            duct: 'Duct',
+            cable: 'Cable',
+            device: 'Device',
         },
     },
     walk: 'Walk',
@@ -513,6 +553,14 @@ const english: Words = {
             rock: 'Rock',
             tree: 'Tree',
             woods: 'Woods',
+            footing: 'Footing',
+            plate: 'Plate',
+            flashing: 'Flashing',
+            anchor: 'Anchor',
+            pipe: 'Pipe',
+            duct: 'Duct',
+            cable: 'Cable',
+            device: 'Device',
         },
         type: 'Type',
         level: 'Level',
@@ -522,7 +570,7 @@ const english: Words = {
         thickness: 'Thickness',
         path: 'Path',
         axis: 'On the axis',
-        justify: { exterior: 'exterior face', interior: 'interior face', centre: 'centre' },
+        justify: { exterior: 'exterior face', interior: 'interior face', centre: 'centre', structure: 'structure' },
         inWall: 'In the wall',
         sill: 'Sill',
         pitch: 'Pitch',
@@ -590,7 +638,7 @@ const english: Words = {
             unknownColour: `I do not know the colour ${first}`,
             missingPart: `${first} is missing ${partsEnglish[second] ?? second}`,
             noContours: `the terrain ${first} has no contour line`,
-            studsTooClose: `these studs touch each other: "${first}"`,
+            studsTooClose: `these pieces touch each other: "${first}"`,
         }
         return `Line ${line}: ${sentences[code]}`
     },

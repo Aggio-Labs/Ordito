@@ -150,6 +150,31 @@ export function box(frame: THREE.Matrix4, along: Range, across: Range, up: Range
 }
 
 /**
+ * A flat shape pushed along a line: the member of a truss, the layer of a gable.
+ *
+ * @param points - The points around the shape, which is convex.
+ * @param by - Which way it is pushed, and how far.
+ */
+export function push(points: THREE.Vector3[], by: THREE.Vector3): THREE.BufferGeometry {
+    const far = points.map((point) => point.clone().add(by))
+    const positions: number[] = []
+    const face = (...corners: THREE.Vector3[]): void => corners.forEach(({ x, y, z }) => positions.push(x, y, z))
+    for (let index = 0; index < points.length; index++) {
+        const next = (index + 1) % points.length
+        face(points[index], points[next], far[next])
+        face(points[index], far[next], far[index])
+        if (index > 0 && next > 0) {
+            face(points[0], points[next], points[index])
+            face(far[0], far[index], far[next])
+        }
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    geometry.computeVertexNormals()
+    return geometry
+}
+
+/**
  * A box whose two ends along its frame are cut at an angle, as the layers of a wall at a corner.
  *
  * @param frame - The frame the box is in.

@@ -20,6 +20,8 @@ export interface Place {
     grids: string[]
     east: Millimetres
     north: Millimetres
+    /** How far above the level it is, for what runs from one height to another. */
+    up: Millimetres
     /** The place as it is written. */
     text: string
 }
@@ -62,7 +64,7 @@ export interface Material {
     line: number
 }
 
-/** A layer of a wall type, from the exterior to the interior, or of a slab type, from the top down. */
+/** A layer of a wall type, from the exterior to the interior, or of a slab or a roof type, from the top down. */
 export interface Layer {
     thickness: Millimetres
     role: string
@@ -76,10 +78,14 @@ export interface Layer {
     between?: Layer
 }
 
-/** The studs of a framed layer: their thickness, and the step from one to the next. */
+/** The studs, the joists or the trusses of a framed layer: their thickness, and the step from one to the next. */
 export interface Studs {
     width: Millimetres
     spacing: Millimetres
+    /** Strips laid side by side, with no plate, lintel or header. */
+    isFurring: boolean
+    /** The height of the lintels over the openings, held by a stud on each side; one as thick as a stud when unsaid. */
+    lintel?: Millimetres
 }
 
 /** A property of an object, in the words of its text; one with no value is a plain word (*porteur*). */
@@ -90,7 +96,22 @@ export interface Property {
 
 /** The kinds of objects that have a type. */
 export type TypeKind =
-    'wall' | 'door' | 'window' | 'glazing' | 'slab' | 'parapet' | 'column' | 'beam' | 'stair' | 'furniture'
+    | 'wall'
+    | 'door'
+    | 'window'
+    | 'roof'
+    | 'glazing'
+    | 'slab'
+    | 'parapet'
+    | 'column'
+    | 'beam'
+    | 'stair'
+    | 'furniture'
+    | RunKind
+    | 'device'
+
+/** The kinds of objects laid along a path: those of the structure and of the joints, then those of the networks. */
+export type RunKind = 'footing' | 'plate' | 'flashing' | 'anchor' | 'pipe' | 'duct' | 'cable'
 
 /** The shapes of furniture Ordito draws. */
 export type FurnitureShape =
@@ -137,6 +158,12 @@ export interface ObjectType {
     shape?: FurnitureShape
     /** A stair hung from above by rods. */
     hanging?: boolean
+    /** The thickness of the boards that line the hole of an opening. */
+    lining?: Millimetres
+    /** The thickness of the two boards that hold a stair. */
+    stringers?: Millimetres
+    /** How high the trusses of a roof are at the face of the walls. */
+    heel?: Millimetres
     material?: string
     second?: string
     properties: Property[]
@@ -156,8 +183,8 @@ export interface Opening {
     line: number
 }
 
-/** Which part of a wall follows its path. */
-export type Justify = 'exterior' | 'interior' | 'centre'
+/** Which part of a wall follows its path; `structure` is the exterior face of its first structural layer. */
+export type Justify = 'exterior' | 'interior' | 'centre' | 'structure'
 
 /** A wall placed on a level. */
 export interface Wall {
@@ -181,6 +208,10 @@ export interface Wall {
 export interface Roof {
     name: string
     level: string
+    /** Its type, which gives its layers and its trusses; one without is a solid of its thickness. */
+    type?: string
+    /** The type of the walls that close its two ends. */
+    gables?: string
     walls: string[]
     ridgeFrom: string
     ridgeTo: string
@@ -209,6 +240,8 @@ export type ObjectKind =
     | 'rock'
     | 'tree'
     | 'woods'
+    | RunKind
+    | 'device'
 
 /** The species of a tree, by its shape. */
 export type Species = 'broadleaf' | 'conifer' | 'shrub'
@@ -243,6 +276,10 @@ export interface PlacedObject {
     trees?: number
     species?: Species
     size?: [Millimetres, Millimetres, Millimetres]
+    /** The two grids the joists of a slab run between. */
+    joists?: [string, string]
+    /** The step between the pieces laid along its path. */
+    every?: Millimetres
     voids: Place[][]
     contours: Contour[]
     properties: Property[]
@@ -300,6 +337,33 @@ export interface Reading {
     problems: Problem[]
 }
 
+/** The kinds laid along a path, and the devices, by their words in either language. */
+const laidKinds: Record<string, RunKind | 'device'> = {
+    semelle: 'footing',
+    footing: 'footing',
+    lisse: 'plate',
+    plate: 'plate',
+    solin: 'flashing',
+    flashing: 'flashing',
+    ancrage: 'anchor',
+    anchor: 'anchor',
+    tuyau: 'pipe',
+    pipe: 'pipe',
+    conduit: 'duct',
+    duct: 'duct',
+    câble: 'cable',
+    cable: 'cable',
+    appareil: 'device',
+    device: 'device',
+}
+
+/** The word of the pieces of a framed layer, by the kind of type it is in. */
+const framedWords: Partial<Record<TypeKind, RegExp>> = {
+    wall: /montants|studs|fourrures|furring/,
+    slab: /solives|joists|fourrures|furring/,
+    roof: /fermes|trusses/,
+}
+
 /** The kinds of objects, by their words in either language. */
 const kinds: Record<string, TypeKind> = {
     mur: 'wall',
@@ -321,6 +385,9 @@ const kinds: Record<string, TypeKind> = {
     stair: 'stair',
     meuble: 'furniture',
     furniture: 'furniture',
+    toit: 'roof',
+    roof: 'roof',
+    ...laidKinds,
 }
 
 /** The kinds of objects that are not walls, openings or roofs, by their words in either language. */
@@ -351,29 +418,63 @@ const objectKinds: Record<string, ObjectKind> = {
     tree: 'tree',
     boisé: 'woods',
     woods: 'woods',
+    ...laidKinds,
 }
 
 /** The parts each kind cannot do without; `top` is a top level or a height. */
-const neededParts: Record<ObjectKind, ('outline' | 'along' | 'path' | 'place' | 'top' | 'steps' | 'size' | 'type')[]> =
-    {
-        glazing: ['type', 'along', 'top'],
-        slab: ['type', 'outline'],
-        parapet: ['type', 'along'],
-        column: ['type', 'place', 'top'],
-        beam: ['type', 'path'],
-        stair: ['type', 'path', 'top', 'steps'],
-        furniture: ['type', 'place'],
-        mass: ['type', 'outline', 'top'],
-        terrain: ['type', 'outline'],
-        water: ['type', 'outline'],
-        waterfall: ['type', 'along', 'top'],
-        rock: ['type', 'place', 'size'],
-        tree: ['place', 'top'],
-        woods: ['outline', 'top'],
-    }
+const neededParts: Record<
+    ObjectKind,
+    ('outline' | 'along' | 'path' | 'place' | 'top' | 'steps' | 'size' | 'type' | 'every')[]
+> = {
+    glazing: ['type', 'along', 'top'],
+    slab: ['type', 'outline'],
+    parapet: ['type', 'along'],
+    column: ['type', 'place', 'top'],
+    beam: ['type', 'path'],
+    stair: ['type', 'path', 'top', 'steps'],
+    furniture: ['type', 'place'],
+    mass: ['type', 'outline', 'top'],
+    terrain: ['type', 'outline'],
+    water: ['type', 'outline'],
+    waterfall: ['type', 'along', 'top'],
+    rock: ['type', 'place', 'size'],
+    tree: ['place', 'top'],
+    woods: ['outline', 'top'],
+    footing: ['type', 'along'],
+    plate: ['type', 'along'],
+    flashing: ['type', 'along'],
+    anchor: ['type', 'along', 'every'],
+    pipe: ['type', 'along'],
+    duct: ['type', 'along'],
+    cable: ['type', 'along'],
+    device: ['type', 'place'],
+}
 
 /** The kinds that name a type; the others name a material. */
-const typedKinds = new Set<ObjectKind>(['glazing', 'slab', 'parapet', 'column', 'beam', 'stair', 'furniture'])
+const typedKinds = new Set<ObjectKind>([
+    'glazing',
+    'slab',
+    'parapet',
+    'column',
+    'beam',
+    'stair',
+    'furniture',
+    ...Object.values(laidKinds),
+])
+
+/** The measures the type of a run needs, any of them. */
+const runSizes: Record<RunKind, ('width' | 'round')[]> = {
+    footing: ['width'],
+    plate: ['width'],
+    flashing: ['width'],
+    anchor: ['width'],
+    pipe: ['round'],
+    duct: ['width', 'round'],
+    cable: ['round'],
+}
+
+/** The kinds that run from one height to another. */
+const risingKinds = new Set<ObjectKind>(['pipe', 'duct', 'cable'])
 
 /** The looks of a material, by their words in either language. */
 const looks: Record<string, Look> = {
@@ -604,19 +705,28 @@ function readStatement(
             if (studs) {
                 const width = lengthOf(studs.childForFieldName('width'))
                 const spacing = lengthOf(studs.childForFieldName('spacing'))
-                if (type.kind !== 'wall') {
+                const lintel = studs.childForFieldName('lintel')
+                if (!framedWords[type.kind]?.test(studs.text)) {
                     report('misplaced', studs, studs.text)
                 } else if (width <= 0 || spacing <= width) {
                     report('studsTooClose', studs, studs.text)
                 } else {
-                    layer.studs = { width, spacing }
+                    layer.studs = {
+                        width,
+                        spacing,
+                        isFurring: /fourrures|furring/.test(studs.text),
+                        lintel: lintel ? lengthOf(lintel) : undefined,
+                    }
                 }
             }
             return layer
         }
         case 'between': {
             const layer = parentType === 'layer' ? (parent?.object as Layer | undefined) : undefined
-            if (!layer || !parent?.node.namedChildren.some((child) => child.type === 'studs')) {
+            const studs = parent?.node.namedChildren.find((child) => child.type === 'studs')
+            // `entre les solives` goes under `solives`: both lines say the same word.
+            const word = field('kind')?.text.split(' ').pop() ?? ''
+            if (!layer || !studs?.text.startsWith(word)) {
                 report('misplaced', node, node.text)
                 return undefined
             }
@@ -725,6 +835,8 @@ function readStatement(
             const roof: Roof = {
                 name: field('name')?.text ?? '',
                 level: (parent?.object as { level: string }).level,
+                type: field('type')?.text,
+                gables: field('gables')?.text,
                 walls: node
                     .childrenForFieldName('walls')
                     .filter((wall) => wall.type === 'identifier')
@@ -803,6 +915,15 @@ function readTypeGeometry(node: Node, type: ObjectType): void {
             case 'frame':
                 type.frame = value
                 break
+            case 'heel':
+                type.heel = value
+                break
+            case 'stringers':
+                type.stringers = value
+                break
+            case 'lining':
+                type.lining = value
+                break
             case 'hanging':
                 type.hanging = true
                 break
@@ -866,6 +987,12 @@ function readObject(node: Node, level: string): PlacedObject {
                 break
             case 'turned':
                 object.turned = Number(first?.text ?? 0)
+                break
+            case 'joists':
+                object.joists = [field('from')?.text ?? '', field('to')?.text ?? '']
+                break
+            case 'every':
+                object.every = lengthOf(first)
                 break
             case 'steps':
                 object.steps = Number(first?.text ?? 0)
@@ -1003,6 +1130,7 @@ function checkReferences(
             steps: object.steps,
             size: object.size,
             type: object.type,
+            every: object.every,
         }
         for (const part of neededParts[object.kind]) {
             if (has[part] === undefined) {
@@ -1012,10 +1140,18 @@ function checkReferences(
         if (object.kind === 'terrain' && object.contours.length === 0) {
             report('noContours', node, object.name)
         }
+        for (const name of object.joists ?? []) {
+            if (!grids.has(name)) {
+                report('unknownGrid', node, name)
+            }
+        }
         const places = [object.from, object.to, object.place].filter((place) => place !== undefined)
         const lists = [object.outline ?? [], object.along ?? [], ...object.voids]
         for (const place of [...places, ...lists.flat(), ...object.contours.flatMap((contour) => contour.points)]) {
             point(place, node)
+            if (place.up !== 0 && !risingKinds.has(object.kind)) {
+                report('misplaced', node, place.text)
+            }
         }
         if (object.type === undefined) {
             continue
@@ -1026,6 +1162,10 @@ function checkReferences(
                 report('unknownType', node, object.type)
             } else if (type.kind !== object.kind) {
                 report('wrongType', node, object.type)
+            } else if (type.layers.some((layer) => layer.studs) && !object.joists) {
+                report('missingPart', node, object.name, 'joists')
+            } else if (type.kind in runSizes && !runSizes[type.kind as RunKind].some((name) => type[name])) {
+                report('noSize', node, object.type)
             }
         } else {
             material(object.type, object.line)
@@ -1040,6 +1180,17 @@ function checkReferences(
         for (const name of roof.walls) {
             if (!walls.has(name)) {
                 report('unknownWall', node, name)
+            }
+        }
+        for (const [name, kind] of [
+            [roof.type, 'roof'],
+            [roof.gables, 'wall'],
+        ]) {
+            const type = types.get(name ?? '')
+            if (name !== undefined && !type) {
+                report('unknownType', node, name)
+            } else if (name !== undefined && type?.kind !== kind) {
+                report('wrongType', node, name)
             }
         }
         for (const name of [roof.ridgeFrom, roof.ridgeTo]) {
@@ -1093,12 +1244,19 @@ export function thicknessOf(type: ObjectType | undefined): Millimetres {
     return sum > 0 ? sum : (type?.thickness ?? 200)
 }
 
+/** How far the exterior face of a wall type is from its first structural layer; 0 when it has none. */
+export function depthToStructure(type: ObjectType | undefined): Millimetres {
+    const index = type?.layers.findIndex((layer) => layer.role === 'structure') ?? -1
+    return type && index > 0 ? type.layers.slice(0, index).reduce((sum, layer) => sum + layer.thickness, 0) : 0
+}
+
 /** The place a node `point` writes. */
 function placeOf(node: Node | null): Place {
     const place: Place = {
         grids: [node?.childForFieldName('x')?.text ?? '', node?.childForFieldName('y')?.text ?? ''],
         east: 0,
         north: 0,
+        up: 0,
         text: node?.text ?? '',
     }
     for (const offset of node?.namedChildren.filter((child) => child.type === 'offset') ?? []) {
@@ -1108,6 +1266,8 @@ function placeOf(node: Node | null): Place {
             place.east += distance
         } else if (/^(ouest|west)$/.test(towards)) {
             place.east -= distance
+        } else if (/^(haut|up)$/.test(towards)) {
+            place.up += distance
         } else if (/^(nord|north)$/.test(towards)) {
             place.north += distance
         } else {
@@ -1124,7 +1284,13 @@ function placesOf(node: Node): Place[] {
 
 /** Which part follows the path, from its words. */
 function justifyOf(text: string): Justify {
-    return /extérieure|exterior/.test(text) ? 'exterior' : /intérieure|interior/.test(text) ? 'interior' : 'centre'
+    return /structure/.test(text)
+        ? 'structure'
+        : /extérieure|exterior/.test(text)
+          ? 'exterior'
+          : /intérieure|interior/.test(text)
+            ? 'interior'
+            : 'centre'
 }
 
 /** The text between the parentheses of a free text. */
