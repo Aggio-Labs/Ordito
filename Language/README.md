@@ -25,9 +25,8 @@ on rdc
 > [Grammar](Grammar), and three houses, in both languages, in
 > [Examples](Examples): a small house, a wood-frame house detailed from its
 > footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright.
-> Ordito reads the text, checks it
-> shows it in 3D as it is written, formats it and translates it
-> (`src/Language`); the export to IFC comes next.
+> Ordito reads the text, checks it, shows it in 3D as it is written, formats it
+> and translates it (`src/Language`); the export to IFC comes next.
 
 &nbsp;
 
