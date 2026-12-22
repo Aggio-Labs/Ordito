@@ -474,6 +474,10 @@ type device LMB (Pedestrian light, 4 m)
     geometry: shape street light, 120 x 120 x 4000
     material: acier-mobilier
 
+type marking HAC (Hatching of the side aisle)
+    geometry: 100 x 1400
+    material: blanc-route
+
 type device PRE (Reserved stall sign)
     geometry: shape reserved parking sign, 300 x 60 x 2400
     material: acier-mobilier
@@ -1420,7 +1424,7 @@ on rdc
     device LMB-3 of LMB, at 5/A offset 4000 east 8500 south, base -90; 2qgKW1rHuXieWFl8JBSoNM
     device LMB-4 of LMB, at 8/A offset 1500 west 8500 south, base -90; 0HQXsWWlc0N_3cQogfco3H
     device LMB-5 of LMB, at 10/A offset 500 east 8500 south, base -90; 1fZLkwJSfe$dXB6yZKunZD
-    # The staff parking lot, on the east: 20 stalls, one of them reserved, with its own way to the street.
+    # The staff parking lot, on the east: 19 stalls, one of them reserved, with its own way to the street.
     slope PAS-6 of PAS, outline 11/A offset 8000 east 24000 south,
             11/A offset 14500 east 24000 south,
             11/A offset 14500 east 21000 south and 11/A offset 8000 east 21000 south,
@@ -1482,6 +1486,11 @@ on rdc
             along 11/C offset 2500 east 2500 north and 11/C offset 8000 east 2500 north, base -170; 3vI5puVxJ9pFm2xS81W82p
     marking LBL-23 of LBL,
             along 11/C offset 14500 east 2500 north and 11/C offset 20000 east 2500 north, base -170; 27my57OdhOemu7YtK17gjI
+    marking HAC-1 of HAC,
+            along 11/A offset 2800 east 11200 south and 11/A offset 7800 east 11200 south, base -170,
+            every 600; 17fV_nBWRCQSSNPlYu9XXU
+    marking LBL-24 of LBL,
+            along 11/A offset 2500 east 10450 south and 11/A offset 8000 east 10450 south, base -170; 3LHBjonSTIy65_vd9dXAI_
     device PRE-1 of PRE, at 11/A offset 2000 east 7900 south, base -90, turned 90; 3gouKWf$M4H7PuxlichswR
     marking ARR-2 of ARR,
             along 11/A offset 8300 east 20500 south and 11/A offset 11100 east 20500 south,

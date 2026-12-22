@@ -1439,7 +1439,7 @@ au rdc
     arbre AR-20, feuillu, à 5/O décalé 1000 ouest 21900 sud, hauteur 7 m; 1NeYtdAYQ$st76rzzSPA0F
     arbre AR-21, feuillu, à 7/O décalé 4000 est 21900 sud, hauteur 7 m; 3DE7K8aoksFt4Bk6_io0Mb
     arbre AR-22, feuillu, à 7/O décalé 19000 est 21900 sud, hauteur 7 m; 37psLPsHpMaJHLPBeQCQe$
-    # Le stationnement du personnel : 16 cases, dont une réservée, son accès et le chemin des piétons.
+    # Le stationnement du personnel : 17 cases, dont une réservée, son accès et le chemin des piétons.
     versant PAS-3 en PAS, contour 6/O décalé 1000 est 19000 sud, 7/O décalé 1500 ouest 19000 sud,
             7/O décalé 1500 ouest 17000 sud et 6/O décalé 1000 est 17000 sud,
             pente 0.72/12 vers le nord, pied à -300.3; 3oO0dWEuGQllGqMhcv8OP1
@@ -1465,6 +1465,9 @@ au rdc
             base -140; 3qiSuXpGGyFQ4HBgglhR3y
     marquage HAC-1 en HAC, le long de 2/O décalé 750 est 10350 sud et 2/O décalé 750 est 5450 sud,
             base -140, aux 600; 2ISOq4Sku_12FdczGw8nB0
+    marquage HAC-2 en HAC,
+            le long de 6/O décalé 250 ouest 10350 sud et 6/O décalé 250 ouest 5450 sud, base -140,
+            aux 600; 1yG3Wjh6OsvBGRfuK62KZE
     appareil PRE-1 en PRE, à 2/O décalé 1200 ouest 4700 sud, base -20, tourné 180; 3bs64vEvu6gyQlS2QCOxyp
     marquage ARR-1 en ARR,
             le long de 6/O décalé 1300 est 16500 sud et 6/O décalé 4100 est 16500 sud, base -140; 3KhlV_hMbYuQlPdS4fr54d

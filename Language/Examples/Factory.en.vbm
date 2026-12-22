@@ -1439,7 +1439,7 @@ on rdc
     tree AR-20, broadleaf, at 5/O offset 1000 west 21900 south, height 7 m; 1NeYtdAYQ$st76rzzSPA0F
     tree AR-21, broadleaf, at 7/O offset 4000 east 21900 south, height 7 m; 3DE7K8aoksFt4Bk6_io0Mb
     tree AR-22, broadleaf, at 7/O offset 19000 east 21900 south, height 7 m; 37psLPsHpMaJHLPBeQCQe$
-    # The staff parking lot: 16 stalls, one of them reserved, its way in and the path for walking.
+    # The staff parking lot: 17 stalls, one of them reserved, its way in and the path for walking.
     slope PAS-3 of PAS, outline 6/O offset 1000 east 19000 south, 7/O offset 1500 west 19000 south,
             7/O offset 1500 west 17000 south and 6/O offset 1000 east 17000 south,
             pitch 0.72/12 down to the north, foot at -300.3; 3oO0dWEuGQllGqMhcv8OP1
@@ -1465,6 +1465,9 @@ on rdc
             base -140; 3qiSuXpGGyFQ4HBgglhR3y
     marking HAC-1 of HAC, along 2/O offset 750 east 10350 south and 2/O offset 750 east 5450 south,
             base -140, every 600; 2ISOq4Sku_12FdczGw8nB0
+    marking HAC-2 of HAC,
+            along 6/O offset 250 west 10350 south and 6/O offset 250 west 5450 south, base -140,
+            every 600; 1yG3Wjh6OsvBGRfuK62KZE
     device PRE-1 of PRE, at 2/O offset 1200 west 4700 south, base -20, turned 180; 3bs64vEvu6gyQlS2QCOxyp
     marking ARR-1 of ARR,
             along 6/O offset 1300 east 16500 south and 6/O offset 4100 east 16500 south, base -140; 3KhlV_hMbYuQlPdS4fr54d

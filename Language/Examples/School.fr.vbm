@@ -474,6 +474,10 @@ type appareil LMB (Lampadaire piéton, 4 m)
     géométrie: forme lampadaire, 120 x 120 x 4000
     matériau: acier-mobilier
 
+type marquage HAC (Hachures de l'allée latérale)
+    géométrie: 100 x 1400
+    matériau: blanc-route
+
 type appareil PRE (Panneau de case réservée)
     géométrie: forme panneau réservé, 300 x 60 x 2400
     matériau: acier-mobilier
@@ -1420,7 +1424,7 @@ au rdc
     appareil LMB-3 en LMB, à 5/A décalé 4000 est 8500 sud, base -90; 2qgKW1rHuXieWFl8JBSoNM
     appareil LMB-4 en LMB, à 8/A décalé 1500 ouest 8500 sud, base -90; 0HQXsWWlc0N_3cQogfco3H
     appareil LMB-5 en LMB, à 10/A décalé 500 est 8500 sud, base -90; 1fZLkwJSfe$dXB6yZKunZD
-    # Le stationnement du personnel, à l'est : 20 cases, dont une réservée, son propre accès à la rue.
+    # Le stationnement du personnel, à l'est : 19 cases, dont une réservée, son propre accès à la rue.
     versant PAS-6 en PAS, contour 11/A décalé 8000 est 24000 sud,
             11/A décalé 14500 est 24000 sud,
             11/A décalé 14500 est 21000 sud et 11/A décalé 8000 est 21000 sud,
@@ -1482,6 +1486,11 @@ au rdc
             le long de 11/C décalé 2500 est 2500 nord et 11/C décalé 8000 est 2500 nord, base -170; 3vI5puVxJ9pFm2xS81W82p
     marquage LBL-23 en LBL,
             le long de 11/C décalé 14500 est 2500 nord et 11/C décalé 20000 est 2500 nord, base -170; 27my57OdhOemu7YtK17gjI
+    marquage HAC-1 en HAC,
+            le long de 11/A décalé 2800 est 11200 sud et 11/A décalé 7800 est 11200 sud, base -170,
+            aux 600; 17fV_nBWRCQSSNPlYu9XXU
+    marquage LBL-24 en LBL,
+            le long de 11/A décalé 2500 est 10450 sud et 11/A décalé 8000 est 10450 sud, base -170; 3LHBjonSTIy65_vd9dXAI_
     appareil PRE-1 en PRE, à 11/A décalé 2000 est 7900 sud, base -90, tourné 90; 3gouKWf$M4H7PuxlichswR
     marquage ARR-2 en ARR,
             le long de 11/A décalé 8300 est 20500 sud et 11/A décalé 11100 est 20500 sud,
