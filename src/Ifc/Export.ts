@@ -11,6 +11,9 @@ import { finishOf, Palette } from '../Language/Materials'
 import {
     pointOf,
     thicknessOf,
+    typeKindOf,
+    undersideOf,
+    uprightOf,
     type Layer,
     type Millimetres,
     type ObjectType,
@@ -19,13 +22,16 @@ import {
     type Project,
     type Property,
     type Roof,
+    type Side,
+    type Studs,
     type Void,
     type Wall,
 } from '../Language/Model'
-import { buildObjects, pointsOf } from '../Language/Objects'
+import { buildObjects, joistsAlongX, pointsOf } from '../Language/Objects'
 import { groundOf } from '../Language/References'
 import { layOutRoof, type Pushed } from '../Language/Roofs'
-import { frameOf, outwards, push, raise, toScene, type Range } from '../Language/Shapes'
+import { frameOf, outwards, Pieces, push, raise, toScene, type Range } from '../Language/Shapes'
+import { addUnderSlopes } from '../Language/Slopes'
 import { classes, furniture, isAskable, propertySets, type IfcClass } from './Classes'
 import { guidFrom, isGuid, orditoGuid } from './Guid'
 import { paintOf, ShapeWriter, type Body, type Box, type Frame, type Paint } from './Shape'
@@ -59,11 +65,22 @@ interface Description {
     attributes?: Value[]
 }
 
+/** How a slab lies: flat, or as a slope of a roof. */
+interface Lie {
+    /** Where a point of the plan is in the frame of the slab. */
+    place: (point: Point) => Point
+    /** How far it is raised along the y axis of its frame for a step up: the pitch of a slope. */
+    lean: number
+}
+
 /** What relates a thing to others: the class of the relation, and the way it is written. */
 type Links = Map<Ref, { guid: string; others: Ref[] }>
 
 /** The class of a roof with two slopes. */
 const roofClass: IfcClass = { name: 'IfcRoof', predefined: 'GABLE_ROOF' }
+
+/** A slab that is not a slope. */
+const flat: Lie = { place: (point) => point, lean: 0 }
 
 /** How far the grid lines go past the project. */
 const gridMargin = 2000
@@ -235,13 +252,16 @@ class Exporter {
         if (!layout || !storey) {
             return false
         }
-        const { length, height, type, across, slices, corners } = layout
+        const { length, height, type, across, slices, corners, tops } = layout
         const frame = this.shapes.place(frameOf(layout.from, layout.to, layout.elevation), storey.frame)
         const isFramed = slices.some(({ layer }) => layer?.studs)
         const kind = this.classOf(wall.ifcClass ?? type?.ifcClass, wallClass(type))
         const face: Panel = { along: [0, length], up: [0, height] }
-        const body: Body = { type: 'SweptSolid', items: [] }
-        if (!isFramed) {
+        let body: Body | undefined = { type: 'SweptSolid', items: [] }
+        if (!isFramed && tops.length > 0) {
+            // Cut under the slopes; its holes are openings.
+            body = this.meshes([this.wallUnderSlopes({ ...layout, holes: [] }, frame)], frame)
+        } else if (!isFramed) {
             body.items = this.shapes.paint(
                 [this.shapes.raise(outlineOf(face, across, corners, face), [], [0, height])],
                 this.paintOf(slices[0].layer, type),
@@ -259,8 +279,12 @@ class Exporter {
             shape: this.shapes.shape(body, axis),
         })
         link(this.contents, storey.ref, storey.guid, written.ref)
-        if (isFramed) {
+        if (isFramed && tops.length > 0) {
+            this.writePartsUnderSlopes(written, layout)
+        } else if (isFramed) {
             this.writeWallParts(written, layout)
+        } else if (type && slices[0].layer && tops.length > 0) {
+            this.make(`layers ${type.name}`, written.ref, () => this.layerSet(type))
         } else if (type && slices[0].layer) {
             // The layers go from the exterior face, on the right of the path, to the left.
             const set = this.layerSet(type)
@@ -287,27 +311,54 @@ class Exporter {
                 this.addPart(wall, layer, type, solids)
                 continue
             }
-            const { width, isFurring } = layer.studs
             const framed: Panel = { along: squareEnds(length, across, corners), up: face.up }
             const { members, studs, between } = frameWall(framed, holes, layer.studs)
-            for (const { along, up } of [...members, ...studs]) {
-                const isLintel = holes.some(
-                    (hole) =>
-                        Math.abs(hole.up[1] - up[0]) < 0.01 && along[0] < hole.along[1] && along[1] > hole.along[0],
-                )
-                const isUpright = along[1] - along[0] < width + 0.01
-                const kind: IfcClass = isFurring
-                    ? { name: 'IfcMember', predefined: 'FURRING', isOwn: true }
-                    : isUpright
-                      ? { name: 'IfcMember', predefined: 'STUD' }
-                      : isLintel
-                        ? { name: 'IfcBeam', predefined: 'LINTEL' }
-                        : { name: 'IfcMember', predefined: 'PLATE' }
-                this.addMember(wall, layer, kind, { x: along, y, z: up })
+            for (const piece of [...members, ...studs]) {
+                const kind = memberClass(piece, layer.studs, holes)
+                this.addMember(wall, layer, kind, { x: piece.along, y, z: piece.up })
             }
             if (layer.between) {
                 const solids = between.map(({ along, up }) => this.shapes.box({ x: along, y, z: up }))
                 this.addPart(wall, layer.between, type, solids)
+            }
+        }
+    }
+
+    // The layers of a wall cut under slopes, as they are drawn.
+    private wallUnderSlopes(layout: WallLayout, frame: Frame): THREE.Object3D {
+        const pieces = new Pieces()
+        addUnderSlopes(pieces, this.palette, { ...layout, frame: frame.matrix })
+        return pieces.build('')
+    }
+
+    // The parts of a framed wall that goes up to slopes: its layers, and its studs and its plates cut on the rake.
+    private writePartsUnderSlopes(wall: Written, layout: WallLayout): void {
+        const framed = layout.slices.flatMap(({ layer }) => (layer?.studs ? [layer] : []))
+        const drawn = this.wallUnderSlopes(layout, wall.frame)
+        const inWall = wall.frame.matrix.clone().invert()
+        // What is hidden between the others is drawn apart: a layer may be in two meshes.
+        const byLayer = new Map<Layer, THREE.BufferGeometry[]>()
+        for (const { geometry, userData } of drawn.children as THREE.Mesh[]) {
+            const layer = userData.layer as Layer
+            byLayer.set(layer, [...(byLayer.get(layer) ?? []), ...solidsOf(geometry, userData.pieces as number[])])
+        }
+        for (const [layer, solids] of byLayer) {
+            const items = (solid: THREE.BufferGeometry, frame: Frame): Ref[] =>
+                this.shapes.mesh(solid, new THREE.Matrix4(), frame)
+            if (!framed.includes(layer)) {
+                const refs = solids.flatMap((solid) => items(solid, wall.frame))
+                this.addPart(wall, layer, layout.type, refs, 'Tessellation')
+                continue
+            }
+            for (const solid of solids) {
+                const { min, max } = new THREE.Box3().setFromBufferAttribute(
+                    solid.clone().applyMatrix4(inWall).getAttribute('position') as THREE.BufferAttribute,
+                )
+                const range = (axis: 'x' | 'y' | 'z'): Range => [min[axis] * 1000, max[axis] * 1000]
+                const kind = memberClass({ along: range('x'), up: range('y') }, layer.studs!, layout.holes)
+                const frame = this.shapes.place(wall.frame.matrix, wall.frame)
+                const place = [min.x, -max.z, min.y].map((value) => Math.round(value * 1000)).join(' ')
+                this.addPiece(wall, layer, kind, place, frame, { type: 'Tessellation', items: items(solid, frame) })
             }
         }
     }
@@ -444,7 +495,7 @@ class Exporter {
             return false
         }
         const { project: read } = this
-        const type = read.types.find(({ kind, name }) => kind === object.kind && name === object.type)
+        const type = read.types.find(({ kind, name }) => kind === typeKindOf(object.kind) && name === object.type)
         const usual = { ...classes[object.kind] }
         if (object.kind === 'furniture') {
             usual.predefined = furniture[type?.shape ?? 'box'] ?? usual.predefined
@@ -461,10 +512,19 @@ class Exporter {
         let place = at(from ?? { x: 0, y: 0 }, base)
         let body: Body | undefined
         let frame: Frame
-        if (object.kind === 'slab' && type) {
-            place = at({ x: 0, y: 0 }, level + (object.raised ?? 0) - thicknessOf(type))
+        const lie = object.kind === 'slope' ? lieOf(object) : flat
+        const underside = object.kind === 'slope' && undersideOf(read, object)
+        if (type && (object.kind === 'slab' || underside)) {
+            const origin = { x: 0, y: 0 }
+            place = at(
+                origin,
+                underside ? underside.elevationAt(origin) : level + (object.raised ?? 0) - thicknessOf(type),
+            )
+            if (object.descent) {
+                place.multiply(tiltOf(object.descent))
+            }
             frame = this.shapes.place(place, holder.frame)
-            body = this.slabBody(object, type, frame)
+            body = this.slabBody(object, type, frame, lie)
         } else if (object.kind === 'column' && type) {
             place.multiply(new THREE.Matrix4().makeRotationY((object.turned * Math.PI) / 180))
             frame = this.shapes.place(place, holder.frame)
@@ -485,7 +545,7 @@ class Exporter {
             frame = this.shapes.place(place, holder.frame)
             body = this.meshes([drawn], frame)
         }
-        if (body?.type === 'SweptSolid' && object.kind !== 'slab') {
+        if (body?.type === 'SweptSolid' && object.kind !== 'slab' && object.kind !== 'slope') {
             this.shapes.paint(body.items, this.paintOf(undefined, type, 0xd9c9a8))
         }
 
@@ -508,21 +568,21 @@ class Exporter {
         if (!type && object.type !== undefined) {
             this.makeOf({ material: object.type }, written.ref)
         }
-        if (object.kind === 'slab' && type) {
-            this.writeSlabParts(object, type, written, !body)
+        if ((object.kind === 'slab' || object.kind === 'slope') && type) {
+            this.writeSlabParts(object, type, written, !body, lie)
         }
         return true
     }
 
-    // The solid of a slab, whole: its holes are openings. One with joists has none, but its parts.
-    private slabBody(object: PlacedObject, type: ObjectType, frame: Frame): Body | undefined {
-        const outline = pointsOf(this.project, object.outline)
+    // The solid of a slab or a slope, whole: its holes are openings. One with joists has none, but its parts.
+    private slabBody(object: PlacedObject, type: ObjectType, frame: Frame, { place, lean }: Lie): Body | undefined {
+        const outline = pointsOf(this.project, object.outline)?.map(place)
         if (!outline || type.layers.some((layer) => layer.studs)) {
             return undefined
         }
         const paint = this.paintOf(type.layers.at(0), type, 0xd9c9a8)
-        if (!type.rounding) {
-            const solid = this.shapes.raise(outline, [], [0, thicknessOf(type)])
+        if (!type.rounding || object.descent) {
+            const solid = this.shapes.raise(outline, [], [0, thicknessOf(type)], lean)
             return { type: 'SweptSolid', items: this.shapes.paint([solid], paint) }
         }
         const thickness = thicknessOf(type)
@@ -531,7 +591,7 @@ class Exporter {
     }
 
     // The layers of a slab: beside its solid, or each apart when it has joists; and its holes.
-    private writeSlabParts(object: PlacedObject, type: ObjectType, slab: Written, isFramed: boolean): void {
+    private writeSlabParts(object: PlacedObject, type: ObjectType, slab: Written, isFramed: boolean, lie: Lie): void {
         const outline = pointsOf(this.project, object.outline) ?? []
         const thickness = thicknessOf(type)
         const holes = object.voids.flatMap((hole): (Void & { points: Point[] })[] => {
@@ -548,13 +608,15 @@ class Exporter {
         for (const layer of isFramed ? type.layers : []) {
             const z: Range = [top - layer.thickness, top]
             top = z[0]
-            if (layer.studs && object.joists) {
-                this.writeJoists(slab, layer, object.joists[0], outline, holes, z)
+            const alongX = joistsAlongX(this.project, object)
+            if (layer.studs && alongX !== undefined) {
+                this.writeJoists(slab, layer, alongX, outline, holes, z, lie)
             } else if (layer.thickness > 0) {
                 const solid = this.shapes.raise(
-                    outline,
-                    holes.map(({ points }) => points),
+                    outline.map(lie.place),
+                    holes.map(({ points }) => points.map(lie.place)),
                     z,
+                    lie.lean,
                 )
                 this.addPart(slab, layer, type, [solid])
             }
@@ -562,21 +624,22 @@ class Exporter {
         for (const hole of holes) {
             const guid = this.guidOf(hole.guid, slab.guid, `void ${hole.name}`)
             const frame = this.shapes.place(slab.frame.matrix, slab.frame)
-            this.addHole(slab, guid, hole.name, frame, this.shapes.raise(hole.points, [], [0, thickness]))
+            const solid = this.shapes.raise(hole.points.map(lie.place), [], [0, thickness], lie.lean)
+            this.addHole(slab, guid, hole.name, frame, solid)
         }
     }
 
-    // The joists of a layer of a slab, each apart, and what is between them.
+    // The joists of a layer of a slab or the rafters of a slope, each apart, and what is between them.
     private writeJoists(
         slab: Written,
         layer: Layer,
-        from: string,
+        alongX: boolean,
         outline: Point[],
         holes: { points: Point[] }[],
         z: Range,
+        lie: Lie,
     ): void {
-        // From one x grid towards another they run east-west, from one y grid to another north-south.
-        const alongX = this.project.grids.find((grid) => grid.name === from)?.axis === 'x'
+        const { place, lean } = lie
         const turn = (points: Point[]): Point[] => (alongX ? points : points.map(({ x, y }) => ({ x: y, y: x })))
         const holesTurned = holes.map(({ points }) => turn(points))
         const { joists, between } = layJoists(turn(outline), holesTurned, layer.studs!)
@@ -584,16 +647,37 @@ class Exporter {
             alongX ? { x: along, y: across, z } : { x: across, y: along, z }
         const kind: IfcClass = layer.studs!.isFurring
             ? { name: 'IfcMember', predefined: 'FURRING', isOwn: true }
-            : { name: 'IfcBeam', predefined: 'JOIST' }
-        joists.forEach((strip) => this.addMember(slab, layer, kind, box(strip)))
+            : lie !== flat
+              ? { name: 'IfcMember', predefined: 'RAFTER' }
+              : { name: 'IfcBeam', predefined: 'JOIST' }
+        const leaning = (strip: Strip): Ref => {
+            const { x, y } = box(strip)
+            const [near, far] = y.map((end) => x.map((side) => place({ x: side, y: end })))
+            return this.shapes.raise([...near, ...far.reverse()], [], z, lean)
+        }
+        for (const strip of joists) {
+            if (lie === flat) {
+                this.addMember(slab, layer, kind, box(strip))
+                continue
+            }
+            const start = [box(strip).x[0], box(strip).y[0], z[0]].map(Math.round).join(' ')
+            const frame = this.shapes.place(slab.frame.matrix, slab.frame)
+            this.addPiece(slab, layer, kind, start, frame, { type: 'SweptSolid', items: [leaning(strip)] })
+        }
         if (layer.between) {
-            const solids = between.map((strip) => this.shapes.box(box(strip)))
+            const solids = between.map((strip) => (lie === flat ? this.shapes.box(box(strip)) : leaning(strip)))
             this.addPart(slab, layer.between, undefined, solids)
         }
     }
 
     // A layer, as a part of the wall or the slab it is in.
-    private addPart(parent: Written, layer: Layer, type: ObjectType | undefined, solids: Ref[]): void {
+    private addPart(
+        parent: Written,
+        layer: Layer,
+        type: ObjectType | undefined,
+        solids: Ref[],
+        as: Body['type'] = 'SweptSolid',
+    ): void {
         const isInsulation = /^(isolation|insulation)$/.test(layer.role)
         const kind: IfcClass = isInsulation
             ? { name: 'IfcBuildingElementPart', predefined: 'INSULATION' }
@@ -604,14 +688,13 @@ class Exporter {
             guid: this.guidOf(undefined, parent.guid, `layer ${layer.place}`),
             name: layer.text,
             frame,
-            shape: this.shapes.shape({ type: 'SweptSolid', items }),
+            shape: this.shapes.shape({ type: as, items }),
         })
         link(this.parts, parent.ref, parent.guid, part.ref)
         this.makeOf(layer, part.ref)
     }
 
-    // A stud, a plate, a lintel or a joist; its guid comes from its place in the wall or the slab, so
-    // it changes only when the piece moves.
+    // A stud, a plate, a lintel or a joist, square.
     private addMember(parent: Written, layer: Layer, kind: IfcClass, { x, y, z }: Box): void {
         const corner = parent.frame.matrix
             .clone()
@@ -619,14 +702,18 @@ class Exporter {
         const frame = this.shapes.place(corner, parent.frame)
         const solid = this.shapes.box({ x: [0, x[1] - x[0]], y: [0, y[1] - y[0]], z: [0, z[1] - z[0]] })
         const place = [x[0], y[0], z[0]].map(Math.round).join(' ')
+        this.addPiece(parent, layer, kind, place, frame, { type: 'SweptSolid', items: [solid] })
+    }
+
+    // A piece of the framing; its guid comes from its place in the wall or the slab, so it changes only
+    // when the piece moves.
+    private addPiece(parent: Written, layer: Layer, kind: IfcClass, place: string, frame: Frame, body: Body): void {
+        this.shapes.paint(body.items, this.paintOf(layer))
         const piece = this.addElement(kind, undefined, [], {
             guid: this.guidOf(undefined, parent.guid, `layer ${layer.place} piece ${place}`),
             name: layer.text,
             frame,
-            shape: this.shapes.shape({
-                type: 'SweptSolid',
-                items: this.shapes.paint([solid], this.paintOf(layer)),
-            }),
+            shape: this.shapes.shape(body),
         })
         link(this.parts, parent.ref, parent.guid, piece.ref)
         this.makeOf(layer, piece.ref)
@@ -876,6 +963,56 @@ class Exporter {
 function wallClass(type: ObjectType | undefined): IfcClass {
     const isFramed = type?.layers.some((layer) => layer.studs)
     return { name: 'IfcWall', predefined: isFramed ? 'ELEMENTEDWALL' : 'STANDARD' }
+}
+
+// What a piece of the framing of a wall is, by its shape and its place.
+function memberClass({ along, up }: Panel, { width, isFurring }: Studs, holes: Panel[]): IfcClass {
+    if (isFurring) {
+        return { name: 'IfcMember', predefined: 'FURRING', isOwn: true }
+    }
+    if (along[1] - along[0] < width + 0.01) {
+        return { name: 'IfcMember', predefined: 'STUD' }
+    }
+    const isLintel = holes.some(
+        (hole) => Math.abs(hole.up[1] - up[0]) < 0.01 && along[0] < hole.along[1] && along[1] > hole.along[0],
+    )
+    return isLintel ? { name: 'IfcBeam', predefined: 'LINTEL' } : { name: 'IfcMember', predefined: 'PLATE' }
+}
+
+// The way up a slope, in the plan.
+function wayUp(towards: Side): Point {
+    return { north: { x: 0, y: -1 }, south: { x: 0, y: 1 }, east: { x: -1, y: 0 }, west: { x: 1, y: 0 } }[towards]
+}
+
+// How a slope lies in its frame: x along its foot, y up the slope.
+function lieOf({ descent }: PlacedObject): Lie {
+    if (!descent) {
+        return flat
+    }
+    const [up, long] = [wayUp(descent.towards), uprightOf(descent.pitch)]
+    return {
+        place: ({ x, y }) => ({ x: x * up.y - y * up.x, y: (x * up.x + y * up.y) * long }),
+        lean: descent.pitch,
+    }
+}
+
+// The turn of the frame of a slope, in the view: its z axis, which is y there, is square to the slope.
+function tiltOf({ pitch, towards }: NonNullable<PlacedObject['descent']>): THREE.Matrix4 {
+    const up = wayUp(towards)
+    const across = new THREE.Vector3(up.y, 0, up.x)
+    const square = new THREE.Vector3(-up.x * pitch, 1, up.y * pitch).normalize()
+    return new THREE.Matrix4().makeBasis(across, square, across.clone().cross(square))
+}
+
+// The solids merged in a mesh, apart; each has a number of corners, one after the other.
+function solidsOf(geometry: THREE.BufferGeometry, pieces: number[]): THREE.BufferGeometry[] {
+    const { array } = geometry.getAttribute('position')
+    let start = 0
+    return pieces.map((count) => {
+        const corners = array.slice(start * 3, (start + count) * 3)
+        start += count
+        return new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(corners, 3))
+    })
 }
 
 // Adds something to what is tied to a line.

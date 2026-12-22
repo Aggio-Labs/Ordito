@@ -136,8 +136,10 @@ export class ShapeWriter {
      * @param outline - The points around it.
      * @param holes - The outlines of its holes.
      * @param up - Its bottom and its top.
+     * @param lean - How far it goes along the y axis for a step up: a slope of a roof is raised
+     * upright, not square to itself.
      */
-    raise(outline: Point[], holes: Point[][], up: Range): Ref {
+    raise(outline: Point[], holes: Point[][], up: Range, lean = 0): Ref {
         const profile =
             holes.length === 0
                 ? this.file.share('IfcArbitraryClosedProfileDef', word('AREA'), null, this.closed(outline))
@@ -149,8 +151,12 @@ export class ShapeWriter {
                       holes.map((hole) => this.closed(hole)),
                   )
         const position =
-            up[0] === 0 ? this.origin : this.file.share('IfcAxis2Placement3D', this.point(0, 0, up[0]), null, null)
-        return this.extrude(profile, position, up[1] - up[0])
+            up[0] === 0
+                ? this.origin
+                : this.file.share('IfcAxis2Placement3D', this.point(0, up[0] * lean, up[0]), null, null)
+        const long = Math.hypot(1, lean)
+        const way = lean === 0 ? undefined : this.direction(0, lean / long, 1 / long)
+        return this.extrude(profile, position, (up[1] - up[0]) * long, way)
     }
 
     /**
@@ -318,8 +324,8 @@ export class ShapeWriter {
         return this.file.share('IfcRectangleProfileDef', word('AREA'), null, this.flatOrigin(), width, height)
     }
 
-    private extrude(profile: Ref, position: Ref, depth: Millimetres): Ref {
-        return this.file.add('IfcExtrudedAreaSolid', profile, position, this.direction(0, 0, 1), depth)
+    private extrude(profile: Ref, position: Ref, depth: Millimetres, way = this.direction(0, 0, 1)): Ref {
+        return this.file.add('IfcExtrudedAreaSolid', profile, position, way, depth)
     }
 
     private flatOrigin(): Ref {

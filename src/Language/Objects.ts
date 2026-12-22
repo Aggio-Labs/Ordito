@@ -369,7 +369,7 @@ function buildSlab(
 
 // Whether the joists of a slab run east-west, as from one x grid towards another, or north-south; the
 // rafters of a slope run down it. Undefined when it does not say.
-function joistsAlongX(project: Project, { joists, descent }: PlacedObject): boolean | undefined {
+export function joistsAlongX(project: Project, { joists, descent }: PlacedObject): boolean | undefined {
     if (descent) {
         return descent.towards === 'east' || descent.towards === 'west'
     }

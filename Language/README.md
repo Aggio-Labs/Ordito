@@ -602,8 +602,9 @@ door and a window may only change for one another.
   its own.
 - **A wall or a slab with studs, joists or furring** is made of its parts
   (`IfcRelAggregates`): each layer is an `IfcBuildingElementPart`, each stud, plate
-  and strip of furring an `IfcMember`, each lintel and joist an `IfcBeam`. The
-  trusses of a roof are `IfcElementAssembly`, made of their members.
+  and strip of furring an `IfcMember`, each lintel and joist an `IfcBeam`. A slope
+  is written as a slab, with its rafters as `IfcMember`. The trusses of a roof are
+  `IfcElementAssembly`, made of their members.
 - **The rest** has the shape drawn in the view, and a post or a beam its solid.
 - **The site** (terrain, water, rocks, trees) is in the `IfcSite`, not in a level.
 - **The properties** go in the standard set of the class (`Pset_WallCommon`); one

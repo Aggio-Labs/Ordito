@@ -604,7 +604,8 @@ texte ; une porte et une fenêtre ne peuvent que s'échanger la leur.
 - **Un mur ou une dalle avec des montants, des solives ou des fourrures** est fait
   de ses pièces (`IfcRelAggregates`) : chaque couche est une
   `IfcBuildingElementPart`, chaque montant, lisse et fourrure un `IfcMember`,
-  chaque linteau et solive une `IfcBeam`. Les fermes d'un toit sont des
+  chaque linteau et solive une `IfcBeam`. Un versant s'écrit comme une dalle, avec
+  ses chevrons en `IfcMember`. Les fermes d'un toit sont des
   `IfcElementAssembly`, faites de leurs membrures.
 - **Le reste** a la forme dessinée dans la vue, et un poteau ou une poutre son
   solide.

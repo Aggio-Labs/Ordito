@@ -146,3 +146,36 @@ void test('a line may ask for its class, and a guid copied is replaced', () => {
     assert.match(text, /IFCPROJECT\('[^']+',\$,'Client''s caf\\X2\\00E9\\X0\\'/)
     assert.match(guidsOf(text).get('2Tgm86dQDbijTx4Hb9xMwh') ?? '', /'one'/)
 })
+
+void test('a slope has its rafters and its holes, and the wall under it is cut on the rake', () => {
+    const { text, count, missing } = exported(
+        [
+            'project (Shed), in English',
+            'grids\n    A at x 0\n    B at x 4000\n    1 at y 0\n    2 at y 3000',
+            'levels\n    rdc (Ground) at 0',
+            'type wall M (Framed)\n    layers, from the outside in\n        11 sheathing (OSB)',
+            '        140 structure (2x6), studs 38 every 400',
+            'type wall S (Solid)\n    layers, from the outside in\n        190 structure (Block)',
+            'type roof T (Rafters)\n    layers, from the top down\n        16 sheathing (Plywood)',
+            '        286 structure (2x12), rafters 38 every 600',
+            'on rdc',
+            '    slope V of T, outline A/1, B/1, B/2 and A/2, pitch 6/12 down to the west, foot at 2400',
+            '        void O, outline A/1 offset 1000 east 1000 north, A/1 offset 2000 east 1000 north, ' +
+                'A/1 offset 2000 east 2000 north and A/1 offset 1000 east 2000 north',
+            '    wall one of M, from A/1 to B/1, under V',
+            '    wall two of S, from B/2 to A/2, under V\n',
+        ].join('\n'),
+    )
+    assert.deepEqual([count, missing], [3, []])
+    const [walls, slabs, holes] = countIn(text, WebIfc.IFCWALL, WebIfc.IFCSLAB, WebIfc.IFCOPENINGELEMENT)
+    assert.deepEqual([walls, slabs, holes], [2, 1, 1])
+    assert.match(text, /=IFCSLABTYPE\(.*\.ROOF\.\);/)
+    // The edges of the roof and one each 600 mm, and the wall framed as the others are.
+    assert.ok((text.match(/=IFCMEMBER\(.*\.RAFTER\.\);/g) ?? []).length >= 6)
+    assert.ok((text.match(/=IFCMEMBER\(.*\.STUD\.\);/g) ?? []).length >= 11)
+    // The highest point of the block wall is the underside of the slope at its high end.
+    const heights = [...text.matchAll(/IFCCARTESIANPOINTLIST3D\(\((.*)\)\);/g)].flatMap(([, points]) =>
+        [...points.matchAll(/,([-\d.]+)\)/g)].map(([, height]) => Number(height)),
+    )
+    assert.ok(Math.max(...heights) >= 4400)
+})
