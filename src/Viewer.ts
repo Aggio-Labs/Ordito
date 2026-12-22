@@ -274,9 +274,6 @@ export class Viewer {
             })
         }
         this.textModel = model
-        if (frame) {
-            this.visibility.clear()
-        }
         this.visibility.apply(model, this.bubble.cuts)
         model.traverse((object) => {
             if (object instanceof THREE.Mesh) {
