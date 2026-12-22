@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { buildFurniture } from './Furniture'
 import type { Item } from './Geometry'
 import { layJoists, type Strip } from './Joists'
+import type { Look } from './Catalogue'
 import { cutColourOf, finishOf, type Palette } from './Materials'
 import {
     pointOf,
@@ -14,7 +15,6 @@ import {
     uprightOf,
     type Justify,
     type Layer,
-    type Look,
     type Millimetres,
     type ObjectType,
     type Place,
@@ -29,6 +29,7 @@ import {
     box,
     frameOf,
     isInside,
+    layDownSlope,
     parapetProfile,
     Pieces,
     raise,
@@ -396,7 +397,7 @@ function tilt(slab: THREE.Object3D, elevationAt: (point: Point) => Millimetres):
             position.setY(index, position.getY(index) + elevationAt(place) / 1000)
         }
         part.geometry.computeVertexNormals()
-        withTextureInMetres(part.geometry)
+        layDownSlope(withTextureInMetres(part.geometry))
     }
 }
 

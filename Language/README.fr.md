@@ -217,31 +217,83 @@ Chaque niveau a un identifiant, un nom entre parenthèses et une élévation.
 ```text
 matériaux
     gres (Grès de Pottsville, posé en lits inégaux) aspect pierre, couleur beige
-    beton (Béton peint, ocre clair) aspect béton, couleur ocre clair
-    vitre (Verre clair) aspect verre, couleur A9CFD6
+    clin (Clin de cèdre) aspect clin, couleur cèdre
+    brique (Brique d'argile) aspect brique
+    carreau (Carreaux) aspect céramique 600 x 600, joint 3 gris, couleur ivoire
 ```
 
 Un matériau a un nom, une description, un aspect et une couleur. Il est écrit
 une fois, puis nommé partout : dans une couche (`en gres`, à la fin de la
 ligne), sur la ligne `matériau:` d'un type, ou directement sur un objet du site.
 
-- **L'aspect** donne la texture et le relief : `uni`, `béton`, `pierre`,
-  `brique`, `dallage`, `roche`, `bois`, `clin`, `planches`, `fibre de verre`,
-  `strié`, `métal`, `verre`, `tissu`, `gravier`, `herbe` ou `eau`.
-    - `pierre` est posée en lits inégaux ; `brique` est la brique modulaire (194
-      x 57 mm, joints de 9.5 mm) posée en panneresse, chaque rang décalé d'une
-      demi-brique.
-    - `clin` est un parement horizontal : des planches de 125 mm apparents,
-      chacune sur le bord de celle du dessous.
-    - Pour un patio ou un balcon : `planches`, des planches de bois de 114 mm
-      (4.5 po), longues de 4.8 m au plus, à joints ouverts de 5 mm ; `fibre de
-      verre`, un panneau sans joint au fini antidérapant ; `strié`, des lames
-      d'aluminium emboîtées, sans joint ouvert. Les planches et les lames vont
-      en travers des solives de la dalle.
-- **La couleur** se dit par son nom, suivi de `clair` ou de `foncé` au besoin :
-  `blanc`, `noir`, `gris`, `beige`, `ocre`, `crème`, `brun`, `noyer`, `rouge`,
-  `cherokee`, `orange`, `jaune`, `vert`, `bleu`. Six chiffres et lettres,
-  `A9CFD6`, donnent une teinte exacte.
+L'aspect donne la texture, le relief et les vraies dimensions des morceaux :
+`brique` est la brique modulaire, 194 x 57 mm à joints de 9.5 mm, posée en
+panneresse. Sans couleur, un matériau prend celle, habituelle, de son aspect.
+
+- **Sans texture :** `uni`.
+- **Maçonnerie et pierre :** `brique`, `brique longue`, `bloc de béton`, `bloc
+  de verre`, `pierre`, `pierre de taille`, `marbre`, `granit`, `ardoise`,
+  `roche`.
+- **Béton et enduit :** `béton`, `béton poli`, `béton à planches`, `béton
+  préfabriqué`, `crépi`.
+- **Parements :** `clin`, `planche et couvre-joint`, `planche embouvetée`,
+  `claire-voie`, `bardeau`, `panneau de façade`.
+- **Toits :** `bardeau d'asphalte`, `tuile de toit`, `membrane de toit`.
+- **Métal :** `métal`, `métal brossé`, `panneau métallique`, `tôle nervurée`,
+  `tôle ondulée`, `joint debout`, `tôle perforée`, `tôle larmée`, `caillebotis`.
+- **Bois :** `bois`, `bois lamellé`, `contreplaqué`, `panneau de copeaux`,
+  `lattes`.
+- **Planchers et carreaux :** `parquet`, `bâtons rompus`, `céramique`,
+  `faïence`, `mosaïque`, `terrazzo`, `linoléum`, `caoutchouc`, `moquette`,
+  `moquette en carreaux`, `tuile acoustique`.
+- **Terrasses :** `planches`, `fibre de verre`, `strié`.
+- **Verre, tissu et isolant :** `verre`, `verre dépoli`, `tissu`, `laine`,
+  `mousse`.
+- **Site :** `dallage`, `pavé`, `asphalte`, `gravier`, `sable`, `terre`,
+  `paillis`, `herbe`, `eau`.
+
+### Un motif propre au projet
+
+Après l'aspect, un matériau peut dire comment il est posé. Ce qu'il ne dit pas
+reste comme son aspect le veut d'habitude.
+
+```text
+matériaux
+    clin-large (Clin large, debout) aspect clin 200, vertical, couleur marine
+    longue (Brique) aspect brique 295 x 57, joint 10 gris foncé, joints au tiers
+    plancher (Noyer) aspect bois 900 x 150, en bâtons rompus, couleur noyer
+    dalles (Panneaux de béton) aspect béton 1500 x 1500, joint 12, joints alignés
+```
+
+| Écrit | Ce que ça dit |
+| --- | --- |
+| `600 x 300` | la longueur d'un morceau par la hauteur d'un rang |
+| `200` | la hauteur d'un rang seule ; un morceau carré reste carré |
+| `joint 3` | la largeur des joints ; une couleur peut suivre |
+| `joints alignés` | les joints sont l'un au-dessus de l'autre |
+| `joints décalés` | chaque rang avance d'un demi-morceau sur celui du dessous |
+| `joints au tiers` | chaque rang avance d'un tiers de morceau |
+| `joints au hasard` | les joints tombent n'importe où |
+| `en bâtons rompus` | les morceaux sont d'équerre l'un avec l'autre |
+| `vertical`, `horizontal` | le sens des rangs ; nord-sud ou est-ouest au sol |
+
+Tout aspect se pose ainsi, même celui qui n'a pas de morceaux, comme `béton` ou
+`bois`. Sur une terrasse ou un plancher à solives, les morceaux vont en travers
+des solives ; sur un toit, les rangs sont de niveau et les joints debout
+descendent la pente.
+
+### Les couleurs
+
+Une couleur se dit par son nom, suivi de `clair` ou de `foncé` au besoin ; six
+chiffres et lettres, `A9CFD6`, donnent une teinte exacte.
+
+`blanc`, `ivoire`, `crème`, `beige`, `sable`, `taupe`, `gris`, `charbon`,
+`anthracite`, `noir`, `brun`, `ocre`, `rouge`, `bourgogne`, `cherokee`,
+`terracotta`, `orange`, `jaune`, `or`, `olive`, `vert`, `sauge`, `turquoise`,
+`bleu`, `marine`, `violet`, `rose`, `cèdre`, `épinette`, `pin`, `pruche`,
+`chêne`, `érable`, `bouleau`, `frêne`, `cerisier`, `noyer`, `teck`, `ipé`,
+`argile`, `calcaire`, `grès`, `ardoise`, `acier`, `galvanisé`, `aluminium`,
+`cuivre`, `laiton`, `bronze`.
 
 &nbsp;
 

@@ -461,3 +461,55 @@ type slab TF (Deck)
       (rim
         (length
           (number))))))
+
+================================================================================
+A material laid in a way of its own, and one of a look alone
+================================================================================
+
+matériaux
+    c (Carreaux) aspect céramique 600 x 300, joint 3 gris foncé, joints au tiers, vertical, couleur blanc
+    t (Tiles) look tile 600 x 300, joint 3 dark grey, joints at a third, vertical, colour white
+    b (Bardeaux) aspect bardeau d'asphalte
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number))
+      height: (length
+        (number)))
+    (joint
+      width: (length
+        (number))
+      colour: (identifier)
+      shade: (shade))
+    (laying)
+    (direction)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number))
+      height: (length
+        (number)))
+    (joint
+      width: (length
+        (number))
+      shade: (shade)
+      colour: (identifier))
+    (laying)
+    (direction)
+    colour: (identifier))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)))
