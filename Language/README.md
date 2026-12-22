@@ -216,31 +216,100 @@ Each level has an id, a name between parentheses and an elevation.
 ```text
 materials
     gres (Pottsville sandstone, laid in uneven courses) look stone, colour beige
-    beton (Painted concrete, light ochre) look concrete, colour light ochre
-    vitre (Clear glass) look glass, colour A9CFD6
+    clin (Cedar siding) look siding, colour cedar
+    brique (Clay brick) look brick
+    carreau (Large tiles) look tile 600 x 600, joint 3 dark grey, colour ivory
 ```
 
 A material has a name, a description, a look and a colour. It is written once,
 then named everywhere: in a layer (`of gres`, at the end of the line), on the
 `material:` line of a type, or right on an object of the site.
 
-- **The look** gives the texture and the relief: `plain`, `concrete`, `stone`,
-  `brick`, `paving`, `rock`, `wood`, `siding`, `boards`, `fibreglass`, `ribbed`,
-  `metal`, `glass`, `fabric`, `gravel`, `grass` or `water`.
-    - `stone` is laid in uneven courses; `brick` is the modular brick (194 x 57
-      mm, joints of 9.5 mm) in running bond, each course half a brick past the
-      one under it.
-    - `siding` is laid level: boards that show 125 mm, each over the edge of the
-      one under it.
-    - For a patio or a balcony: `boards`, wood boards of 114 mm (4.5 in), 4.8 m
-      long at most, with open gaps of 5 mm; `fibreglass`, a sheet without a
-      joint, its finish slip resistant; `ribbed`, planks of aluminium fitted one
-      in the other, without an open gap. The boards and the planks run across
-      the joists of the slab.
-- **The colour** is said by its name, after `light` or `dark` when needed:
-  `white`, `black`, `grey`, `beige`, `ochre`, `cream`, `brown`, `walnut`, `red`,
-  `cherokee`, `orange`, `yellow`, `green`, `blue`. Six digits and letters,
-  `A9CFD6`, give an exact shade.
+The look names one of the [standard materials](Materials.md), close to 500: it
+gives the texture, the relief and the real sizes of the pieces. `brick` is the
+modular brick, 194 x 57 mm with joints of 9.5 mm, in running bond. Without a
+colour, a material takes the usual one of its look.
+
+| Family | For example |
+| --- | --- |
+| Bricks and blocks | `brick`, `charcoal brick`, `Roman brick`, `concrete block` |
+| Stones | `stone`, `grey granite`, `Carrara marble`, `white quartz`, `slate` |
+| Concretes and plasters | `concrete`, `raw concrete`, `polished concrete`, `countertop concrete`, `stucco` |
+| Sidings | `siding`, `cedar siding`, `open siding`, `shingle`, `cladding panel` |
+| Roofs | `asphalt shingle`, `standing seam`, `roof membrane` |
+| Metals | `metal`, `brushed stainless steel`, `polished brass`, `weathering steel` |
+| Woods | `wood`, `white oak`, `walnut`, `plywood`, `laminated wood` |
+| Floors | `strip flooring`, `herringbone`, `linoleum`, `carpet`, `boards` |
+| Tiles | `tile`, `wall tile`, `small tile`, `penny mosaic`, `handmade tile` |
+| Glasses | `glass`, `extra-clear glass`, `tinted glass`, `mirrored glass` |
+| Fabrics | `fabric`, `linen`, `velvet`, `plaid fabric`, `leather` |
+| Insulations | `wool`, `foam`, `cellulose`, `polyisocyanurate` |
+| The site | `paver`, `asphalt`, `gravel`, `grass`, `water` |
+
+### The Finish
+
+A finish may follow the look, after a comma. It changes the shine, the strength
+of the grain and the relief, not the colour named.
+
+```text
+materials
+    porte (Oak door) look white oak, varnished
+    armoire (Cabinets) look maple, painted, colour sage
+    comptoir (Countertop) look countertop concrete, polished
+```
+
+`raw`, `matte`, `satin`, `glossy`, `polished`, `oiled`, `stained`, `varnished`,
+`painted`, `lacquered`, `weathered`.
+
+### A Pattern of the Project's Own
+
+After the look, a material may say how it is laid. What it does not say stays as
+its look usually is.
+
+```text
+materials
+    clin-large (Wide siding, upright) look siding 200, vertical, colour navy
+    longue (Brick) look brick 295 x 57, joint 10 dark grey, joints at a third
+    plancher (Walnut) look wood 900 x 150, in herringbone, colour walnut
+    dalles (Concrete panels) look concrete 1500 x 1500, joint 12, aligned joints
+```
+
+| Written | What it says |
+| --- | --- |
+| `600 x 300` | the length of a piece by the height of a course |
+| `200` | the height of a course alone; a square piece stays square |
+| `joint 3` | the width of the joints; a colour may follow |
+| `aligned joints` | the joints are one over the other |
+| `staggered joints` | each course is half a piece past the one under it |
+| `joints at a third` | each course is a third of a piece past it |
+| `random joints` | the joints fall anywhere |
+| `in herringbone` | the pieces are square to each other |
+| `in chevrons` | the pieces, cut at 45°, meet in points |
+| `in basket weave` | squares of pieces, across one another |
+| `in hexagons` | pieces with six sides, as wide as the course is high |
+| `in rounds` | round pieces |
+| `in scales` | rounded pieces that cover each other |
+| `chequered black` | every other piece takes this colour |
+| `vertical`, `horizontal` | the way the courses run; north-south or east-west on a floor |
+
+Any look can be laid this way, even one that has no pieces of its own, like
+`concrete` or `wood`. On a deck or a floor on joists, the pieces run across the
+joists; on a roof, the courses are level and the seams run down the slope.
+
+### The Colours
+
+A colour is said by its name, after `light` or `dark` when needed; six digits
+and letters, `A9CFD6`, give an exact shade.
+
+`white`, `ivory`, `cream`, `beige`, `sand`, `taupe`, `grey`, `charcoal`,
+`anthracite`, `black`, `brown`, `ochre`, `red`, `burgundy`, `cherokee`,
+`terracotta`, `orange`, `yellow`, `gold`, `olive`, `green`, `sage`, `turquoise`,
+`blue`, `navy`, `purple`, `pink`, `cedar`, `spruce`, `pine`, `hemlock`, `oak`,
+`maple`, `birch`, `ash`, `cherry`, `walnut`, `teak`, `ipe`, `clay`, `limestone`,
+`sandstone`, `slate`, `steel`, `galvanized`, `aluminium`, `copper`, `brass`,
+`bronze`, `pearl`, `ecru`, `graphite`, `silver`, `sky`, `cobalt`, `petrol`,
+`emerald`, `mint`, `khaki`, `mustard`, `coral`, `salmon`, `peach`, `lavender`,
+`plum`, `rust`, `chocolate`, `beech`, `larch`, `mahogany`, `wenge`.
 
 &nbsp;
 

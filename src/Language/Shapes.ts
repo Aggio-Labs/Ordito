@@ -137,6 +137,29 @@ export function withTextureInMetres(source: THREE.BufferGeometry): THREE.BufferG
 }
 
 /**
+ * Lays the textures of the sloping faces of a shape down their slope, at their full size: the courses
+ * of a roof are level, and its seams run down.
+ *
+ * @param geometry - The shape, its textures already in metres.
+ */
+export function layDownSlope(geometry: THREE.BufferGeometry): void {
+    const [position, uv] = [geometry.getAttribute('position'), geometry.getAttribute('uv')]
+    const normal = new THREE.Vector3()
+    const triangle = new THREE.Triangle()
+    for (let index = 0; index + 2 < position.count; index += 3) {
+        triangle.setFromAttributeAndIndices(position, index, index + 1, index + 2).getNormal(normal)
+        const rise = Math.hypot(normal.x, normal.z)
+        if (Math.abs(normal.y) < 0.3 || rise < 0.01) {
+            continue
+        }
+        for (let corner = index; corner < index + 3; corner++) {
+            const along = Math.abs(normal.x) > Math.abs(normal.z) ? position.getZ(corner) : position.getX(corner)
+            uv.setXY(corner, along, position.getY(corner) / rise)
+        }
+    }
+}
+
+/**
  * Turns the texture a quarter on the flat faces of a shape: it then runs north-south.
  *
  * @param geometry - The shape, its textures already in metres.

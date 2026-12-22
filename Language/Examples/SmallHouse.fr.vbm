@@ -25,13 +25,19 @@ niveaux
     rdc (Rez-de-chaussée) à 0; 3VZv2EmjnEF8lkX3QKXKNG
     toit (Toit) à 2700; 1Ine0fA2r7qBZZxXK1zA4u
 
+matériaux
+    clin (Clin de bois teint) aspect clin, couleur cèdre
+    copeaux (Panneau OSB) aspect panneau de copeaux
+    gypse (Gypse peint) aspect uni, couleur blanc
+    laine (Laine minérale) aspect laine
+
 type mur M1 (Mur extérieur 2x6)
     couches, de l'extérieur vers l'intérieur
-        19 revêtement (Clin de bois, fini teint, posé à l'horizontale)
-        11 support (Panneau OSB)
+        19 revêtement (Clin de bois, fini teint, posé à l'horizontale) en clin
+        11 support (Panneau OSB) en copeaux
         140 structure (Montants 2x6), montants 38 aux 400
-            entre les montants, isolation (Laine minérale)
-        13 finition (Gypse)
+            entre les montants, isolation (Laine minérale) en laine
+        13 finition (Gypse) en gypse
     propriétés: extérieur, porteur, résistance au feu 45 min,
             transmission thermique 0.28 W/m²K
 

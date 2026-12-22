@@ -14,7 +14,7 @@ import {
     type Project,
     type Roof,
 } from './Model'
-import { Pieces, push, toScene, type Range } from './Shapes'
+import { layDownSlope, Pieces, push, toScene, type Range } from './Shapes'
 
 /** The material of a roof that has no type, made once. */
 const plainRoof = new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8 })
@@ -187,6 +187,11 @@ export function buildRoof(project: Project, palette: Palette, roof: Roof): THREE
         members.forEach(({ shape }) => add(shape, layer, true))
     }
     const object = pieces.build(roof.name)
+    for (const part of object.children) {
+        if (part instanceof THREE.Mesh) {
+            layDownSlope(part.geometry as THREE.BufferGeometry)
+        }
+    }
     object.userData.item = { kind: 'roof', roof } satisfies Item
     return object
 }

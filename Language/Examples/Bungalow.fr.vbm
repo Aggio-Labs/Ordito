@@ -26,29 +26,30 @@ niveaux
 matériaux
     beton (Béton) aspect béton, couleur gris clair
     acier (Acier peint) aspect métal, couleur 4A4F55
-    inox (Acier inoxydable) aspect métal, couleur C4C8CB
-    garniture (Bois peint blanc) aspect uni, couleur F4F3EF
+    inox (Acier inoxydable) aspect métal brossé, couleur C4C8CB
+    garniture (Bois peint blanc) aspect bois, peint, couleur F4F3EF
     epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
-    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
     chene (Chêne) aspect bois, couleur C79A63
     noyer-fonce (Noyer) aspect bois, couleur 6E4A33
-    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
-    laine (Laine minérale) aspect tissu, couleur EAA9B4
-    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
     caillou (Pierre nette compactée) aspect gravier, couleur gris
     gazon (Terre végétale et gazon) aspect herbe, couleur vert
-    asphalte (Asphalte) aspect gravier, couleur 45474A
-    pave (Pavé de béton) aspect dallage, couleur B7B2A8
+    asphalte (Asphalte) aspect asphalte, couleur 45474A
+    pave (Pavé de béton) aspect pavé, couleur B7B2A8
     vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
-    email (Porcelaine émaillée) aspect uni, couleur FAFAF8
+    email (Porcelaine émaillée) aspect uni, lustré, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
-    comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
+    comptoir-pierre (Quartz) aspect terrazzo, couleur E8E6E0
     cedre (Cèdre huilé) aspect bois, couleur B47B4C
     clin-cedre (Clin de cèdre huilé, posé à l'horizontale) aspect clin, couleur B47B4C
     platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B47B4C
-    fibrociment (Panneaux de fibrociment) aspect uni, couleur 3F464C
-    toile (Tôle d'acier à joints debout) aspect métal, couleur 53585E
-    poli (Béton poli) aspect béton, couleur C9C5BC
+    fibrociment (Panneaux de fibrociment) aspect panneau de façade, couleur 3F464C
+    toile (Tôle d'acier à joints debout) aspect joint debout, couleur 53585E
+    poli (Béton poli) aspect béton poli, couleur C9C5BC
+    tole-pliee (Tôle d'acier pliée) aspect métal, couleur 53585E
 
 # Les murs, les planchers et le toit.
 
@@ -105,7 +106,7 @@ type dalle DG (Dalle du garage)
 
 type dalle TG (Toit plat du garage)
     couches, de haut en bas
-        6 membrane (Membrane élastomère) en toile
+        6 membrane (Membrane élastomère) en tole-pliee
         75 isolation (Polyisocyanurate en pente) en laine
         16 support (Contreplaqué)
         235 structure (Solives 38x235) en epinette, solives 38 aux 400
@@ -147,11 +148,11 @@ type semelle SE (Semelle filante)
 
 type lisse BT (Bordure du toit)
     géométrie: 25 x 340
-    matériau: toile
+    matériau: tole-pliee
 
 type lisse CO (Couronnement des murs)
     géométrie: 290 x 30
-    matériau: toile
+    matériau: tole-pliee
 
 type poteau PI (Pilier de béton coulé sous le gel, 250)
     géométrie: rond 250

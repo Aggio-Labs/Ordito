@@ -73,8 +73,13 @@
 (role) @value
 (flag) @value
 (look) @value
+(laying) @value
+(finish) @value
+(direction) @value
 (shade) @value
 (material colour: (identifier) @value)
+(joint colour: (identifier) @value)
+(checks colour: (identifier) @value)
 (shape_name) @value
 (species) @value
 (offset towards: _ @value)
@@ -97,6 +102,8 @@
   (opening)
   (roof)
   (material)
+  (joint)
+  (checks)
   (made_of)
   (object)
   (note)

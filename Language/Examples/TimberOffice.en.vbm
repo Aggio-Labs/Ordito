@@ -35,35 +35,37 @@ levels
 materials
     beton (Concrete) look concrete, colour light grey
     acier (Painted steel) look metal, colour 4A4F55
-    inox (Stainless steel) look metal, colour C4C8CB
-    garniture (Wood painted white) look plain, colour F4F3EF
+    inox (Stainless steel) look brushed metal, colour C4C8CB
+    garniture (Wood painted white) look wood, painted, colour F4F3EF
     epinette (Spruce-pine-fir) look wood, colour E3C08A
-    gypse (Painted gypsum board) look plain, colour F1EEE6
+    gypse (Painted gypsum board) look matte paint, colour F1EEE6
     chene (Oak) look wood, colour C79A63
     noyer-fonce (Walnut) look wood, colour 6E4A33
-    carreau (Ceramic tiles) look paving, colour light grey
-    laine (Mineral wool) look fabric, colour EAA9B4
-    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    carreau (Ceramic tiles) look tile, colour light grey
+    laine (Mineral wool) look wool, colour EAA9B4
+    xps (Extruded polystyrene) look foam, colour 8FB6D9
     caillou (Compacted clean stone) look gravel, colour grey
     gazon (Topsoil and grass) look grass, colour green
-    asphalte (Asphalt) look gravel, colour 45474A
-    pave (Concrete pavers) look paving, colour B7B2A8
+    asphalte (Asphalt) look asphalt, colour 45474A
+    pave (Concrete pavers) look paver, colour B7B2A8
     vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
-    email (Enamelled porcelain) look plain, colour FAFAF8
+    email (Enamelled porcelain) look plain, glossy, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
-    comptoir-pierre (Quartz) look stone, colour E8E6E0
-    blc (Glued laminated timber, black spruce) look wood, colour D6A566
-    clt (Cross-laminated timber, lengthwise ply) look wood, colour E0B981
-    clt-travers (Cross-laminated timber, crosswise ply) look wood, colour C99E66
+    comptoir-pierre (Quartz) look terrazzo, colour E8E6E0
+    blc (Glued laminated timber, black spruce) look laminated wood, colour D6A566
+    clt (Cross-laminated timber, lengthwise ply) look laminated wood 140, colour E0B981
+    clt-travers (Cross-laminated timber, crosswise ply) look laminated wood 140, vertical, colour C99E66
     chape (Fibre-reinforced gypsum panels) look plain, colour CFCBC2
-    moquette (Carpet tiles) look fabric, colour 6F7A80
-    metal-fonce (Dark steel panel) look metal, colour 41474B
+    moquette (Carpet tiles) look carpet tile, colour 6F7A80
+    metal-fonce (Dark steel panel) look metal panel, colour 41474B
     cedre (Cedar battens) look wood, colour A8774A
     gicleur-rouge (Red painted steel) look metal, colour C2281D
     laiton (Brass) look metal, colour C9A34A
-    membrane-toit (White membrane) look plain, colour E4E4E0
+    membrane-toit (White membrane) look roof membrane, colour E4E4E0
     plantes (Extensive green roof) look grass, colour 7F9A55
-    solaire (Photovoltaic cells) look glass, colour 1D2B4A
+    solaire (Photovoltaic cells) look solar glass
+    poli (Polished concrete) look polished concrete, colour B4B0A8
+    blc-poteau (Glued laminated timber, upright) look laminated wood, vertical, colour D6A566
 
 # The walls and the slabs.
 
@@ -135,7 +137,7 @@ type slab PCS (Floor on dry topping)
 
 type slab DS (Slab on grade)
     layers, from the top down
-        150 structure (Polished concrete) of beton
+        150 structure (Polished concrete) of poli
         1 membrane (Polyethylene 0.25 mm)
         75 insulation (Extruded polystyrene) of xps
         150 sheathing (Clean stone) of caillou
@@ -171,7 +173,7 @@ type slab BP (Strip of clean stone)
 
 type column PO (Glulam column 362x480)
     geometry: 362 x 480
-    material: blc
+    material: blc-poteau
     properties: load-bearing, fire rating 60 min
 
 type beam PP (Glulam beam 362x527)

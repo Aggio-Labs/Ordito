@@ -7,6 +7,8 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { z } from 'zod'
 import exampleEnglish from '../Language/Examples/SmallHouse.en.vbm'
 import exampleFrench from '../Language/Examples/SmallHouse.fr.vbm'
+import materialsEnglish from '../Language/Materials.md'
+import materialsFrench from '../Language/Materials.fr.md'
 import guideEnglish from '../Language/README.md'
 import guideFrench from '../Language/README.fr.md'
 import { longestText } from './Protocol'
@@ -147,7 +149,12 @@ export function toolsOf(project: Project): McpServer {
             annotations: { readOnlyHint: true, openWorldHint: false },
         },
         ({ language }) =>
-            answer(language === 'fr' ? `${guideFrench}\n\n${exampleFrench}` : `${guideEnglish}\n\n${exampleEnglish}`),
+            answer(
+                (language === 'fr'
+                    ? [guideFrench, materialsFrench, exampleFrench]
+                    : [guideEnglish, materialsEnglish, exampleEnglish]
+                ).join('\n\n'),
+            ),
     )
 
     return server

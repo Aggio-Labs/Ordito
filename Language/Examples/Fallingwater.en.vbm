@@ -49,13 +49,13 @@ materials
     acier (Painted steel, Cherokee red) look metal, colour cherokee
     vitre (Clear glass) look glass, colour A9CFD6
     noyer (Black walnut from North Carolina) look wood, colour light walnut
-    laine (Cream wool cushions) look fabric, colour cream
-    laine-rouge (Red wool cushions) look fabric, colour red
-    laine-ocre (Yellow wool cushions) look fabric, colour yellow
-    fourrure (Sheepskin) look fabric, colour white
+    laine (Cream wool cushions) look boiled wool, colour cream
+    laine-rouge (Red wool cushions) look boiled wool, colour red
+    laine-ocre (Yellow wool cushions) look boiled wool, colour yellow
+    fourrure (Sheepskin) look carpet, colour white
     enduit (Interior plaster) look plain, colour cream
-    liege (Cork tiles of the bathrooms) look paving, colour ochre
-    email (White enamel) look plain, colour white
+    liege (Cork tiles of the bathrooms) look linoleum 305 x 305, joint 1, aligned joints, colour ochre
+    email (White enamel) look plain, glossy, colour white
     fonte (Black cast iron) look metal, colour black
     gravier (Beige gravel of the roofs) look gravel, colour light beige
     sous-bois (Forest floor) look grass, colour 8A8A5C
@@ -65,7 +65,7 @@ materials
     automne (Leaves turning in autumn) look plain, colour orange
     rhododendron (Rhododendrons) look plain, colour 3F5636
     mortier (Mortar and rubble fill) look concrete, colour B8AE9C
-    sequoia (Redwood boards) look wood, colour 9A5B3C
+    sequoia (Redwood boards) look tongue and groove, colour 9A5B3C
     bitume (Bituminous membrane) look plain, colour 3A3A3C
     cuivre (Copper) look metal, colour B87333
     retour (Heating return, copper) look metal, colour 4F6D8F

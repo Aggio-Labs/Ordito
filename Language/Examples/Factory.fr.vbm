@@ -28,38 +28,40 @@ niveaux
 matériaux
     beton (Béton) aspect béton, couleur gris clair
     acier (Acier peint) aspect métal, couleur 4A4F55
-    inox (Acier inoxydable) aspect métal, couleur C4C8CB
-    garniture (Bois peint blanc) aspect uni, couleur F4F3EF
+    inox (Acier inoxydable) aspect métal brossé, couleur C4C8CB
+    garniture (Bois peint blanc) aspect bois, peint, couleur F4F3EF
     epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
-    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
     chene (Chêne) aspect bois, couleur C79A63
     noyer-fonce (Noyer) aspect bois, couleur 6E4A33
-    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
-    laine (Laine minérale) aspect tissu, couleur EAA9B4
-    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
     caillou (Pierre nette compactée) aspect gravier, couleur gris
     gazon (Terre végétale et gazon) aspect herbe, couleur vert
-    asphalte (Asphalte) aspect gravier, couleur 45474A
-    pave (Pavé de béton) aspect dallage, couleur B7B2A8
+    asphalte (Asphalte) aspect asphalte, couleur 45474A
+    pave (Pavé de béton) aspect pavé, couleur B7B2A8
     vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
-    email (Porcelaine émaillée) aspect uni, couleur FAFAF8
+    email (Porcelaine émaillée) aspect uni, lustré, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
-    comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
+    comptoir-pierre (Quartz) aspect terrazzo, couleur E8E6E0
     galva (Acier galvanisé) aspect métal, couleur B4BABD
-    tablier (Tablier d'acier) aspect métal, couleur A9B0B4
-    membrane-toit (Membrane blanche) aspect uni, couleur E4E4E0
-    peinture (Peinture de sol) aspect uni, couleur F2F2EE
+    tablier (Tablier d'acier) aspect tôle nervurée, couleur A9B0B4
+    membrane-toit (Membrane blanche) aspect membrane de toit, couleur E4E4E0
+    peinture (Peinture de sol) aspect peinture au sol, couleur F2F2EE
     noir-air (Lame d'air) aspect uni, couleur 55524E
-    bloc (Bloc de béton peint) aspect béton, couleur DAD6CB
+    bloc (Bloc de béton peint) aspect bloc de béton, couleur DAD6CB
     panneau-blanc (Panneau isolant blanc) aspect métal, couleur E6E8E8
     panneau-bleu (Panneau isolant bleu) aspect métal, couleur 2F5D83
     jaune (Peinture jaune de sécurité) aspect uni, couleur F0B81E
     machine (Fonte peinte) aspect métal, couleur 5E8C7A
     carton (Caisses de carton) aspect uni, couleur B98D5E
     rayonnage (Acier peint orange) aspect métal, couleur D9632A
-    lino (Linoléum) aspect uni, couleur A9B3AE
-    tuile (Tuiles acoustiques) aspect dallage, couleur F0EFEA
-    caoutchouc (Caoutchouc noir) aspect uni, couleur 1E1F20
+    lino (Linoléum) aspect linoléum, couleur A9B3AE
+    tuile (Tuiles acoustiques) aspect tuile acoustique, couleur F0EFEA
+    caoutchouc (Caoutchouc noir) aspect caoutchouc, couleur 1E1F20
+    tole-blanche (Tôle nervurée blanche) aspect tôle nervurée, couleur E6E8E8
+    tole-bleue (Tôle nervurée bleue) aspect tôle nervurée, couleur 2F5D83
 
 # Les murs, les dalles et la charpente.
 
@@ -99,16 +101,16 @@ type lisse CO (Couronnement du parapet)
 
 type mur PB (Panneau isolant blanc)
     couches, de l'extérieur vers l'intérieur
-        15 revêtement (Tôle nervurée prélaquée) en panneau-blanc
+        15 revêtement (Tôle nervurée prélaquée) en tole-blanche
         90 isolation (Laine minérale) en laine
-        15 finition (Tôle nervurée prélaquée) en panneau-blanc
+        15 finition (Tôle nervurée prélaquée) en tole-blanche
     propriétés: extérieur, transmission thermique 0.35 W/m²K
 
 type mur PU (Panneau isolant bleu)
     couches, de l'extérieur vers l'intérieur
-        15 revêtement (Tôle nervurée prélaquée) en panneau-bleu
+        15 revêtement (Tôle nervurée prélaquée) en tole-bleue
         90 isolation (Laine minérale) en laine
-        15 finition (Tôle nervurée prélaquée) en panneau-blanc
+        15 finition (Tôle nervurée prélaquée) en tole-blanche
     propriétés: extérieur, transmission thermique 0.35 W/m²K
 
 type mur ML (Muret et fondation de béton isolés)

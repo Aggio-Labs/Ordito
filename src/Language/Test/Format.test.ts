@@ -84,7 +84,7 @@ void test('every word of the grammar has its twin', () => {
     // Words that are only read as part of a phrase, and the units.
     const parts =
         'min mm cm W/m²K sur on to the axis at up face centré centrée centred centered with two slopes deux versants'
-    const rules = ['look', 'object_kind', 'roof', 'path', 'outline', 'contour', 'placement']
+    const rules = ['look', 'finish', 'object_kind', 'roof', 'path', 'outline', 'contour', 'placement']
     assert.deepEqual(
         [...known].filter(
             (word) => !parts.split(' ').includes(word) && !rules.some((rule) => wordIn(word, rule, 'fr') !== undefined),

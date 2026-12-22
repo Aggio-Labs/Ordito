@@ -238,10 +238,14 @@ function inLanguage(tokens: Token[], language: Language, isOwnerFeminine: boolea
         index += count - 1
     }
     // `couleur gris clair`, but `colour light grey`.
-    const shade = said.findIndex((token) => token.rule === 'shade')
-    const colour = said.findIndex((token) => token.rule === 'colour')
-    if (shade >= 0 && colour >= 0 && shade < colour === (language === 'fr')) {
-        ;[said[shade], said[colour]] = [said[colour], said[shade]]
+    for (let index = 1; index < said.length; index++) {
+        const [first, second] = [said[index - 1], said[index]]
+        const isShadeFirst = first.rule === 'shade' && second.rule === 'colour'
+        const isColourFirst = first.rule === 'colour' && second.rule === 'shade'
+        if (language === 'fr' ? isShadeFirst : isColourFirst) {
+            ;[said[index - 1], said[index]] = [second, first]
+            index++
+        }
     }
     return said
 }
