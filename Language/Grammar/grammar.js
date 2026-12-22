@@ -160,6 +160,7 @@ export default grammar({
                 ['roche', 'rock'],
                 ['bois', 'wood'],
                 ['planches', 'boards'],
+                ['clin', 'siding'],
                 ['fibre de verre', 'fibreglass'],
                 ['strié', 'ribbed'],
                 ['métal', 'metal'],
@@ -237,7 +238,11 @@ export default grammar({
                 field('width', $.length),
                 word('aux', 'every'),
                 field('spacing', $.length),
+                optional(seq(',', $.rim)),
             ),
+
+        // The joist that closes a slab, across the ends of its joists.
+        rim: ($) => seq(word('solive de rive', 'rim joist'), $.length),
 
         // What fills the room between the studs, the joists or the rafters of the layer above it.
         between: ($) =>

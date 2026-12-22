@@ -28,10 +28,15 @@ const [bricksAcross, coursesUp] = [8, 24]
 /** The colour of the mortar. */
 const mortarColour = 0xb9b4aa
 
-/** A board of a deck with its gap, 140 mm and 5 mm, and the step of the joists its ends meet on, in metres. */
-const deck = { board: 0.145, gap: 0.005, joists: 0.4 }
-/** How many boards and joists the texture of boards covers. */
-const [boardsAcross, joistsAlong] = [8, 12]
+/** A board of a deck with its gap, 114 mm (4.5 inches) and 5 mm, and the step of the joists its ends meet on, in metres. */
+const deck = { board: 0.119, gap: 0.005, joists: 0.4 }
+/** How many boards and joists the texture of boards covers: a board is 4.8 m long, under 16 feet. */
+const [boardsAcross, joistsAlong] = [10, 12]
+
+/** A course of lapped siding: how much of it shows, and the step of the studs its ends meet on, in metres. */
+const lap = { exposure: 0.125, studs: 0.4 }
+/** How many courses and studs the texture of siding covers. */
+const [lapsUp, studsAlong] = [12, 12]
 
 /** An extruded plank of aluminium, 152 mm, and the ribs on it. */
 const plank = { width: 0.152, ribs: 16 }
@@ -60,6 +65,12 @@ const finishes: Record<Look, Finish> = {
         relief: 2,
         roughness: 0.7,
         draw: drawBoards,
+    },
+    siding: {
+        size: [studsAlong * lap.studs, lapsUp * lap.exposure],
+        relief: 4,
+        roughness: 0.75,
+        draw: drawSiding,
     },
     fibreglass: { size: 0.6, relief: 0.8, roughness: 0.55, draw: drawFibreglass },
     ribbed: { size: planksAcross * plank.width, relief: 2, roughness: 0.4, metalness: 0.35, draw: drawRibbed },
@@ -423,6 +434,42 @@ function drawBoards(pen: CanvasRenderingContext2D, side: number): void {
         pen.fillRect(0, y, side, gapUp)
         const joist = (row * 5) % joistsAlong
         pen.fillRect((joist / joistsAlong) * side, y, Math.max(2, gapAlong), board)
+        pen.restore()
+    }
+}
+
+// Horizontal siding: each course laps over the one under it, which its lower edge leaves in the shade;
+// the ends of the boards meet on a stud, and not on the same one from a course to the next.
+function drawSiding(pen: CanvasRenderingContext2D, side: number): void {
+    const random = randomFrom('siding')
+    const course = side / lapsUp
+    for (let row = 0; row < lapsUp; row++) {
+        const y = row * course
+        const tone = 0.84 + 0.12 * random()
+        pen.save()
+        pen.beginPath()
+        pen.rect(0, y, side, course)
+        pen.clip()
+        const face = pen.createLinearGradient(0, y, 0, y + course)
+        face.addColorStop(0, grey(tone * 0.86))
+        face.addColorStop(1, grey(tone * 1.05))
+        pen.fillStyle = face
+        pen.fillRect(0, y, side, course)
+        for (let streak = 0; streak < 40; streak++) {
+            pen.fillStyle = grey(random() < 0.6 ? 0.2 : 1, 0.08 * random())
+            const [x, length] = [random() * side, side * (0.1 + random() * 0.4)]
+            const [at, height] = [y + random() * course, 1 + random() * 2]
+            pen.fillRect(x, at, length, height)
+            pen.fillRect(x - side, at, length, height)
+        }
+        pen.fillStyle = grey(0.3)
+        pen.fillRect((((row * 5) % studsAlong) / studsAlong) * side, y, 2, course)
+        const shade = pen.createLinearGradient(0, y, 0, y + course * 0.16)
+        shade.addColorStop(0, grey(0.05, 0.9))
+        shade.addColorStop(0.45, grey(0.05, 0.75))
+        shade.addColorStop(1, grey(0.05, 0))
+        pen.fillStyle = shade
+        pen.fillRect(0, y, side, course * 0.16)
         pen.restore()
     }
 }

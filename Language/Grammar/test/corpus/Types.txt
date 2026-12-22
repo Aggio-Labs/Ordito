@@ -412,3 +412,52 @@ type door P3 (Patio door)
     (threshold
       (length
         (number)))))
+
+================================================================================
+A deck closed by a rim joist, in French and in English
+================================================================================
+
+type dalle TE (Terrasse)
+    couches, de haut en bas
+        184 structure (Solives), solives 38 aux 400, solive de rive 76
+type slab TF (Deck)
+    layers, from the top down
+        184 structure (Joists), joists 38 every 400, rim joist 76
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text)
+    (studs
+      width: (length
+        (number))
+      spacing: (length
+        (number))
+      (rim
+        (length
+          (number)))))
+  (type
+    name: (identifier)
+    text: (text))
+  (layers)
+  (layer
+    thickness: (length
+      (number))
+    role: (role)
+    text: (text)
+    (studs
+      width: (length
+        (number))
+      spacing: (length
+        (number))
+      (rim
+        (length
+          (number))))))

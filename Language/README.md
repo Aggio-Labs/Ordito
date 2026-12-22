@@ -225,15 +225,18 @@ then named everywhere: in a layer (`of gres`, at the end of the line), on the
 `material:` line of a type, or right on an object of the site.
 
 - **The look** gives the texture and the relief: `plain`, `concrete`, `stone`,
-  `brick`, `paving`, `rock`, `wood`, `boards`, `fibreglass`, `ribbed`, `metal`,
-  `glass`, `fabric`, `gravel`, `grass` or `water`.
-    - `stone` is laid in uneven courses; `brick` is the modular brick
-      (194 x 57 mm, joints of 9.5 mm) in running bond, each course half a brick
-      past the one under it.
-    - For a patio or a balcony: `boards`, wood boards of 140 mm with open gaps of
-      5 mm; `fibreglass`, a sheet without a joint, its finish slip resistant;
-      `ribbed`, planks of aluminium fitted one in the other, without an open gap.
-      The boards and the planks run across the joists of the slab.
+  `brick`, `paving`, `rock`, `wood`, `siding`, `boards`, `fibreglass`, `ribbed`,
+  `metal`, `glass`, `fabric`, `gravel`, `grass` or `water`.
+    - `stone` is laid in uneven courses; `brick` is the modular brick (194 x 57
+      mm, joints of 9.5 mm) in running bond, each course half a brick past the
+      one under it.
+    - `siding` is laid level: boards that show 125 mm, each over the edge of the
+      one under it.
+    - For a patio or a balcony: `boards`, wood boards of 114 mm (4.5 in), 4.8 m
+      long at most, with open gaps of 5 mm; `fibreglass`, a sheet without a
+      joint, its finish slip resistant; `ribbed`, planks of aluminium fitted one
+      in the other, without an open gap. The boards and the planks run across
+      the joists of the slab.
 - **The colour** is said by its name, after `light` or `dark` when needed:
   `white`, `black`, `grey`, `beige`, `ochre`, `cream`, `brown`, `walnut`, `red`,
   `cherokee`, `orange`, `yellow`, `green`, `blue`. Six digits and letters,
@@ -319,6 +322,11 @@ type slab PB (Floor on joists)
             between the joists, insulation (Mineral wool)
         19 structure (1x3 furring), furring 64 every 600
 
+type slab TE (Cedar deck)
+    layers, from the top down
+        32 cladding (Cedar boards)
+        184 structure (2x8 joists), joists 38 every 400, rim joist 76
+
 type roof TC (Slope on rafters)
     layers, from the top down
         6 cladding (Asphalt shingles)
@@ -330,6 +338,10 @@ type roof TC (Slope on rafters)
 `heel` is the height of the trusses at the face of the walls: it leaves room for
 the insulation above them. Trusses carry a roof with two slopes; rafters, a
 single slope.
+
+`rim joist 76` closes a slab at the ends of its joists, with a piece of 76 mm
+(two of 38 mm); one more joist lies along each of its other sides. It goes in a
+deck or a balcony; in a floor, a `plate` along the walls takes its place.
 
 ### The Other Types
 
@@ -695,6 +707,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `studs 38 every 400` | `montants 38 aux 400` |
 | `between the studs` | `entre les montants` |
 | `joists`, `between the joists` | `solives`, `entre les solives` |
+| `rim joist` | `solive de rive` |
 | `trusses`, `furring` | `fermes`, `fourrures` |
 | `rafters`, `between the rafters` | `chevrons`, `entre les chevrons` |
 | `heel`, `lining`, `stringers` | `talon`, `embrasure`, `limons` |

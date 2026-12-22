@@ -211,3 +211,16 @@ void test('a sliding door says which way it slides, and its brick wall keeps the
     assert.match(text, /IFCDOORTYPE\([^\n]*\.DOUBLE_DOOR_SLIDING\./)
     assert.match(text, /IFCCOLOURRGB\(\$,1\.,0\.,0\.\)/)
 })
+
+void test('a deck is closed by a rim across the ends of its joists', () => {
+    const deck = (rim: string): string =>
+        [
+            'project (Deck), in English',
+            'grids\n    A at x 0\n    B at x 3000\n    1 at y 0\n    2 at y 2000',
+            'levels\n    rdc (Ground) at 0',
+            `type slab TE (Deck)\n    layers, from the top down\n        184 structure (Joists), joists 38 every 400${rim}`,
+            'on rdc\n    slab one of TE, outline A/1, B/1, B/2 and A/2, top at 0, joists from 1 to 2\n',
+        ].join('\n')
+    const joists = (text: string): number => [...text.matchAll(/=IFC(BEAM|MEMBER)\(/g)].length
+    assert.equal(joists(exported(deck(', rim joist 76')).text), joists(exported(deck('')).text) + 2)
+})

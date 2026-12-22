@@ -52,6 +52,7 @@ export type Look =
     | 'rock'
     | 'wood'
     | 'boards'
+    | 'siding'
     | 'fibreglass'
     | 'ribbed'
     | 'metal'
@@ -92,6 +93,8 @@ export interface Studs {
     isFurring: boolean
     /** Rafters, laid down the slope of a roof as joists are across a floor; the other pieces of a roof are trusses. */
     isRafters: boolean
+    /** The thickness of the joist that closes a slab, across the ends of its joists; none when not written. */
+    rim?: Millimetres
 }
 
 /** A property of an object, in the words of its text; one with no value is a plain word (*porteur*). */
@@ -574,6 +577,8 @@ const looks: Record<string, Look> = {
     wood: 'wood',
     planches: 'boards',
     boards: 'boards',
+    clin: 'siding',
+    siding: 'siding',
     'fibre de verre': 'fibreglass',
     fibreglass: 'fibreglass',
     strié: 'ribbed',
@@ -804,8 +809,11 @@ function readStatement(
             if (studs) {
                 const width = lengthOf(studs.childForFieldName('width'))
                 const spacing = lengthOf(studs.childForFieldName('spacing'))
+                const rim = studs.namedChildren.find((child) => child.type === 'rim')
                 if (!framedWords[type.kind]?.test(studs.text)) {
                     report('misplaced', studs, studs.text)
+                } else if (rim && !/^(solives|joists)/.test(studs.text)) {
+                    report('misplaced', rim, rim.text)
                 } else if (width <= 0 || spacing <= width) {
                     report('studsTooClose', studs, studs.text)
                 } else {
@@ -814,6 +822,7 @@ function readStatement(
                         spacing,
                         isFurring: /fourrures|furring/.test(studs.text),
                         isRafters: /chevrons|rafters/.test(studs.text),
+                        rim: rim && lengthOf(rim.namedChildren[0] ?? null),
                     }
                 }
             }
