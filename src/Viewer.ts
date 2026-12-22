@@ -558,6 +558,10 @@ export class Viewer {
                     ? copiesOf(part as THREE.InstancedMesh)
                     : new THREE.Mesh(part.geometry)
             overlay.material = this.hiddenPart
+            // A door is drawn around its hinge, and its solids are moved to their places from there.
+            overlay.position.copy(part.position)
+            overlay.quaternion.copy(part.quaternion)
+            overlay.scale.copy(part.scale)
             overlay.visible = part.visible
             overlay.renderOrder = 1
             overlay.raycast = () => undefined
