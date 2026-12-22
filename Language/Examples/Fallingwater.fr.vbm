@@ -12,6 +12,16 @@
 
 projet (Maison sur la cascade), en français; 3NZOxC7fA9gEu4Z8VcnBAe
     bâtiment (Résidence Kaufmann); 19X9NWPAteyHfalBHgl_iu
+    # L'adresse, l'élévation et l'orientation (la façade regarde à 150 degrés) sont celles du vrai lieu.
+    # Climat : normales de la NOAA ; les vents sont calculés à partir de ses relevés horaires (ISD).
+    site (Vallon boisé du ruisseau Bear Run), en forêt
+        adresse (1491, Mill Run Road), ville (Mill Run), région (Pennsylvanie), code postal (15464), pays (États-Unis)
+        position: latitude 39.9063, longitude -79.4678, élévation 395.6 m
+        orientation: vrai nord à 30 degrés vers l'est
+        climat (Confluence, normales 1991 à 2020 ; vents à Latrobe, 2006 à 2020)
+            températures: moyenne 10.2 °C, janvier -2.3 °C, juillet 22.0 °C
+            précipitations: 1199 mm par an, neige 155 cm par an
+            vents: 12 km/h, surtout du sud-ouest
 
 grilles
     A à x -8440

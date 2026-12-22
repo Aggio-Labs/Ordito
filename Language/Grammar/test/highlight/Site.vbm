@@ -1,0 +1,18 @@
+# Site.vbm - the colours of the site of a project, and of its climate.
+projet (Triplex), en français
+    site (Rue de triplex), en ville
+#   ^ kind
+#        ^ text
+#                          ^ value
+        orientation: vrai nord à 57 degrés vers l'est
+#       ^ kind
+#                                ^ value
+#                                                 ^ value
+        climat (Montréal, 1991 à 2020)
+#       ^ kind
+#              ^ text
+            vents: 15 km/h, surtout du sud-ouest
+#           ^ kind
+#                  ^ value
+#                     ^ value
+#                                   ^ value

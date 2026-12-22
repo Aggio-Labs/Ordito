@@ -7,6 +7,20 @@
 
 projet (Tour à condos), en français; 3itfitN6LJet7J0EOe0AFo
     bâtiment (Tour); 1tjkuEPl_q8U1KuCkEMFpl
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Centre-ville dense, commerces au rez-de-chaussée), en ville
+        adresse (250, rue de la Trame), ville (Montréal), région (Québec), pays (Canada)
+        position: latitude 45.494, longitude -73.562, élévation 18 m
+        orientation: vrai nord à 57 degrés vers l'est
+        climat (Montréal-Trudeau, 1991 à 2020)
+            températures: moyenne 7.1 °C, janvier -9.2 °C, juillet 21.6 °C
+            précipitations: 1052 mm par an, neige 214 cm par an
+            vents: 15 km/h, surtout du sud-ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Montréal, hôtel de ville)
+            chauffage: -23 °C, 4200 degrés-jours
+            climatisation: 30 °C, bulbe humide 23 °C
+            charges: neige 2.6 kPa, pluie 0.4 kPa, vent 0.44 kPa
 
 grilles
     1 à x 0

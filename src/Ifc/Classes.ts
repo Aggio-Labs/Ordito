@@ -2,6 +2,7 @@
 // it is among those of its class, and where each of its properties goes
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
+import { windAngle, type Location } from '../Language/Location'
 import type { FurnitureShape, ObjectKind, Property, StreetShape } from '../Language/Model'
 
 /** A class of IFC, and which one of its class an object is (its `PredefinedType`). */
@@ -203,4 +204,49 @@ export function propertySets(className: string, written: Property[]): Map<string
         sets.set(set, [...others, property])
     }
     return sets
+}
+
+/**
+ * The climate of a project as the sets of properties of IFC: the standard one of the building
+ * (`Pset_OutsideDesignCriteria`), and one named `Ordito` for its site, for what IFC has no name for.
+ * Temperatures are in kelvins, pressures in pascals, speeds in metres a second and lengths in millimetres.
+ *
+ * @param location - Where the project is.
+ */
+export function climateSets({ setting, climate, design }: Location): { building: IfcProperty[]; site: IfcProperty[] } {
+    const property = (name: string, type: string, value: string | number | undefined): IfcProperty[] =>
+        value === undefined ? [] : [{ name, type, value }]
+    const degrees = (name: string, value: number | undefined): IfcProperty[] =>
+        property(name, 'IfcThermodynamicTemperatureMeasure', value === undefined ? undefined : value + 273.15)
+    const pressure = (name: string, value: number | undefined): IfcProperty[] =>
+        property(name, 'IfcPressureMeasure', value === undefined ? undefined : value * 1000)
+    const wind = climate?.wind
+    return {
+        building: [
+            ...degrees('HeatingDryBulb', design?.heating),
+            ...degrees('CoolingDryBulb', design?.cooling),
+            ...degrees('CoolingWetBulb', design?.wetBulb),
+            ...property('WeatherDataStation', 'IfcText', climate?.source),
+            ...property(
+                'PrevailingWindDirection',
+                'IfcPlaneAngleMeasure',
+                wind?.from && (windAngle(wind.from) * Math.PI) / 180,
+            ),
+            ...property('PrevailingWindVelocity', 'IfcLinearVelocityMeasure', wind && wind.speed / 3.6),
+        ],
+        site: [
+            ...property('Setting', 'IfcLabel', setting),
+            ...degrees('MeanTemperature', climate?.mean),
+            ...(climate?.months ?? []).flatMap(({ month, temperature }) =>
+                degrees(`MeanTemperature${String(month).padStart(2, '0')}`, temperature),
+            ),
+            ...property('AnnualPrecipitation', 'IfcLengthMeasure', climate?.precipitation),
+            ...property('AnnualSnowfall', 'IfcLengthMeasure', climate?.snow && climate.snow * 10),
+            ...property('DesignDataSource', 'IfcText', design?.source),
+            ...property('HeatingDegreeDays', 'IfcReal', design?.degreeDays),
+            ...pressure('GroundSnowLoad', design?.snow),
+            ...pressure('SnowLoadRain', design?.rain),
+            ...pressure('WindPressure', design?.wind),
+        ],
+    }
 }

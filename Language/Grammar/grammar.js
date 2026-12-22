@@ -67,6 +67,18 @@ export default grammar({
             choice(
                 $.project,
                 $.building,
+                $.site,
+                $.address,
+                $.position,
+                $.orientation,
+                $.climate,
+                $.temperatures,
+                $.precipitation,
+                $.winds,
+                $.design,
+                $.heating,
+                $.cooling,
+                $.loads,
                 $.grids,
                 $.grid,
                 $.levels,
@@ -104,6 +116,141 @@ export default grammar({
         language: (_) => choice('en français', 'in English'),
 
         building: ($) => seq(field('kind', word('bâtiment', 'building')), field('text', $.text), optional($.guid)),
+
+        // Where the project is: its setting, its address, its place on Earth, its north and its climate.
+
+        site: ($) => seq(field('kind', 'site'), field('text', $.text), ',', field('setting', $.setting)),
+
+        setting: (_) =>
+            words(
+                ['en ville', 'in the city'],
+                ['en banlieue', 'in the suburbs'],
+                ['en campagne', 'in the country'],
+                ['en forêt', 'in the forest'],
+                ['en montagne', 'in the mountains'],
+                ["au bord de l'eau", 'by the water'],
+                ['dans le désert', 'in the desert'],
+                ['dans un parc industriel', 'in an industrial park'],
+            ),
+
+        address: ($) =>
+            seq(
+                field('kind', word('adresse', 'address')),
+                field('street', $.text),
+                optional(seq(',', optional($._line_end), word('ville', 'town'), field('town', $.text))),
+                optional(seq(',', optional($._line_end), word('région', 'region'), field('region', $.text))),
+                optional(
+                    seq(',', optional($._line_end), word('code postal', 'postal code'), field('postal_code', $.text)),
+                ),
+                optional(seq(',', optional($._line_end), word('pays', 'country'), field('country', $.text))),
+            ),
+
+        // In degrees, to the north and to the east; the elevation of the level 0 above the sea.
+        position: ($) =>
+            seq(
+                field('kind', 'position:'),
+                'latitude',
+                field('latitude', $.number),
+                ',',
+                'longitude',
+                field('longitude', $.number),
+                optional(seq(',', word('élévation', 'elevation'), field('elevation', $.length))),
+            ),
+
+        // How far the true north is from the north of the plan.
+        orientation: ($) =>
+            seq(
+                field('kind', 'orientation:'),
+                word('vrai nord à', 'true north at'),
+                field('angle', $.number),
+                word("degrés vers l'", 'degrees to the'),
+                field('towards', words(['est', 'east'], ['ouest', 'west'])),
+            ),
+
+        // What the weather is, and where that comes from.
+        climate: ($) => seq(field('kind', word('climat', 'climate')), field('text', $.text)),
+
+        temperatures: ($) =>
+            seq(
+                field('kind', word('températures:', 'temperatures:')),
+                $.temperature,
+                repeat(seq(',', optional($._line_end), $.temperature)),
+            ),
+
+        temperature: ($) => seq(field('time', $.time), $._degrees),
+
+        time: (_) =>
+            words(
+                ['moyenne', 'mean'],
+                ['janvier', 'January'],
+                ['février', 'February'],
+                ['mars', 'March'],
+                ['avril', 'April'],
+                ['mai', 'May'],
+                ['juin', 'June'],
+                ['juillet', 'July'],
+                ['août', 'August'],
+                ['septembre', 'September'],
+                ['octobre', 'October'],
+                ['novembre', 'November'],
+                ['décembre', 'December'],
+            ),
+
+        precipitation: ($) =>
+            seq(
+                field('kind', word('précipitations:', 'precipitation:')),
+                field('total', $.number),
+                word('mm par an', 'mm a year'),
+                optional(seq(',', word('neige', 'snow'), field('snow', $.number), word('cm par an', 'cm a year'))),
+            ),
+
+        winds: ($) =>
+            seq(
+                field('kind', word('vents:', 'winds:')),
+                field('speed', $.number),
+                alias('km/h', $.unit),
+                optional(seq(',', word('surtout', 'mostly'), field('from', $.wind_side))),
+            ),
+
+        wind_side: (_) =>
+            words(
+                ['du nord', 'from the north'],
+                ['du nord-est', 'from the north-east'],
+                ["de l'est", 'from the east'],
+                ['du sud-est', 'from the south-east'],
+                ['du sud', 'from the south'],
+                ['du sud-ouest', 'from the south-west'],
+                ["de l'ouest", 'from the west'],
+                ['du nord-ouest', 'from the north-west'],
+            ),
+
+        // What the building is worked out for, and the code that says it.
+        design: ($) => seq(field('kind', word('données de calcul', 'design data')), field('text', $.text)),
+
+        heating: ($) =>
+            seq(
+                field('kind', word('chauffage:', 'heating:')),
+                $._degrees,
+                optional(seq(',', field('degree_days', $.number), word('degrés-jours', 'degree-days'))),
+            ),
+
+        cooling: ($) =>
+            seq(
+                field('kind', word('climatisation:', 'cooling:')),
+                $._degrees,
+                optional(seq(',', word('bulbe humide', 'wet bulb'), $._degrees)),
+            ),
+
+        loads: ($) => seq(field('kind', word('charges:', 'loads:')), $.load, repeat(seq(',', $.load))),
+
+        load: ($) =>
+            seq(
+                field('name', words(['neige', 'snow'], ['pluie', 'rain'], ['vent', 'wind'])),
+                field('pressure', $.number),
+                alias('kPa', $.unit),
+            ),
+
+        _degrees: ($) => seq(field('degrees', $.number), alias('°C', $.unit)),
 
         // Grids and levels.
 

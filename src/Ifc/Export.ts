@@ -7,6 +7,7 @@ import * as THREE from 'three'
 import { cutAround, frameWall, type Panel } from '../Language/Framing'
 import { buildWall, layOutWall, slidesOf, squareEnds, type Item, type WallLayout } from '../Language/Geometry'
 import { isGuid } from '../Language/Guid'
+import type { Location } from '../Language/Location'
 import { layJoists, type Strip } from '../Language/Joists'
 import { finishOf, Palette } from '../Language/Materials'
 import {
@@ -34,7 +35,16 @@ import { groundOf } from '../Language/References'
 import { layOutRoof, type Pushed } from '../Language/Roofs'
 import { frameOf, outwards, Pieces, push, raise, toScene, type Range } from '../Language/Shapes'
 import { addUnderSlopes } from '../Language/Slopes'
-import { classes, furniture, isAskable, propertySets, street, type IfcClass } from './Classes'
+import {
+    classes,
+    climateSets,
+    furniture,
+    isAskable,
+    propertySets,
+    street,
+    type IfcClass,
+    type IfcProperty,
+} from './Classes'
 import { guidFrom, orditoGuid } from './Guid'
 import { paintOf, ShapeWriter, type Body, type Box, type Frame, type Paint } from './Shape'
 import { derived, StepFile, typed, whole, word, type Ref, type Value } from './Step'
@@ -112,7 +122,7 @@ export function exportIfc(project: Project, name: string, date = new Date()): If
 /** Writes one project. */
 class Exporter {
     private readonly file = new StepFile()
-    private readonly shapes = new ShapeWriter(this.file)
+    private readonly shapes: ShapeWriter
     private readonly palette: Palette
     /** The guids given so far: a line copied with its guid gets another one. */
     private readonly guids = new Set<string>()
@@ -129,6 +139,7 @@ class Exporter {
     private readonly parts: Links = new Map()
 
     constructor(private readonly project: Project) {
+        this.shapes = new ShapeWriter(this.file, project.location?.trueNorth)
         this.palette = new Palette(project.materials)
         this.projectGuid = this.guidOf(project.guid, orditoGuid, `project ${project.name}`)
     }
@@ -178,10 +189,13 @@ class Exporter {
         const siteFrame = shapes.place(new THREE.Matrix4())
         const site: Written = { guid: this.guidOf(undefined, projectGuid, 'site'), frame: siteFrame, ref: root }
         const element = word('ELEMENT')
+        const { location } = project
+        const address = this.addressOf(location)
+        const elevation = location?.elevation ?? null
         site.ref = file.add(
             'IfcSite',
-            ...[site.guid, null, project.name, null, null, siteFrame.ref, null, null, element],
-            ...[null, null, null, null, null],
+            ...[site.guid, null, project.name, location?.text, null, siteFrame.ref, null, null, element],
+            ...[angleOf(location?.latitude), angleOf(location?.longitude), elevation, null, address],
         )
         link(this.parts, root, projectGuid, site.ref)
 
@@ -191,9 +205,14 @@ class Exporter {
         const buildingRef = file.add(
             'IfcBuilding',
             ...[buildingGuid, null, building.name, null, null, buildingFrame.ref, null, null, element],
-            ...[null, null, null],
+            ...[elevation, null, address],
         )
         link(this.parts, site.ref, site.guid, buildingRef)
+        if (location) {
+            const sets = climateSets(location)
+            this.describe(buildingRef, buildingGuid, 'Pset_OutsideDesignCriteria', sets.building)
+            this.describe(site.ref, site.guid, 'Ordito', sets.site)
+        }
 
         for (const level of [...project.levels].sort((a, b) => a.elevation - b.elevation)) {
             if (this.storeys.has(level.name)) {
@@ -210,6 +229,32 @@ class Exporter {
             link(this.parts, buildingRef, buildingGuid, ref)
         }
         return site
+    }
+
+    // The address of the project, or null when the text does not say it.
+    private addressOf(location: Location | undefined): Value {
+        const address = location?.address
+        return address
+            ? this.file.add(
+                  'IfcPostalAddress',
+                  ...[word('SITE'), null, null, null, [address.street], null],
+                  ...[address.town, address.region, address.postalCode, address.country],
+              )
+            : null
+    }
+
+    // Gives a set of properties to the site or to the building, unless it is empty.
+    private describe(of: Ref, guid: string, name: string, properties: IfcProperty[]): void {
+        if (properties.length > 0) {
+            const set = this.addPropertySet(guid, name, properties)
+            this.file.add(
+                'IfcRelDefinesByProperties',
+                this.guidOf(undefined, guid, `${name} link`),
+                ...[null, null, null],
+                [of],
+                set,
+            )
+        }
     }
 
     // The grid lines, on the ground floor; IFC wants some each way.
@@ -810,17 +855,22 @@ class Exporter {
     private propertySets(guid: string, kind: IfcClass, written: Property[]): { name: string; ref: Ref }[] {
         return [...propertySets(kind.name, written)].map(([name, properties]) => ({
             name,
-            ref: this.file.add(
-                'IfcPropertySet',
-                ...[this.guidOf(undefined, guid, name), null, name, null],
-                properties.map((property) =>
-                    this.file.share(
-                        'IfcPropertySingleValue',
-                        ...[property.name, null, typed(property.type, property.value), null],
-                    ),
+            ref: this.addPropertySet(guid, name, properties),
+        }))
+    }
+
+    // One set of properties, whose guid comes from the one of what it describes.
+    private addPropertySet(guid: string, name: string, properties: IfcProperty[]): Ref {
+        return this.file.add(
+            'IfcPropertySet',
+            ...[this.guidOf(undefined, guid, name), null, name, null],
+            properties.map((property) =>
+                this.file.share(
+                    'IfcPropertySingleValue',
+                    ...[property.name, null, typed(property.type, property.value), null],
                 ),
             ),
-        }))
+        )
     }
 
     // The layers of a type: from the exterior of a wall, from the top of a slab or a roof.
@@ -904,6 +954,8 @@ class Exporter {
             unit('AREAUNIT', 'SQUARE_METRE'),
             unit('VOLUMEUNIT', 'CUBIC_METRE'),
             unit('PLANEANGLEUNIT', 'RADIAN'),
+            unit('THERMODYNAMICTEMPERATUREUNIT', 'KELVIN'),
+            unit('PRESSUREUNIT', 'PASCAL'),
             this.file.add('IfcDerivedUnit', transmittance, word('THERMALTRANSMITTANCEUNIT'), null),
         ])
     }
@@ -1065,4 +1117,15 @@ function meshPaint(mesh: THREE.Mesh<THREE.BufferGeometry, THREE.Material>): Pain
         sum.add(new THREE.Color().fromBufferAttribute(colours, index))
     }
     return { ...paint, colour: sum.multiplyScalar(1 / colours.count).getHex() }
+}
+
+// An angle on Earth as IFC keeps it: its degrees, minutes, seconds and millionths of a second.
+function angleOf(degrees: number | undefined): Value {
+    if (degrees === undefined) {
+        return null
+    }
+    const sign = Math.sign(degrees)
+    const millionths = Math.round(Math.abs(degrees) * 3600e6)
+    const parts = [millionths / 3600e6, (millionths / 60e6) % 60, (millionths / 1e6) % 60, millionths % 1e6]
+    return parts.map((part) => whole(sign * Math.floor(part)))
 }

@@ -9,6 +9,20 @@
 
 projet (Immeuble de bureaux en gros bois), en français; 1mteW5bbSH5q7HmsGVNdn0
     bâtiment (Immeuble de bureaux); 1pux4s1DUrarh4uSSDn3Hp
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Rue commerçante du centre-ville), en ville
+        adresse (615, rue des Lissiers), ville (Québec), région (Québec), pays (Canada)
+        position: latitude 46.815, longitude -71.226, élévation 12 m
+        orientation: vrai nord à 28 degrés vers l'est
+        climat (Québec-Jean-Lesage, neige à Lauzon, 1991 à 2020)
+            températures: moyenne 4.8 °C, janvier -11.6 °C, juillet 19.5 °C
+            précipitations: 1156 mm par an, neige 295 cm par an
+            vents: 14 km/h, surtout de l'ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Québec)
+            chauffage: -25 °C, 5080 degrés-jours
+            climatisation: 28 °C, bulbe humide 22 °C
+            charges: neige 3.6 kPa, pluie 0.6 kPa, vent 0.41 kPa
 
 grilles
     1 à x 0

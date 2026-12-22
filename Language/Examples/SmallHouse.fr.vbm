@@ -14,6 +14,20 @@
 
 projet (Petite maison), en français; 3r13O7VsPB2wPI1xLFT5qY
     bâtiment (Maison); 2SkQU6Ii9BLBxOjmyMgmDz
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Route de campagne entre les champs et les boisés), en campagne
+        adresse (4155, chemin du Rouet), ville (Sherbrooke), région (Québec), pays (Canada)
+        position: latitude 45.37, longitude -71.8, élévation 223 m
+        orientation: vrai nord à 12 degrés vers l'est
+        climat (Lennoxville, neige à Bromptonville, vents à Sherbrooke, 1991 à 2020)
+            températures: moyenne 5.9 °C, janvier -9.4 °C, juillet 19.7 °C
+            précipitations: 1017 mm par an, neige 196 cm par an
+            vents: 10 km/h, surtout de l'ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Lennoxville)
+            chauffage: -28 °C, 4700 degrés-jours
+            climatisation: 29 °C, bulbe humide 22 °C
+            charges: neige 2.1 kPa, pluie 0.6 kPa, vent 0.32 kPa
 
 grilles
     A à x 0

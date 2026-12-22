@@ -6,6 +6,20 @@
 
 projet (Bâtiment industriel), en français; 3ImM47Zo$3qbIFW4scYfdj
     bâtiment (Usine); 2oTggpqqk_PaoZM1dcSXC5
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Parc industriel près de l'autoroute), dans un parc industriel
+        adresse (3400, rue de la Bobineuse), ville (Drummondville), région (Québec), pays (Canada)
+        position: latitude 45.865, longitude -72.525, élévation 79 m
+        orientation: vrai nord à 40 degrés vers l'est
+        climat (Drummondville, vents à Nicolet, 1991 à 2020)
+            températures: moyenne 6.7 °C, janvier -9.7 °C, juillet 21.1 °C
+            précipitations: 1080 mm par an, neige 235 cm par an
+            vents: 11 km/h, surtout du nord-est
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Drummondville)
+            chauffage: -26 °C, 4700 degrés-jours
+            climatisation: 30 °C, bulbe humide 23 °C
+            charges: neige 2.5 kPa, pluie 0.4 kPa, vent 0.35 kPa
 
 grilles
     1 à x 0

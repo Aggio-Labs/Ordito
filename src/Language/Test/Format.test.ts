@@ -46,7 +46,7 @@ function wordsOf(source: string): string[] {
     return source
         .split('\n')
         .filter((line) => !/^\s*(#|$)/.test(line))
-        .map((line) => line.replace(/\(([^()]|\([^()]*\))*\)/, '()'))
+        .map((line) => line.replace(/\(([^()]|\([^()]*\))*\)/g, '()'))
 }
 
 void test('the examples are written as the formatter writes them', async () => {

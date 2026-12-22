@@ -6,6 +6,20 @@
 
 project (One-storey house with a garage), in English; 3Yu6nqN70wPSlDQaZqB9Rd
     building (House); 1TVvDEQkzSHyS$DTYC9RL_
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (Residential street to the north, garden to the south), in the suburbs
+        address (1890 rue de la Quenouille), town (Trois-Rivières), region (Quebec), country (Canada)
+        position: latitude 46.36, longitude -72.6, elevation 51 m
+        orientation: true north at 8 degrees to the east
+        climate (Trois-Rivières, snow at Nicolet, 1991 to 2020)
+            temperatures: mean 6.2 °C, January -10.0 °C, July 20.8 °C
+            precipitation: 933 mm a year, snow 211 cm a year
+            winds: 13 km/h, mostly from the south-west
+        design data (National Building Code 2020, table C-2, Trois-Rivières)
+            heating: -25 °C, 4900 degree-days
+            cooling: 29 °C, wet bulb 23 °C
+            loads: snow 2.8 kPa, rain 0.4 kPa, wind 0.43 kPa
 
 grids
     A at x 0

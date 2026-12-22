@@ -6,6 +6,20 @@
 
 project (Industrial building), in English; 3ImM47Zo$3qbIFW4scYfdj
     building (Factory); 2oTggpqqk_PaoZM1dcSXC5
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (Industrial park near the highway), in an industrial park
+        address (3400 rue de la Bobineuse), town (Drummondville), region (Quebec), country (Canada)
+        position: latitude 45.865, longitude -72.525, elevation 79 m
+        orientation: true north at 40 degrees to the east
+        climate (Drummondville, winds at Nicolet, 1991 to 2020)
+            temperatures: mean 6.7 °C, January -9.7 °C, July 21.1 °C
+            precipitation: 1080 mm a year, snow 235 cm a year
+            winds: 11 km/h, mostly from the north-east
+        design data (National Building Code 2020, table C-2, Drummondville)
+            heating: -26 °C, 4700 degree-days
+            cooling: 30 °C, wet bulb 23 °C
+            loads: snow 2.5 kPa, rain 0.4 kPa, wind 0.35 kPa
 
 grids
     1 at x 0

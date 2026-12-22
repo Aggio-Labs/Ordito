@@ -6,6 +6,20 @@
 
 projet (École primaire), en français; 3myMu1hs01jLd5T1MaLID_
     bâtiment (École); 0ZMjbNdhTWBdT9OBK8EyYe
+    # La rue est inventée ; la ville, l'élévation du quartier et le climat sont vrais.
+    # Climat : calculé à partir des relevés d'Environnement Canada publiés par la NOAA (GHCN-Daily, ISD).
+    site (Quartier résidentiel, parc-école au nord), en ville
+        adresse (1200, rue du Métier-à-Tisser), ville (Sherbrooke), région (Québec), pays (Canada)
+        position: latitude 45.385, longitude -71.925, élévation 224 m
+        orientation: vrai nord à 15 degrés vers l'est
+        climat (Lennoxville, neige à Bromptonville, vents à Sherbrooke, 1991 à 2020)
+            températures: moyenne 5.9 °C, janvier -9.4 °C, juillet 19.7 °C
+            précipitations: 1017 mm par an, neige 196 cm par an
+            vents: 10 km/h, surtout de l'ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Sherbrooke)
+            chauffage: -28 °C, 4700 degrés-jours
+            climatisation: 29 °C, bulbe humide 23 °C
+            charges: neige 2.2 kPa, pluie 0.6 kPa, vent 0.32 kPa
 
 grilles
     1 à x 0

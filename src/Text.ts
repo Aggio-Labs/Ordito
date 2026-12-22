@@ -1,6 +1,7 @@
 // Text.ts - the words Ordito shows, in French and in English
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
+import type { WindSide } from './Language/Location'
 import type { LinkState } from './Claude'
 import type { DisplayMode } from './Display'
 import type { GitHubProblem } from './GitHub'
@@ -267,6 +268,8 @@ interface NavigatorWords {
     title: string
     hint: string
     types: string
+    /** The group that says where the project is. */
+    place: string
     /** Said of a door or a window, after its type. */
     inWall: (wall: string) => string
     empty: string
@@ -275,6 +278,39 @@ interface NavigatorWords {
     notDrawn: string
     /** The kinds of elements, for a group of them. */
     kinds: Record<ItemKind, string>
+}
+
+/** The words of where a project is, and of its climate. */
+interface PlaceWords {
+    setting: string
+    /** The settings, by their words in English. */
+    settings: Record<string, string>
+    address: string
+    position: string
+    /** The letters of the north, the east, the south and the west. */
+    sides: [string, string, string, string]
+    elevation: string
+    trueNorth: string
+    /** How the true north is turned from the north of the plan, clockwise when the angle is positive. */
+    turned: (angle: number) => string
+    climate: string
+    mean: string
+    /** The months, from January. */
+    months: string[]
+    precipitation: string
+    snow: string
+    wind: string
+    /** The sides the wind comes from. */
+    from: Record<WindSide, string>
+    aYear: (amount: string) => string
+    design: string
+    heating: string
+    degreeDays: string
+    cooling: string
+    wetBulb: string
+    snowLoad: string
+    rainLoad: string
+    windLoad: string
 }
 
 /** The words of the interface, one entry per thing shown. */
@@ -332,6 +368,7 @@ interface Words {
     materials: MaterialPanelWords
     notes: NoteWords
     navigator: NavigatorWords
+    place: PlaceWords
     visibility: VisibilityWords
     walk: string
     walkHint: string
@@ -541,10 +578,58 @@ const french: Words = {
         noGrids: "Le projet n'a pas de grilles ou de niveau pour placer une note.",
         notKept: "La note n'a pas pu être gardée sur cet appareil.",
     },
+    place: {
+        setting: 'Milieu',
+        settings: {
+            'in the city': 'En ville',
+            'in the suburbs': 'En banlieue',
+            'in the country': 'En campagne',
+            'in the forest': 'En forêt',
+            'in the mountains': 'En montagne',
+            'by the water': "Au bord de l'eau",
+            'in the desert': 'Dans le désert',
+            'in an industrial park': 'Dans un parc industriel',
+        },
+        address: 'Adresse',
+        position: 'Position',
+        sides: ['N', 'E', 'S', 'O'],
+        elevation: 'Élévation du niveau 0',
+        trueNorth: 'Vrai nord',
+        turned: (angle) => `${Math.abs(angle)}° vers l'${angle < 0 ? 'ouest' : 'est'} du nord du plan`,
+        climate: 'Climat',
+        mean: "Moyenne de l'année",
+        months: [
+            ...['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin'],
+            ...['Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
+        ],
+        precipitation: 'Précipitations',
+        snow: 'Neige',
+        wind: 'Vents',
+        from: {
+            north: 'du nord',
+            'north-east': 'du nord-est',
+            east: "de l'est",
+            'south-east': 'du sud-est',
+            south: 'du sud',
+            'south-west': 'du sud-ouest',
+            west: "de l'ouest",
+            'north-west': 'du nord-ouest',
+        },
+        aYear: (amount) => `${amount} par an`,
+        design: 'Données de calcul',
+        heating: 'Chauffage',
+        degreeDays: 'Degrés-jours',
+        cooling: 'Climatisation',
+        wetBulb: 'Bulbe humide',
+        snowLoad: 'Neige au sol',
+        rainLoad: 'Pluie dans la neige',
+        windLoad: 'Pression du vent',
+    },
     navigator: {
         title: 'Navigateur',
         hint: 'Montrer ou cacher ce que contient le projet',
         types: 'Types',
+        place: 'Lieu et climat',
         inWall: (wall) => `mur ${wall}`,
         empty: "Rien à montrer : ouvrez un projet ou un exemple, ou écrivez-le dans l'onglet Texte.",
         hidden: 'Cet élément est caché : Visibilité permet de le montrer.',
@@ -870,6 +955,7 @@ const french: Words = {
             lintelTooHigh: `le linteau de ${first} ne tient pas sous la sablière du mur ${second}`,
             noSize: `le type ${first} n'a pas de géométrie`,
             unknownMaterial: `le matériau ${first} n'existe pas`,
+            outOfRange: `${first} dépasse la limite de cet angle`,
             unknownColour: `je ne connais pas la couleur ${first}`,
             unknownLook: `je ne connais pas l'aspect ${first}`,
             missingPart: `il manque à ${first} ${partsFrench[second] ?? second}`,
@@ -1034,10 +1120,58 @@ const english: Words = {
         noGrids: 'The project has no grids or no level to place a note by.',
         notKept: 'The note could not be kept on this device.',
     },
+    place: {
+        setting: 'Setting',
+        settings: {
+            'in the city': 'In the city',
+            'in the suburbs': 'In the suburbs',
+            'in the country': 'In the country',
+            'in the forest': 'In the forest',
+            'in the mountains': 'In the mountains',
+            'by the water': 'By the water',
+            'in the desert': 'In the desert',
+            'in an industrial park': 'In an industrial park',
+        },
+        address: 'Address',
+        position: 'Position',
+        sides: ['N', 'E', 'S', 'W'],
+        elevation: 'Elevation of the level 0',
+        trueNorth: 'True north',
+        turned: (angle) => `${Math.abs(angle)}° to the ${angle < 0 ? 'west' : 'east'} of the north of the plan`,
+        climate: 'Climate',
+        mean: 'Mean of the year',
+        months: [
+            ...['January', 'February', 'March', 'April', 'May', 'June'],
+            ...['July', 'August', 'September', 'October', 'November', 'December'],
+        ],
+        precipitation: 'Precipitation',
+        snow: 'Snow',
+        wind: 'Winds',
+        from: {
+            north: 'from the north',
+            'north-east': 'from the north-east',
+            east: 'from the east',
+            'south-east': 'from the south-east',
+            south: 'from the south',
+            'south-west': 'from the south-west',
+            west: 'from the west',
+            'north-west': 'from the north-west',
+        },
+        aYear: (amount) => `${amount} a year`,
+        design: 'Design data',
+        heating: 'Heating',
+        degreeDays: 'Degree-days',
+        cooling: 'Cooling',
+        wetBulb: 'Wet bulb',
+        snowLoad: 'Snow on the ground',
+        rainLoad: 'Rain in the snow',
+        windLoad: 'Pressure of the wind',
+    },
     navigator: {
         title: 'Navigator',
         hint: 'Show or hide what the project holds',
         types: 'Types',
+        place: 'Place and climate',
         inWall: (wall) => `wall ${wall}`,
         empty: 'Nothing to show: open a project or an example, or write one in the Text tab.',
         hidden: 'This element is hidden: Visibility can show it.',
@@ -1362,6 +1496,7 @@ const english: Words = {
             lintelTooHigh: `the lintel of ${first} does not fit under the top plate of the wall ${second}`,
             noSize: `the type ${first} has no geometry`,
             unknownMaterial: `there is no material ${first}`,
+            outOfRange: `${first} is over the limit of this angle`,
             unknownColour: `I do not know the colour ${first}`,
             unknownLook: `I do not know the look ${first}`,
             missingPart: `${first} is missing ${partsEnglish[second] ?? second}`,

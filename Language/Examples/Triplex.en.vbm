@@ -6,6 +6,20 @@
 
 project (Montreal triplex), in English; 2PM5FXyiRjrIUaselvJ$5I
     building (Triplex); 2JT95VNLd7mEg7_H6qK0BZ
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (Street of triplexes on the Plateau-Mont-Royal, alley at the back), in the city
+        address (4827 rue de l'Ourdissoir), town (Montréal), region (Quebec), country (Canada)
+        position: latitude 45.525, longitude -73.58, elevation 48 m
+        orientation: true north at 57 degrees to the east
+        climate (Montréal-Trudeau, 1991 to 2020)
+            temperatures: mean 7.1 °C, January -9.2 °C, July 21.6 °C
+            precipitation: 1052 mm a year, snow 214 cm a year
+            winds: 15 km/h, mostly from the south-west
+        design data (National Building Code 2020, table C-2, Montréal, City Hall)
+            heating: -23 °C, 4200 degree-days
+            cooling: 30 °C, wet bulb 23 °C
+            loads: snow 2.6 kPa, rain 0.4 kPa, wind 0.44 kPa
 
 grids
     A at x 0

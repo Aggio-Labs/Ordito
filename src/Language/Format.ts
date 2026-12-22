@@ -276,7 +276,7 @@ function agree(word: string, token: Token, next: string, isOwnerFeminine: boolea
 function join(tokens: Token[]): string {
     return tokens.reduce((line, { text }, index) => {
         const before = tokens[index - 1]?.text ?? ''
-        const isTight = index === 0 || /^[,;/]$/.test(text) || before === '/' || before === "vers l'"
+        const isTight = index === 0 || /^[,;/]$/.test(text) || before === '/' || before.endsWith("vers l'")
         return `${line}${isTight ? '' : ' '}${text}`
     }, '')
 }

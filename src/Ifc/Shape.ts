@@ -47,10 +47,18 @@ export class ShapeWriter {
     /** The context of the model, named by the project. */
     readonly context: Ref
 
-    /** @param file - The file to write to. */
-    constructor(private readonly file: StepFile) {
+    /**
+     * @param file - The file to write to.
+     * @param trueNorth - The angle of the true north from the y axis of the plan, clockwise, in degrees.
+     */
+    constructor(
+        private readonly file: StepFile,
+        trueNorth?: number,
+    ) {
         this.origin = file.share('IfcAxis2Placement3D', this.point(0, 0, 0), null, null)
-        this.context = file.add('IfcGeometricRepresentationContext', null, 'Model', whole(3), 0.01, this.origin, null)
+        const angle = ((trueNorth ?? 0) * Math.PI) / 180
+        const north = trueNorth === undefined ? null : file.share('IfcDirection', [Math.sin(angle), Math.cos(angle)])
+        this.context = file.add('IfcGeometricRepresentationContext', null, 'Model', whole(3), 0.01, this.origin, north)
         const view = (name: string, target: string): Ref =>
             file.add(
                 'IfcGeometricRepresentationSubContext',

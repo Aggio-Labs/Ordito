@@ -9,6 +9,20 @@
 
 project (Mass timber office building), in English; 1mteW5bbSH5q7HmsGVNdn0
     building (Office building); 1pux4s1DUrarh4uSSDn3Hp
+    # The street is invented; the town, the elevation of the area and the climate are real.
+    # Climate: worked out from the records of Environment Canada published by NOAA (GHCN-Daily, ISD).
+    site (Shopping street downtown), in the city
+        address (615 rue des Lissiers), town (Québec), region (Quebec), country (Canada)
+        position: latitude 46.815, longitude -71.226, elevation 12 m
+        orientation: true north at 28 degrees to the east
+        climate (Québec-Jean-Lesage, snow at Lauzon, 1991 to 2020)
+            temperatures: mean 4.8 °C, January -11.6 °C, July 19.5 °C
+            precipitation: 1156 mm a year, snow 295 cm a year
+            winds: 14 km/h, mostly from the west
+        design data (National Building Code 2020, table C-2, Québec)
+            heating: -25 °C, 5080 degree-days
+            cooling: 28 °C, wet bulb 22 °C
+            loads: snow 3.6 kPa, rain 0.6 kPa, wind 0.41 kPa
 
 grids
     1 at x 0
