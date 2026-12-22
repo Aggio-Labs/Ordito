@@ -226,31 +226,41 @@ Un matériau a un nom, une description, un aspect et une couleur. Il est écrit
 une fois, puis nommé partout : dans une couche (`en gres`, à la fin de la
 ligne), sur la ligne `matériau:` d'un type, ou directement sur un objet du site.
 
-L'aspect donne la texture, le relief et les vraies dimensions des morceaux :
-`brique` est la brique modulaire, 194 x 57 mm à joints de 9.5 mm, posée en
-panneresse. Sans couleur, un matériau prend celle, habituelle, de son aspect.
+L'aspect nomme un des [matériaux de base](Materials.fr.md), près de 500 : il
+donne la texture, le relief et les vraies dimensions des morceaux. `brique` est
+la brique modulaire, 194 x 57 mm à joints de 9.5 mm, posée en panneresse. Sans
+couleur, un matériau prend celle, habituelle, de son aspect.
 
-- **Sans texture :** `uni`.
-- **Maçonnerie et pierre :** `brique`, `brique longue`, `bloc de béton`, `bloc
-  de verre`, `pierre`, `pierre de taille`, `marbre`, `granit`, `ardoise`,
-  `roche`.
-- **Béton et enduit :** `béton`, `béton poli`, `béton à planches`, `béton
-  préfabriqué`, `crépi`.
-- **Parements :** `clin`, `planche et couvre-joint`, `planche embouvetée`,
-  `claire-voie`, `bardeau`, `panneau de façade`.
-- **Toits :** `bardeau d'asphalte`, `tuile de toit`, `membrane de toit`.
-- **Métal :** `métal`, `métal brossé`, `panneau métallique`, `tôle nervurée`,
-  `tôle ondulée`, `joint debout`, `tôle perforée`, `tôle larmée`, `caillebotis`.
-- **Bois :** `bois`, `bois lamellé`, `contreplaqué`, `panneau de copeaux`,
-  `lattes`.
-- **Planchers et carreaux :** `parquet`, `bâtons rompus`, `céramique`,
-  `faïence`, `mosaïque`, `terrazzo`, `linoléum`, `caoutchouc`, `moquette`,
-  `moquette en carreaux`, `tuile acoustique`.
-- **Terrasses :** `planches`, `fibre de verre`, `strié`.
-- **Verre, tissu et isolant :** `verre`, `verre dépoli`, `tissu`, `laine`,
-  `mousse`.
-- **Site :** `dallage`, `pavé`, `asphalte`, `gravier`, `sable`, `terre`,
-  `paillis`, `herbe`, `eau`.
+| Famille | Par exemple |
+| --- | --- |
+| Briques et blocs | `brique`, `brique charbon`, `brique romaine`, `bloc de béton` |
+| Pierres | `pierre`, `granit gris`, `marbre de Carrare`, `quartz blanc`, `ardoise` |
+| Bétons et enduits | `béton`, `béton brut`, `béton poli`, `béton de comptoir`, `crépi` |
+| Parements | `clin`, `clin de cèdre`, `claire-voie`, `bardeau`, `panneau de façade` |
+| Toits | `bardeau d'asphalte`, `joint debout`, `membrane de toit` |
+| Métaux | `métal`, `acier inoxydable brossé`, `laiton poli`, `acier corten` |
+| Bois | `bois`, `chêne blanc`, `noyer`, `contreplaqué`, `bois lamellé` |
+| Planchers | `parquet`, `bâtons rompus`, `linoléum`, `moquette`, `planches` |
+| Céramiques | `céramique`, `faïence`, `petite céramique`, `mosaïque ronde`, `zellige` |
+| Verres | `verre`, `verre extra-clair`, `verre teinté`, `verre réfléchissant` |
+| Tissus | `tissu`, `lin`, `velours`, `tissu écossais`, `cuir` |
+| Isolants | `laine`, `mousse`, `cellulose`, `polyisocyanurate` |
+| Site | `pavé`, `asphalte`, `gravier`, `herbe`, `eau` |
+
+### Le fini
+
+Un fini peut suivre l'aspect, après une virgule. Il change le lustre, la force
+du grain et le relief, pas la couleur nommée.
+
+```text
+matériaux
+    porte (Porte de chêne) aspect chêne blanc, verni
+    armoire (Armoires) aspect érable, peint, couleur sauge
+    comptoir (Comptoir) aspect béton de comptoir, poli
+```
+
+`brut`, `mat`, `satiné`, `lustré`, `poli`, `huilé`, `teint`, `verni`, `peint`,
+`laqué`, `vieilli`.
 
 ### Un motif propre au projet
 
@@ -275,6 +285,12 @@ matériaux
 | `joints au tiers` | chaque rang avance d'un tiers de morceau |
 | `joints au hasard` | les joints tombent n'importe où |
 | `en bâtons rompus` | les morceaux sont d'équerre l'un avec l'autre |
+| `en chevrons` | les morceaux, coupés à 45°, se rejoignent en pointe |
+| `en panier` | des carrés de morceaux, en travers l'un de l'autre |
+| `en hexagones` | des morceaux à six côtés, de la largeur du rang |
+| `en pastilles` | des morceaux ronds |
+| `en écailles` | des morceaux arrondis qui se couvrent |
+| `damier noir` | un morceau sur deux prend cette couleur |
 | `vertical`, `horizontal` | le sens des rangs ; nord-sud ou est-ouest au sol |
 
 Tout aspect se pose ainsi, même celui qui n'a pas de morceaux, comme `béton` ou
@@ -293,7 +309,10 @@ chiffres et lettres, `A9CFD6`, donnent une teinte exacte.
 `bleu`, `marine`, `violet`, `rose`, `cèdre`, `épinette`, `pin`, `pruche`,
 `chêne`, `érable`, `bouleau`, `frêne`, `cerisier`, `noyer`, `teck`, `ipé`,
 `argile`, `calcaire`, `grès`, `ardoise`, `acier`, `galvanisé`, `aluminium`,
-`cuivre`, `laiton`, `bronze`.
+`cuivre`, `laiton`, `bronze`, `perle`, `écru`, `graphite`, `argent`, `ciel`,
+`cobalt`, `pétrole`, `émeraude`, `menthe`, `kaki`, `moutarde`, `corail`,
+`saumon`, `pêche`, `lavande`, `prune`, `rouille`, `chocolat`, `hêtre`, `mélèze`,
+`acajou`, `wengé`.
 
 &nbsp;
 

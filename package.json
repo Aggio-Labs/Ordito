@@ -20,6 +20,7 @@
     "language:test": "node --test src/Language/Test/Format.test.ts src/Language/Test/Notes.test.ts src/Language/Test/Stairs.test.ts src/Language/Test/Materials.test.ts",
     "prelanguage:test": "npm run grammar:wasm",
     "view:test": "node --test src/Test/Snap.test.ts",
+    "materials:list": "node src/Language/ListCli.ts",
     "vbm:format": "node src/Language/FormatCli.ts",
     "ifc:test": "node --test src/Ifc/Test/Export.test.ts",
     "preifc:test": "npm run grammar:wasm",

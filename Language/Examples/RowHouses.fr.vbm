@@ -31,9 +31,9 @@ matériaux
     beton (Béton) aspect béton, couleur gris clair
     acier (Acier peint) aspect métal, couleur 4A4F55
     inox (Acier inoxydable) aspect métal brossé, couleur C4C8CB
-    garniture (Bois peint blanc) aspect uni, couleur F4F3EF
+    garniture (Bois peint blanc) aspect bois, peint, couleur F4F3EF
     epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
-    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
     chene (Chêne) aspect bois, couleur C79A63
     noyer-fonce (Noyer) aspect bois, couleur 6E4A33
     carreau (Carreaux de céramique) aspect céramique, couleur gris clair
@@ -44,7 +44,7 @@ matériaux
     asphalte (Asphalte) aspect asphalte, couleur 45474A
     pave (Pavé de béton) aspect pavé, couleur B7B2A8
     vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
-    email (Porcelaine émaillée) aspect uni, couleur FAFAF8
+    email (Porcelaine émaillée) aspect uni, lustré, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect terrazzo, couleur E8E6E0
     brique-grise (Brique d'argile grise) aspect brique, couleur 9A958D

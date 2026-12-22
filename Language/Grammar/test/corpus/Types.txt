@@ -463,6 +463,37 @@ type slab TF (Deck)
           (number))))))
 
 ================================================================================
+A material has a finish, and two colours laid as a chessboard
+================================================================================
+
+matériaux
+    p (Porte) aspect chêne blanc, verni
+    t (Tiles) look small tile 100, matte, in hexagons, chequered dark grey, colour white
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (materials)
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (finish))
+  (material
+    name: (identifier)
+    text: (text)
+    look: (look)
+    (piece
+      size: (length
+        (number)))
+    (finish)
+    (laying)
+    (checks
+      shade: (shade)
+      colour: (identifier))
+    colour: (identifier)))
+
+================================================================================
 A material laid in a way of its own, and one of a look alone
 ================================================================================
 
