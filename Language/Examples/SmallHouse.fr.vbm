@@ -44,7 +44,7 @@ type porte P2 (Porte arrière)
     propriétés: extérieure, transmission thermique 1.8 W/m²K
 
 type fenêtre F1 (Fenêtre du salon)
-    géométrie: 1500 x 1200, allège 900, linteau 235
+    géométrie: 1500 x 1200, allège 900, linteau 235, montants doublés
     propriétés: extérieure, transmission thermique 1.22 W/m²K
 
 type fenêtre F2 (Fenêtre de la cuisine)
