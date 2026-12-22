@@ -66,11 +66,13 @@ Dans un projet, la gauche contient son navigateur : ses étages, les genres
 d'éléments de chacun, les éléments et les types. Un clic sur l'un d'eux le
 marque dans la vue 3D, même derrière un mur, et montre ses données ; un double
 clic, là ou dans la vue, en approche la caméra. L'onglet *Texte*, à côté,
-contient le texte du projet en [Voice Building Modeling](Language/README.fr.md)
-: chaque changement s'affiche en 3D, et les problèmes trouvés sont listés
-dessous. *Exemples* contient aussi la Maison sur la cascade de Frank Lloyd
-Wright, avec son site et son mobilier ; la liste à côté coupe la maison à un
-étage. *Ouvrir* prend un projet `.vbm` ou un modèle IFC, *Enregistrer*
+contient le texte du projet en [Voice Building
+Modeling](Language/README.fr.md) : chaque changement s'affiche en 3D, et les
+problèmes trouvés sont listés dessous. *Exemples* contient aussi une maison à
+ossature de bois, détaillée de ses semelles à ses circuits électriques, et la
+Maison sur la cascade de Frank Lloyd Wright, avec son site et son mobilier ; la
+liste à côté coupe la maison à un étage, ou de haut en bas pour montrer ses
+jonctions. *Ouvrir* prend un projet `.vbm` ou un modèle IFC, *Enregistrer*
 télécharge le texte de celui gardé sur l'appareil, et *Claude* laisse [Claude
 modifier le projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la
 vue 3D, un doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le

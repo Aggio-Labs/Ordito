@@ -154,10 +154,10 @@ export function typeOf(item: Item): string | undefined {
             return item.wall.type
         case 'opening':
             return item.opening.type
+        case 'roof':
+            return item.roof.type
         case 'object':
             return item.object.type
-        default:
-            return undefined
     }
 }
 

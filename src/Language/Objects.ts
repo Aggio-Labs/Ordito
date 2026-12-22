@@ -5,24 +5,40 @@
 import * as THREE from 'three'
 import { buildFurniture } from './Furniture'
 import type { Item } from './Geometry'
-import { cutColourOf, type Palette } from './Materials'
+import { layJoists, type Strip } from './Joists'
+import { cutColourOf, finishOf, type Palette } from './Materials'
 import {
     pointOf,
     thicknessOf,
     type Justify,
+    type Layer,
+    type Look,
     type Millimetres,
     type ObjectType,
     type Place,
     type PlacedObject,
     type Point,
     type Project,
+    type RunKind,
 } from './Model'
 import { randomFrom } from './Random'
-import { box, frameOf, isInside, parapetProfile, Pieces, raise, sweep, toScene, type Range } from './Shapes'
+import { addRun } from './Runs'
+import { box, frameOf, isInside, parapetProfile, Pieces, push, raise, sweep, toScene, type Range } from './Shapes'
 import { buildRock, buildTrees, buildWaterfall, Ground, type Planting } from './Site'
 
 /** The size of the bars of a window when its type gives none. */
 export const usualFrame = 50
+
+/** How what is laid along a path looks when its type names no material. */
+const runFinishes: Record<RunKind, [Look, number]> = {
+    footing: ['concrete', 0xa9a59c],
+    plate: ['wood', 0xe3c08a],
+    flashing: ['metal', 0x8f969c],
+    anchor: ['metal', 0x8f969c],
+    pipe: ['plain', 0xf0f0ec],
+    duct: ['metal', 0xb9bfc4],
+    cable: ['plain', 0xf4e04d],
+}
 
 /** What the objects of a project share while they are drawn. */
 interface Drawing {
@@ -66,8 +82,12 @@ export function buildObjects(project: Project, palette: Palette): THREE.Object3D
  *
  * @param justify - Which part follows the path.
  * @param thickness - The thickness.
+ * @param toStructure - How far its structure is from its exterior face.
  */
-export function acrossOf(justify: Justify, thickness: Millimetres): Range {
+export function acrossOf(justify: Justify, thickness: Millimetres, toStructure = 0): Range {
+    if (justify === 'structure') {
+        return [toStructure - thickness, toStructure]
+    }
     return justify === 'exterior'
         ? [-thickness, 0]
         : justify === 'interior'
@@ -185,6 +205,24 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
             }
             addStair(drawing, pieces, type, [from, to], object.steps, [base, top])
             break
+        case 'footing':
+        case 'plate':
+        case 'flashing':
+        case 'anchor':
+        case 'pipe':
+        case 'duct':
+        case 'cable': {
+            if (!along || along.length < 2 || !type) {
+                return undefined
+            }
+            const points = along.map((point, index) => ({ ...point, z: base + (object.along?.[index].up ?? 0) }))
+            const across = acrossOf(object.justify, type.width ?? 0)
+            const [look, colour] = runFinishes[object.kind]
+            const material = palette.get(type.material, look, colour)
+            addRun(pieces, object.kind, type, points, across, object.every ?? 0, material)
+            break
+        }
+        case 'device':
         case 'furniture':
             return type && at && buildFurniture(object.name, type, palette, at, base, object.turned)
         case 'terrain': {
@@ -279,11 +317,48 @@ function buildSlab(
         const thickness = layer?.thickness ?? thicknessOf(type)
         const name = layer?.material ?? type.material
         const material = drawing.palette.get(name, 'concrete', 0xd9c9a8, cutColourOf(layer))
+        if (layer?.studs && object.joists) {
+            // Seen from below when nothing is under them, or from above when nothing covers them.
+            const isEnclosed = layer !== layers[0] && layer !== layers[layers.length - 1]
+            addJoists(drawing, pieces, layer, object.joists, outline, holes, [under - thickness, under], isEnclosed)
+            under -= thickness
+            continue
+        }
         const rounding = !layer || thickness === thickest ? (type.rounding ?? 0) : 0
         pieces.add(raise(outline, holes, [under - thickness, under], rounding), material, layer)
         under -= thickness
     }
     return pieces.build(object.name)
+}
+
+// The joists of a layer of a slab, and what is between them.
+function addJoists(
+    drawing: Drawing,
+    pieces: Pieces,
+    layer: Layer,
+    [from]: [string, string],
+    outline: Point[],
+    holes: Point[][],
+    up: Range,
+    isEnclosed: boolean,
+): void {
+    // From one x grid towards another they run east-west, from one y grid to another north-south.
+    const alongX = drawing.project.grids.find((grid) => grid.name === from)?.axis === 'x'
+    const turn = (points: Point[]): Point[] => (alongX ? points : points.map(({ x, y }) => ({ x: y, y: x })))
+    const { joists, between } = layJoists(turn(outline), holes.map(turn), layer.studs!)
+    const plan = new THREE.Matrix4()
+    const put = (strips: Strip[], part: Layer): void => {
+        const [look, colour] = finishOf(part)
+        const material = drawing.palette.get(part.material, look, colour, cutColourOf(part))
+        for (const { along, across } of strips) {
+            const [xs, ys] = alongX ? [along, across] : [across, along]
+            pieces.add(box(plan, xs, [-ys[1], -ys[0]], up), material, part, isEnclosed)
+        }
+    }
+    put(joists, layer)
+    if (layer.between) {
+        put(between, layer.between)
+    }
 }
 
 // A glazing along a path, cut in panes no larger than its module.
@@ -315,8 +390,8 @@ function addGlazing(
     }
 }
 
-// A straight stair that climbs from the first point to the second; hung, its steps are held by
-// rods from above, or else it is full down to the floor.
+// A straight stair that climbs from the first point to the second: on stringers, its last step is the
+// floor it goes to; hung, its steps are held by rods from above; or else it is full down to the floor.
 function addStair(
     drawing: Drawing,
     pieces: Pieces,
@@ -333,6 +408,35 @@ function addStair(
     const across: Range = [-width / 2, width / 2]
     const material = drawing.palette.get(type.material, 'concrete', 0xd9c9a8)
     const rods = drawing.palette.get(type.second, 'metal', 0x7f2a1f)
+    if (type.stringers) {
+        // Each board is as deep as a 2x12, under the edge of the steps; it is cut level at the floor.
+        const slope = rise / run
+        const deep = 286 * Math.hypot(1, slope)
+        const over = (at: number): number => at * slope + rise
+        const board: [number, number][] = [
+            [0, 0],
+            [0, over(0)],
+            [length - run, over(length - run)],
+            [length, over(length - run)],
+            [length, over(length) - deep],
+            [Math.max(0, (deep - rise) / slope), 0],
+        ]
+        for (const side of [across[0], across[1] - type.stringers]) {
+            const at = ([along, height]: [number, number]): THREE.Vector3 =>
+                new THREE.Vector3(along / 1000, height / 1000, side / 1000).applyMatrix4(frame)
+            const by = new THREE.Vector3(0, 0, type.stringers / 1000).transformDirection(frame)
+            pieces.add(push(board.map(at), by.multiplyScalar(type.stringers / 1000)), rods)
+        }
+        const between: Range = [across[0] + type.stringers, across[1] - type.stringers]
+        for (let step = 0; step < steps; step++) {
+            const [start, top] = [step * run, (step + 1) * rise]
+            if (step < steps - 1) {
+                pieces.add(box(frame, [start - 25, start + run], between, [top - thickness, top]), material)
+            }
+            pieces.add(box(frame, [start, start + 16], between, [step * rise, top - thickness]), material)
+        }
+        return
+    }
     for (let step = 0; step < steps; step++) {
         const top = (step + 1) * rise
         const start = step * run

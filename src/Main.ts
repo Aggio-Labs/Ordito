@@ -7,6 +7,8 @@ import fallingwaterEnglish from '../Language/Examples/Fallingwater.en.vbm?raw'
 import fallingwaterFrench from '../Language/Examples/Fallingwater.fr.vbm?raw'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
+import woodHouseEnglish from '../Language/Examples/WoodHouse.en.vbm?raw'
+import woodHouseFrench from '../Language/Examples/WoodHouse.fr.vbm?raw'
 import newFrench from '../Language/Examples/New.fr.vbm?raw'
 import newEnglish from '../Language/Examples/New.en.vbm?raw'
 import { ask } from './Ask'
@@ -43,6 +45,9 @@ const cutButton = element<HTMLButtonElement>('cut')
 const cutRange = element<HTMLDivElement>('cut-range')
 const radiusInput = element<HTMLInputElement>('radius')
 const radiusValue = element<HTMLOutputElement>('radius-value')
+const sectionRange = element<HTMLDivElement>('section-range')
+const sectionInput = element<HTMLInputElement>('section')
+const sectionValue = element<HTMLOutputElement>('section-value')
 const ghostButton = element<HTMLButtonElement>('ghost')
 const walkButton = element<HTMLButtonElement>('walk')
 const showAllButton = element<HTMLButtonElement>('show-all')
@@ -79,6 +84,7 @@ saveButton.textContent = text.save
 cutButton.textContent = text.cut
 cutButton.title = text.cutHint
 element('radius-label').textContent = text.cutRadius
+element('section-label').textContent = text.section
 ghostButton.textContent = text.ghost
 ghostButton.title = text.ghostHint
 walkButton.textContent = text.walk
@@ -125,6 +131,7 @@ element('empty-hint').textContent = text.emptyHint
 /** The projects given as examples: the name of their file, and their text. */
 const examples = {
     SmallHouse: { label: text.smallHouse, source: language === 'fr' ? smallHouseFrench : smallHouseEnglish },
+    WoodHouse: { label: text.woodHouse, source: language === 'fr' ? woodHouseFrench : woodHouseEnglish },
     Fallingwater: { label: text.fallingwater, source: language === 'fr' ? fallingwaterFrench : fallingwaterEnglish },
 }
 
@@ -314,17 +321,52 @@ function showVisibility(isShown: boolean): void {
     fillVisibility()
 }
 
-// Offers a cut at each level of the project, and keeps the one chosen while its level exists.
+/** The two sections of the list of levels, by a value no level can have. */
+const sections = { '>north': 'north', '>east': 'east' } as const
+
+// Offers a cut at each level of the project and two sections, and keeps the one chosen while it exists.
 function offerLevels(levels: Level[]): void {
     const chosen = levelSelect.value
     const sorted = [...levels].sort((a, b) => b.elevation - a.elevation)
     levelSelect.replaceChildren(
         new Option(text.levelsAll, ''),
         ...sorted.map((level) => new Option(level.text, level.name)),
+        new Option(text.sectionNorth, '>north'),
+        new Option(text.sectionEast, '>east'),
     )
-    levelSelect.value = sorted.some((level) => level.name === chosen) ? chosen : ''
+    levelSelect.value = chosen in sections || sorted.some((level) => level.name === chosen) ? chosen : ''
+    sectionRange.hidden = !(levelSelect.value in sections)
+    if (!sectionRange.hidden) {
+        cutSection()
+        return
+    }
     const level = levels.find((candidate) => candidate.name === levelSelect.value)
     viewer.cutAt(level ? level.elevation + cutHeight : undefined)
+}
+
+// The middle of the grids along an axis, and how far they go, a little past the walls.
+function reachOf(axis: 'x' | 'y'): { from: number; to: number } {
+    const all = (project?.grids ?? []).filter((grid) => grid.axis === axis).map((grid) => grid.at)
+    return all.length > 0 ? { from: Math.min(...all) - 1000, to: Math.max(...all) + 1000 } : { from: 0, to: 1 }
+}
+
+// Cuts the model at the section chosen, where its slider is.
+function cutSection(): void {
+    const towards = sections[levelSelect.value as keyof typeof sections]
+    const { from, to } = reachOf(towards === 'north' ? 'y' : 'x')
+    const at = from + ((to - from) * sectionInput.valueAsNumber) / 100
+    sectionValue.textContent = `${(at / 1000).toFixed(2)} m`
+    viewer.cutAcross(towards, at)
+}
+
+// Brings the camera before the section chosen.
+function faceSection(): void {
+    const [x, y] = [reachOf('x'), reachOf('y')]
+    const heights = (project?.levels ?? []).map((level) => level.elevation)
+    const middle = (Math.min(...heights) + Math.max(...heights)) / 2
+    const towards = sections[levelSelect.value as keyof typeof sections]
+    const across = towards === 'north' ? x : y
+    void viewer.faceCut(towards, [(x.from + x.to) / 2, (y.from + y.to) / 2, middle], (across.to - across.from) * 1.4)
 }
 
 // Puts a new text in the editor, as when a file or the example is opened, and frames it.
@@ -735,7 +777,13 @@ exampleSelect.addEventListener('change', () => {
     void openProject(examples[name].source, `${name}.${language}.vbm`)
     exampleSelect.value = ''
 })
-levelSelect.addEventListener('change', () => offerLevels(project?.levels ?? []))
+levelSelect.addEventListener('change', () => {
+    offerLevels(project?.levels ?? [])
+    if (levelSelect.value in sections && !viewer.walking) {
+        faceSection()
+    }
+})
+sectionInput.addEventListener('input', cutSection)
 element('home-open').addEventListener('click', () => fileInput.click())
 window.addEventListener('hashchange', showPage)
 paneButton.addEventListener('click', () => showPane(pane.hidden !== false))

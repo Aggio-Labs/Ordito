@@ -206,6 +206,7 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, content: string): H
 function othersOf(item: Item, project: Project): Item[] {
     const all: Item[] = [
         ...project.walls.map((wall): Item => ({ kind: 'wall', wall })),
+        ...project.roofs.map((roof): Item => ({ kind: 'roof', roof })),
         ...project.objects.map((object): Item => ({ kind: 'object', object })),
     ]
     return all.filter((other) => other.kind === item.kind && typeOf(other) === typeOf(item))
@@ -221,21 +222,25 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
 
     if (item.kind === 'roof') {
         const { roof } = item
+        const type = roof.type === undefined ? undefined : typeOf(roof.type)
         return {
             title: `${words.roof} ${roof.name}`,
+            subtitle: type?.text,
             groups: [
                 {
                     rows: [
+                        ...(roof.type === undefined ? [] : [{ label: words.type, value: roof.type }]),
                         { label: words.level, value: levelOf(roof.level) },
                         // A pitch is said over twelve, as builders do.
                         { label: words.pitch, value: `${round(roof.pitch * 12)}/12` },
                         { label: words.overhang, value: millimetres(roof.overhang) },
-                        { label: words.thickness, value: millimetres(roof.thickness) },
+                        { label: words.thickness, value: millimetres(type ? slopeThickness(type) : roof.thickness) },
                         { label: words.ridge, value: `${roof.ridgeFrom} → ${roof.ridgeTo}` },
                     ],
                 },
-                { title: words.properties, rows: propertyRows(roof.properties) },
+                { title: words.properties, rows: propertyRows([...(type?.properties ?? []), ...roof.properties]) },
             ],
+            layers: type?.layers.length ? { type, touched } : undefined,
             guid: roof.guid,
             line: roof.line,
         }
@@ -340,6 +345,11 @@ function objectSheet(
         guid: object.guid,
         line: object.line,
     }
+}
+
+// The thickness of the layers laid on the trusses of a roof.
+function slopeThickness(type: ObjectType): number {
+    return type.layers.reduce((sum, layer) => sum + (layer.studs ? 0 : layer.thickness), 0)
 }
 
 // The rows of the properties of the text; a plain word (*porteur*) is true.

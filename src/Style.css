@@ -966,6 +966,15 @@ select.button {
 }
 
 /* A narrow screen, a phone held upright: the pane above the view, and the bar wraps */
+
+/* A tablet held upright: the buttons that do not fit go on a second row. */
+@media (width <= 70rem) {
+    .bar {
+        flex-wrap: wrap;
+        padding-block: 0.4rem;
+    }
+}
+
 @media (width <= 50rem) {
     .workspace {
         flex-direction: column;

@@ -1,0 +1,19 @@
+# Networks.vbm - the colours of a roof, of the way of the joists and of a pipe, in English.
+on toit
+    roof T1 of TR with two slopes over sud and nord, ridge from A to B, gables of MR
+#   ^ kind
+#        ^ name
+#              ^ reference
+#                                      ^ reference
+#                                                                                 ^ reference
+    slab P-1 of PB, outline A/1, B/1 and B/2, joists from 1 to 3
+#   ^ kind
+#               ^ reference
+#                                             ^ link
+#                                                         ^ reference
+    pipe EF-1 of EF, along A/1 and A/1 offset 100 east 2400 up
+#   ^ kind
+#        ^ name
+#                ^ reference
+#                                             ^ value
+#                                                           ^ value

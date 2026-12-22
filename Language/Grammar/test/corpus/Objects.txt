@@ -264,3 +264,229 @@ au rdc
 --------------------------------------------------------------------------------
 
 
+
+================================================================================
+The structure and the joints laid along a path, in French
+================================================================================
+
+au rdc
+    semelle SE-1 en SF, le long de A/1 et B/1, base -200
+    ancrage BA-1 en BA, le long de A/1 et B/1, base -100, aux 1700
+    solin SO-1 en SO, le long de A/1 et B/1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (along
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (base
+      (length
+        (number))))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (along
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (base
+      (length
+        (number)))
+    (every
+      (length
+        (number))))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (along
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))))
+
+================================================================================
+A pipe that rises, a cable and a device, in English
+================================================================================
+
+on rdc
+    pipe EF-1 of EF, along A/1 offset 100 east,
+        A/1 offset 100 east 2400 up and A/1 offset 100 east 300 north 2400 up
+    cable E-1 of N14, along A/1 and B/1
+    device PR-1 of PR, at A/1 offset 600 east, turned 180, base 300
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (along
+      (point
+        (identifier)
+        (identifier)
+        (offset
+          (length
+            (number))))
+      (point
+        (identifier)
+        (identifier)
+        (offset
+          (length
+            (number)))
+        (offset
+          (length
+            (number))))
+      (point
+        (identifier)
+        (identifier)
+        (offset
+          (length
+            (number)))
+        (offset
+          (length
+            (number)))
+        (offset
+          (length
+            (number))))))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (along
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (place
+      (point
+        (identifier)
+        (identifier)
+        (offset
+          (length
+            (number)))))
+    (turned
+      (number))
+    (base
+      (length
+        (number)))))
+
+================================================================================
+The way of the joists and of the furring of a slab
+================================================================================
+
+au rdc
+    dalle P-1 en PB, contour A/1, B/1 et B/2, solives de 1 à 3, dessus à 0
+    dalle P-2 en PF, contour A/1, B/1 et B/2, fourrures de A à E
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (outline
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (joists
+      (identifier)
+      (identifier))
+    (raised
+      (length
+        (number))))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (outline
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (joists
+      (identifier)
+      (identifier))))
+
+================================================================================
+A roof with a type and gables, on walls set by their structure
+================================================================================
+
+on toit
+    wall sud of ME, from A/1 to B/1, structure on the axis, height 300
+    roof T1 of TR with two slopes over sud and nord, ridge from A to B, gables of MR
+        geometry: pitch 6/12, overhang 450
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (placement
+    (identifier))
+  (wall
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (justify)
+    (top
+      (length
+        (number))))
+  (roof
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier))
+  (geometry
+    (pitch
+      (slope))
+    (overhang
+      (length
+        (number)))))

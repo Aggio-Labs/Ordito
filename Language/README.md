@@ -19,11 +19,13 @@ on rdc
 > [!NOTE]
 > **Version 0.1, a draft.** It describes the project, the grids, the levels,
 > the materials, the types, walls with their openings, roofs with two slopes,
-> slabs, glazings, stairs, furniture and the site. It will take the place of the
+> slabs, glazings, stairs, furniture, the site, the joints, and the pipes, ducts
+> and cables. It will take the place of the
 > YAML format described in [Format](../Format/README.md). The grammar is in
-> [Grammar](Grammar), and two houses, in both languages, in
-> [Examples](Examples): a small house, and Fallingwater by Frank Lloyd Wright,
-> which takes the language as far as it goes. Ordito reads the text, checks it
+> [Grammar](Grammar), and three houses, in both languages, in
+> [Examples](Examples): a small house, a wood-frame house detailed from its
+> footings to its electrical circuits, and Fallingwater by Frank Lloyd Wright.
+> Ordito reads the text, checks it
 > and shows it in 3D as it is written (`src/Language`); the properties, the
 > export to IFC and the formatter come next.
 
@@ -239,6 +241,9 @@ says what fills the room between them; it adds nothing to the thickness of the
 wall. Ordito draws the studs, the bottom plate, the double top plate, and the
 pieces around the openings.
 
+`furring 64 every 400` lays strips side by side instead, with no plate and no
+lintel. The air between them stays empty.
+
 ### A Door or Window Type
 
 ```text
@@ -250,10 +255,35 @@ type window F1 (Living room window)
 - `geometry:` gives the width then the height, and for a window its sill, the
   height of its bottom above the level.
 - A door is written the same way, without a sill.
+- `lining 19` closes the edges of the hole with boards 19 mm thick, through the
+  whole wall.
 - `lintel 235` gives the height of the lintel over the opening, in a framed
   wall. Without it, the lintel is drawn as high as a stud is thick.
 - `doubled studs` puts two studs on each side of the opening: the one against it
   carries the lintel, the other goes up to the top plate.
+
+### A Roof Type and a Slab Type
+
+Their layers are read `from the top down`. The structure of a roof may be
+trusses, and that of a slab joists, with what fills the room between them:
+
+```text
+type roof TR (Trussed roof)
+    layers, from the top down
+        11 sheathing (OSB sheathing)
+        300 structure (Trusses), trusses 38 every 600
+    geometry: heel 350
+
+type slab PB (Floor on joists)
+    layers, from the top down
+        16 sheathing (Plywood)
+        235 structure (2x10 joists), joists 38 every 400
+            between the joists, insulation (Mineral wool)
+        19 structure (1x3 furring), furring 64 every 600
+```
+
+`heel` is the height of the trusses at the face of the walls: it leaves room for
+the insulation above them.
 
 ### The Other Types
 
@@ -280,7 +310,13 @@ type furniture TC (Three-legged stool)
 | `parapet` | thickness x height, `rounded edge` | the parapet |
 | `column` | width x depth, or `round` and its diameter | the column |
 | `beam` | width x height | the beam |
-| `stair` | `width`, `thickness` of the steps, `hanging` | the steps, then the rods |
+| `stair` | `width`, `thickness` of the steps, `hanging`, `stringers` | the steps, then the rods |
+| `footing`, `plate` | width x height | the piece |
+| `flashing` | how far it goes out x height, `thickness` | the sheet |
+| `anchor` | diameter x length | the bolt |
+| `pipe`, `cable` | `round` and its diameter | the pipe, the cable |
+| `duct` | `round` and its diameter, or width x height | the duct |
+| `device` | `shape`, then width x depth x height | the device |
 | `furniture` | `shape`, then width x depth x height | the piece, then its cushions, its top or its shade |
 
 One says the shape of a piece of furniture, and Ordito draws its pieces:
@@ -336,7 +372,8 @@ on rdc
 
 - **its path**: `from A/1 to B/1`, from one point to another;
 - **its place on the path**: `exterior face on the axis`,
-  `interior face on the axis` or `centred on the axis`;
+  `interior face on the axis`, `centred on the axis`, or `structure on the axis`
+  when the exterior face of its structure follows the path;
 - **its top**: `up to toit`, the level where it stops, or a height,
   `height 2400`.
 
@@ -367,14 +404,17 @@ on toit
   walls.
 - `geometry:` gives the pitch, the overhang (measured level from the exterior
   face of the walls) and the thickness.
-- A roof has no type for now: its geometry and its properties are written on
-  it.
+- `roof T1 of TR with two slopes…` gives it a type, whose layers and trusses are
+  then drawn; without one, it is a solid of its thickness.
+- `, gables of MR` at the end of the line closes its two ends with walls of a
+  type.
 
 ### A Point off the Grids
 
 A point is a crossing of grids and, when needed, how far from it:
-`A/1 offset 1200 east 600 north`. A list of points, such as an outline, ends
-with `and`, and may go on over the next line after a comma.
+`A/1 offset 1200 east 600 north`. What rises, a pipe, a duct or a cable, adds a
+height above the level: `A/1 offset 1200 east 2400 up`. A list of points, such as
+an outline, ends with `and`, and may go on over the next line after a comma.
 
 ### The Other Objects
 
@@ -408,6 +448,33 @@ on premier
 - `top at` is the height of the top of the object, measured from its level.
 - `turned` is an angle in degrees, counterclockwise. A piece of furniture that is
   not turned faces the south.
+- A slab with joists or furring says which way they run, from one grid towards
+  another: `joists from 1 to 3`, `furring from A to E`.
+
+### The Joints and the Networks
+
+What joins two parts of a building, and what brings water, air and power, is laid
+along a path:
+
+```text
+on rdc
+    footing SE-1 of SE, along A/1, E/1 and E/3, centred on the axis, base -2840
+    plate LA-1 of LA, along A/1 and E/1, exterior face on the axis, base -290
+    anchor BA-1 of BA, along A/1 and E/1, base -500, every 1700
+    flashing SO-1 of SL, along A/1 and E/1, base 2100
+    pipe EF-1 of EF, along A/1 offset 300 east,
+        A/1 offset 300 east 2400 up and B/1 offset 2400 up
+    device PR-1 of PD, at A/1 offset 600 east, base 300
+```
+
+| Kind | Its parts | What it is |
+| --- | --- | --- |
+| `footing` | `along`, position on the path, `base` | under a foundation wall |
+| `plate` | `along`, position on the path, `base` | a sill plate, a rim joist, a fascia, a built-up beam |
+| `flashing` | `along`, `base` | an L of sheet metal: one leg up the path, the other out on its right |
+| `anchor` | `along`, `every`, `base` | bolts that stand on the path, from one end to the other |
+| `pipe`, `duct`, `cable` | `along`, `base` | a straight piece from each point to the next |
+| `device` | `at`, `turned`, `base` | an outlet, a switch, a light, a panel, a water heater |
 
 ### The Site
 
@@ -453,7 +520,7 @@ another, it is added at the end of the line, before the guid:
 | `wall` | `IfcWall`, `IfcMaterialLayerSetUsage` | `IfcWallType`, `IfcMaterialLayerSet` |
 | `door` | `IfcDoor` in an `IfcOpeningElement` | `IfcDoorType` |
 | `window` | `IfcWindow` in an `IfcOpeningElement` | `IfcWindowType` |
-| `roof` | `IfcRoof`, one `IfcSlab` a slope | |
+| `roof` | `IfcRoof`, one `IfcSlab` a slope | `IfcRoofType` |
 | `slab` | `IfcSlab` | `IfcSlabType` |
 | `glazing` | `IfcCurtainWall` | `IfcCurtainWallType` |
 | `parapet` | `IfcRailing` | `IfcRailingType` |
@@ -462,6 +529,14 @@ another, it is added at the end of the line, before the guid:
 | `stair` | `IfcStair` | `IfcStairType` |
 | `furniture` | `IfcFurniture` | `IfcFurnitureType` |
 | `mass` | `IfcBuildingElementProxy` | |
+| `footing` | `IfcFooting` | `IfcFootingType` |
+| `plate` | `IfcMember` | `IfcMemberType` |
+| `flashing` | `IfcCovering` | `IfcCoveringType` |
+| `anchor` | `IfcMechanicalFastener` | `IfcMechanicalFastenerType` |
+| `pipe` | `IfcPipeSegment` | `IfcPipeSegmentType` |
+| `duct` | `IfcDuctSegment` | `IfcDuctSegmentType` |
+| `cable` | `IfcCableSegment` | `IfcCableSegmentType` |
+| `device` | `IfcDistributionElement` | `IfcDistributionElementType` |
 | `terrain` | `IfcGeographicElement` | |
 | `water`, `waterfall` | `IfcGeographicElement` | |
 | `rock`, `tree`, `woods` | `IfcGeographicElement` | |
@@ -485,6 +560,15 @@ does not change: the ids, the numbers, the units and the guids.
 | `insulation`, `membrane`, `finish` | `isolation`, `membrane`, `finition` |
 | `studs 38 every 400` | `montants 38 aux 400` |
 | `between the studs` | `entre les montants` |
+| `joists`, `between the joists` | `solives`, `entre les solives` |
+| `trusses`, `furring` | `fermes`, `fourrures` |
+| `heel`, `lining`, `stringers` | `talon`, `embrasure`, `limons` |
+| `joists from 1 to 3` | `solives de 1 à 3` |
+| `structure on the axis` | `structure sur l'axe` |
+| `gables of` | `pignons en` |
+| `footing`, `plate`, `flashing` | `semelle`, `lisse`, `solin` |
+| `anchor`, `every` | `ancrage`, `aux` |
+| `pipe`, `duct`, `cable`, `device` | `tuyau`, `conduit`, `câble`, `appareil` |
 | `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
 | `doubled studs` | `montants doublés` |
 | `properties:` | `propriétés:` |
@@ -507,7 +591,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `material:`, `light`, `dark` | `matériau:`, `clair`, `foncé` |
 | `layers, from the top down` | `couches, de haut en bas` |
 | `offset 1200 east 600 north` | `décalé 1200 est 600 nord` |
-| `west`, `south` | `ouest`, `sud` |
+| `west`, `south`, `up` | `ouest`, `sud`, `haut` |
 | `slab`, `void`, `glazing` | `dalle`, `trémie`, `vitrage` |
 | `parapet`, `column`, `beam` | `parapet`, `poteau`, `poutre` |
 | `stair`, `furniture`, `mass` | `escalier`, `meuble`, `massif` |
@@ -562,6 +646,9 @@ These points will be settled with the grammar, before version 1:
 - **Curves**: a rounded wall, parapet or glazing, a winding stair.
 - **The shape of made to measure objects**: a piece of furniture, a rock or a
   stepped ceiling that the shapes of the language cannot give.
+- **The other pieces of a frame**: joist hangers, blocking, bridging, a handrail,
+  gutters.
+- **Circuits**: which breaker feeds which device, and which fixture a pipe serves.
 - **Repetition**: eight beams at the same spacing, written in one line.
 - The objects to come: rooms, ceilings, walls joined together, dimensions, and
   the 2D details.
