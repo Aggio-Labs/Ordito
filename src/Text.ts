@@ -139,6 +139,21 @@ interface VisibilityWords {
     kinds: Record<ItemKind, string>
 }
 
+/** The words of the navigator, the list of what the project holds. */
+interface NavigatorWords {
+    title: string
+    hint: string
+    types: string
+    /** Said of a door or a window, after its type. */
+    inWall: (wall: string) => string
+    empty: string
+    /** Shown in the status bar when what is chosen cannot be seen. */
+    hidden: string
+    notDrawn: string
+    /** The kinds of elements, for a group of them. */
+    kinds: Record<ItemKind, string>
+}
+
 /** The words of the interface, one entry per thing shown. */
 interface Words {
     open: string
@@ -175,6 +190,7 @@ interface Words {
     cutHint: string
     cutRadius: string
     cutStarted: string
+    navigator: NavigatorWords
     visibility: VisibilityWords
     walk: string
     walkHint: string
@@ -231,7 +247,7 @@ const french: Words = {
     open: 'Ouvrir',
     openHint: 'Ouvrir un projet .vbm ou un modèle IFC de cet appareil',
     empty: 'Aucun modèle ouvert',
-    emptyHint: 'Écrivez un projet à gauche, ou ouvrez un fichier .vbm ou IFC.',
+    emptyHint: "Écrivez un projet dans l'onglet Texte, ou ouvrez un fichier .vbm ou IFC.",
     loading: 'Lecture du fichier…',
     converting: (percent) => `Préparation du modèle… ${percent} %`,
     loaded: (name) => `${name} ouvert`,
@@ -239,7 +255,7 @@ const french: Words = {
     failed: (reason) => `Le modèle n'a pas pu être ouvert : ${reason}`,
     fit: 'Voir tout',
     text: 'Texte',
-    textHint: 'Montrer ou cacher le texte du projet',
+    textHint: 'Lire et écrire le texte du projet',
     example: 'Exemples',
     exampleHint: "Remplacer le texte par un projet d'exemple",
     smallHouse: 'Petite maison',
@@ -263,6 +279,43 @@ const french: Words = {
     cutHint: 'Couper le modèle autour de la caméra, pour voir dans les murs',
     cutRadius: 'Portée',
     cutStarted: 'Coupe : approchez la caméra du modèle, ou augmentez la portée.',
+    navigator: {
+        title: 'Navigateur',
+        hint: 'Montrer ou cacher ce que contient le projet',
+        types: 'Types',
+        inWall: (wall) => `mur ${wall}`,
+        empty: "Rien à montrer : ouvrez un projet ou un exemple, ou écrivez-le dans l'onglet Texte.",
+        hidden: 'Cet élément est caché : Visibilité permet de le montrer.',
+        notDrawn: "Cet élément n'est pas dessiné : voyez les problèmes du texte.",
+        kinds: {
+            wall: 'Murs',
+            door: 'Portes',
+            window: 'Fenêtres',
+            roof: 'Toits',
+            glazing: 'Vitrages',
+            slab: 'Dalles',
+            parapet: 'Parapets',
+            column: 'Poteaux',
+            beam: 'Poutres',
+            stair: 'Escaliers',
+            footing: 'Semelles',
+            plate: 'Lisses',
+            flashing: 'Solins',
+            anchor: 'Ancrages',
+            pipe: 'Tuyaux',
+            duct: 'Conduits',
+            cable: 'Câbles',
+            device: 'Appareils',
+            furniture: 'Meubles',
+            mass: 'Massifs',
+            terrain: 'Terrain',
+            water: "Plans d'eau",
+            waterfall: "Chutes d'eau",
+            rock: 'Rochers',
+            tree: 'Arbres',
+            woods: 'Boisés',
+        },
+    },
     visibility: {
         title: 'Visibilité',
         hint: 'Choisir ce qui est visible',
@@ -538,7 +591,7 @@ const english: Words = {
     open: 'Open',
     openHint: 'Open a .vbm project or an IFC model of this device',
     empty: 'No model open',
-    emptyHint: 'Write a project on the left, or open a .vbm or IFC file.',
+    emptyHint: 'Write a project in the Text tab, or open a .vbm or IFC file.',
     loading: 'Reading the file…',
     converting: (percent) => `Preparing the model… ${percent}%`,
     loaded: (name) => `${name} open`,
@@ -546,7 +599,7 @@ const english: Words = {
     failed: (reason) => `The model could not be opened: ${reason}`,
     fit: 'Show all',
     text: 'Text',
-    textHint: 'Show or hide the text of the project',
+    textHint: 'Read and write the text of the project',
     example: 'Examples',
     exampleHint: 'Replace the text with an example project',
     smallHouse: 'Small house',
@@ -570,6 +623,43 @@ const english: Words = {
     cutHint: 'Cut the model around the camera, to see into the walls',
     cutRadius: 'Range',
     cutStarted: 'Cut: bring the camera close to the model, or raise the range.',
+    navigator: {
+        title: 'Navigator',
+        hint: 'Show or hide what the project holds',
+        types: 'Types',
+        inWall: (wall) => `wall ${wall}`,
+        empty: 'Nothing to show: open a project or an example, or write one in the Text tab.',
+        hidden: 'This element is hidden: Visibility can show it.',
+        notDrawn: 'This element is not drawn: see the problems of the text.',
+        kinds: {
+            wall: 'Walls',
+            door: 'Doors',
+            window: 'Windows',
+            roof: 'Roofs',
+            glazing: 'Glazings',
+            slab: 'Slabs',
+            parapet: 'Parapets',
+            column: 'Columns',
+            beam: 'Beams',
+            stair: 'Stairs',
+            footing: 'Footings',
+            plate: 'Plates',
+            flashing: 'Flashings',
+            anchor: 'Anchors',
+            pipe: 'Pipes',
+            duct: 'Ducts',
+            cable: 'Cables',
+            device: 'Devices',
+            furniture: 'Furniture',
+            mass: 'Masses',
+            terrain: 'Terrain',
+            water: 'Water',
+            waterfall: 'Waterfalls',
+            rock: 'Rocks',
+            tree: 'Trees',
+            woods: 'Woods',
+        },
+    },
     visibility: {
         title: 'Visibility',
         hint: 'Choose what is visible',

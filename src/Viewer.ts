@@ -14,7 +14,7 @@ import type { Layer } from './Language/Model'
 import { Fly } from './Fly'
 import { Pilot } from './Pilot'
 import { Stick } from './Stick'
-import { Visibility } from './Visibility'
+import { nameOf, Visibility } from './Visibility'
 import { makeObstacle, Walk } from './Walk'
 
 /** An element touched in the view: one of the text, with the layer touched, or one of an IFC model. */
@@ -25,6 +25,23 @@ export type Picked =
 const near = 0.1
 /** The colour of the element touched, the brand blue of Aggio Labs, lighter. */
 const pickedColor = 0x3f7bff
+/** Two touches of the view closer than this, in milliseconds and in pixels, are a double one. */
+const doubleTouch = { time: 400, distance: 30 }
+/** The ways an element is looked at, tried in turn until nothing hides it: turned from the present way, and how steeply. */
+const looks = [
+    ...[0, 35, -35, 70, -70, 110, -110, 145, -145, 180].map((turn) => ({ turn, slope: -20 })),
+    ...[0, 90, -90, 180].map((turn) => ({ turn, slope: -50 })),
+    { turn: 0, slope: -80 },
+]
+
+/** A part of the view, in pixels from its top left corner. */
+export interface Area {
+    x: number
+    y: number
+    width: number
+    height: number
+}
+
 /** What the visitor walks through in an IFC model: the doors, and what is not a solid. */
 const notObstacles = [/^IFCDOOR/, /^IFCOPENING/, /^IFCSPACE$/, /^IFCSPATIALZONE$/, /^IFCANNOTATION$/, /^IFCGRID$/]
 
@@ -79,6 +96,18 @@ export class Viewer {
     private readonly pickedMaterials = new Map<THREE.Material, THREE.Material>()
     /** Puts the element touched back as it was. */
     private unmark?: () => void
+    /** The box of what is marked, to frame it. */
+    private pickedBox = new THREE.Box3()
+    /** What is chosen, drawn over what hides it. */
+    private readonly hiddenPart = new THREE.MeshBasicMaterial({
+        color: pickedColor,
+        transparent: true,
+        opacity: 0.35,
+        depthWrite: false,
+        depthFunc: THREE.GreaterDepth,
+    })
+    /** Called after onPick when an element is touched twice, to frame it. */
+    onDoublePick?: () => void
     /** The number of the last touch: an answer that comes after another touch is dropped. */
     private pickNumber = 0
     /** The box of the house, by which the flight is slow near it and fast far from it. */
@@ -429,6 +458,184 @@ export class Viewer {
         }
     }
 
+    /**
+     * Marks elements of the text chosen outside of the view; they show through what hides them.
+     *
+     * @param items - The elements.
+     * @returns Whether any of them is drawn.
+     */
+    select(items: Item[]): boolean {
+        this.unpick()
+        const objects = this.objectsOf(items)
+        if (objects.length === 0) {
+            return false
+        }
+        const unmark = this.mark(objects.flatMap(partsOf))
+        const overlays = objects.flatMap(partsOf).map((part) => {
+            const overlay =
+                part instanceof THREE.InstancedMesh
+                    ? copiesOf(part as THREE.InstancedMesh)
+                    : new THREE.Mesh(part.geometry)
+            overlay.material = this.hiddenPart
+            overlay.visible = part.visible
+            overlay.renderOrder = 1
+            overlay.raycast = () => undefined
+            part.parent?.add(overlay)
+            return overlay
+        })
+        this.unmark = () => {
+            unmark()
+            overlays.forEach((overlay) => overlay.removeFromParent())
+        }
+        this.pickedBox = boxOf(objects)
+        return true
+    }
+
+    /**
+     * Whether the cut at a level leaves nothing to see of some elements.
+     *
+     * @param items - The elements.
+     */
+    isCutAway(items: Item[]): boolean {
+        const box = boxOf(this.objectsOf(items))
+        const cuts = this.world.renderer?.three.clippingPlanes ?? []
+        return !box.isEmpty() && cuts.some((plane) => plane.distanceToPoint(box.min) <= 0)
+    }
+
+    /**
+     * Brings the camera to elements, from a side where nothing hides them if there is one.
+     *
+     * @param items - The elements of the text, or nothing for what is marked.
+     * @param area - The part of the view to frame them in, clear of the panels.
+     */
+    async zoomTo(items: Item[] | undefined, area: Area): Promise<void> {
+        const objects = items ? this.objectsOf(items) : []
+        const box = items ? boxOf(objects) : this.pickedBox
+        const canvas = this.world.renderer?.three.domElement
+        if (box.isEmpty() || !canvas) {
+            return
+        }
+        const camera = this.world.camera.threePersp
+        const view = canvas.getBoundingClientRect()
+        const sphere = box.getBoundingSphere(new THREE.Sphere())
+        // Room is left around a small thing, to see where it is.
+        const radius = Math.max(sphere.radius * 1.15, 0.6)
+        // What one pixel is a metre away, then how far the sphere fits in the area.
+        const pixel = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / view.height
+        const half = Math.atan((Math.min(area.width, area.height) / 2) * pixel)
+        const distance = radius / Math.sin(half)
+        const aside = new THREE.Vector2(
+            (area.x + area.width / 2 - view.width / 2) * pixel * distance,
+            (view.height / 2 - area.y - area.height / 2) * pixel * distance,
+        )
+
+        const present = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ')
+        const marked = new Set(items ? objects : this.pickedParents())
+        const solids = this.solids((object) => marked.has(object))
+        const ways = [
+            ...facesOf(box, present.y),
+            ...looks.map(({ turn, slope }) => ({ yaw: present.y + THREE.MathUtils.degToRad(turn), slope })),
+        ]
+        const places = ways.map(({ yaw, slope }) => {
+            const way = new THREE.Quaternion().setFromEuler(
+                new THREE.Euler(THREE.MathUtils.degToRad(slope), yaw, 0, 'YXZ'),
+            )
+            // The camera is moved to the side, so that the element comes to the middle of the area.
+            const back = new THREE.Vector3(-aside.x, -aside.y, distance).applyQuaternion(way)
+            return { eye: sphere.center.clone().add(back), way }
+        })
+        // Its middle may be seen through a window of another wall: some of its ends are looked at too.
+        const points = [
+            [0, 0, 0],
+            ...[-1, 1].flatMap((x) =>
+                [-1, 1].flatMap((y) => [
+                    [x, y, x],
+                    [x, y, -x],
+                ]),
+            ),
+        ].map(([x, y, z]) =>
+            box
+                .getSize(new THREE.Vector3())
+                .multiply(new THREE.Vector3(x, y, z))
+                .multiplyScalar(0.35)
+                .add(sphere.center),
+        )
+        let [best] = places
+        let mostSeen = 0
+        for (const place of places) {
+            const seen = points.filter((point) => this.isClear(point, place.eye, solids)).length
+            if (seen > mostSeen) {
+                best = place
+                mostSeen = seen
+            }
+            if (seen === points.length) {
+                break
+            }
+        }
+        const { eye, way } = best
+        const target = new THREE.Vector3(0, 0, -distance).applyQuaternion(way).add(eye)
+        this.fly.aimAt(distance)
+        await this.world.camera.controls.setLookAt(eye.x, eye.y, eye.z, target.x, target.y, target.z, true)
+        await this.fragments.core.update(true)
+    }
+
+    /** The objects of the model of the text that stand for some elements. */
+    private objectsOf(items: Item[]): THREE.Object3D[] {
+        const names = new Set(items.map(nameOf))
+        const objects: THREE.Object3D[] = []
+        this.textModel?.traverse((object) => {
+            const item = object.userData.item as Item | undefined
+            if (item && names.has(nameOf(item))) {
+                objects.push(object)
+            }
+        })
+        return objects
+    }
+
+    /** The objects of the text that hold what is marked. */
+    private pickedParents(): THREE.Object3D[] {
+        const twins = new Set(this.pickedMaterials.values())
+        const parents: THREE.Object3D[] = []
+        this.textModel?.traverse((object) => {
+            if (object instanceof THREE.Mesh && twins.has(object.material as THREE.Material) && object.parent) {
+                parents.push(object.parent)
+            }
+        })
+        return parents
+    }
+
+    /** The solids of the text that are drawn, without those of the objects left out and what they hold. */
+    private solids(isLeftOut: (object: THREE.Object3D) => boolean = () => false): THREE.Object3D[] {
+        const solids: THREE.Object3D[] = []
+        const gather = (object: THREE.Object3D): void => {
+            if (!object.visible || isLeftOut(object)) {
+                return
+            }
+            if (object instanceof THREE.Mesh) {
+                solids.push(object)
+            }
+            object.children.forEach(gather)
+        }
+        if (this.textModel) {
+            gather(this.textModel)
+        }
+        return solids
+    }
+
+    /** Whether nothing solid stands between two points; glass does not hide, nor what a level cuts. */
+    private isClear(from: THREE.Vector3, to: THREE.Vector3, solids: THREE.Object3D[]): boolean {
+        const way = to.clone().sub(from)
+        const caster = new THREE.Raycaster(from, way.clone().normalize(), 0, way.length())
+        const cuts = this.world.renderer?.three.clippingPlanes ?? []
+        return !caster
+            .intersectObjects(solids, false)
+            .some(
+                ({ object, point }) =>
+                    !((object as THREE.Mesh).material as THREE.Material).transparent &&
+                    cuts.every((plane) => plane.distanceToPoint(point) >= 0),
+            )
+    }
+
     /** Moves the camera before each frame, in flight or with the visitor. */
     private step(): void {
         const now = performance.now()
@@ -557,6 +764,7 @@ export class Viewer {
     /** Listens to the short touches of the view, apart from the drags that move the camera. */
     private listenToTouches(canvas: HTMLElement): void {
         let start: { id: number; x: number; y: number; time: number } | undefined
+        let last = { x: 0, y: 0, time: -Infinity }
         canvas.addEventListener('pointerdown', (event) => {
             // A second finger makes a gesture of it.
             const isAlone = event.isPrimary && event.button === 0
@@ -570,7 +778,16 @@ export class Viewer {
                 Math.hypot(event.clientX - start.x, event.clientY - start.y) < 8 &&
                 event.timeStamp - start.time < 500
             ) {
-                void this.pick(event.clientX, event.clientY)
+                const isDouble =
+                    event.timeStamp - last.time < doubleTouch.time &&
+                    Math.hypot(event.clientX - last.x, event.clientY - last.y) < doubleTouch.distance
+                last = { x: event.clientX, y: event.clientY, time: isDouble ? -Infinity : event.timeStamp }
+                void this.pick(event.clientX, event.clientY).then(() => {
+                    // The visitor stays on their feet.
+                    if (isDouble && this.unmark && !this.walk.active) {
+                        this.onDoublePick?.()
+                    }
+                })
             }
             start = undefined
         })
@@ -604,12 +821,7 @@ export class Viewer {
         caster.setFromCamera(point, camera)
         caster.near = this.bubble.enabled ? this.bubble.radius : 0
 
-        const solids: THREE.Object3D[] = []
-        this.textModel?.traverseVisible((object) => {
-            if (object instanceof THREE.Mesh) {
-                solids.push(object)
-            }
-        })
+        const solids = this.solids()
         // What the cut at a level hides is not touched.
         const cuts = this.world.renderer!.three.clippingPlanes
         const hits = caster
@@ -650,21 +862,21 @@ export class Viewer {
         }
         // A wall is marked without its doors and windows, which are elements of their own, and by the
         // layer touched when it has some.
-        const marked: [THREE.Mesh, THREE.Material][] = []
         const layer = solid.userData.layer as Layer | undefined
-        for (const part of element.children) {
-            if (part instanceof THREE.Mesh && part.userData.layer === layer) {
-                const material = part.material as THREE.Material
-                marked.push([part as THREE.Mesh, material])
-                part.material = this.pickedMaterial(material)
-            }
-        }
-        this.unmark = () => marked.forEach(([part, material]) => (part.material = material))
+        this.unmark = this.mark(partsOf(element).filter((part) => part.userData.layer === layer))
+        this.pickedBox = boxOf([element])
         this.onPick({
             source: 'text',
             item: element.userData.item as Item,
             layer,
         })
+    }
+
+    /** Tints solids; the function returned puts them back as they were. */
+    private mark(parts: THREE.Mesh[]): () => void {
+        const materials = parts.map((part) => part.material as THREE.Material)
+        parts.forEach((part, index) => (part.material = this.pickedMaterial(materials[index])))
+        return () => parts.forEach((part, index) => (part.material = materials[index]))
     }
 
     /** Marks an element of an IFC model, reads its data, and gives it to onPick. */
@@ -687,9 +899,11 @@ export class Viewer {
                   relations: { HasProperties: { attributes: true, relations: false } },
               })
             : []
+        const box = await model.getMergedBox([localId])
         if (number !== this.pickNumber || !data) {
             return
         }
+        this.pickedBox = box
         this.unmark = () => {
             void model.resetHighlight([localId]).then(() => this.fragments.core.update(true))
         }
@@ -732,6 +946,38 @@ function wallsOf(model: THREE.Object3D): THREE.Box3 {
         }
     }
     return box
+}
+
+// The solids of an element, without the elements it holds, as the doors of a wall.
+function partsOf(element: THREE.Object3D): THREE.Mesh[] {
+    return element.children.filter((part): part is THREE.Mesh => part instanceof THREE.Mesh)
+}
+
+// The ways to look at something thin, as a wall or a window: nearly square to its faces, the one that
+// is the nearest to the present way first; none for a thing that is not thin.
+function facesOf(box: THREE.Box3, present: number): { yaw: number; slope: number }[] {
+    const size = box.getSize(new THREE.Vector3())
+    if (Math.min(size.x, size.z) > Math.max(size.x, size.z) / 3 || size.y < Math.min(size.x, size.z)) {
+        return []
+    }
+    const square = size.x < size.z ? Math.PI / 2 : 0
+    const faces = Math.cos(present - square) >= 0 ? [square, square + Math.PI] : [square + Math.PI, square]
+    const aside = THREE.MathUtils.degToRad(25)
+    return faces.flatMap((face) => [face + aside, face - aside, face].map((yaw) => ({ yaw, slope: -12 })))
+}
+
+// The box around objects, empty when there are none.
+function boxOf(objects: THREE.Object3D[]): THREE.Box3 {
+    const box = new THREE.Box3()
+    objects.forEach((object) => box.expandByObject(object))
+    return box
+}
+
+// A solid drawn at the same places as another that is drawn many times.
+function copiesOf(mesh: THREE.InstancedMesh): THREE.InstancedMesh {
+    const copies = new THREE.InstancedMesh(mesh.geometry, undefined, mesh.count)
+    copies.instanceMatrix = mesh.instanceMatrix
+    return copies
 }
 
 // Whether a ray comes out of a solid where it hits it.

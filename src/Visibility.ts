@@ -52,6 +52,20 @@ export class Visibility {
     }
 
     /**
+     * Whether an element is hidden, by itself or with those of its kind, its level or its type.
+     *
+     * @param item - The element.
+     */
+    hides(item: Item): boolean {
+        return (
+            this.has('kind', kindOf(item)) ||
+            this.has('level', levelOf(item)) ||
+            this.has('type', typeOf(item) ?? '') ||
+            this.has('element', nameOf(item))
+        )
+    }
+
+    /**
      * Hides a value, or shows it again.
      *
      * @param facet - What the elements are told apart by.
@@ -81,12 +95,7 @@ export class Visibility {
             if (!item) {
                 return
             }
-            object.visible = !(
-                this.has('kind', kindOf(item)) ||
-                this.has('level', levelOf(item)) ||
-                this.has('type', typeOf(item) ?? '') ||
-                this.has('element', nameOf(item))
-            )
+            object.visible = !this.hides(item)
             const isShown = (layer: Layer): boolean =>
                 !this.has('role', layer.role) && !this.has('layer', layerKey(item, layer))
             const parts = object.children.filter((part) => part.userData.layer)
