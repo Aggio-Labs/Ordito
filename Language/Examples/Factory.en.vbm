@@ -62,6 +62,24 @@ materials
     caoutchouc (Black rubber) look rubber, colour 1E1F20
     tole-blanche (White profiled metal) look profiled metal, colour E6E8E8
     tole-bleue (Blue profiled metal) look profiled metal, colour 2F5D83
+    beton-trottoir (Sidewalk concrete, broomed) look concrete 1500 x 1500, joint 6 grey, aligned joints, colour C9C6BD
+    beton-bordure (Curb concrete) look concrete kerb
+    blanc-route (White road paint) look floor paint, colour F2F2EE
+    jaune-route (Yellow road paint) look floor paint, colour E9B824
+    fonte (Cast iron) look metal, colour 4B4A48
+    acier-mobilier (Galvanized steel, painted grey) look metal, colour 6B7176
+    rouge-borne (Cast iron, painted red) look metal, colour C2281D
+    blanc-borne (Cast iron, painted white) look metal, colour EDEDEA
+    terreau (Planting soil) look topsoil
+    pin-traite (Treated red pine) look wood, vertical, colour 7A6248
+    bois-banc (Heat-treated ash) look wood, colour 9A6B42
+    tuyau-bleu (Blue PVC, water main) look plain, colour 2F6FC4
+    tuyau-vert (Green PVC, sanitary sewer) look plain, colour 4E8A4A
+    tuyau-gris (PVC and concrete, storm sewer) look plain, colour A6A8A8
+    tuyau-jaune (Yellow polyethylene, gas) look plain, colour F0B81E
+    gaine-rouge (Red PVC, power) look plain, colour C8372D
+    fil (Overhead conductor) look plain, colour 26282B
+    vert-equipement (Steel, painted green) look metal, colour 4C6B52
 
 # The walls, the slabs and the structure.
 
@@ -390,6 +408,180 @@ type furniture RO (Axles of the trailer)
 type furniture BQ (Dock bumper)
     geometry: shape box, 250 x 120 x 500
     material: caoutchouc
+
+# The types of the site: the street, the parking lot, the planting and the buried networks.
+
+type slab TRO (Concrete sidewalk)
+    geometry: thickness 150
+    material: beton-trottoir
+
+type slab GAZ (Grass strip)
+    geometry: thickness 300
+    material: gazon
+
+type roof PAS (Sloped asphalt)
+    layers, from the top down
+        160 cladding (Sloped asphalt) of asphalte
+
+type roof ABT (Lowered concrete sidewalk)
+    layers, from the top down
+        150 cladding (Lowered concrete sidewalk) of beton-trottoir
+
+type curb BDR (Concrete curb)
+    geometry: 150 x 450
+    material: beton-bordure
+
+type slab AST (Asphalt)
+    geometry: thickness 160
+    material: asphalte
+
+type marking TIR (Centre line, 3 m dashes)
+    geometry: 3000 x 100
+    material: jaune-route
+
+type marking PIE (Bars of the crosswalk)
+    geometry: 500 x 3000
+    material: blanc-route
+
+type device LMP (Street light, 8 m)
+    geometry: shape street light, 180 x 1900 x 8000
+    material: acier-mobilier
+
+type device INC (Fire hydrant)
+    geometry: shape fire hydrant, 400 x 400 x 900
+    material: rouge-borne and blanc-borne
+
+type device PNO (No parking, hydrant)
+    geometry: shape no parking sign, 300 x 60 x 2600
+    material: acier-mobilier
+
+type pipe AQ2 (Water main, 200)
+    geometry: round 220
+    material: tuyau-bleu
+
+type pipe PL4 (Storm sewer, 450)
+    geometry: round 540
+    material: tuyau-gris
+
+type pipe SA3 (Sanitary sewer, 300)
+    geometry: round 325
+    material: tuyau-vert
+
+type pipe GZ1 (Gas main, 60)
+    geometry: round 60
+    material: tuyau-jaune
+
+type device REG69 (Sewer manhole, 3.45 m)
+    geometry: shape manhole, 1200 x 1200 x 3450
+    material: beton-bordure and fonte
+
+type device REG77 (Sewer manhole, 3.85 m)
+    geometry: shape manhole, 1200 x 1200 x 3850
+    material: beton-bordure and fonte
+
+type device PUI36 (Catch basin, 1.8 m)
+    geometry: shape catch basin, 600 x 600 x 1800
+    material: beton-bordure and fonte
+
+type pipe PL2 (Storm pipe, 250)
+    geometry: round 270
+    material: tuyau-gris
+
+type pipe AQ1 (Water service, 150)
+    geometry: round 170
+    material: tuyau-bleu
+
+type device POT (Utility pole and transformer)
+    geometry: shape utility pole, 2400 x 300 x 10500
+    material: pin-traite and acier-mobilier
+
+type device POE (Wood utility pole, 10.5 m)
+    geometry: shape utility pole, 2400 x 300 x 10500
+    material: pin-traite
+
+type cable FIL (Overhead line)
+    geometry: round 20
+    material: fil
+
+type marking CAS (Lines of the 5.5 m stalls)
+    geometry: 100 x 5500
+    material: blanc-route
+
+type marking LBL (White line, 100)
+    geometry: width 100
+    material: blanc-route
+
+type marking HAC (Hatching of the side aisle)
+    geometry: 100 x 1400
+    material: blanc-route
+
+type device PRE (Reserved stall sign)
+    geometry: shape reserved parking sign, 300 x 60 x 2400
+    material: acier-mobilier
+
+type marking ARR (Stop line)
+    geometry: width 400
+    material: blanc-route
+
+type device PAR (Stop sign)
+    geometry: shape stop sign, 600 x 60 x 2700
+    material: acier-mobilier
+
+type slab FOS (Tree pit, 1 m of soil)
+    geometry: thickness 1000
+    material: terreau
+
+type device GRA (Cast iron tree grate)
+    geometry: shape tree grate, 1500 x 1500 x 40
+    material: fonte
+
+type furniture BNC (Park bench)
+    geometry: shape park bench, 1800 x 600 x 850
+    material: bois-banc and acier-mobilier
+
+type furniture VEL (Bike rack, three hoops)
+    geometry: shape bike rack, 2400 x 60 x 850
+    material: acier-mobilier
+
+type device LMS (Parking lot light, 6 m)
+    geometry: shape street light, 150 x 1200 x 6000
+    material: acier-mobilier
+
+type column BPR (Steel bollard)
+    geometry: round 170
+    material: jaune-route
+
+type device REG40 (Sewer manhole, 2 m)
+    geometry: shape manhole, 1200 x 1200 x 2000
+    material: beton-bordure and fonte
+
+type device REG44 (Sewer manhole, 2.2 m)
+    geometry: shape manhole, 1200 x 1200 x 2200
+    material: beton-bordure and fonte
+
+type device CEA (Water entry: valve and meter) IFC class IfcFlowMeter
+    geometry: shape box, 500 x 200 x 250
+    material: fonte
+
+type pipe SA2 (Sanitary service, 200)
+    geometry: round 215
+    material: tuyau-vert
+
+type device CGA (Gas meter) IFC class IfcFlowMeter
+    geometry: shape box, 450 x 300 x 600
+    material: acier-mobilier
+
+type slab SOC (Concrete pad)
+    geometry: thickness 200
+    material: beton
+
+type device TRF (Pad-mounted transformer) IFC class IfcTransformer
+    geometry: shape box, 1800 x 1700 x 1700
+    material: vert-equipement
+
+type cable ELG (Power duct, 100)
+    geometry: round 114
+    material: gaine-rouge
 
 on rdc
     # The foundations and the slab.
@@ -1062,6 +1254,331 @@ on rdc
     furniture BU-1 of BU, at 2/A offset 4000 east 1500 south; 2oqPmt6BmZGDlz2brsC6m0
     furniture CH-13 of CH, at 2/A offset 4000 east 900 south; 1CP4Yz2nlwVrwUeATh3_FF
     # The silos, the grounds, the dock ramp and the parking lot.
+    # The street: the 1.8 m sidewalk, the strip of the trees and the equipment, the curbs, the roadway.
+    slab TRO-1 of TRO, outline 1/O offset 22000 west 20800 south, 7/O offset 44000 east 20800 south,
+            7/O offset 44000 east 19000 south and 1/O offset 22000 west 19000 south, top at -20; 29OJntpr5itE9oGaqC9GDs
+    slab GAZ-1 of GAZ, outline 1/O offset 22000 west 22800 south, 1/O offset 8650 west 22800 south,
+            1/O offset 8650 west 20800 south and 1/O offset 22000 west 20800 south, top at -35; 1taGDK0BFX$8JQAd7tBy99
+    slab GAZ-2 of GAZ, outline 1/O offset 5650 west 22800 south, 6/O offset 1000 east 22800 south,
+            6/O offset 1000 east 20800 south and 1/O offset 5650 west 20800 south, top at -35; 1pl2709IMEjQkZsWdUPzgU
+    slab GAZ-3 of GAZ, outline 7/O offset 1500 west 22800 south, 7/O offset 24000 east 22800 south,
+            7/O offset 24000 east 20800 south and 7/O offset 1500 west 20800 south, top at -35; 3JxROvk5Jqh$mxaTABFNRF
+    slab GAZ-4 of GAZ, outline 7/O offset 36000 east 22800 south, 7/O offset 44000 east 22800 south,
+            7/O offset 44000 east 20800 south and 7/O offset 36000 east 20800 south, top at -35; 3B0hFvmCusdYj$HSlthvNM
+    slope PAS-1 of PAS, outline 6/O offset 1000 east 22800 south, 7/O offset 1500 west 22800 south,
+            7/O offset 1500 west 20800 south and 6/O offset 1000 east 20800 south,
+            pitch 0.78/12 down to the south, foot at -310.3; 0bsUPPGcn$5_nuKpDSrRZV
+    slope PAS-2 of PAS, outline 7/O offset 24000 east 22800 south, 7/O offset 36000 east 22800 south,
+            7/O offset 36000 east 20800 south and 7/O offset 24000 east 20800 south,
+            pitch 0.78/12 down to the south, foot at -310.3; 2IXrhsSQuBCkahXlXFOvSh
+    slope ABT-1 of ABT, outline 1/O offset 8650 west 22800 south, 1/O offset 5650 west 22800 south,
+            1/O offset 5650 west 20800 south and 1/O offset 8650 west 20800 south,
+            pitch 0.78/12 down to the south, foot at -300.3; 0GwwucCqoDubTEoATUXMf3
+    curb BDR-1 of BDR,
+            along 1/O offset 22000 west 22875 south and 1/O offset 8650 west 22875 south,
+            centred on the axis, top at -20; 2c6Jp7C$X97bZHJZJVaRjv
+    curb BDR-2 of BDR,
+            along 1/O offset 8650 west 22875 south and 1/O offset 5650 west 22875 south,
+            centred on the axis, top at -150; 1lWDUjD4v9ystdaRJmla9O
+    curb BDR-3 of BDR,
+            along 1/O offset 5650 west 22875 south and 6/O offset 1000 east 22875 south,
+            centred on the axis, top at -20; 3eiX$K9Rc7_0CcZRYsTGLD
+    curb BDR-4 of BDR,
+            along 6/O offset 1000 east 22875 south and 7/O offset 1500 west 22875 south,
+            centred on the axis, top at -150; 38Z_zivSTOtjIOaYk8l8UY
+    curb BDR-5 of BDR,
+            along 7/O offset 1500 west 22875 south and 7/O offset 24000 east 22875 south,
+            centred on the axis, top at -20; 2iHSktIwYiADtHLydE0OBI
+    curb BDR-6 of BDR,
+            along 7/O offset 24000 east 22875 south and 7/O offset 36000 east 22875 south,
+            centred on the axis, top at -150; 0BeEuMoT1rnbk8gspB55PA
+    curb BDR-7 of BDR,
+            along 7/O offset 36000 east 22875 south and 7/O offset 44000 east 22875 south,
+            centred on the axis, top at -20; 0WG0C3q7W0mTpMfJWz5w7h
+    slab AST-1 of AST, outline 1/O offset 22000 west 33450 south, 7/O offset 44000 east 33450 south,
+            7/O offset 44000 east 22950 south and 1/O offset 22000 west 22950 south, top at -170; 3rHk0osv2D84FZOO6kzq6$
+    curb BDR-8 of BDR,
+            along 1/O offset 22000 west 33525 south and 1/O offset 8650 west 33525 south,
+            centred on the axis, top at -20; 2STWKo4uhC3gk2BJOwlrrc
+    curb BDR-9 of BDR,
+            along 1/O offset 8650 west 33525 south and 1/O offset 5650 west 33525 south,
+            centred on the axis, top at -150; 1FaYuFQy3VaTS$Z0B40FFe
+    curb BDR-10 of BDR,
+            along 1/O offset 5650 west 33525 south and 7/O offset 44000 east 33525 south,
+            centred on the axis, top at -20; 3s9tJfXjSroPf4Bf2AUX9W
+    slab TRO-2 of TRO, outline 1/O offset 22000 west 35400 south, 1/O offset 8650 west 35400 south,
+            1/O offset 8650 west 33600 south and 1/O offset 22000 west 33600 south, top at -20; 0KQvQE4XPg6FYn1X02lrr3
+    slope ABT-2 of ABT, outline 1/O offset 8650 west 35400 south, 1/O offset 5650 west 35400 south,
+            1/O offset 5650 west 33600 south and 1/O offset 8650 west 33600 south,
+            pitch 0.8667/12 down to the north, foot at -300.4; 2AMpFagEGh$IMLQMvVbUTL
+    slab TRO-3 of TRO, outline 1/O offset 5650 west 35400 south, 7/O offset 44000 east 35400 south,
+            7/O offset 44000 east 33600 south and 1/O offset 5650 west 33600 south, top at -20; 3cf3CjreDBRpC9ohHW1e2w
+    marking TIR-1 of TIR,
+            along 1/O offset 20500 west 28200 south and 1/O offset 10650 west 28200 south,
+            base -170, every 9000; 2gRSfn8PJisQC$w26Nl1rB
+    marking TIR-2 of TIR,
+            along 1/O offset 3150 west 28200 south and 7/O offset 42500 east 28200 south, base -170,
+            every 9000; 3u3qSotYecoYFQPlNxza4C
+    marking PIE-1 of PIE,
+            along 1/O offset 7150 west 23450 south and 1/O offset 7150 west 32950 south, base -170,
+            every 1000; 1gyBP5J5OoQ3b$n4i1TgUx
+    device LMP-1 of LMP, at 1/O offset 16000 west 22400 south, base -35; 0kmD$UVP3l3m9p_ucuYoUH
+    device LMP-2 of LMP, at 3/O offset 4000 west 22400 south, base -35; 0CbsK88yUyYWAEUNRDSBfH
+    device LMP-3 of LMP, at 6/O offset 3000 west 22400 south, base -35; 3UUvqUvY1IAAmji2iXCZoA
+    device LMP-4 of LMP, at 7/O offset 12000 east 22400 south, base -35; 0m8PbVI$SZ51EAD7$bv6tS
+    device LMP-5 of LMP, at 7/O offset 40000 east 22400 south, base -35; 1R4bQJvt1MZmGlMU2PiKE3
+    device INC-1 of INC, at 4/O offset 1000 west 21900 south, base -35; 2yucI_aSSI7cudTh7_zKkt
+    device PNO-1 of PNO, at 4/O offset 500 east 21900 south, base -35; 0Pc29$mcgtV7U6UqyMRrU2
+    # Under the street: the water main under 2.3 m of soil against frost, the storm sewer, the sanitary sewer lower, the gas under the sidewalk.
+    pipe AQ2-1 of AQ2,
+            along 1/O offset 22000 west 24750 south -2620 up and 7/O offset 44000 east 24750 south -2620 up; 2fq8MZibATJGictOnF0vr7
+    pipe PL4-1 of PL4,
+            along 1/O offset 22000 west 27900 south -3170 up and 7/O offset 44000 east 27900 south -3170 up; 3VuMJznBSuyC95xfPbyQxh
+    pipe SA3-1 of SA3,
+            along 1/O offset 22000 west 29700 south -3670 up and 7/O offset 44000 east 29700 south -3670 up; 0MtI7X7WJ$ylpQ7l0CJJ3E
+    pipe GZ1-1 of GZ1,
+            along 1/O offset 22000 west 19900 south -920 up and 7/O offset 44000 east 19900 south -920 up; 2pLaITjyKdW_ivsJCw4jH_
+    device REG-1 of REG69, at 3/O offset 2000 east 27900 south, base -3616; 3FKyY67Dr1vT$xW1s93JBs
+    device REG-2 of REG77, at 3/O offset 4500 east 29700 south, base -4016; 3pbAegful6o4GFPRy56fNB
+    device REG-3 of REG69, at 7/O offset 11000 east 27900 south, base -3616; 3eD5zpElNa7oazCrC_k$JN
+    device REG-4 of REG77, at 7/O offset 13500 east 29700 south, base -4016; 2nKGCXeC7i5Fvmb2CKVUEp
+    device PUI-1 of PUI36, at 1/O offset 15000 west 23280 south, base -1966; 3JNyAbEh6jaOPspBLBxE3t
+    pipe PL2-1 of PL2,
+            along 1/O offset 15000 west 23280 south -1420 up and 1/O offset 15000 west 27900 south -3070 up; 1OEpp0mBNmX$MiBiEjPlYD
+    device PUI-2 of PUI36, at 1/O offset 15000 west 33120 south, base -1966; 0dm10oVmUa2K8d4EShyojS
+    pipe PL2-2 of PL2,
+            along 1/O offset 15000 west 33120 south -1420 up and 1/O offset 15000 west 27900 south -3070 up; 26g29Uq0ddWcW$BIj9NAhr
+    device PUI-3 of PUI36, at 4/O offset 3000 east 23280 south, base -1966; 1mwOJ_prvGdRQakToNWWKK
+    pipe PL2-3 of PL2,
+            along 4/O offset 3000 east 23280 south -1420 up and 4/O offset 3000 east 27900 south -3070 up; 068Th4hUtycRDprKtka80H
+    device PUI-4 of PUI36, at 4/O offset 3000 east 33120 south, base -1966; 05StZQG5ZotxYqLofuMdAG
+    pipe PL2-4 of PL2,
+            along 4/O offset 3000 east 33120 south -1420 up and 4/O offset 3000 east 27900 south -3070 up; 1A$5HkxfIUTtuSJBWU_Fth
+    device PUI-5 of PUI36, at 7/O offset 16000 east 23280 south, base -1966; 0YCKhyBy7GKdu959LrTsLp
+    pipe PL2-5 of PL2,
+            along 7/O offset 16000 east 23280 south -1420 up and 7/O offset 16000 east 27900 south -3070 up; 2oUbFJLFvjy4hToUM0g0KL
+    device PUI-6 of PUI36, at 7/O offset 16000 east 33120 south, base -1966; 3PN5VFQW8DePeoD$fThwb5
+    pipe PL2-6 of PL2,
+            along 7/O offset 16000 east 33120 south -1420 up and 7/O offset 16000 east 27900 south -3070 up; 1MuXzCPjEdDaTW6PZLlDBk
+    pipe AQ1-1 of AQ1, along 4/O offset 1000 west 24750 south -2620 up,
+            4/O offset 1000 west 21900 south -2620 up and 4/O offset 1000 west 21900 south -35 up; 11BV5nrC0H2LnWkcsGF9zR
+    # The overhead network: the poles, three conductors, the neutral and the telecommunications.
+    device POT-1 of POT, at 1/O offset 20000 west 35750 south, base -80, turned 90; 1oU2RxY6S41ZYgwkoLTKvy
+    device POE-1 of POE, at 3/O offset 2000 west 35750 south, base -80, turned 90; 2KP1NSjXTsAIxz1ykcVfDG
+    device POE-2 of POE, at 7/O offset 500 east 35750 south, base -80, turned 90; 0OgpUSYfKvkiNg9HPCzHSv
+    device POE-3 of POE, at 7/O offset 40000 east 35750 south, base -80, turned 90; 0H5jb9dcvgdKjKzOq52EaJ
+    cable FIL-1 of FIL, along 1/O offset 19860 west 34670 south 10180 up,
+            1/O offset 13860 west 34670 south 9784 up, 1/O offset 7860 west 34670 south 9546.4 up,
+            1/O offset 1860 west 34670 south 9467.2 up, 1/O offset 4140 east 34670 south 9546.4 up,
+            2/O offset 1140 east 34670 south 9784 up, 3/O offset 1860 west 34670 south 10180 up,
+            4/O offset 4443.3 west 34670 south 9727.1 up,
+            4/O offset 1973.3 east 34670 south 9455.3 up, 5/O offset 610 west 34670 south 9364.8 up,
+            6/O offset 3193.3 west 34670 south 9455.3 up,
+            6/O offset 3223.3 east 34670 south 9727.1 up, 7/O offset 640 east 34670 south 10180 up,
+            7/O offset 7223.3 east 34670 south 9703.3 up,
+            7/O offset 13806.7 east 34670 south 9417.2 up,
+            7/O offset 20390 east 34670 south 9321.9 up,
+            7/O offset 26973.3 east 34670 south 9417.2 up,
+            7/O offset 33556.7 east 34670 south 9703.3 up and 7/O offset 40140 east 34670 south 10180 up; 3PkKXaMY_l6V$0voxwQaEF
+    cable FIL-2 of FIL, along 1/O offset 19860 west 35318 south 10180 up,
+            1/O offset 13860 west 35318 south 9784 up, 1/O offset 7860 west 35318 south 9546.4 up,
+            1/O offset 1860 west 35318 south 9467.2 up, 1/O offset 4140 east 35318 south 9546.4 up,
+            2/O offset 1140 east 35318 south 9784 up, 3/O offset 1860 west 35318 south 10180 up,
+            4/O offset 4443.3 west 35318 south 9727.1 up,
+            4/O offset 1973.3 east 35318 south 9455.3 up, 5/O offset 610 west 35318 south 9364.8 up,
+            6/O offset 3193.3 west 35318 south 9455.3 up,
+            6/O offset 3223.3 east 35318 south 9727.1 up, 7/O offset 640 east 35318 south 10180 up,
+            7/O offset 7223.3 east 35318 south 9703.3 up,
+            7/O offset 13806.7 east 35318 south 9417.2 up,
+            7/O offset 20390 east 35318 south 9321.9 up,
+            7/O offset 26973.3 east 35318 south 9417.2 up,
+            7/O offset 33556.7 east 35318 south 9703.3 up and 7/O offset 40140 east 35318 south 10180 up; 3FYDaOktLfM8WPIz_nsN79
+    cable FIL-3 of FIL, along 1/O offset 19860 west 36830 south 10180 up,
+            1/O offset 13860 west 36830 south 9784 up, 1/O offset 7860 west 36830 south 9546.4 up,
+            1/O offset 1860 west 36830 south 9467.2 up, 1/O offset 4140 east 36830 south 9546.4 up,
+            2/O offset 1140 east 36830 south 9784 up, 3/O offset 1860 west 36830 south 10180 up,
+            4/O offset 4443.3 west 36830 south 9727.1 up,
+            4/O offset 1973.3 east 36830 south 9455.3 up, 5/O offset 610 west 36830 south 9364.8 up,
+            6/O offset 3193.3 west 36830 south 9455.3 up,
+            6/O offset 3223.3 east 36830 south 9727.1 up, 7/O offset 640 east 36830 south 10180 up,
+            7/O offset 7223.3 east 36830 south 9703.3 up,
+            7/O offset 13806.7 east 36830 south 9417.2 up,
+            7/O offset 20390 east 36830 south 9321.9 up,
+            7/O offset 26973.3 east 36830 south 9417.2 up,
+            7/O offset 33556.7 east 36830 south 9703.3 up and 7/O offset 40140 east 36830 south 10180 up; 0DZZwwExD0ta2792ynaW2R
+    cable FIL-4 of FIL, along 1/O offset 19860 west 35750 south 8420 up,
+            1/O offset 13860 west 35750 south 8024 up, 1/O offset 7860 west 35750 south 7786.4 up,
+            1/O offset 1860 west 35750 south 7707.2 up, 1/O offset 4140 east 35750 south 7786.4 up,
+            2/O offset 1140 east 35750 south 8024 up, 3/O offset 1860 west 35750 south 8420 up,
+            4/O offset 4443.3 west 35750 south 7967.1 up,
+            4/O offset 1973.3 east 35750 south 7695.3 up, 5/O offset 610 west 35750 south 7604.8 up,
+            6/O offset 3193.3 west 35750 south 7695.3 up,
+            6/O offset 3223.3 east 35750 south 7967.1 up, 7/O offset 640 east 35750 south 8420 up,
+            7/O offset 7223.3 east 35750 south 7943.3 up,
+            7/O offset 13806.7 east 35750 south 7657.2 up,
+            7/O offset 20390 east 35750 south 7561.9 up,
+            7/O offset 26973.3 east 35750 south 7657.2 up,
+            7/O offset 33556.7 east 35750 south 7943.3 up and 7/O offset 40140 east 35750 south 8420 up; 0BcmTQYCtgf1BokL3NVJF2
+    cable FIL-5 of FIL, along 1/O offset 19860 west 35750 south 6820 up,
+            1/O offset 13860 west 35750 south 6424 up, 1/O offset 7860 west 35750 south 6186.4 up,
+            1/O offset 1860 west 35750 south 6107.2 up, 1/O offset 4140 east 35750 south 6186.4 up,
+            2/O offset 1140 east 35750 south 6424 up, 3/O offset 1860 west 35750 south 6820 up,
+            4/O offset 4443.3 west 35750 south 6367.1 up,
+            4/O offset 1973.3 east 35750 south 6095.3 up, 5/O offset 610 west 35750 south 6004.8 up,
+            6/O offset 3193.3 west 35750 south 6095.3 up,
+            6/O offset 3223.3 east 35750 south 6367.1 up, 7/O offset 640 east 35750 south 6820 up,
+            7/O offset 7223.3 east 35750 south 6343.3 up,
+            7/O offset 13806.7 east 35750 south 6057.2 up,
+            7/O offset 20390 east 35750 south 5961.9 up,
+            7/O offset 26973.3 east 35750 south 6057.2 up,
+            7/O offset 33556.7 east 35750 south 6343.3 up and 7/O offset 40140 east 35750 south 6820 up; 1qnPs3IGb9Hb4PmJPnu9QY
+    tree AR-16, broadleaf, at 1/O offset 12000 west 21900 south, height 7 m; 3JEraytS8EBquIyPcnf2op
+    tree AR-17, broadleaf, at 1/O offset 21900 south, height 7 m; 2AezN_dd_WuURfRnKhtYaA
+    tree AR-18, broadleaf, at 2/O offset 1000 west 21900 south, height 7 m; 20VnuAdMN0WSK1NiRTrbwb
+    tree AR-19, broadleaf, at 3/O offset 2000 east 21900 south, height 7 m; 3s9Vx8vdB5ndKPWnZkhYrf
+    tree AR-20, broadleaf, at 5/O offset 1000 west 21900 south, height 7 m; 1NeYtdAYQ$st76rzzSPA0F
+    tree AR-21, broadleaf, at 7/O offset 4000 east 21900 south, height 7 m; 3DE7K8aoksFt4Bk6_io0Mb
+    tree AR-22, broadleaf, at 7/O offset 19000 east 21900 south, height 7 m; 37psLPsHpMaJHLPBeQCQe$
+    # The staff parking lot: 16 stalls, one of them reserved, its way in and the path for walking.
+    slope PAS-3 of PAS, outline 6/O offset 1000 east 19000 south, 7/O offset 1500 west 19000 south,
+            7/O offset 1500 west 17000 south and 6/O offset 1000 east 17000 south,
+            pitch 0.72/12 down to the north, foot at -300.3; 3oO0dWEuGQllGqMhcv8OP1
+    slab AS-3 of AS, outline 1/O offset 6000 west 17000 south, 7/O offset 1500 west 17000 south,
+            7/O offset 1500 west 10650 south, 6/O offset 1000 east 10650 south,
+            6/O offset 1000 east 5150 south and 1/O offset 6000 west 5150 south, top at -140; 2nEP7DhnUbdqyci$51waNc
+    curb BDR-11 of BDR, along 6/O offset 925 east 19000 south, 6/O offset 925 east 17075 south,
+            1/O offset 6075 west 17075 south,
+            1/O offset 6075 west 5075 south and 2/O offset 400 west 5075 south, centred on the axis,
+            top at -20; 2PZtgE7Csay7ta6R_Oic8L
+    curb BDR-12 of BDR, along 2/O offset 400 west 5075 south and 2/O offset 1400 east 5075 south,
+            centred on the axis, top at -120; 18dXJZhGl3utdSGyRLq4QS
+    curb BDR-13 of BDR, along 2/O offset 1400 east 5075 south, 6/O offset 1075 east 5075 south,
+            6/O offset 1075 east 10575 south,
+            7/O offset 1425 west 10575 south and 7/O offset 1425 west 19000 south,
+            centred on the axis, top at -20; 3Gsde32zWuQprlGhM1fHNI
+    marking CAS-1 of CAS,
+            along 1/O offset 4450 west 7900 south and 2/O offset 2450 west 7900 south, base -140,
+            every 2750; 2phtFki9k$DG_g_RdpS5xT
+    marking CAS-2 of CAS, along 2/O offset 1450 east 7900 south and 6/O offset 1550 west 7900 south,
+            base -140, every 2750; 2ODKIo64wZ$mBWnjPTBBlt
+    marking LBL-1 of LBL, along 2/O offset 50 east 10650 south and 2/O offset 50 east 5150 south,
+            base -140; 3qiSuXpGGyFQ4HBgglhR3y
+    marking HAC-1 of HAC, along 2/O offset 750 east 10350 south and 2/O offset 750 east 5450 south,
+            base -140, every 600; 2ISOq4Sku_12FdczGw8nB0
+    device PRE-1 of PRE, at 2/O offset 1200 west 4700 south, base -20, turned 180; 3bs64vEvu6gyQlS2QCOxyp
+    marking ARR-1 of ARR,
+            along 6/O offset 1300 east 16500 south and 6/O offset 4100 east 16500 south, base -140; 3KhlV_hMbYuQlPdS4fr54d
+    device PAR-1 of PAR, at 6/O offset 500 east 17600 south, base -90, turned 180; 1gO4QJ4hnSOQgP7INwX28I
+    slab TRO-4 of TRO, outline 1/O offset 8150 west 19000 south, 1/O offset 6150 west 19000 south,
+            1/O offset 6150 west 3000 south and 1/O offset 8150 west 3000 south, top at -20; 2VffK5iLsDrj5LitVKMcTk
+    slab TRO-5 of TRO, outline 1/O offset 6150 west 5000 south, 1/O offset 1000 west 5000 south,
+            1/O offset 1000 west 3000 south and 1/O offset 6150 west 3000 south, top at -20; 3de4Z$8PAJgim$4G6tFMek
+    slab TRO-6 of TRO, outline 3/O offset 5000 south, 6/O offset 1000 east 5000 south,
+            6/O offset 1000 east 3000 south and 3/O offset 3000 south, top at -20; 1CZ2yJ1LPJhr02qgCLG6ng
+    slab PV-1 of PV, outline 1/O offset 1000 west 5000 south, 2/O offset 400 west 5000 south,
+            2/O offset 400 west 3750 south, 2/O offset 1400 east 3750 south,
+            2/O offset 1400 east 5000 south, 3/O offset 5000 south,
+            3/O offset 360 south and 1/O offset 1000 west 360 south, top at -20; 2kG$PjWi5jqsbP5nBZoLpy
+        void PV-1-T1, outline 1/O offset 2750 east 3250 south, 1/O offset 4250 east 3250 south,
+                1/O offset 4250 east 1750 south and 1/O offset 2750 east 1750 south; 3va4C7eR2$$oR9aPKBl6ra
+        void PV-1-T2, outline 3/O offset 4250 west 3250 south, 3/O offset 2750 west 3250 south,
+                3/O offset 2750 west 1750 south and 3/O offset 4250 west 1750 south; 3HCB9j54mahunX0Ueyidud
+    slope ABT-3 of ABT, outline 2/O offset 400 west 5000 south, 2/O offset 1400 east 5000 south,
+            2/O offset 1400 east 3750 south and 2/O offset 400 west 3750 south,
+            pitch 0.96/12 down to the south, foot at -270.5; 3UUfWyKSknpIi73YtLDa9F
+    slab FOS-1 of FOS, outline 1/O offset 2750 east 3250 south, 1/O offset 4250 east 3250 south,
+            1/O offset 4250 east 1750 south and 1/O offset 2750 east 1750 south, top at -65; 09MiIJgkdOLzdfpRv4YdL0
+    device GRA-1 of GRA, at 1/O offset 3500 east 2500 south, base -60; 3GXUR2CWwEgk0e7S3dSB3S
+    tree AR-23, broadleaf, at 1/O offset 3500 east 2500 south, height 5 m, base -80; 1pmWW$zAFPVmQhXWzIGnRH
+    slab FOS-2 of FOS, outline 3/O offset 4250 west 3250 south, 3/O offset 2750 west 3250 south,
+            3/O offset 2750 west 1750 south and 3/O offset 4250 west 1750 south, top at -65; 1NLcq48cICbQckTRTQIocF
+    device GRA-2 of GRA, at 3/O offset 3500 west 2500 south, base -60; 11Ur$VKJQbAjXICMsBzN9c
+    tree AR-24, broadleaf, at 3/O offset 3500 west 2500 south, height 5 m, base -80; 0UAo3cyNTyefg598fKNzEd
+    furniture BNC-1 of BNC, at 2/O offset 3200 west 2500 south, base -20; 27Z$vcXnKvXCb1gL5swRtE
+    furniture BNC-2 of BNC, at 2/O offset 3200 east 2500 south, base -20; 1A4s_tSeRCu8lvplCRhnoL
+    furniture VEL-1 of VEL, at 3/O offset 1500 west 1300 south, base -20; 3YZCxIF30byfI_eCIRtRub
+    tree AR-25, broadleaf, at 4/O offset 4000 west 3000 north, height 7 m; 2by3EvHZ8SRsfyi2oa1_OI
+    tree AR-26, broadleaf, at 5/O offset 4000 west 3000 north, height 7 m; 3vi9gjkXaPs4mUVzEj82lm
+    tree AR-27, broadleaf, at 6/O offset 4000 west 3000 north, height 7 m; 29tsb1ByH8$xEWlkNnoiTr
+    device LMS-1 of LMS, at 2/O offset 3000 west 17500 south, base -90, turned 180; 0V3RlASBYifnQ7cDrocphQ
+    device LMS-2 of LMS, at 4/O offset 1500 west 17500 south, base -90, turned 180; 015rbl_0ETdaOrC$GDn$0T
+    device LMS-3 of LMS, at 5/O offset 4000 east 17500 south, base -90, turned 180; 1KDN2phwpiCHlC47SAuOU_
+    # The truck yard: its way in, 12 m wide, apart from that of the cars.
+    slope PAS-4 of PAS, outline 7/O offset 24000 east 19000 south, 7/O offset 36000 east 19000 south,
+            7/O offset 36000 east 17000 south and 7/O offset 24000 east 17000 south,
+            pitch 0.72/12 down to the north, foot at -300.3; 3TmxWP1rXP6k9JUqyRz8we
+    slab AS-4 of AS, outline 7/O offset 22300 east 17000 south, 7/O offset 44000 east 17000 south,
+            7/O offset 44000 east and 7/O offset 22300 east, top at -140; 0G$lGd9ACZUzuw0ZpAia0H
+    curb BDR-14 of BDR, along 7/O offset 23925 east 19000 south, 7/O offset 23925 east 17075 south,
+            7/O offset 22225 east 17075 south and 7/A offset 22225 east 4400 north,
+            centred on the axis, top at -20; 3szPG27EwkAgd7WFc5lgeo
+    curb BDR-15 of BDR, along 7/O offset 44000 east 17075 south,
+            7/O offset 36075 east 17075 south and 7/O offset 36075 east 19000 south,
+            centred on the axis, top at -20; 2mDblUhTk7ddCnvATHnzOf
+    marking ARR-2 of ARR,
+            along 7/O offset 24300 east 16500 south and 7/O offset 29800 east 16500 south, base -140; 330vZkTg_f13Qm8qH_Z124
+    device PAR-2 of PAR, at 7/O offset 23500 east 17600 south, base -90, turned 180; 3F26oq3boL5pO98iWWOhzm
+    marking LBL-2 of LBL,
+            along 7/O offset 30000 east 16500 south and 7/O offset 30000 east 3000 south, base -140; 0bTJD42AP1lRDHl7SY5j_a
+    marking LBL-3 of LBL,
+            along 7/B offset 23500 east 8500 south and 7/B offset 36000 east 8500 south, base -140; 14kRTDFSFUWCthB1elIDLF
+    marking LBL-4 of LBL, along 7/B offset 23500 east 500 south and 7/B offset 36000 east 500 south,
+            base -140; 0wQ_M_sSLXcpOssIGB_yES
+    marking LBL-5 of LBL,
+            along 7/B offset 23500 east 7500 north and 7/B offset 36000 east 7500 north, base -140; 3YoJQy_aCWWzObDLBCnwya
+    column BPR-1 of BPR, at 3/C offset 1700 east 1100 north, height 1000, base -140; 2EB9m$yPmhtcER2X8OCCbE
+    column BPR-2 of BPR, at 4/C offset 1700 west 1100 north, height 1000, base -140; 3j_F$ONrOu5b_ghcZyYOhv
+    device LMS-4 of LMS, at 7/O offset 21700 east 3000 south, base -90, turned 90; 0inhOO3p$Ia5$tSmFeLKJ$
+    device LMS-5 of LMS, at 7/A offset 21700 east 1500 north, base -90, turned 90; 3HFyvd_3ui4R8ncHWKGat_
+    tree AR-28, broadleaf, at 7/O offset 6000 east 3000 north, height 7 m; 1QswD0g_K1xVfZeXrtJ18p
+    tree AR-29, broadleaf, at 7/O offset 14000 east 3000 north, height 7 m; 1nq1UF_N1RkPxldaOskLII
+    tree AR-30, broadleaf, at 7/O offset 6000 east 7000 south, height 7 m; 0kFBo3F2i$ccQ9PW213YE2
+    tree AR-31, broadleaf, at 7/O offset 14000 east 9000 south, height 7 m; 3y2MStyVF9ZDIaGbcke7s1
+    device INC-2 of INC, at 7/O offset 20500 east 1000 north, base -90, turned 90; 2xnelpdXjAQKKcWwlxtgD0
+    # The drainage: the catch basins of the parking lot and of the yard, their manholes, then the street.
+    device PUI-7 of PUI36, at 2/O offset 1000 west 13800 south, base -1936; 3J6Iuo5FBLhsZ9M5OP8px9
+    device PUI-8 of PUI36, at 5/O offset 4000 west 13800 south, base -1936; 2erYpA5wJ_ToSth2EyaHrX
+    device PUI-9 of PUI36, at 7/O offset 33000 east 5000 south, base -1936; 1fe15TEKHbR0EY7fPRtqWM
+    device PUI-10 of PUI36, at 7/B offset 39000 east, base -1936; 3GcSjQuO$2c8Clt0dBNq5L
+    device PUI-11 of PUI36, at 7/C offset 39000 east 4000 north, base -1936; 0JsbBqWm_CZ4B8xt6eONSA
+    pipe PL2-7 of PL2, along 2/O offset 1000 west 13800 south -1390 up,
+            5/O offset 4000 west 13800 south -1590 up,
+            6/O offset 4250 east 13800 south -1790 up and 6/O offset 4250 east 27900 south -3170 up; 1WquxZXOjVkMLTXzfnbWpB
+    device REG-5 of REG40, at 6/O offset 4250 east 13800 south, base -2136; 1yPilTvHyVy$siNAz680_h
+    device REG-6 of REG69, at 6/O offset 4250 east 27900 south, base -3616; 3Xx$h_c6anHIxd4iQGJMbE
+    pipe PL2-8 of PL2, along 7/C offset 39000 east 4000 north -1390 up,
+            7/B offset 39000 east -1640 up, 7/O offset 39000 east 5000 south -1940 up,
+            7/O offset 33000 east 5000 south -1990 up and 7/O offset 33000 east 27900 south -3170 up; 1szuOEqZp3FDjiIHCloqrs
+    device REG-7 of REG44, at 7/O offset 39000 east 5000 south, base -2336; 3zop72RttpSzOZh76SMXXz
+    device REG-8 of REG69, at 7/O offset 33000 east 27900 south, base -3616; 0FN_j5Opa18UmGN1TkvotN
+    # The services: the water and the hydrant of the yard, the sewers, the gas of the unit heaters, the power at 600 V.
+    pipe AQ1-2 of AQ1, along 3/O offset 4000 east 24750 south -2620 up,
+            3/A offset 4000 east 900 north -2620 up and 3/A offset 4000 east 900 north 350 up; 0_gOXV8ZfA7_Ly62nHsCvy
+    device CEA-1 of CEA, at 3/A offset 4000 east 900 north, base 350; 0XlOup_af3ViZ0SAYIZ3nY
+    pipe AQ1-3 of AQ1, along 7/O offset 18500 east 24750 south -2620 up,
+            7/O offset 18500 east 1000 north -2620 up,
+            7/O offset 20500 east 1000 north -2620 up and 7/O offset 20500 east 1000 north -90 up; 1tNq4hHi$mlokvy3kihPVZ
+    pipe SA2-1 of SA2, along 3/O offset 2000 east 29700 south -3670 up,
+            3/O offset 2000 east 4000 north -2870 up,
+            3/O offset 1000 west 4000 north -2820 up and 3/O offset 1000 west 4000 north; 3tRlEEkJ1duQ6RDlNHgLuZ
+    pipe PL2-9 of PL2, along 4/O offset 3000 west 27900 south -3170 up,
+            4/A offset 3000 west 900 north -2470 up and 4/A offset 3000 west 900 north; 230t43JmPUaKfOVJR3M0Fq
+    pipe GZ1-2 of GZ1, along 1/O offset 12000 west 19900 south -920 up,
+            1/A offset 12000 west 3000 north -920 up,
+            1/A offset 650 west 3000 north -920 up and 1/A offset 650 west 3000 north 250 up; 1ETj46NvGSWDSLaVE87jtk
+    device CGA-1 of CGA, at 1/A offset 650 west 3000 north, base 150, turned 90; 1aUC5UFelxKKtG_K2ekceB
+    slab SOC-1 of SOC, outline 1/A offset 10800 west 8000 north, 1/A offset 8200 west 8000 north,
+            1/B offset 8200 west 7500 south and 1/B offset 10800 west 7500 south, top at -40; 1Y2bQwUUVhE8JRy156rO3K
+    device TRF-1 of TRF, at 1/B offset 9500 west 8800 south, base -40; 0JddHx6ty57U_N9VGzpydS
+    column BPR-3 of BPR, at 1/A offset 7900 west 7700 north, height 1000, base -90; 12fTFouqv7YHd2K2Z9Ctak
+    column BPR-4 of BPR, at 1/B offset 7900 west 7200 south, height 1000, base -90; 0Ka1JTiNYEoK5zxhrK1Ipr
+    cable ELG-1 of ELG, along 1/O offset 19600 west 35750 south 8000 up,
+            1/O offset 19600 west 35750 south -1000 up, 1/O offset 13500 west 35750 south -1000 up,
+            1/B offset 13500 west 8800 south -1000 up,
+            1/B offset 9800 west 8800 south -1000 up and 1/B offset 9800 west 8800 south -60 up; 3xJllozPU$5YJ_iGb64SYg
+    cable ELG-2 of ELG, along 1/B offset 9200 west 8800 south -60 up,
+            1/B offset 9200 west 8800 south -1000 up,
+            1/B offset 900 east 8800 south -1000 up and 1/B offset 900 east 8800 south 300 up; 3UvbQMDf0ud28Q6IMEkRsI
     slab PV-S of PV, outline 1/B offset 6500 west 4000 south, 1/B offset 500 west 4000 south,
             1/C offset 500 west 6000 south and 1/C offset 6500 west 6000 south,
             top at -60; 072ES8kvtyyttNsc1lMWIS
@@ -1077,91 +1594,25 @@ on rdc
             centred on the axis, height 1070, base 50; 1294W1F_qPVu7r_JMjvr06
     glazing GC-N of GC, along 7/C offset 800 east 2620 south and 7/C offset 14000 east 2620 south,
             centred on the axis, height 1070, base 50; 1Xcv$RWPdQaoVPE5OGtFbn
-    terrain TER of gazon, outline 1/O offset 22000 west 25000 south,
-            7/O offset 44000 east 25000 south, 7/C offset 44000 east 22000 north,
-            1/C offset 22000 west 22000 north, 1/O offset 22000 west 25000 south,
+    terrain TER of gazon, outline 1/O offset 22000 west 37500 south,
+            7/O offset 44000 east 37500 south, 7/C offset 44000 east 22000 north,
+            1/C offset 22000 west 22000 north, 1/O offset 22000 west 37500 south,
             1/O offset 300 west, 1/C offset 300 west 300 north, 7/C offset 650 east 300 north,
             7/C offset 650 east 2500 south, 7/C offset 22300 east 2500 south,
             7/A offset 22300 east 4500 north, 7/A offset 650 east 4500 north,
-            7/A offset 650 east 300 south, 3/A offset 300 south,
-            3/O and 1/O offset 300 west; 3gAmfhGqqXupIqJ3D5HWpe
-        contour at -240, through 1/O offset 22000 west 25000 south,
-                7/O offset 44000 east 25000 south, 7/C offset 44000 east 22000 north,
-                1/C offset 22000 west 22000 north and 1/O offset 22000 west 25000 south
+            7/A offset 650 east 300 south, 3/A offset 300 south, 3/O and 1/O offset 300 west; 3gAmfhGqqXupIqJ3D5HWpe
+        contour at -90, through 1/O offset 22000 west 37500 south, 7/O offset 44000 east 37500 south,
+                7/C offset 44000 east 22000 north,
+                1/C offset 22000 west 22000 north and 1/O offset 22000 west 37500 south
     slab AS-1 of AS, outline 7/O offset 22300 east, 7/O offset 44000 east,
             7/C offset 44000 east 12000 north, 2/C offset 3000 east 12000 north,
             2/C offset 3000 east 660 north, 7/C offset 600 east 660 north,
             7/C offset 600 east 1000 north and 7/C offset 22300 east 1000 north,
             top at -140; 1jBGUYNPMVCTagPGzn2pFY
-    slab AS-2 of AS, outline 1/O offset 10000 west 25000 south, 7/O offset 44000 east 25000 south,
-            7/O offset 44000 east 17000 south and 1/O offset 10000 west 17000 south,
-            top at -140; 2VHmCyNr5sVEpQcnmSCjdE
-    slab AS-3 of AS, outline 1/O offset 6000 west 17000 south, 6/O offset 1000 east 17000 south,
-            6/O offset 1000 east 5000 south and 1/O offset 6000 west 5000 south,
-            top at -140; 2nEP7DhnUbdqyci$51waNc
-    slab AS-4 of AS, outline 7/O offset 22300 east 17000 south, 7/O offset 44000 east 17000 south,
-            7/O offset 44000 east and 7/O offset 22300 east, top at -140; 0G$lGd9ACZUzuw0ZpAia0H
-    slab PV-1 of PV, outline 1/O offset 1000 west 5000 south, 3/O offset 5000 south,
-            3/O offset 360 south and 1/O offset 1000 west 360 south,
-            top at -50; 2kG$PjWi5jqsbP5nBZoLpy
     slab BP-1 of BP, outline 3/A offset 360 east 950 south, 7/A offset 650 east 950 south,
             7/A offset 650 east 655 south and 3/A offset 360 east 655 south,
             top at -150; 1FDQLEdw_ovj3_iCr55IWE
-    slab LP-1 of LI, outline 1/O offset 4500 west 11000 south, 1/O offset 4400 west 11000 south,
-            1/O offset 4400 west 5600 south and 1/O offset 4500 west 5600 south,
-            top at -137; 1QDdGrF1bc3arbhC0BhtMi
-    slab LP-2 of LI, outline 1/O offset 1750 west 11000 south, 1/O offset 1650 west 11000 south,
-            1/O offset 1650 west 5600 south and 1/O offset 1750 west 5600 south,
-            top at -137; 0pWY34SYozwp8vlNMZb36j
-    slab LP-3 of LI, outline 1/O offset 1000 east 11000 south, 1/O offset 1100 east 11000 south,
-            1/O offset 1100 east 5600 south and 1/O offset 1000 east 5600 south,
-            top at -137; 38ETUW4NDVoMAsuiDyBNnL
-    slab LP-4 of LI, outline 1/O offset 3750 east 11000 south, 1/O offset 3850 east 11000 south,
-            1/O offset 3850 east 5600 south and 1/O offset 3750 east 5600 south,
-            top at -137; 0MCsDMOP2qH5iu0zpaPkkp
-    slab LP-5 of LI, outline 2/O offset 2500 west 11000 south, 2/O offset 2400 west 11000 south,
-            2/O offset 2400 west 5600 south and 2/O offset 2500 west 5600 south,
-            top at -137; 1h22YX8u4RD8rOphAFzG7M
-    slab LP-6 of LI, outline 2/O offset 250 east 11000 south, 2/O offset 350 east 11000 south,
-            2/O offset 350 east 5600 south and 2/O offset 250 east 5600 south,
-            top at -137; 1zerZnHAW9iCixgUiuded_
-    slab LP-7 of LI, outline 2/O offset 3000 east 11000 south, 2/O offset 3100 east 11000 south,
-            2/O offset 3100 east 5600 south and 2/O offset 3000 east 5600 south,
-            top at -137; 1COgSHWleVghjQOW0hWrCp
-    slab LP-8 of LI, outline 3/O offset 3250 west 11000 south, 3/O offset 3150 west 11000 south,
-            3/O offset 3150 west 5600 south and 3/O offset 3250 west 5600 south,
-            top at -137; 0_SYn44e$znGGEi25GwoGJ
-    slab LP-9 of LI, outline 3/O offset 500 west 11000 south, 3/O offset 400 west 11000 south,
-            3/O offset 400 west 5600 south and 3/O offset 500 west 5600 south,
-            top at -137; 2oMG9vZ2iyI_ksRcgwefDM
-    slab LP-10 of LI, outline 3/O offset 2250 east 11000 south, 3/O offset 2350 east 11000 south,
-            3/O offset 2350 east 5600 south and 3/O offset 2250 east 5600 south,
-            top at -137; 0RRLBIlPLoRUjyEu$aLVR9
-    slab LP-11 of LI, outline 4/O offset 4000 west 11000 south, 4/O offset 3900 west 11000 south,
-            4/O offset 3900 west 5600 south and 4/O offset 4000 west 5600 south,
-            top at -137; 2Z66Jn$O8wCGpC8vSqmxpN
-    slab LP-12 of LI, outline 4/O offset 1250 west 11000 south, 4/O offset 1150 west 11000 south,
-            4/O offset 1150 west 5600 south and 4/O offset 1250 west 5600 south,
-            top at -137; 3ykjMCHDqruA0gcIGJ8tSX
-    slab LP-13 of LI, outline 4/O offset 1500 east 11000 south, 4/O offset 1600 east 11000 south,
-            4/O offset 1600 east 5600 south and 4/O offset 1500 east 5600 south,
-            top at -137; 2rBO_1yItGcJQyuLrHGU$C
-    slab LP-14 of LI, outline 4/O offset 4250 east 11000 south, 4/O offset 4350 east 11000 south,
-            4/O offset 4350 east 5600 south and 4/O offset 4250 east 5600 south,
-            top at -137; 2QH7bkyrN3_s6gFa7DZ7G9
-    slab LP-15 of LI, outline 5/O offset 2000 west 11000 south, 5/O offset 1900 west 11000 south,
-            5/O offset 1900 west 5600 south and 5/O offset 2000 west 5600 south,
-            top at -137; 2HSgeAZzl4kqehTsn9Abdm
-    slab LP-16 of LI, outline 5/O offset 750 east 11000 south, 5/O offset 850 east 11000 south,
-            5/O offset 850 east 5600 south and 5/O offset 750 east 5600 south,
-            top at -137; 0dxtvMV5efmwWF0oAf4jCG
     tree AR-5, broadleaf, at 1/O offset 15000 west 4000 north, height 7 m; 1LnEAEiSJARObx_DOgFso3
-    tree AR-6, broadleaf, at 4/O offset 3000 west 500 south, height 7 m; 25afA8vICPQjHtuHyO9E3P
-    tree AR-7, broadleaf, at 5/O offset 3000 west 500 south, height 7 m; 0OOT9BGzK4h7Qjyij7dM5G
-    tree AR-8, broadleaf, at 6/O offset 3000 west 500 south, height 7 m; 1zC9hlYaDTCr8kUZ5hipyx
-    tree AR-9, broadleaf, at 7/O offset 3000 west 500 south, height 7 m; 2YU3snQvYGZsXfL6o62p5j
-    tree AR-10, broadleaf, at 7/O offset 6000 east 500 south, height 7 m; 1eXbRKUunz4t_Y3eNMaF3_
-    tree AR-11, broadleaf, at 7/O offset 15000 east 500 south, height 7 m; 0MSzd5P$9UjKtnBHYbPXnv
     tree AR-12, conifer, at 1/A offset 15000 west 8000 north, height 10 m; 2cG26oJFI4CiqSmEmC55wY
     tree AR-13, conifer, at 1/C offset 15000 west 6000 south, height 10 m; 18nr7__KizyFFJeRtN34pX
     tree AR-14, conifer, at 1/C offset 12000 west 10000 north, height 10 m; 1xAEr9PlScP77OaTaXEmpK

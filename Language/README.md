@@ -443,13 +443,21 @@ type furniture TC (Three-legged stool)
 | `anchor` | diameter x length | the bolt |
 | `pipe`, `cable` | `round` and its diameter | the pipe, the cable |
 | `duct` | `round` and its diameter, or width x height | the duct |
-| `device` | `shape`, then width x depth x height | the device |
+| `device` | `shape`, then width x depth x height | the device, then its second part |
+| `curb` | width x height | the curb |
+| `marking` | `width` for a line; length x width for strokes | the paint |
 | `furniture` | `shape`, then width x depth x height | the piece, then its cushions, its top or its shade |
 
 One says the shape of a piece of furniture, and Ordito draws its pieces:
 `table`, `desk`, `chair`, `stool`, `armchair`, `bench`, `bed`, `shelf`,
 `cabinet`, `counter`, `lamp`, `rug`, `bathtub`, `toilet`, `sink`, or simply
 `box`, `cylinder` and `sphere`.
+
+The street has its shapes too, for a device or a piece of furniture:
+`street light`, `fire hydrant`, `manhole`, `catch basin`, `utility pole`,
+`sign`, `stop sign`, `reserved parking sign`, `no parking sign`, `tree grate`,
+`park bench` and `bike rack`. The height of a manhole or of a catch basin is its
+depth: its `base` is its bottom.
 
 ### Geometry and Properties
 
@@ -644,7 +652,9 @@ on rdc
 | `flashing` | `along`, `base` | an L of sheet metal: one leg up the path, the other out on its right |
 | `anchor` | `along`, `every`, `base` | bolts that stand on the path, from one end to the other |
 | `pipe`, `duct`, `cable` | `along`, `base` | a straight piece from each point to the next |
-| `device` | `at`, `turned`, `base` | an outlet, a switch, a light, a panel, a water heater |
+| `device` | `at`, `turned`, `base` | an outlet, a switch, a light, a panel, a water heater, a fire hydrant |
+| `curb` | `along`, position on the path, `top at` or `base` | a concrete curb between a sidewalk and a roadway |
+| `marking` | `along`, `every`, `base` | paint on the ground: a line, or strokes at a given step |
 
 ### The Site
 
@@ -664,11 +674,40 @@ on rdc
   works out the surface between them. Two lines close together make a cliff.
 - **A water** is a level surface: the terrain that rises above it draws its
   banks.
+- **The ground is dug** under the slabs, the slopes and the curbs laid on it: a
+  lawn stops at the very edge of a sidewalk. It is drawn down to under the
+  deepest manhole.
 - **A waterfall** falls on the right of its path.
 - **A rock, a tree and a wood** stand on the terrain by themselves. A wood plants
   its trees by chance in its outline, always at the same places, away from the
   slabs, the masses and the water. A tree is `broadleaf`, `conifer` or `shrub`;
   `of` and a material give the colour of the leaves.
+
+A street is described with the same words. A `marking` without `every` is a line
+along the path; with `every`, it is a stroke at each step, whose type gives its
+length along the path, then its width across it:
+
+```text
+type curb BO (Concrete curb)
+    geometry: 150 x 450
+    material: beton
+
+type marking CA (Lines of the parking stalls)
+    geometry: 100 x 5500
+    material: peinture
+
+type device BI (Fire hydrant)
+    geometry: shape fire hydrant, 400 x 400 x 900
+    material: rouge and blanc
+
+on rdc
+    curb BO-1 of BO, along A/1 and D/1, centred on the axis, top at -20
+    marking CA-1 of CA, along A/2 and D/2, base -170, every 2600
+    device BI-1 of BI, at B/1 offset 900 north, base -20
+```
+
+A tree does not grow in a paving: a `void` opens the slab, another slab of soil
+fills the pit, and a `tree grate` covers it.
 
 ### The Notes
 
@@ -740,6 +779,11 @@ another, it is added at the end of the line, before the guid:
 | `duct` | `IfcDuctSegment` | `IfcDuctSegmentType` |
 | `cable` | `IfcCableSegment` | `IfcCableSegmentType` |
 | `device` | `IfcDistributionElement` | `IfcDistributionElementType` |
+| `street light` | `IfcLightFixture` | `IfcLightFixtureType` |
+| `fire hydrant` | `IfcFireSuppressionTerminal`, `FIREHYDRANT` | `IfcFireSuppressionTerminalType` |
+| `manhole`, `catch basin` | `IfcDistributionChamberElement`, `MANHOLE` or `SUMP` | `IfcDistributionChamberElementType` |
+| `sign`, `utility pole`, `tree grate` | `IfcBuildingElementProxy` | `IfcBuildingElementProxyType` |
+| `curb`, `marking` | `IfcBuildingElementProxy` | `IfcBuildingElementProxyType` |
 | `terrain` | `IfcGeographicElement` | |
 | `water`, `waterfall` | `IfcGeographicElement` | |
 | `rock`, `tree`, `woods` | `IfcGeographicElement` | |
@@ -796,6 +840,12 @@ does not change: the ids, the numbers, the units and the guids.
 | `footing`, `plate`, `flashing` | `semelle`, `lisse`, `solin` |
 | `anchor`, `every` | `ancrage`, `aux` |
 | `pipe`, `duct`, `cable`, `device` | `tuyau`, `conduit`, `câble`, `appareil` |
+| `curb`, `marking` | `bordure`, `marquage` |
+| `street light`, `fire hydrant` | `lampadaire`, `borne d'incendie` |
+| `manhole`, `catch basin`, `utility pole` | `regard`, `puisard`, `poteau électrique` |
+| `sign`, `stop sign` | `panneau`, `panneau d'arrêt` |
+| `reserved parking sign`, `no parking sign` | `panneau réservé`, `panneau d'interdiction` |
+| `tree grate`, `park bench`, `bike rack` | `grille d'arbre`, `banc`, `support à vélos` |
 | `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
 | `doubled studs` | `montants doublés` |
 | `sliding`, `threshold` | `coulissante`, `seuil` |
