@@ -31,13 +31,13 @@ import {
     isInside,
     parapetProfile,
     Pieces,
-    push,
     raise,
     sweep,
     toScene,
     withTextureInMetres,
     type Range,
 } from './Shapes'
+import { addStair } from './Stairs'
 import { buildRock, buildTrees, buildWaterfall, Ground, type Planting } from './Site'
 
 /** The size of the bars of a window when its type gives none. */
@@ -229,7 +229,7 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
             if (!from || !to || !type || !object.steps || top === undefined || top <= base) {
                 return undefined
             }
-            addStair(drawing, pieces, type, [from, to], object.steps, [base, top])
+            addStair(palette, pieces, type, object, [from, to], [base, top])
             break
         case 'footing':
         case 'plate':
@@ -443,67 +443,6 @@ function addGlazing(
         const frame = frameOf(along[index], along[index + 1], up[0])
         const middle = (across[0] + across[1]) / 2
         addGlass(pieces, frame, [0, length], [0, up[1] - up[0]], middle, [columns, rows], bar, materials)
-    }
-}
-
-// A straight stair that climbs from the first point to the second: on stringers, its last step is the
-// floor it goes to; hung, its steps are held by rods from above; or else it is full down to the floor.
-function addStair(
-    drawing: Drawing,
-    pieces: Pieces,
-    type: ObjectType,
-    [from, to]: [Point, Point],
-    steps: number,
-    up: Range,
-): void {
-    const width = type.width ?? 900
-    const thickness = type.thickness ?? 60
-    const length = Math.hypot(to.x - from.x, to.y - from.y)
-    const [run, rise] = [length / steps, (up[1] - up[0]) / steps]
-    const frame = frameOf(from, to, up[0])
-    const across: Range = [-width / 2, width / 2]
-    const material = drawing.palette.get(type.material, 'concrete', 0xd9c9a8)
-    const rods = drawing.palette.get(type.second, 'metal', 0x7f2a1f)
-    if (type.stringers) {
-        // Each board is as deep as a 2x12, under the edge of the steps; it is cut level at the floor.
-        const slope = rise / run
-        const deep = 286 * Math.hypot(1, slope)
-        const over = (at: number): number => at * slope + rise
-        const board: [number, number][] = [
-            [0, 0],
-            [0, over(0)],
-            [length - run, over(length - run)],
-            [length, over(length - run)],
-            [length, over(length) - deep],
-            [Math.max(0, (deep - rise) / slope), 0],
-        ]
-        for (const side of [across[0], across[1] - type.stringers]) {
-            const at = ([along, height]: [number, number]): THREE.Vector3 =>
-                new THREE.Vector3(along / 1000, height / 1000, side / 1000).applyMatrix4(frame)
-            const by = new THREE.Vector3(0, 0, type.stringers / 1000).transformDirection(frame)
-            pieces.add(push(board.map(at), by.multiplyScalar(type.stringers / 1000)), rods)
-        }
-        const between: Range = [across[0] + type.stringers, across[1] - type.stringers]
-        for (let step = 0; step < steps; step++) {
-            const [start, top] = [step * run, (step + 1) * rise]
-            if (step < steps - 1) {
-                pieces.add(box(frame, [start - 25, start + run], between, [top - thickness, top]), material)
-            }
-            pieces.add(box(frame, [start, start + 16], between, [step * rise, top - thickness]), material)
-        }
-        return
-    }
-    for (let step = 0; step < steps; step++) {
-        const top = (step + 1) * rise
-        const start = step * run
-        const bottom = type.hanging ? top - thickness : 0
-        pieces.add(box(frame, [start, start + run + (type.hanging ? 40 : 0)], across, [bottom, top]), material)
-        if (type.hanging && step % 2 === 0) {
-            for (const side of [across[0] + 30, across[1] - 30]) {
-                const rod: Range = [start + run / 2 - 10, start + run / 2 + 10]
-                pieces.add(box(frame, rod, [side - 10, side + 10], [top, up[1] - up[0]]), rods)
-            }
-        }
     }
 }
 

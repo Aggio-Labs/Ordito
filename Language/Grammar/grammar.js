@@ -285,6 +285,8 @@ export default grammar({
                 $.hanging,
                 $.lining,
                 $.stringers,
+                $.cut_stringers,
+                $.guard,
                 $.heel,
             ),
 
@@ -308,6 +310,17 @@ export default grammar({
 
         // A stair held by a board on each side, open under it.
         stringers: ($) => seq(word('limons', 'stringers'), $.length),
+
+        // Boards cut in steps, under the treads.
+        cut_stringers: ($) => seq(word('limons crantés', 'cut stringers'), $.length),
+
+        // How high the guards of a stair are above the noses of its steps, and what they are made of.
+        guard: ($) =>
+            seq(
+                word('garde-corps', 'guard'),
+                $.length,
+                optional(seq(word('en', 'of'), field('material', $.identifier))),
+            ),
 
         // The boards that line the hole of an opening, through the whole wall.
         lining: ($) => seq(word('embrasure', 'lining'), $.length),
@@ -522,6 +535,7 @@ export default grammar({
                 $.raised,
                 $.turned,
                 $.steps,
+                $.railing,
                 $.trees,
                 $.species,
                 $.size,
@@ -575,6 +589,21 @@ export default grammar({
         turned: ($) => seq(word('tourné', 'turned'), $.number),
 
         steps: ($) => seq($.number, word('marches', 'steps')),
+
+        // A guard on an open side of a stair, or a handrail along a wall; the sides are those of a
+        // person going up.
+        railing: (_) =>
+            seq(
+                field('kind', words(['garde-corps', 'guard'], ['main courante', 'handrail'])),
+                field(
+                    'side',
+                    words(
+                        ['des deux côtés', 'on both sides'],
+                        ['à gauche', 'on the left'],
+                        ['à droite', 'on the right'],
+                    ),
+                ),
+            ),
 
         trees: ($) => seq($.number, word('arbres', 'trees')),
 

@@ -64,6 +64,7 @@
 (between material: (identifier) @reference)
 (made_of material: (identifier) @reference)
 (made_of second: (identifier) @reference)
+(guard material: (identifier) @reference)
 
 ; The values.
 (number) @value
@@ -78,6 +79,7 @@
 (species) @value
 (offset towards: _ @value)
 (descent towards: _ @value)
+(railing side: _ @value)
 
 ; The rest of each line, in grey, so it reads as a sentence: the linking words.
 [
