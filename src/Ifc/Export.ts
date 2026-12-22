@@ -492,6 +492,9 @@ class Exporter {
         const attributes: Record<string, Value[]> = {
             IfcMechanicalFastener: [type?.width, type?.height, word('ANCHORBOLT')],
             IfcDistributionElement: [],
+            // Of the steel in the concrete, only the diameter is known.
+            IfcTendon: [null, null, type?.round, null, null, null, null, null, null],
+            IfcReinforcingBar: [null, type?.round, null, null, null, null],
         }
         const written = this.addElement(kind, type, object.properties, {
             guid: this.guidOf(object.guid, this.projectGuid, `${object.kind} ${object.name}`),
@@ -682,6 +685,8 @@ class Exporter {
             IfcFurniture: [word('NOTDEFINED'), predefined],
             IfcMechanicalFastener: [predefined, type.width, type.height],
             IfcDistributionElement: [],
+            IfcTendon: [predefined, type.round, null, null],
+            IfcReinforcingBar: [predefined, type.round, null, null, null, null, null],
         }
         const sets = this.propertySets(guid, kind, type.properties).map((set) => set.ref)
         const ref = this.file.add(

@@ -50,7 +50,8 @@ export const furniture: Partial<Record<FurnitureShape, string>> = {
     shelf: 'SHELF',
 }
 
-/** The classes a line may ask for with `IFC class`: those written with the attributes of any element. */
+/** The classes a line may ask for with `IFC class`: those written with the attributes of any
+ * element, and the bars and the cables of concrete. */
 const askable = new Set([
     'IfcBeam',
     'IfcBuildingElementProxy',
@@ -69,6 +70,8 @@ const askable = new Set([
     'IfcSlab',
     'IfcStair',
     'IfcWall',
+    'IfcReinforcingBar',
+    'IfcTendon',
     'IfcAirTerminal',
     'IfcAirToAirHeatRecovery',
     'IfcAlarm',

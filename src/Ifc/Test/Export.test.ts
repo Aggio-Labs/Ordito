@@ -38,11 +38,16 @@ await api.Init()
 const example = (name: string): Promise<string> =>
     readFile(new URL(`Language/Examples/${name}.vbm`, root), 'utf8').then((text) => text.replaceAll('\r\n', '\n'))
 
-// Exports the project of a text, always at the same date.
-function exported(source: string): IfcModel {
+// Reads the project of a text, and its problems.
+function readProject(source: string): ReturnType<typeof read> {
     const tree = parser.parse(source)
     assert.ok(tree)
-    return exporter.exportIfc(model.read(tree).project, 'test.ifc', new Date(0))
+    return model.read(tree)
+}
+
+// Exports the project of a text, always at the same date.
+function exported(source: string): IfcModel {
+    return exporter.exportIfc(readProject(source).project, 'test.ifc', new Date(0))
 }
 
 // The guids of a model, each with its class and its name.
@@ -62,21 +67,26 @@ function countIn(text: string, ...types: number[]): number[] {
 }
 
 void test('the examples open in another reader, with every object', async () => {
-    const wanted = {
-        SmallHouse: { walls: 4, doors: 2, windows: 3, storeys: 2 },
-        WoodHouse: { walls: 50, doors: 8, windows: 15, storeys: 4 },
-        Fallingwater: { walls: 23, doors: 9, windows: 2, storeys: 6 },
-    }
-    for (const [name, { walls, doors, windows, storeys }] of Object.entries(wanted)) {
-        const { text, missing } = exported(await example(`${name}.fr`))
+    for (const name of ['SmallHouse', 'WoodHouse', 'Fallingwater']) {
+        const source = await example(`${name}.fr`)
+        const { project, problems } = readProject(source)
+        assert.deepEqual(problems, [], name)
+        const { text, missing } = exported(source)
         assert.deepEqual(missing, [], name)
-        const counts = countIn(
-            text,
-            ...[WebIfc.IFCWALL, WebIfc.IFCDOOR, WebIfc.IFCWINDOW, WebIfc.IFCOPENINGELEMENT, WebIfc.IFCBUILDINGSTOREY],
+        const openings = project.walls.flatMap((wall) => wall.openings)
+        const doors = openings.filter((opening) => opening.kind === 'door').length
+        // Each roof closed by gables has two walls more.
+        const walls = project.walls.length + 2 * project.roofs.filter((roof) => roof.gables).length
+        const voids = project.objects.flatMap((object) => object.voids).length
+        assert.deepEqual(
+            countIn(
+                text,
+                ...[WebIfc.IFCWALL, WebIfc.IFCDOOR, WebIfc.IFCWINDOW],
+                ...[WebIfc.IFCOPENINGELEMENT, WebIfc.IFCBUILDINGSTOREY],
+            ),
+            [walls, doors, openings.length - doors, openings.length + voids, project.levels.length],
+            name,
         )
-        const [foundWalls, foundDoors, foundWindows, openings, foundStoreys] = counts
-        assert.deepEqual([foundWalls, foundDoors, foundWindows, foundStoreys], [walls, doors, windows, storeys], name)
-        assert.ok(openings >= doors + windows, name)
     }
 })
 
