@@ -50,25 +50,32 @@ npm install
 npm run dev
 ```
 
-Then open the address it shows. The left side holds the text of a project in
-[Voice Building Modeling](Language/README.md), the small example house the first
-time: each change shows in 3D on the right, and the problems found are listed
-under the text. *Examples* also holds Fallingwater by Frank Lloyd Wright, with
-its site and its furniture; the list beside it cuts the house at a level. *Open*
-takes a `.vbm` project or an IFC model, *Save* downloads the text, and *Claude*
-lets [Claude change the project](Connector/README.md) while the 3D view follows.
-Over the 3D view, one finger or the mouse turns the camera on itself, two
-fingers or the right button slide it, a pinch or the wheel brings it closer, and
-the keyboard flies it through everything. The settings on the view turn on two
-sticks: a finger on the left half then moves the camera and one on the right
-half turns it, each from where it lands, of the sensitivity you set, and the
-pinch is off. *Cut* opens a bubble around the camera, of the range you set, that
-shows the inside of the walls it goes through, layer by layer; *Walk* visits the
-model on foot, with the sticks or with the keyboard and the mouse, and *Go
-through* lets one pass the walls where there is no door; a touch on an element
-shows its data and its layers, each of which can be hidden; *Visibility* ticks
-what is shown, by kind, level, layer or type. On a tablet or a phone on the same
-network, `npm run dev -- --host` gives an address to open there.
+Then open the address it shows. The home page resumes the last project, makes a
+new one, or opens one kept on GitHub: *Connect GitHub* signs in, and the person
+chooses there the repositories that Ordito may see. A new project gets a
+repository of its own, one that exists, or stays on the device. *Save* then
+writes a version (a commit) in the repository, never over a change made
+elsewhere without asking.
+
+In a project, the left side holds its text in [Voice Building
+Modeling](Language/README.md): each change shows in 3D on the right, and the
+problems found are listed under the text. *Examples* also holds Fallingwater by
+Frank Lloyd Wright, with its site and its furniture; the list beside it cuts the
+house at a level. *Open* takes a `.vbm` project or an IFC model, *Save*
+downloads the text of one kept on the device, and *Claude* lets [Claude change
+the project](Connector/README.md) while the 3D view follows. Over the 3D view,
+one finger or the mouse turns the camera on itself, two fingers or the right
+button slide it, a pinch or the wheel brings it closer, and the keyboard flies
+it through everything. The settings on the view turn on two sticks: a finger on
+the left half then moves the camera and one on the right half turns it, each
+from where it lands, of the sensitivity you set, and the pinch is off. *Cut*
+opens a bubble around the camera, of the range you set, that shows the inside of
+the walls it goes through, layer by layer; *Walk* visits the model on foot, with
+the sticks or with the keyboard and the mouse, and *Go through* lets one pass
+the walls where there is no door; a touch on an element shows its data and its
+layers, each of which can be hidden; *Visibility* ticks what is shown, by kind,
+level, layer or type. On a tablet or a phone on the same network, `npm run dev
+-- --host` gives an address to open there.
 
 The first start downloads the tools that build the grammar in WebAssembly
 (about 110 MB, once).
@@ -82,7 +89,7 @@ The first start downloads the tools that build the grammar in WebAssembly
 | `src` | The code of the application, in TypeScript |
 | `public` | The files served as they are (the icons) |
 | `Language` | Voice Building Modeling: its description, grammar and examples |
-| `Connector` | The connector that lets Claude change a project open in Ordito |
+| `Connector` | The connector that lets Claude change a project open in Ordito, and the sign-in with GitHub |
 | `Format` | The YAML format of a project, which the language replaces |
 | `Conventions` | The rules of this repository |
 | `.github` | The workflows and the settings of the linters |
@@ -104,6 +111,7 @@ The first start downloads the tools that build the grammar in WebAssembly
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld and the Tree-sitter authors, MIT | Makes the parser of Voice Building Modeling from its grammar, tries it, and reads the text in the browser (web-tree-sitter) |
 | [Model Context Protocol](https://modelcontextprotocol.io) and [Zod](https://zod.dev) | Anthropic and the MCP contributors, MIT; Colin McDonnell, MIT | Give Claude the tools of the connector, and check what it sends |
 | [Cloudflare Workers](https://workers.cloudflare.com), with Wrangler | Cloudflare, MIT or Apache 2.0 for Wrangler | Runs the connector; Wrangler publishes and tries it |
+| [GitHub](https://docs.github.com/rest) | GitHub | Signs in the person, and keeps the projects and their versions in the repositories chosen |
 | [undici](https://undici.nodejs.org) | The Node.js team, MIT | Opens the project as a page does, in the tests of the connector |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | The language of the application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) and [WebAssembly](https://webassembly.org) | The browser | Draw the 3D view and run web-ifc |

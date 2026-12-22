@@ -4,14 +4,13 @@
 
 import { DurableObject } from 'cloudflare:workers'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
+import type { GitHubEnv } from './GitHub'
 import { forgottenCode, longestText, type PageMessage, type RoomMessage, type Writer } from './Protocol'
 import { toolsOf, type Project } from './Tools'
 
 /** What the Worker is given by its settings (wrangler.jsonc). */
-export interface Env {
+export interface Env extends GitHubEnv {
     ROOMS: DurableObjectNamespace<Room>
-    /** The pages that may open a project, parted by spaces. */
-    ORIGINS: string
 }
 
 /** The text of a project and its version, as it is stored. */
