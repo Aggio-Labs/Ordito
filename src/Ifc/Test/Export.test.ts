@@ -192,3 +192,25 @@ void test('a slope has its rafters and its holes, and the wall under it is cut o
     )
     assert.ok(Math.max(...heights) >= 4400)
 })
+
+void test('the site keeps its place, its true north and its climate', async () => {
+    const { text } = exported(await example('Triplex.fr'))
+    const [site] = /^#\d+=IFCSITE\(.*$/m.exec(text) ?? []
+    assert.match(site ?? '', /\(45,31,30,0\),\(-73,-34,-48,0\),48000\.,\$,#\d+\);$/)
+    assert.match(text, /=IFCPOSTALADDRESS\(\.SITE\.,/)
+    assert.match(text, /=IFCDIRECTION\(\(0\.838670568,0\.544639035\)\);/)
+    assert.match(text, /'HeatingDryBulb',\$,IFCTHERMODYNAMICTEMPERATUREMEASURE\(250\.15\)/)
+    assert.match(text, /'PrevailingWindDirection',\$,IFCPLANEANGLEMEASURE\(3\.926990817\)/)
+})
+
+void test('a line of the site out of its place, or an angle too large, is a problem', () => {
+    const codes = (...lines: string[]): string[] =>
+        readProject(['projet (Essai), en français', ...lines, ''].join('\n')).problems.map(({ code }) => code)
+    const site = '    site (Dune), dans le désert'
+    const position = '        position: latitude 23.4, longitude 5.1'
+    assert.deepEqual(codes(site, position), [])
+    assert.deepEqual(codes(site, position.replace('23.4', '123.4')), ['outOfRange'])
+    assert.deepEqual(codes(position), ['misplaced'])
+    assert.deepEqual(codes(site, site), ['misplaced'])
+    assert.deepEqual(codes(site, '        vents: 12 km/h'), ['misplaced'])
+})
