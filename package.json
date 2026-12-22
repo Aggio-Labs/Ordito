@@ -17,7 +17,7 @@
     "grammar:generate": "cd Language/Grammar && tree-sitter generate",
     "grammar:test": "cd Language/Grammar && tree-sitter generate && tree-sitter test && tree-sitter parse --quiet ../Examples/SmallHouse.fr.vbm ../Examples/SmallHouse.en.vbm ../Examples/Fallingwater.fr.vbm ../Examples/Fallingwater.en.vbm ../Examples/New.fr.vbm ../Examples/New.en.vbm ../Examples/WoodHouse.fr.vbm ../Examples/WoodHouse.en.vbm ../Examples/Bungalow.fr.vbm ../Examples/Bungalow.en.vbm ../Examples/Triplex.fr.vbm ../Examples/Triplex.en.vbm ../Examples/RowHouses.fr.vbm ../Examples/RowHouses.en.vbm ../Examples/School.fr.vbm ../Examples/School.en.vbm ../Examples/CondoTower.fr.vbm ../Examples/CondoTower.en.vbm ../Examples/TimberOffice.fr.vbm ../Examples/TimberOffice.en.vbm ../Examples/Factory.fr.vbm ../Examples/Factory.en.vbm",
     "grammar:wasm": "cd Language/Grammar && tree-sitter generate && tree-sitter build --wasm -o ../../public/tree-sitter-vbm.wasm",
-    "language:test": "node --test src/Language/Test/Format.test.ts src/Language/Test/Notes.test.ts",
+    "language:test": "node --test src/Language/Test/Format.test.ts src/Language/Test/Notes.test.ts src/Language/Test/Stairs.test.ts",
     "prelanguage:test": "npm run grammar:wasm",
     "view:test": "node --test src/Test/Snap.test.ts",
     "vbm:format": "node src/Language/FormatCli.ts",

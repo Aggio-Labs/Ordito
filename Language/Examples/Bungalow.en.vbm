@@ -158,7 +158,7 @@ type column PI (Concrete pier poured below the frost, 250)
     material: beton
 
 type stair EX (Concrete steps)
-    geometry: width 1800
+    geometry: width 1500
     material: beton
 
 type column PB (Cedar post)
@@ -437,7 +437,7 @@ on rdc
     column PI-6 of PI, at C/1 offset 200 east 3360 south, height 1714, base -1950; 1ooKetwsPYBtv2o$FxSYI1
     column PI-7 of PI, at D/1 offset 2375 west 3360 south, height 1714, base -1950; 2yC8vr3A3TW03NcInwnbxc
     column PI-8 of PI, at D/1 offset 350 west 3360 south, height 1714, base -1950; 1LGwfCM0QODQPIE9eMoLVD
-    stair EST-1 of EX, from C/1 offset 1300 east 4240 south to C/1 offset 1300 east 3400 south, height 430, 3 steps, base -450; 3WTY499r6F3ebfCKL2SzqE
+    stair EST-1 of EX, from D/1 offset 1362 west 4240 south to D/1 offset 1362 west 3400 south, height 430, 3 steps, base -450; 3WTY499r6F3ebfCKL2SzqE
     column PB-1 of PB, at B/1 offset 700 east 1900 south, height 4504,
             base -350; 0F_MyIGYr9nny1RIdCqz8D
     column PB-2 of PB, at C/1 offset 200 east 1900 south, height 4504,

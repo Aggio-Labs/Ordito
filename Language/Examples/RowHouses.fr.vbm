@@ -284,7 +284,7 @@ type parapet CL (Clôture de cèdre)
     matériau: platelage
 
 type escalier EI (Escalier intérieur)
-    géométrie: largeur 900, épaisseur 32, limons 38
+    géométrie: largeur 915, épaisseur 32, limons crantés 38, garde-corps 920 en chene
     matériau: chene et epinette
 
 type escalier EX (Marches de béton)
@@ -442,8 +442,8 @@ au sous-sol
             dessus à 2499; 2gd_ErdBJirc2q7dHGm0B4
     poteau PT1-a en PT, à B/2 décalé 1250 ouest 300 sud, hauteur 2264; 1G$UQla51CEYqWw1DQiPuX
     poteau PT2-a en PT, à B/3 décalé 1250 ouest 200 nord, hauteur 2264; 2ipcXmXyIPoQC3lLLtNM$h
-    escalier ESS-a en EI, de B/2 décalé 640 ouest à B/3 décalé 640 ouest 25 sud, hauteur 2750,
-            15 marches; 3SyPpUBxrvsyqiOcHc_N6o
+    escalier ESS-a en EI, de B/2 décalé 620 ouest à B/3 décalé 620 ouest 25 sud, hauteur 2750,
+            15 marches, garde-corps à gauche; 3SyPpUBxrvsyqiOcHc_N6o
     mur CS1-a en C1, de A/4 décalé 187 est à B/4 décalé 187 ouest, centré sur l'axe, hauteur 2499; 28NlXgJQdrTQqs4f8iY4mJ
         porte Pa-1 en P3, centrée à 3613; 0PVWl7LEJqIhMjK1K6zaqB
     meuble CAa-1 en CA, à A/3 décalé 2300 est 400 nord; 3vxY6lCVTWpGkZZHs_KAxW
@@ -472,8 +472,8 @@ au sous-sol
             dessus à 2499; 3CQRdz32TjG3vyuw4AXY3y
     poteau PT1-b en PT, à C/2 décalé 1250 ouest 600 nord, hauteur 2264; 30Rpn4qbq7R8NFTnsV1B78
     poteau PT2-b en PT, à C/4 décalé 1250 ouest, hauteur 2264; 2DOF3BCsSaEUZqCl_xy19t
-    escalier ESS-b en EI, de C/2 décalé 640 ouest 900 nord à C/4 décalé 640 ouest 225 sud,
-            hauteur 2750, 15 marches; 3xofp0euRH9lRI1S2rMgaK
+    escalier ESS-b en EI, de C/2 décalé 620 ouest 900 nord à C/4 décalé 620 ouest 225 sud,
+            hauteur 2750, 15 marches, garde-corps à gauche; 3xofp0euRH9lRI1S2rMgaK
     mur CS1-b en C1, de B/4 décalé 187 est 900 nord à C/4 décalé 187 ouest 900 nord, centré sur l'axe, hauteur 2499; 3A3309TyJBImnpRXIm8gMI
         porte Pb-1 en P3, centrée à 3613; 0dMoj2UpCDnK1Se_WC1B5Z
     meuble CAb-1 en CA, à B/4 décalé 2300 est 200 nord; 0pi5Y3t5VIdw7aIQqgAgVe
@@ -502,8 +502,8 @@ au sous-sol
             dessus à 2499; 3mZ4rq0$DhJxV7Uuh8am2H
     poteau PT1-c en PT, à D/2 décalé 1250 ouest 300 sud, hauteur 2264; 1zqpO$P6Ci2deE7rmojCJ_
     poteau PT2-c en PT, à D/3 décalé 1250 ouest 200 nord, hauteur 2264; 1kLluMIUaORxfvvjzAq_k5
-    escalier ESS-c en EI, de D/2 décalé 640 ouest à D/3 décalé 640 ouest 25 sud, hauteur 2750,
-            15 marches; 0JfBz7IzhZg$FnV_UhwpyL
+    escalier ESS-c en EI, de D/2 décalé 620 ouest à D/3 décalé 620 ouest 25 sud, hauteur 2750,
+            15 marches, garde-corps à gauche; 0JfBz7IzhZg$FnV_UhwpyL
     mur CS1-c en C1, de C/4 décalé 187 est à D/4 décalé 187 ouest, centré sur l'axe, hauteur 2499; 1y9RCDO0MJADVoVGyf0X$t
         porte Pc-1 en P3, centrée à 3613; 03i2WOXRUlC6fWwwQVkc5d
     meuble CAc-1 en CA, à C/3 décalé 2300 est 400 nord; 2Q8CCakJmgdwN15zo3Pn2w
@@ -532,8 +532,8 @@ au sous-sol
             dessus à 2499; 0GlaGeWj98fxZ9J2yfgdQ0
     poteau PT1-d en PT, à E/2 décalé 1250 ouest 600 nord, hauteur 2264; 1yKRy3gjasH3mSAhcQwu8S
     poteau PT2-d en PT, à E/4 décalé 1250 ouest, hauteur 2264; 2Y38Y$OrP7aymfvsj6QZ0P
-    escalier ESS-d en EI, de E/2 décalé 640 ouest 900 nord à E/4 décalé 640 ouest 225 sud,
-            hauteur 2750, 15 marches; 3EfnyMNu4SZ_WAQYvXV42S
+    escalier ESS-d en EI, de E/2 décalé 620 ouest 900 nord à E/4 décalé 620 ouest 225 sud,
+            hauteur 2750, 15 marches, garde-corps à gauche; 3EfnyMNu4SZ_WAQYvXV42S
     mur CS1-d en C1, de D/4 décalé 187 est 900 nord à E/4 décalé 187 ouest 900 nord, centré sur l'axe, hauteur 2499; 1ak_Q4vB8U4BwJy_Fd6rfE
         porte Pd-1 en P3, centrée à 3613; 08gNNu2mxAt6gYStJK4lNG
     meuble CAd-1 en CA, à D/4 décalé 2300 est 200 nord; 3O1EpA6CMlzEgybTpP0d7L
@@ -561,8 +561,8 @@ au sous-sol
             dessus à 2499; 3rJcPJIW6IeMrx6UX5ZOBj
     poteau PT1-e en PT, à F/2 décalé 1250 ouest 300 sud, hauteur 2264; 0Ax23RvTQ$MbAj0jgLOv6I
     poteau PT2-e en PT, à F/3 décalé 1250 ouest 200 nord, hauteur 2264; 18VcIWFc$QKx1RYgqRtWQr
-    escalier ESS-e en EI, de F/2 décalé 640 ouest à F/3 décalé 640 ouest 25 sud, hauteur 2750,
-            15 marches; 2ypyueNDo5MECpmCsYWBwa
+    escalier ESS-e en EI, de F/2 décalé 620 ouest à F/3 décalé 620 ouest 25 sud, hauteur 2750,
+            15 marches, garde-corps à gauche; 2ypyueNDo5MECpmCsYWBwa
     mur CS1-e en C1, de E/4 décalé 187 est à F/4 décalé 187 ouest, centré sur l'axe, hauteur 2499; 3CDcrV4lZlOBy96GGjaqQk
         porte Pe-1 en P3, centrée à 3613; 2ToNp8JJWdgy0UnN7fbR6u
     meuble CAe-1 en CA, à E/3 décalé 2300 est 400 nord; 2VeB9HSO8egd$JB3BWSRL3
@@ -644,8 +644,8 @@ au rdc
         porte Pa-4 en P4, centrée à 1560; 30i7ShhpaSVAJOJXlVgfEG
     mur CR3-a en C1, de A/3 décalé 150 est 300 sud à A/3 décalé 1640 est 300 sud, centré sur l'axe, hauteur 2649; 2b$EBjLwsHixhVB0rNiAGt
     mur CR4-a en C2, de B/2 décalé 1140 ouest 100 nord à B/3 décalé 1140 ouest 25 sud, centré sur l'axe, hauteur 2649; 3cMV$d3SnhkJSOAWu3BJYz
-    escalier ESR-a en EI, de B/2 décalé 640 ouest à B/3 décalé 640 ouest 25 sud, hauteur 2900,
-            16 marches; 2o4jF2uazfcnHSphvBHlH5
+    escalier ESR-a en EI, de B/2 décalé 620 ouest à B/3 décalé 620 ouest 25 sud, hauteur 2900,
+            15 marches, main courante à droite; 2o4jF2uazfcnHSphvBHlH5
     meuble TPa-2 en TP, à A/2 décalé 2100 est 1500 sud, base 19; 1q8xbduRW6WjDOzEr8DN8l
     meuble CAa-2 en CA, à A/2 décalé 650 est 1500 sud, base 19,
             tourné 90; 3h7Sxmg5Q5rSKIPQR6BruQ
@@ -699,7 +699,7 @@ au rdc
     poteau PI-a1 en PI, à A/5 décalé 450 est 3260 nord, hauteur 1754, base -2010; 0W3oCJSEKeNm0WYaulcQbq
     poteau PI-a2 en PI, à A/5 décalé 2300 est 3260 nord, hauteur 1754, base -2010; 08rpdgPYBGDNUGXKhJOQlW
     poteau PI-a3 en PI, à B/5 décalé 1850 ouest 3260 nord, hauteur 1754, base -2010; 24Iue54HfrTG$5VUzdsREh
-    escalier EST-a en ET1, de A/5 décalé 2300 est 4140 nord à A/5 décalé 2300 est 3300 nord,
+    escalier EST-a en ET1, de A/5 décalé 1375 est 4140 nord à A/5 décalé 1375 est 3300 nord,
             hauteur 470, 3 marches, base -510; 2QOky$re3vCFlrAKindY6U
     parapet CL-a en CL, le long de B/5 décalé 1070 nord et B/5 décalé 9500 nord, centré sur l'axe,
             base -450; 0F0naB_wwEsLnBSbXKT8uR
@@ -747,8 +747,8 @@ au rdc
         porte Pb-4 en P4, centrée à 1560; 0x1rVUIz43tYEIcMVZ7eaH
     mur CR3-b en C1, de B/4 décalé 150 est 500 sud à B/4 décalé 1640 est 500 sud, centré sur l'axe, hauteur 2649; 2HW1Ee4U$0VhE0X2EZpxsj
     mur CR4-b en C2, de C/2 décalé 1140 ouest 1000 nord à C/4 décalé 1140 ouest 225 sud, centré sur l'axe, hauteur 2649; 2knMGzIjULDHNPUGo6cMUH
-    escalier ESR-b en EI, de C/2 décalé 640 ouest 900 nord à C/4 décalé 640 ouest 225 sud,
-            hauteur 2900, 16 marches; 1Zn8ln$u_zHt0hz99yVPji
+    escalier ESR-b en EI, de C/2 décalé 620 ouest 900 nord à C/4 décalé 620 ouest 225 sud,
+            hauteur 2900, 15 marches, main courante à droite; 1Zn8ln$u_zHt0hz99yVPji
     meuble TPb-2 en TP, à B/2 décalé 2100 est 600 sud, base 19; 3IJBsdlOyxG9QXW0X3Ia4Z
     meuble CAb-2 en CA, à B/2 décalé 650 est 600 sud, base 19,
             tourné 90; 3UyJQwop56woPIkzNGutF4
@@ -802,7 +802,7 @@ au rdc
     poteau PI-b1 en PI, à B/5 décalé 450 est 4160 nord, hauteur 1754, base -2010; 0PWxRYD7gBL4eEcEpFtCXt
     poteau PI-b2 en PI, à B/5 décalé 2300 est 4160 nord, hauteur 1754, base -2010; 0sObmGNjob3oeswXDPELNs
     poteau PI-b3 en PI, à C/5 décalé 1850 ouest 4160 nord, hauteur 1754, base -2010; 2c6zfEFH$Ex4OVygmV8nwf
-    escalier EST-b en ET1, de B/5 décalé 2300 est 5040 nord à B/5 décalé 2300 est 4200 nord,
+    escalier EST-b en ET1, de B/5 décalé 1375 est 5040 nord à B/5 décalé 1375 est 4200 nord,
             hauteur 470, 3 marches, base -510; 2N3Dv030ieQSc34LluKtn1
     parapet CL-b en CL, le long de C/5 décalé 1070 nord et C/5 décalé 9500 nord, centré sur l'axe,
             base -450; 1Ug9AogbZwzcc9kTMXWQ_i
@@ -850,8 +850,8 @@ au rdc
         porte Pc-4 en P4, centrée à 1560; 0wcyfCRzW19JmLVw0rMLm1
     mur CR3-c en C1, de C/3 décalé 150 est 300 sud à C/3 décalé 1640 est 300 sud, centré sur l'axe, hauteur 2649; 3HgMImKK$_lkX5UqW1tBcE
     mur CR4-c en C2, de D/2 décalé 1140 ouest 100 nord à D/3 décalé 1140 ouest 25 sud, centré sur l'axe, hauteur 2649; 1AwhFryisae2T8r07teOl1
-    escalier ESR-c en EI, de D/2 décalé 640 ouest à D/3 décalé 640 ouest 25 sud, hauteur 2900,
-            16 marches; 2OppIU75UtAyEncE05cEIK
+    escalier ESR-c en EI, de D/2 décalé 620 ouest à D/3 décalé 620 ouest 25 sud, hauteur 2900,
+            15 marches, main courante à droite; 2OppIU75UtAyEncE05cEIK
     meuble TPc-2 en TP, à C/2 décalé 2100 est 1500 sud, base 19; 09U8L2bBwAzujXoI$F5cLR
     meuble CAc-2 en CA, à C/2 décalé 650 est 1500 sud, base 19,
             tourné 90; 2WtWprE61PiuY3HE$k6rEr
@@ -905,7 +905,7 @@ au rdc
     poteau PI-c1 en PI, à C/5 décalé 450 est 3260 nord, hauteur 1754, base -2010; 1HpxCgwRoETZk7BliOoWSo
     poteau PI-c2 en PI, à C/5 décalé 2300 est 3260 nord, hauteur 1754, base -2010; 1EZV_3MMyOLtXsi_WkYFiM
     poteau PI-c3 en PI, à D/5 décalé 1850 ouest 3260 nord, hauteur 1754, base -2010; 3UxXAbLmyYujZqY8KtMPNd
-    escalier EST-c en ET1, de C/5 décalé 2300 est 4140 nord à C/5 décalé 2300 est 3300 nord,
+    escalier EST-c en ET1, de C/5 décalé 1375 est 4140 nord à C/5 décalé 1375 est 3300 nord,
             hauteur 470, 3 marches, base -510; 0agK2ECn4qDo$f5BmwEO9X
     parapet CL-c en CL, le long de D/5 décalé 1070 nord et D/5 décalé 9500 nord, centré sur l'axe,
             base -450; 3zty7koLAXl5CU$PZqODU5
@@ -953,8 +953,8 @@ au rdc
         porte Pd-4 en P4, centrée à 1560; 0TYfZ7y6VMcc5ifEO78fix
     mur CR3-d en C1, de D/4 décalé 150 est 500 sud à D/4 décalé 1640 est 500 sud, centré sur l'axe, hauteur 2649; 2sD51_PBk1sA4ZMqnHXyFp
     mur CR4-d en C2, de E/2 décalé 1140 ouest 1000 nord à E/4 décalé 1140 ouest 225 sud, centré sur l'axe, hauteur 2649; 3CiIDO6zPAxh5ZK9rVM_uS
-    escalier ESR-d en EI, de E/2 décalé 640 ouest 900 nord à E/4 décalé 640 ouest 225 sud,
-            hauteur 2900, 16 marches; 0AIc7iKKcemmB3AdpP$L1h
+    escalier ESR-d en EI, de E/2 décalé 620 ouest 900 nord à E/4 décalé 620 ouest 225 sud,
+            hauteur 2900, 15 marches, main courante à droite; 0AIc7iKKcemmB3AdpP$L1h
     meuble TPd-2 en TP, à D/2 décalé 2100 est 600 sud, base 19; 1Nnh7L9iJ$8NT_nadi6$Dv
     meuble CAd-2 en CA, à D/2 décalé 650 est 600 sud, base 19,
             tourné 90; 0ilJ8Dckv7AQnBtmHckpYx
@@ -1008,7 +1008,7 @@ au rdc
     poteau PI-d1 en PI, à D/5 décalé 450 est 4160 nord, hauteur 1754, base -2010; 2_FVc2bpYVxtZaViX7TXYv
     poteau PI-d2 en PI, à D/5 décalé 2300 est 4160 nord, hauteur 1754, base -2010; 2sTPwzOvRfKAcbtHgltrky
     poteau PI-d3 en PI, à E/5 décalé 1850 ouest 4160 nord, hauteur 1754, base -2010; 0PmJUqBDRPqjTeeWuklpRa
-    escalier EST-d en ET1, de D/5 décalé 2300 est 5040 nord à D/5 décalé 2300 est 4200 nord,
+    escalier EST-d en ET1, de D/5 décalé 1375 est 5040 nord à D/5 décalé 1375 est 4200 nord,
             hauteur 470, 3 marches, base -510; 3RTTnG7mcxmeBZc1ejeC0K
     parapet CL-d en CL, le long de E/5 décalé 1070 nord et E/5 décalé 9500 nord, centré sur l'axe,
             base -450; 0zQCnmvf1ST7omZd79VH20
@@ -1055,8 +1055,8 @@ au rdc
         porte Pe-4 en P4, centrée à 1560; 0IqX5rbHONtnWznjBAKL_r
     mur CR3-e en C1, de E/3 décalé 150 est 300 sud à E/3 décalé 1640 est 300 sud, centré sur l'axe, hauteur 2649; 3DAriG6e7kP9z748027nyj
     mur CR4-e en C2, de F/2 décalé 1140 ouest 100 nord à F/3 décalé 1140 ouest 25 sud, centré sur l'axe, hauteur 2649; 2dCnXOz0mJPNAk$U0dFM0F
-    escalier ESR-e en EI, de F/2 décalé 640 ouest à F/3 décalé 640 ouest 25 sud, hauteur 2900,
-            16 marches; 2vZOL_CyVcdgOGpEx$ppKb
+    escalier ESR-e en EI, de F/2 décalé 620 ouest à F/3 décalé 620 ouest 25 sud, hauteur 2900,
+            15 marches, main courante à droite; 2vZOL_CyVcdgOGpEx$ppKb
     meuble TPe-2 en TP, à E/2 décalé 2100 est 1500 sud, base 19; 2wbl0DTaviXmiw8z1Dp81x
     meuble CAe-2 en CA, à E/2 décalé 650 est 1500 sud, base 19,
             tourné 90; 3pSYi2gS6sAVVrcK3n_BmM
@@ -1110,7 +1110,7 @@ au rdc
     poteau PI-e1 en PI, à E/5 décalé 450 est 3260 nord, hauteur 1754, base -2010; 0GXHZepdY84EY4BFjEaq0A
     poteau PI-e2 en PI, à E/5 décalé 2300 est 3260 nord, hauteur 1754, base -2010; 2uyGGWX5HJQmigfdh0E_yJ
     poteau PI-e3 en PI, à F/5 décalé 1850 ouest 3260 nord, hauteur 1754, base -2010; 3T4EcSwh6AdmWWkCXwVx95
-    escalier EST-e en ET1, de E/5 décalé 2300 est 4140 nord à E/5 décalé 2300 est 3300 nord,
+    escalier EST-e en ET1, de E/5 décalé 1375 est 4140 nord à E/5 décalé 1375 est 3300 nord,
             hauteur 470, 3 marches, base -510; 34Q4DtzH5OQaxBtKr8n40A
 
 à etage

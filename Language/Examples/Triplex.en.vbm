@@ -198,7 +198,7 @@ type glazing GC (Steel and glass guard)
     material: acier and vitre
 
 type stair EX (Outside steel stair)
-    geometry: width 900, thickness 40, stringers 12
+    geometry: width 915, thickness 40, stringers 12, guard 920
     material: planche and acier
 
 type door P1 (Glazed entrance door)
@@ -457,34 +457,34 @@ on rdc
     slab BL-A1 of BL, outline C/1 offset 400 east 1500 south, D/1 offset 1500 south,
             D/1 offset 170 south and C/1 offset 400 east 170 south, top at -60,
             joists from 1 to 5; 1It$d4zUSa6r3bFm6dZWRp
-    stair ES-PA1 of EX, from D/1 offset 750 west 2700 south to D/1 offset 750 west 1500 south,
-            height 840, 5 steps, base -900; 3MISZ4TQWZ3plU$v0cMrXQ
-    glazing GC-A1 of GC, along C/1 offset 860 east 1460 south,
+    stair ES-PA1 of EX, from D/1 offset 590 west 2700 south to D/1 offset 590 west 1500 south,
+            height 840, 5 steps, base -900, guard on both sides; 3MISZ4TQWZ3plU$v0cMrXQ
+    glazing GC-A1 of GC, along C/1 offset 970 east 1460 south,
             C/1 offset 440 east 1460 south and C/1 offset 440 east 170 south, centred on the axis,
             height 1070, base -60; 3UK5jCiwWQ2mjeYLbL_aKu
     glazing GC-A1b of GC, along D/1 offset 40 west 1460 south and D/1 offset 40 west 170 south,
             centred on the axis, height 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
-    stair ES-A1 of EX, from A/1 offset 700 east 2150 south to C/1 offset 700 east 2150 south,
-            height 3840, 21 steps, base -900; 0B_RDFeJmk$RnC0LjpGzEE
+    stair ES-A1 of EX, from A/1 offset 320 east 2150 south to C/1 offset 700 east 2150 south,
+            height 3840, 22 steps, base -900, guard on both sides; 0B_RDFeJmk$RnC0LjpGzEE
     slab BL-R1 of BR, outline D/5 offset 1500 north, A/5 offset 1500 north,
             A/5 offset 170 north and D/5 offset 170 north, top at -60,
             joists from 1 to 5; 1nTfB8QIHg96XUPmK3nOFh
     column PI-A1 of PI, at A/1 offset 60 east 2640 south, height 1500, base -2400; 0U96BMo5fAC5A$0csOd_5Q
     column PI-A2 of PI, at A/1 offset 6260 east 2640 south, height 1500, base -2400; 1YtGWp6B9bgqlcHPO3x85y
-    column PI-A3 of PI, at A/1 offset 7540 east 2640 south, height 1500, base -2400; 1KDVZ3YWGtbX5vL7NXOsDO
-    column PI-A4 of PI, at A/1 offset 1545 east 2655 south, height 1500, base -2400; 1XR6K6DLkZ_MCfN5BgbHF8
+    column PI-A3 of PI, at A/1 offset 7470 east 2640 south, height 1500, base -2400; 1KDVZ3YWGtbX5vL7NXOsDO
+    column PI-A4 of PI, at A/1 offset 1545 east 2680 south, height 1500, base -2400; 1XR6K6DLkZ_MCfN5BgbHF8
     column PI-A5 of PI, at A/1 offset 1655 east 1555 south, height 1500, base -2400; 14Ou70sKrfGINGVUVwJG0r
     column PI-A6 of PI, at A/1 offset 3900 east 1555 south, height 1500, base -2400; 06tuLVFOWx1D8Nb8qF6tMn
     column PI-A7 of PI, at A/1 offset 60 east 1540 south, height 1500, base -2400; 1TtNqmkWkeM2tmySS0VDcU
     column PI-A8 of PI, at A/1 offset 5960 east 1440 south, height 1500, base -2400; 1IFv7lYiYpvvZTOjhIl0bx
-    column PI-A9 of PI, at A/1 offset 7540 east 1440 south, height 1500, base -2400; 1In8bRPO3koLHcY$ljB_8A
-    column PI-R1 of PI, at A/5 offset 7540 east 2640 north, height 1500, base -2400; 1ZvzFBP2bROOowuSpT0TIS
+    column PI-A9 of PI, at A/1 offset 7470 east 1440 south, height 1500, base -2400; 1In8bRPO3koLHcY$ljB_8A
+    column PI-R1 of PI, at A/5 offset 7470 east 2640 north, height 1500, base -2400; 1ZvzFBP2bROOowuSpT0TIS
     column PI-R2 of PI, at A/5 offset 1340 east 2640 north, height 1500, base -2400; 3$SOEN2L9b5QAq4ewdVv4t
     column PI-R3 of PI, at A/5 offset 60 east 2640 north, height 1500, base -2400; 3PY14U11g9Ug8dG30_EN29
-    column PI-R4 of PI, at A/5 offset 6055 east 2655 north, height 1500, base -2400; 1eut8m0yZGKMl8TPQ88UhM
+    column PI-R4 of PI, at A/5 offset 6055 east 2680 north, height 1500, base -2400; 1eut8m0yZGKMl8TPQ88UhM
     column PI-R5 of PI, at A/5 offset 5945 east 1555 north, height 1500, base -2400; 2GrOgTfonuwbNxswCjpl4X
     column PI-R6 of PI, at A/5 offset 3700 east 1555 north, height 1500, base -2400; 0ZW5AIKH0_tlUVqeWPil17
-    column PI-R7 of PI, at A/5 offset 7540 east 1540 north, height 1500, base -2400; 3VN0Mx0E2VEeYd1tW5KTID
+    column PI-R7 of PI, at A/5 offset 7470 east 1540 north, height 1500, base -2400; 3VN0Mx0E2VEeYd1tW5KTID
     column PI-R8 of PI, at A/5 offset 60 east 1440 north, height 1500, base -2400; 3xSj_cIOAQg7UipnB6_ngO
     column PI-R9 of PI, at A/5 offset 2600 east 1440 north, height 1500, base -2400; 0gU4fKsSL6Bj9yDplTp8KK
     column PI-R10 of PI, at A/5 offset 5100 east 1440 north, height 1500, base -2400; 0yNR$3UaZniv3j085x_t_x
@@ -493,15 +493,15 @@ on rdc
     column PM-R1-1 of PM, at A/5 offset 60 east 1440 north, height 668, base -900; 3hqmcg4XybA_W867XvcA1Y
     column PM-R1-2 of PM, at A/5 offset 2600 east 1440 north, height 668, base -900; 3TQTlSTYtAU5NaeJ5b2mKM
     column PM-R1-3 of PM, at A/5 offset 5100 east 1440 north, height 668, base -900; 1s1$OkzrV$CT5CqLgfe0Pp
-    stair ES-PR1 of EX, from A/5 offset 750 east 2700 north to A/5 offset 750 east 1500 north,
-            height 840, 5 steps, base -900; 1Tmm2L32bC0huxFa$pjVJv
+    stair ES-PR1 of EX, from A/5 offset 590 east 2700 north to A/5 offset 590 east 1500 north,
+            height 840, 5 steps, base -900, guard on both sides; 1Tmm2L32bC0huxFa$pjVJv
     glazing GC-R1 of GC, along A/5 offset 40 east 170 north and A/5 offset 40 east 1460 north,
             centred on the axis, height 1070, base -60; 29nZqAL0Ksvtsr3qgyiOgZ
-    glazing GC-R1b of GC, along A/5 offset 1250 east 1460 north,
+    glazing GC-R1b of GC, along A/5 offset 1130 east 1460 north,
             D/5 offset 40 west 1460 north and D/5 offset 40 west 170 north, centred on the axis,
             height 1070, base -60; 1NqogBq$33Uy8jYO6rPgCV
-    stair ES-R1 of EX, from D/5 offset 700 west 2150 north to A/5 offset 1400 east 2150 north,
-            height 3840, 21 steps, base -900; 3dBKnHtGoAfrl3LWsCexmr
+    stair ES-R1 of EX, from D/5 offset 320 west 2150 north to A/5 offset 1400 east 2150 north,
+            height 3840, 22 steps, base -900, guard on both sides; 3dBKnHtGoAfrl3LWsCexmr
     # The grounds.
     terrain TER of gazon, outline A/1 offset 4000 west 7500 south, D/1 offset 7500 south,
             D/5 offset 7200 north, A/5 offset 4000 west 7200 north, A/1 offset 4000 west 7500 south,
@@ -638,7 +638,7 @@ on etage2
     glazing GC-A2b of GC, along A/1 offset 1600 east 1640 south and C/1 offset 700 east 1640 south,
             centred on the axis, height 1070, base -60; 1nAjBTlGNH9GDF0kygDPXY
     stair ES-A2 of EX, from A/1 offset 1600 east 2150 south to C/1 offset 700 east 2150 south,
-            height 3000, 17 steps, base -60; 24DVUwa5GiGkZ88f$YWcOK
+            height 3000, 17 steps, base -60, guard on both sides; 24DVUwa5GiGkZ88f$YWcOK
     glazing GC-A2c of GC, along C/1 offset 740 east 2660 south,
             D/1 offset 40 west 2660 south and D/1 offset 40 west 170 south, centred on the axis,
             height 1070, base -60; 2PgFL2NBNTWKTpkDzc3UVR
@@ -648,7 +648,7 @@ on etage2
             base -3900; 1VLfxG9PZWYi0XohtUbmvx
     column PM-A2-3 of PM, at D/1 offset 60 west 2640 south, height 3668,
             base -3900; 0SJRO9Hi45DQ_00BJdFzsu
-    column PM-A2-4 of PM, at A/1 offset 1545 east 2655 south, height 3668, base -3900; 3ro2F6GpSbr47XphG4J7bS
+    column PM-A2-4 of PM, at A/1 offset 1545 east 2680 south, height 3668, base -3900; 3ro2F6GpSbr47XphG4J7bS
     column PM-A2-5 of PM, at A/1 offset 1655 east 1555 south, height 3668, base -3900; 3dGmOICcwiJeC$jgiW3upr
     column PM-A2-6 of PM, at A/1 offset 3900 east 1555 south, height 3668, base -3900; 2iz6_E4tBQqIVL$oE7boxu
     slab BL-R2 of BR, outline D/5 offset 2700 north, C/5 offset 500 east 2700 north,
@@ -662,7 +662,7 @@ on etage2
     glazing GC-R2b of GC, along C/5 offset 500 east 1640 north and A/5 offset 1400 east 1640 north,
             centred on the axis, height 1070, base -60; 0iP8w7k$TLcGdinkAE55vI
     stair ES-R2 of EX, from C/5 offset 500 east 2150 north to A/5 offset 1400 east 2150 north,
-            height 3000, 17 steps, base -60; 3aF6kPVIFjE2HbsQkKYLa8
+            height 3000, 17 steps, base -60, guard on both sides; 3aF6kPVIFjE2HbsQkKYLa8
     glazing GC-R2c of GC, along A/5 offset 1360 east 2660 north,
             A/5 offset 40 east 2660 north and A/5 offset 40 east 170 north, centred on the axis,
             height 1070, base -60; 356PNXLDqD3Ie3MKmh6ptk
@@ -672,7 +672,7 @@ on etage2
             base -3900; 1rTIgLx4mTYEFGFOkuh4X8
     column PM-R2-3 of PM, at A/5 offset 60 east 2640 north, height 3668,
             base -3900; 0OnWUnVH$RFrNL31qsnkG8
-    column PM-R2-4 of PM, at A/5 offset 6055 east 2655 north, height 3668, base -3900; 2XO6Tnm$Pv0XQ17RbLNWTp
+    column PM-R2-4 of PM, at A/5 offset 6055 east 2680 north, height 3668, base -3900; 2XO6Tnm$Pv0XQ17RbLNWTp
     column PM-R2-5 of PM, at A/5 offset 5945 east 1555 north, height 3668, base -3900; 0jBGNm6WPEPhk3G$cJ3Bxo
     column PM-R2-6 of PM, at A/5 offset 3700 east 1555 north, height 3668, base -3900; 2b$0Li7p0WjBdGSJ2BFWn7
 

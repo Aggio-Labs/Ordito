@@ -342,9 +342,9 @@ l'isolant au-dessus d'eux. Les fermes portent un toit à deux versants ; les
 chevrons, un versant.
 
 `solive de rive 76` ferme une dalle au bout de ses solives, par une pièce de
-76 mm (deux de 38 mm) ; une solive longe aussi chacun de ses autres côtés. Elle va
-dans une terrasse ou un balcon ; dans un plancher, une `lisse` le long des murs
-en tient lieu.
+76 mm (deux de 38 mm) ; une solive longe aussi chacun de ses autres côtés. Elle
+va dans une terrasse ou un balcon ; dans un plancher, une `lisse` le long des
+murs en tient lieu.
 
 ### Les autres types
 
@@ -371,7 +371,7 @@ type meuble TC (Tabouret à trois pieds)
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
 | `poteau` | largeur x profondeur, ou `rond` et son diamètre | le poteau |
 | `poutre` | largeur x hauteur | la poutre |
-| `escalier` | `largeur`, `épaisseur` des marches, `suspendu`, `limons` | les marches, puis les tiges |
+| `escalier` | `largeur` et `épaisseur` des marches, `suspendu`, `limons` ou `limons crantés`, `garde-corps 920` | les marches, puis les limons ou les tiges |
 | `semelle`, `lisse` | largeur x hauteur | la pièce |
 | `solin` | sa saillie x hauteur, `épaisseur` | la tôle |
 | `ancrage` | diamètre x longueur | le boulon |
@@ -524,7 +524,7 @@ au premier
         trémie T-1, contour A/1 décalé 900 est 900 nord,
                 A/1 décalé 1900 est 900 nord et A/1 décalé 1900 est 3900 nord
     vitrage V-1 en VS, le long de A/1, B/1 et B/2, jusqu'au toit, base 900
-    escalier E-1 en ES, de A/1 à A/2, jusqu'au toit, 15 marches
+    escalier E-1 en ES, de A/1 à A/2, jusqu'au toit, 15 marches, garde-corps à gauche
     meuble T-1 en TC, à A/1 décalé 1200 est 600 nord, tourné 90
 ```
 
@@ -535,7 +535,7 @@ au premier
 | `parapet` | type | `le long de`, position sur le tracé, `base` |
 | `poteau` | type | `à`, haut, `base`, `tourné` |
 | `poutre` | type | `de … à …`, `dessus à` |
-| `escalier` | type | `de … à …` en montant, haut, `15 marches`, `base` |
+| `escalier` | type | `de … à …` en montant, haut, `15 marches`, `base`, `garde-corps`, `main courante` |
 | `meuble` | type | `à`, `tourné`, `base` |
 | `massif` | matériau | `contour`, haut, `base` : une cheminée, une pile, un muret |
 
@@ -547,6 +547,14 @@ au premier
   montre. Un meuble qui n'est pas tourné regarde le sud.
 - Une dalle à solives ou à fourrures dit leur sens, d'une grille vers une
   autre : `solives de 1 à 3`, `fourrures de A à E`.
+- Un escalier va de son pied au bord du plancher où il arrive. Ses marches
+  comptent toutes les hauteurs : sur `limons`, la dernière est ce plancher.
+  `largeur` est la largeur libre des marches ; les `limons` sont de chaque côté,
+  les `limons crantés` en dessous, et leur nombre est l'épaisseur de la planche.
+- `garde-corps à gauche`, `à droite` ou `des deux côtés` ferme les côtés ouverts
+  d'un escalier, vus en montant ; `main courante` ne pose qu'une lisse, le long
+  d'un mur. Le type en donne la hauteur au-dessus du nez des marches, et le
+  matériau si ce n'est pas le second : `garde-corps 920 en acier`.
 
 ### Les jonctions et les réseaux
 
@@ -721,6 +729,8 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `fermes`, `fourrures` | `trusses`, `furring` |
 | `chevrons`, `entre les chevrons` | `rafters`, `between the rafters` |
 | `talon`, `embrasure`, `limons` | `heel`, `lining`, `stringers` |
+| `limons crantés`, `garde-corps`, `main courante` | `cut stringers`, `guard`, `handrail` |
+| `à gauche`, `à droite`, `des deux côtés` | `on the left`, `on the right`, `on both sides` |
 | `solives de 1 à 3` | `joists from 1 to 3` |
 | `structure sur l'axe` | `structure on the axis` |
 | `pignons en` | `gables of` |
@@ -814,7 +824,7 @@ Ces points seront fixés avec la grammaire, avant la version 1 :
 - **La forme des objets faits sur mesure** : un meuble, un rocher ou un plafond
   à gradins que les formes du langage ne rendent pas.
 - **Les autres pièces d'une charpente** : étriers, entremises, croix de
-  Saint-André, garde-corps, gouttières.
+  Saint-André, gouttières.
 - **Les circuits** : quel disjoncteur alimente quel appareil, et quel appareil
   sanitaire un tuyau dessert.
 - **La répétition** : huit poutres au même écart, écrites en une ligne.

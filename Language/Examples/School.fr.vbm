@@ -200,11 +200,11 @@ type poutre W9 (Ferme d'acier du gymnase)
     matériau: acier
 
 type escalier ES (Escalier d'acier et de béton)
-    géométrie: largeur 1500, épaisseur 60, limons 50
+    géométrie: largeur 1500, épaisseur 60, limons 50, garde-corps 920
     matériau: beton et acier
 
 type escalier EH (Escalier du hall)
-    géométrie: largeur 2000, épaisseur 60, limons 60
+    géométrie: largeur 2000, épaisseur 60, limons 60, garde-corps 920
     matériau: chene et acier
 
 type vitrage VH (Mur-rideau du hall)
@@ -565,7 +565,7 @@ au rdc
             dessus à 2700; 1LLnvxbiEP8pafH81SGE0b
     # L'escalier ouest et les toilettes.
     escalier ES-1 en ES, de 1/C décalé 930 est 700 nord à 1/D décalé 930 est 700 nord,
-            hauteur 4000, 24 marches; 3IXwmd8hTma2vYZdcmcLlX
+            hauteur 4000, 24 marches, garde-corps à droite, main courante à gauche; 3IXwmd8hTma2vYZdcmcLlX
     meuble WC-1 en WC, à 1/D décalé 3700 est 3000 sud, tourné 90; 0rq02DUPP3Bad800EWvvSO
     meuble WC-2 en WC, à 1/D décalé 3700 est 2000 sud, tourné 90; 1fbjOiMwIWwlnnrD6FJbCw
     meuble WC-3 en WC, à 1/D décalé 3700 est 1000 sud, tourné 90; 3HXLldfVv9yz3Z8Jb0EmnV
@@ -835,7 +835,7 @@ au rdc
     vitrage VH-3 en VH, le long de 6/A décalé 200 est 400 sud et 7/A décalé 300 ouest 400 sud,
             centré sur l'axe, hauteur 6000, base 2550; 2DR0e8r5rVHAc3_U8fpUNS
     escalier ES-2 en EH, de 6/A décalé 3000 est 1500 nord à 6/B décalé 3000 est 100 sud,
-            hauteur 4000, 24 marches; 0Ge$$vbSRN2nq3UUD_6jGc
+            hauteur 4000, 24 marches, garde-corps des deux côtés; 0Ge$$vbSRN2nq3UUD_6jGc
     mur C1-A en C1, de 6/C décalé 100 est à 7/C décalé 410 ouest, centré sur l'axe, hauteur 3450; 2tsn1B0Lfj9rCdMs$P$YI5
         porte P-16 en P3, centrée à 1400; 2eSHT3WT1p2CfVISU4H7a_
         porte P-17 en P3, centrée à 5900; 2yxi22iOJ3z7GUKMn8Ei3L

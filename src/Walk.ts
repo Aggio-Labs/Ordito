@@ -6,9 +6,7 @@ import * as THREE from 'three'
 import { MeshBVH } from 'three-mesh-bvh'
 import { steepest, type Pilot } from './Pilot'
 
-/** The height of the eyes above the feet, in metres. */
-const eyeHeight = 1.65
-/** The height of the visitor. */
+/** The height of the visitor, by which they pass under things, wherever their eyes are. */
 const bodyHeight = 1.75
 /** The room the visitor takes around their centre; a door 700 mm wide lets them through. */
 const bodyRadius = 0.25
@@ -45,6 +43,8 @@ export class Walk {
     doors: THREE.Object3D[] = []
     /** Whether the visitor goes through the walls and the objects; the floors carry them still. */
     isGhost = false
+    /** The height of the eyes above the feet, in metres. */
+    eyeHeight = 1.65
 
     /** The place of the feet. */
     private readonly feet = new THREE.Vector3()
@@ -73,7 +73,7 @@ export class Walk {
 
     /** The place of the eyes. */
     get eye(): THREE.Vector3 {
-        return this.feet.clone().setY(this.feet.y + eyeHeight)
+        return this.feet.clone().setY(this.feet.y + this.eyeHeight)
     }
 
     /** The direction of the look. */
@@ -96,7 +96,7 @@ export class Walk {
         this.zero = zero
         const heading = look.clone()
         if (house.containsPoint(camera)) {
-            this.feet.copy(camera).setY(Math.max(bounds.min.y, camera.y - eyeHeight))
+            this.feet.copy(camera).setY(Math.max(bounds.min.y, camera.y - this.eyeHeight))
         } else {
             // From the centre towards the camera, two metres and a half past the box.
             const centre = house.getCenter(new THREE.Vector3())

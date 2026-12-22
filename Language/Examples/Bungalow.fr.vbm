@@ -158,7 +158,7 @@ type poteau PI (Pilier de béton coulé sous le gel, 250)
     matériau: beton
 
 type escalier EX (Marches de béton)
-    géométrie: largeur 1800
+    géométrie: largeur 1500
     matériau: beton
 
 type poteau PB (Poteau de cèdre)
@@ -437,7 +437,7 @@ au rdc
     poteau PI-6 en PI, à C/1 décalé 200 est 3360 sud, hauteur 1714, base -1950; 1ooKetwsPYBtv2o$FxSYI1
     poteau PI-7 en PI, à D/1 décalé 2375 ouest 3360 sud, hauteur 1714, base -1950; 2yC8vr3A3TW03NcInwnbxc
     poteau PI-8 en PI, à D/1 décalé 350 ouest 3360 sud, hauteur 1714, base -1950; 1LGwfCM0QODQPIE9eMoLVD
-    escalier EST-1 en EX, de C/1 décalé 1300 est 4240 sud à C/1 décalé 1300 est 3400 sud, hauteur 430, 3 marches, base -450; 3WTY499r6F3ebfCKL2SzqE
+    escalier EST-1 en EX, de D/1 décalé 1362 ouest 4240 sud à D/1 décalé 1362 ouest 3400 sud, hauteur 430, 3 marches, base -450; 3WTY499r6F3ebfCKL2SzqE
     poteau PB-1 en PB, à B/1 décalé 700 est 1900 sud, hauteur 4504,
             base -350; 0F_MyIGYr9nny1RIdCqz8D
     poteau PB-2 en PB, à C/1 décalé 200 est 1900 sud, hauteur 4504,

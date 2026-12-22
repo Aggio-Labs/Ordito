@@ -259,7 +259,7 @@ type parapet GC (Guard)
     material: garniture
 
 type stair EI (Inside stair)
-    geometry: width 920, thickness 32, stringers 38
+    geometry: width 915, thickness 32, cut stringers 38, guard 920 of erable
     material: erable and epinette
 
 type stair EX (Concrete stoop)
@@ -540,7 +540,7 @@ on sous-sol
     anchor BA-1 of BA, along A/1 offset 70 east 70 north, E/1 offset 70 west 70 north,
             E/3 offset 70 west 70 south,
             A/3 offset 70 east 70 south and A/1 offset 70 east 70 north, base 2140, every 1700; 1QjVGmwIlb1MqIqKLYWdyD
-    stair ES-1 of EI, from B/2 offset 525 east 452 south to B/3 offset 525 east 1082 south, up to rdc, 14 steps; 1Kw6dmiMo1Sq8YNV2YtiRQ
+    stair ES-1 of EI, from B/2 offset 525 east 452 south to B/3 offset 525 east 1082 south, up to rdc, 14 steps, guard on both sides; 1Kw6dmiMo1Sq8YNV2YtiRQ
     # The plumbing: the building drain under the slab, then the water under the joists.
     pipe EG-1 of AB3, along D/3 offset 528 east 478 south -300 up and D/1 offset 528 east 2500 south -500 up; 3o$rQ$R1F02NeV4yDLWjbW
     pipe EG-2 of AB1, along B/3 offset 1312 west 478 south 2640 up,
@@ -706,13 +706,13 @@ on rdc
             B/3 offset 58 west 173 south and B/3 offset 1612 west 173 south, top at 19; 2JpAAbJ432Hm$nZewzCoGp
     slab PR-eau of PF, outline B/2 offset 1612 west 1458 north, B/2 offset 58 west 1458 north,
             B/3 offset 58 west 173 south and B/3 offset 1612 west 173 south, furring from A to E, top at 2439; 0q9VR6r69t13m9YR9MxAYr
-    stair ES-2 of EI, from B/2 offset 525 east 452 south to B/3 offset 525 east 1082 south, up to etage, 14 steps; 2ko7tF62eAjVljGDV6$orS
+    stair ES-2 of EI, from B/2 offset 525 east 452 south to B/3 offset 525 east 1082 south, up to etage, 14 steps, handrail on the right; 2ko7tF62eAjVljGDV6$orS
     stair ES-3 of EX, from B/1 offset 525 east 1300 south to B/1 offset 525 east 100 south, height 500, 3 steps, base -500; 1nhNONzVBjcK$h1w27dnPn
     slab TE-1 of TE, outline E/3 offset 3150 west 95 north, E/3 offset 350 west 95 north, E/3 offset 350 west 2500 north and E/3 offset 3150 west 2500 north, top at -20, joists from 1 to 3; 22_nGd52GOxKLscm1SXs86
     column PI-1 of PI, at E/3 offset 3000 west 2460 north, height 1764, base -2000; 3rbrkDpp5c7sVHbDtRVYXZ
-    column PI-2 of PI, at E/3 offset 1750 west 2460 north, height 1764, base -2000; 199Z9miD3PM3MfwtjVOlwy
+    column PI-2 of PI, at E/3 offset 2400 west 2460 north, height 1764, base -2000; 199Z9miD3PM3MfwtjVOlwy
     column PI-3 of PI, at E/3 offset 500 west 2460 north, height 1764, base -2000; 2PGj8BwGGZmfs9qgCLB$b$
-    stair ES-4 of EX, from E/3 offset 1750 west 3340 north to E/3 offset 1750 west 2500 north, height 480, 3 steps, base -500; 0_ytgBuJb2Wad1SFthIwxx
+    stair ES-4 of EX, from E/3 offset 1450 west 3340 north to E/3 offset 1450 west 2500 north, height 480, 3 steps, base -500; 0_ytgBuJb2Wad1SFthIwxx
     # The plumbing fixtures and the kitchen.
     device TO-1 of TO, at B/3 offset 1312 west 540 south, base 19; 2hLXHnbsncSaSrXUIFAVeP
     device LV-1 of LV, at B/3 offset 1350 west 1700 south, base 19, turned 90; 0n5Xpms4uMRnD4oGGuxuSh

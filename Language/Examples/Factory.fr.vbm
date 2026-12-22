@@ -217,7 +217,7 @@ type lisse LB (Lisse de bardage)
     matériau: galva
 
 type escalier ES (Escalier d'acier)
-    géométrie: largeur 1200, épaisseur 50, limons 40
+    géométrie: largeur 1200, épaisseur 50, limons 40, garde-corps 920
     matériau: galva et acier
 
 type vitrage MR (Mur-rideau des bureaux)
@@ -1030,7 +1030,7 @@ au rdc
     mur C1-4 en C1, de 3/A décalé 3400 ouest 4440 sud à 3/A décalé 3400 ouest 510 sud, centré sur l'axe, hauteur 3060; 1QC9kj9bVWUckWWsLlivNa
         porte P-15 en P3, centrée à 640; 17mFYQ5OA$KE8SpvXI83OD
     escalier ES-1 en ES, de 2/O décalé 1700 est 1400 nord à 2/A décalé 1700 est 1900 sud,
-            hauteur 3600, 20 marches; 1et8u346rxNjVrdSE_4$ce
+            hauteur 3600, 20 marches, garde-corps des deux côtés; 1et8u346rxNjVrdSE_4$ce
     meuble CR-1 en CR, à 2/A décalé 400 ouest 3300 sud; 3l3IkNIhOmUV0zBoqn0xXj
     meuble CA-1 en CA, à 2/O décalé 1950 ouest 2500 nord, tourné 90; 0nkcGpEXRAAxmO9HeK6Hq0
     meuble TB-1 en TB, à 2/O décalé 1000 ouest 2500 nord, tourné 90; 0SJngTclk8kyAO16ImTbyi

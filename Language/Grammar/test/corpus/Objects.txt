@@ -518,3 +518,73 @@ au rdc
             (number)))))
     (guid
       (guid_value))))
+
+================================================================================
+The guards and the handrails of a stair, in French then in English
+================================================================================
+
+type escalier ES (Escalier)
+    géométrie: largeur 915, limons crantés 38, garde-corps 920 en acier
+
+au rdc
+    escalier E-1 en ES, de A/1 à B/1, hauteur 2700, 15 marches, garde-corps à gauche, main courante à droite
+
+on rdc
+    stair E-2 of ES, from A/1 to B/1, height 2700, 15 steps, guard on both sides
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (geometry
+    (width
+      (length
+        (number)))
+    (cut_stringers
+      (length
+        (number)))
+    (guard
+      (length
+        (number))
+      (identifier)))
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (top
+      (length
+        (number)))
+    (steps
+      (number))
+    (railing)
+    (railing))
+  (placement
+    (identifier))
+  (object
+    (object_kind)
+    (identifier)
+    (identifier)
+    (path
+      (point
+        (identifier)
+        (identifier))
+      (point
+        (identifier)
+        (identifier)))
+    (top
+      (length
+        (number)))
+    (steps
+      (number))
+    (railing)))

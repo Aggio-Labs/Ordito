@@ -259,7 +259,7 @@ type parapet GC (Garde-corps)
     matériau: garniture
 
 type escalier EI (Escalier intérieur)
-    géométrie: largeur 920, épaisseur 32, limons 38
+    géométrie: largeur 915, épaisseur 32, limons crantés 38, garde-corps 920 en erable
     matériau: erable et epinette
 
 type escalier EX (Perron de béton)
@@ -540,7 +540,7 @@ au sous-sol
     ancrage BA-1 en BA, le long de A/1 décalé 70 est 70 nord, E/1 décalé 70 ouest 70 nord,
             E/3 décalé 70 ouest 70 sud,
             A/3 décalé 70 est 70 sud et A/1 décalé 70 est 70 nord, base 2140, aux 1700; 1QjVGmwIlb1MqIqKLYWdyD
-    escalier ES-1 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'au rdc, 14 marches; 1Kw6dmiMo1Sq8YNV2YtiRQ
+    escalier ES-1 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'au rdc, 14 marches, garde-corps des deux côtés; 1Kw6dmiMo1Sq8YNV2YtiRQ
     # La plomberie : l'égout sous la dalle, puis l'eau sous les solives.
     tuyau EG-1 en AB3, le long de D/3 décalé 528 est 478 sud -300 haut et D/1 décalé 528 est 2500 sud -500 haut; 3o$rQ$R1F02NeV4yDLWjbW
     tuyau EG-2 en AB1, le long de B/3 décalé 1312 ouest 478 sud 2640 haut,
@@ -706,13 +706,13 @@ au rdc
             B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, dessus à 19; 2JpAAbJ432Hm$nZewzCoGp
     dalle PR-eau en PF, contour B/2 décalé 1612 ouest 1458 nord, B/2 décalé 58 ouest 1458 nord,
             B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, fourrures de A à E, dessus à 2439; 0q9VR6r69t13m9YR9MxAYr
-    escalier ES-2 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'à etage, 14 marches; 2ko7tF62eAjVljGDV6$orS
+    escalier ES-2 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'à etage, 14 marches, main courante à droite; 2ko7tF62eAjVljGDV6$orS
     escalier ES-3 en EX, de B/1 décalé 525 est 1300 sud à B/1 décalé 525 est 100 sud, hauteur 500, 3 marches, base -500; 1nhNONzVBjcK$h1w27dnPn
     dalle TE-1 en TE, contour E/3 décalé 3150 ouest 95 nord, E/3 décalé 350 ouest 95 nord, E/3 décalé 350 ouest 2500 nord et E/3 décalé 3150 ouest 2500 nord, dessus à -20, solives de 1 à 3; 22_nGd52GOxKLscm1SXs86
     poteau PI-1 en PI, à E/3 décalé 3000 ouest 2460 nord, hauteur 1764, base -2000; 3rbrkDpp5c7sVHbDtRVYXZ
-    poteau PI-2 en PI, à E/3 décalé 1750 ouest 2460 nord, hauteur 1764, base -2000; 199Z9miD3PM3MfwtjVOlwy
+    poteau PI-2 en PI, à E/3 décalé 2400 ouest 2460 nord, hauteur 1764, base -2000; 199Z9miD3PM3MfwtjVOlwy
     poteau PI-3 en PI, à E/3 décalé 500 ouest 2460 nord, hauteur 1764, base -2000; 2PGj8BwGGZmfs9qgCLB$b$
-    escalier ES-4 en EX, de E/3 décalé 1750 ouest 3340 nord à E/3 décalé 1750 ouest 2500 nord, hauteur 480, 3 marches, base -500; 0_ytgBuJb2Wad1SFthIwxx
+    escalier ES-4 en EX, de E/3 décalé 1450 ouest 3340 nord à E/3 décalé 1450 ouest 2500 nord, hauteur 480, 3 marches, base -500; 0_ytgBuJb2Wad1SFthIwxx
     # Les appareils sanitaires et la cuisine.
     appareil TO-1 en TO, à B/3 décalé 1312 ouest 540 sud, base 19; 2hLXHnbsncSaSrXUIFAVeP
     appareil LV-1 en LV, à B/3 décalé 1350 ouest 1700 sud, base 19, tourné 90; 0n5Xpms4uMRnD4oGGuxuSh

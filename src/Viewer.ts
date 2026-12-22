@@ -483,6 +483,15 @@ export class Viewer {
         this.walk.isGhost = isGhost
     }
 
+    /** The height of the eyes of the visitor above the floor, in metres. */
+    get eyeHeight(): number {
+        return this.walk.eyeHeight
+    }
+
+    set eyeHeight(height: number) {
+        this.walk.eyeHeight = height
+    }
+
     /** Starts the visit of the models open; the first one of a large IFC model takes a moment. */
     async startWalk(): Promise<void> {
         const obstacles = await this.obstacles()

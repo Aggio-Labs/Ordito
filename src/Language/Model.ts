@@ -179,6 +179,12 @@ export interface ObjectType {
     threshold?: Millimetres
     /** The thickness of the two boards that hold a stair. */
     stringers?: Millimetres
+    /** Whether these boards are cut in steps, under the treads, rather than on each side of them. */
+    cutStringers?: boolean
+    /** How high the guards of a stair are above the noses of its steps. */
+    guard?: Millimetres
+    /** What these guards are made of. */
+    guardMaterial?: string
     /** How high the trusses of a roof are at the face of the walls. */
     heel?: Millimetres
     material?: string
@@ -296,6 +302,12 @@ export interface Contour {
     points: Place[]
 }
 
+/** A guard or a handrail of a stair, on the sides of a person going up. */
+export interface Railing {
+    kind: 'guard' | 'handrail'
+    side: 'left' | 'right' | 'both'
+}
+
 /** An object placed on a level, with the parts its line gives. */
 export interface PlacedObject {
     kind: ObjectKind
@@ -317,6 +329,8 @@ export interface PlacedObject {
     /** The angle it is turned by, in degrees, counterclockwise. */
     turned: number
     steps?: number
+    /** The guards and the handrails of a stair. */
+    railings: Railing[]
     trees?: number
     species?: Species
     size?: [Millimetres, Millimetres, Millimetres]
@@ -1070,6 +1084,14 @@ function readTypeGeometry(node: Node, type: ObjectType): void {
             case 'stringers':
                 type.stringers = value
                 break
+            case 'cut_stringers':
+                type.stringers = value
+                type.cutStringers = true
+                break
+            case 'guard':
+                type.guard = value
+                type.guardMaterial = field('material')?.text
+                break
             case 'lining':
                 type.lining = value
                 break
@@ -1104,6 +1126,7 @@ function readObject(node: Node, level: string): PlacedObject {
         type: node.childForFieldName('type')?.text,
         justify: 'centre',
         turned: 0,
+        railings: [],
         voids: [],
         contours: [],
         properties: [],
@@ -1161,6 +1184,12 @@ function readObject(node: Node, level: string): PlacedObject {
                 break
             case 'steps':
                 object.steps = Number(first?.text ?? 0)
+                break
+            case 'railing':
+                object.railings.push({
+                    kind: /^garde|^guard/.test(field('kind')?.text ?? '') ? 'guard' : 'handrail',
+                    side: /gauche|left/.test(part.text) ? 'left' : /droite|right/.test(part.text) ? 'right' : 'both',
+                })
                 break
             case 'trees':
                 object.trees = Number(first?.text ?? 0)
@@ -1236,6 +1265,7 @@ function checkReferences(
     for (const type of project.types) {
         material(type.material, type.line)
         material(type.second, type.line)
+        material(type.guardMaterial, type.line)
         for (const layer of type.layers) {
             material(layer.material, type.line)
             material(layer.between?.material, type.line)

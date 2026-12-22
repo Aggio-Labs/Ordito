@@ -205,7 +205,7 @@ type lisse CO (Couronnement du parapet)
     matériau: acier
 
 type escalier ES (Escalier de bois et d'acier)
-    géométrie: largeur 1080, épaisseur 60, limons 60
+    géométrie: largeur 1100, épaisseur 60, limons 12, garde-corps 920
     matériau: blc et acier
 
 type vitrage VH (Vitrine des commerces)
@@ -520,24 +520,24 @@ au rdc
     mur RC-1-1N en RC, de 4/D décalé 300 ouest 100 sud à 3/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 4200; 1rNR6L$NqTK_kL7wjygXSO
     mur RC-1-1O en RC, de 3/D décalé 300 est 100 sud à 3/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 4200; 1Zd3lKSPogKiV6LQHlt9gZ
     mur RC-1-1M en RC, de 4/C décalé 2900 ouest 191 sud à 4/D décalé 2900 ouest 409 sud, centré sur l'axe, hauteur 4200; 0ZqGbHE$7_FmPuo$QFaOUc
-    mur RC-1-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3000 est 500 sud, face extérieure sur l'axe, hauteur 4200; 0G4rk_EQQ$z6OuRr8uqySS
+    mur RC-1-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3250 est 500 sud, face extérieure sur l'axe, hauteur 4200; 0G4rk_EQQ$z6OuRr8uqySS
         porte P1-3 en P6, centrée à 1700; 0cvE$L8aZ54KB7yOmCAnFJ
-    mur RC-1-2E en RC, de 6/C décalé 3000 est 500 sud à 6/D décalé 3000 est 100 sud, face extérieure sur l'axe, hauteur 4200; 2aMPUeP781ubU5eyD3bta_
-    mur RC-1-2N en RC, de 6/D décalé 3000 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 4200; 26Ovp4go_MmM1S8UB5_FMP
+    mur RC-1-2E en RC, de 6/C décalé 3250 est 500 sud à 6/D décalé 3250 est 100 sud, face extérieure sur l'axe, hauteur 4200; 2aMPUeP781ubU5eyD3bta_
+    mur RC-1-2N en RC, de 6/D décalé 3250 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 4200; 26Ovp4go_MmM1S8UB5_FMP
     mur RC-1-2O en RC, de 6/D décalé 300 est 100 sud à 6/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 4200; 0ByLqkUENlVv7HSHw7UeKy
-    escalier ES-1-1a en ES, de 3/C décalé 2394 est 950 nord à 3/D décalé 2394 est 1750 sud,
-            hauteur 2100, 12 marches; 3XCAb0kcJB3$5CNE5ROWNW
-    escalier ES-1-1b en ES, de 3/D décalé 1154 est 1750 sud à 3/C décalé 1154 est 950 nord,
-            hauteur 2100, 12 marches, base 2100; 2RgeduMb1eNdUQUArT5yA0
+    escalier ES-1-1a en ES, de 3/C décalé 2365 est 950 nord à 3/D décalé 2365 est 1750 sud,
+            hauteur 2100, 12 marches, garde-corps à gauche, main courante à droite; 3XCAb0kcJB3$5CNE5ROWNW
+    escalier ES-1-1b en ES, de 3/D décalé 1183 est 1750 sud à 3/C décalé 1183 est 950 nord,
+            hauteur 2100, 12 marches, base 2100, garde-corps à gauche, main courante à droite; 2RgeduMb1eNdUQUArT5yA0
     dalle PA-1-1 en CL, contour 3/D décalé 609 est 1750 sud, 3/D décalé 2939 est 1750 sud,
             3/D décalé 2939 est 409 sud et 3/D décalé 609 est 409 sud,
             dessus à 2100; 2o5OHk0gzAB4mlsSd73o1h
-    escalier ES-1-2a en ES, de 6/C décalé 2144 est 950 nord à 6/D décalé 2144 est 1750 sud,
-            hauteur 2100, 12 marches; 1rHt1vrkBx0zf2FbvndJDa
-    escalier ES-1-2b en ES, de 6/D décalé 1154 est 1750 sud à 6/C décalé 1154 est 950 nord,
-            hauteur 2100, 12 marches, base 2100; 0YnH8I1HdFpDPsIy6xwm5k
-    dalle PA-1-2 en CL, contour 6/D décalé 609 est 1750 sud, 6/D décalé 2689 est 1750 sud,
-            6/D décalé 2689 est 409 sud et 6/D décalé 609 est 409 sud,
+    escalier ES-1-2a en ES, de 6/C décalé 2365 est 950 nord à 6/D décalé 2365 est 1750 sud,
+            hauteur 2100, 12 marches, garde-corps à gauche, main courante à droite; 1rHt1vrkBx0zf2FbvndJDa
+    escalier ES-1-2b en ES, de 6/D décalé 1183 est 1750 sud à 6/C décalé 1183 est 950 nord,
+            hauteur 2100, 12 marches, base 2100, garde-corps à gauche, main courante à droite; 0YnH8I1HdFpDPsIy6xwm5k
+    dalle PA-1-2 en CL, contour 6/D décalé 609 est 1750 sud, 6/D décalé 2939 est 1750 sud,
+            6/D décalé 2939 est 409 sud et 6/D décalé 609 est 409 sud,
             dessus à 2100; 1RYMvuNuNjst6lv45efEJA
     # Les gicleurs : la conduite passe sous les poutres, les antennes entre elles, sous le CLT.
     tuyau GP-1 en G65, le long de 6/C décalé 500 ouest 1000 sud 3378 haut,
@@ -671,7 +671,7 @@ au rdc
             le long de 6/C décalé 700 est 80 sud et 6/C décalé 700 est 80 sud 4200 haut; 3PPzGLtq4HE0tKi6iQWbfX
     appareil AI-1-1 en AI, à 3/C décalé 100 ouest 100 sud, base 900,
             tourné 270; 0RHU_IGlkfeO0ctPrJY1wX
-    appareil AI-1-2 en AI, à 7/C décalé 2700 ouest 600 nord, base 900,
+    appareil AI-1-2 en AI, à 7/C décalé 2450 ouest 600 nord, base 900,
             tourné 90; 1QEdb3Wgmac49F$iCfuFHO
     conduit VE-1 en VE,
             le long de 5/C décalé 2000 ouest 1050 sud 3228 haut et 1/C décalé 1500 est 1050 sud 3228 haut; 2$OCCRzpvelTveCmlV1No8
@@ -829,8 +829,8 @@ au n2
             dessus à -50; 27qZdIbGQIIj9JugI11tfN
         trémie CL-2-T1, contour 3/C décalé 609 est 950 nord, 3/C décalé 2941 est 950 nord,
                 3/D décalé 2941 est 2020 sud et 3/D décalé 609 est 2020 sud; 0s1vM6UlMRAudO$UC3907$
-        trémie CL-2-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2691 est 950 nord,
-                6/D décalé 2691 est 2020 sud et 6/D décalé 609 est 2020 sud; 1JYohodLlR9Mpb6Cvm9kZD
+        trémie CL-2-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2941 est 950 nord,
+                6/D décalé 2941 est 2020 sud et 6/D décalé 609 est 2020 sud; 1JYohodLlR9Mpb6Cvm9kZD
         trémie CL-2-T3, contour 4/C décalé 2740 ouest 191 sud, 4/C décalé 609 ouest 191 sud,
                 4/C décalé 609 ouest 2200 nord et 4/C décalé 2740 ouest 2200 nord; 1NdNzFnOqotsw_xXF5v7iz
     dalle PCS-2 en PCS, contour 1/A décalé 320 ouest 320 sud, 7/A décalé 320 est 320 sud,
@@ -838,8 +838,8 @@ au n2
             dessus à 0; 27u6h94YNKc_t0pz2aZgRb
         trémie PCS-2-T1, contour 3/C décalé 300 est 500 sud, 4/C décalé 300 ouest 500 sud,
                 4/D décalé 300 ouest 100 sud et 3/D décalé 300 est 100 sud; 3b_CyAE7aaILhBv0RSr0Ny
-        trémie PCS-2-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3000 est 500 sud,
-                6/D décalé 3000 est 100 sud et 6/D décalé 300 est 100 sud; 0JyF7fGq0M_YDSOP8tCmsC
+        trémie PCS-2-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3250 est 500 sud,
+                6/D décalé 3250 est 100 sud et 6/D décalé 300 est 100 sud; 0JyF7fGq0M_YDSOP8tCmsC
     poteau PO-2-A1 en PO, à 1/A, hauteur 3400, base -225; 3H8qRNXLju9rGS0Aqf22iR
     poteau PO-2-B1 en PO, à 1/B, hauteur 3400, base -225; 1djh_m1NpgnXMrwd1_iEPO
     poteau PO-2-D1 en PO, à 1/D, hauteur 3400, base -225; 2TkoBpYb2DOnz2EGFppA3v
@@ -920,24 +920,24 @@ au n2
     mur RC-2-1N en RC, de 4/D décalé 300 ouest 100 sud à 3/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2wc02_NIUSxBRicgQevdFP
     mur RC-2-1O en RC, de 3/D décalé 300 est 100 sud à 3/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 0PPcX4fdrwcVyEeZACbHU$
     mur RC-2-1M en RC, de 4/C décalé 2900 ouest 191 sud à 4/D décalé 2900 ouest 409 sud, centré sur l'axe, hauteur 3400; 2WcBSZnS5QSwZgLAnBltAg
-    mur RC-2-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3000 est 500 sud, face extérieure sur l'axe, hauteur 3400; 1mJB7XIlu8D9KnsNkKVZFW
+    mur RC-2-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3250 est 500 sud, face extérieure sur l'axe, hauteur 3400; 1mJB7XIlu8D9KnsNkKVZFW
         porte P2-3 en P6, centrée à 1700; 2WKSugKAYMnEg75EYHgXIJ
-    mur RC-2-2E en RC, de 6/C décalé 3000 est 500 sud à 6/D décalé 3000 est 100 sud, face extérieure sur l'axe, hauteur 3400; 3623cy1qL9hRtgt7W_1Iby
-    mur RC-2-2N en RC, de 6/D décalé 3000 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2mXsdiZH$z1uspnzLPYUkF
+    mur RC-2-2E en RC, de 6/C décalé 3250 est 500 sud à 6/D décalé 3250 est 100 sud, face extérieure sur l'axe, hauteur 3400; 3623cy1qL9hRtgt7W_1Iby
+    mur RC-2-2N en RC, de 6/D décalé 3250 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2mXsdiZH$z1uspnzLPYUkF
     mur RC-2-2O en RC, de 6/D décalé 300 est 100 sud à 6/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 3dp6DXHfdYkDLrWgj9AGlw
-    escalier ES-2-1a en ES, de 3/C décalé 2394 est 950 nord à 3/D décalé 2394 est 2300 sud,
-            hauteur 1700, 10 marches; 1MDkY3jnRkdH0Uz$aR8eqM
-    escalier ES-2-1b en ES, de 3/D décalé 1154 est 2300 sud à 3/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 0pgnNznuIOc3FKDYNGv8R5
+    escalier ES-2-1a en ES, de 3/C décalé 2365 est 950 nord à 3/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 1MDkY3jnRkdH0Uz$aR8eqM
+    escalier ES-2-1b en ES, de 3/D décalé 1183 est 2300 sud à 3/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 0pgnNznuIOc3FKDYNGv8R5
     dalle PA-2-1 en CL, contour 3/D décalé 609 est 2300 sud, 3/D décalé 2939 est 2300 sud,
             3/D décalé 2939 est 409 sud et 3/D décalé 609 est 409 sud,
             dessus à 1700; 2vml_oErzAPKPDA78nVzzt
-    escalier ES-2-2a en ES, de 6/C décalé 2144 est 950 nord à 6/D décalé 2144 est 2300 sud,
-            hauteur 1700, 10 marches; 1g4K9MvJrpub9qu$A6tWj$
-    escalier ES-2-2b en ES, de 6/D décalé 1154 est 2300 sud à 6/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 36WHPVdcwcJPNjlzkyOGHB
-    dalle PA-2-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2689 est 2300 sud,
-            6/D décalé 2689 est 409 sud et 6/D décalé 609 est 409 sud,
+    escalier ES-2-2a en ES, de 6/C décalé 2365 est 950 nord à 6/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 1g4K9MvJrpub9qu$A6tWj$
+    escalier ES-2-2b en ES, de 6/D décalé 1183 est 2300 sud à 6/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 36WHPVdcwcJPNjlzkyOGHB
+    dalle PA-2-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2939 est 2300 sud,
+            6/D décalé 2939 est 409 sud et 6/D décalé 609 est 409 sud,
             dessus à 1700; 2qoX1V8f7p7ZmeT_ZtEWA3
     # Les gicleurs : la conduite passe sous les poutres, les antennes entre elles, sous le CLT.
     tuyau GP-2 en G65, le long de 6/C décalé 500 ouest 1000 sud 2578 haut,
@@ -1071,7 +1071,7 @@ au n2
             le long de 6/C décalé 700 est 80 sud et 6/C décalé 700 est 80 sud 3400 haut; 13FE_86CIiecqrp7_cUuXy
     appareil AI-2-1 en AI, à 3/C décalé 100 ouest 100 sud, base 900,
             tourné 270; 1ShausKdcD9iit6zEA7bLA
-    appareil AI-2-2 en AI, à 7/C décalé 2700 ouest 600 nord, base 900,
+    appareil AI-2-2 en AI, à 7/C décalé 2450 ouest 600 nord, base 900,
             tourné 90; 24ikDIuDUoBkgXnT29xvvY
     conduit VE-2 en VE,
             le long de 5/C décalé 2000 ouest 1050 sud 2428 haut et 1/C décalé 1500 est 1050 sud 2428 haut; 00UX1aduM_hqRBa060GZzR
@@ -1224,8 +1224,8 @@ au n3
             dessus à -50; 26p9hGW3FsNVOsOULFH_A2
         trémie CL-3-T1, contour 3/C décalé 609 est 950 nord, 3/C décalé 2941 est 950 nord,
                 3/D décalé 2941 est 2020 sud et 3/D décalé 609 est 2020 sud; 19MaAEhfTHNK7pblRA4SJ1
-        trémie CL-3-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2691 est 950 nord,
-                6/D décalé 2691 est 2020 sud et 6/D décalé 609 est 2020 sud; 2lfSxgAQ9g3LwvprGqMZBU
+        trémie CL-3-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2941 est 950 nord,
+                6/D décalé 2941 est 2020 sud et 6/D décalé 609 est 2020 sud; 2lfSxgAQ9g3LwvprGqMZBU
         trémie CL-3-T3, contour 4/C décalé 2740 ouest 191 sud, 4/C décalé 609 ouest 191 sud,
                 4/C décalé 609 ouest 2200 nord et 4/C décalé 2740 ouest 2200 nord; 3Z3Tr4$LFcKXQrIlopntN3
     dalle PCS-3 en PCS, contour 1/A décalé 320 ouest 320 sud, 7/A décalé 320 est 320 sud,
@@ -1233,8 +1233,8 @@ au n3
             dessus à 0; 0_aW5RLHS11QBTmqtfzySq
         trémie PCS-3-T1, contour 3/C décalé 300 est 500 sud, 4/C décalé 300 ouest 500 sud,
                 4/D décalé 300 ouest 100 sud et 3/D décalé 300 est 100 sud; 0fJgz8ZOGLCnO14ximJ8AP
-        trémie PCS-3-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3000 est 500 sud,
-                6/D décalé 3000 est 100 sud et 6/D décalé 300 est 100 sud; 1Y5uvatZ9goGSGCChEid0V
+        trémie PCS-3-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3250 est 500 sud,
+                6/D décalé 3250 est 100 sud et 6/D décalé 300 est 100 sud; 1Y5uvatZ9goGSGCChEid0V
     poteau PO-3-A1 en PO, à 1/A, hauteur 3400, base -225; 3ChPA6sY63doRvBl2b3txa
     poteau PO-3-B1 en PO, à 1/B, hauteur 3400, base -225; 3m6g8v1tJLE1O$LQNZTmg3
     poteau PO-3-D1 en PO, à 1/D, hauteur 3400, base -225; 0bnwYiZd9rSFV3qcHobw_L
@@ -1315,24 +1315,24 @@ au n3
     mur RC-3-1N en RC, de 4/D décalé 300 ouest 100 sud à 3/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 01pHDgwLVAn4mar1wtgQ9E
     mur RC-3-1O en RC, de 3/D décalé 300 est 100 sud à 3/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 1XQMXH$8c95S55Jej7bqcz
     mur RC-3-1M en RC, de 4/C décalé 2900 ouest 191 sud à 4/D décalé 2900 ouest 409 sud, centré sur l'axe, hauteur 3400; 1EpSs5MSQuq5l79i4t5GMd
-    mur RC-3-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3000 est 500 sud, face extérieure sur l'axe, hauteur 3400; 3vI2O4V3SpxoXx6ywwZ5jS
+    mur RC-3-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3250 est 500 sud, face extérieure sur l'axe, hauteur 3400; 3vI2O4V3SpxoXx6ywwZ5jS
         porte P3-3 en P6, centrée à 1700; 25eA_MoqdWkuijdgcnFFv4
-    mur RC-3-2E en RC, de 6/C décalé 3000 est 500 sud à 6/D décalé 3000 est 100 sud, face extérieure sur l'axe, hauteur 3400; 0PtlP0M2LeNS$yrtou87ZV
-    mur RC-3-2N en RC, de 6/D décalé 3000 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2$c2zg3pjJIv18$$G0$cwX
+    mur RC-3-2E en RC, de 6/C décalé 3250 est 500 sud à 6/D décalé 3250 est 100 sud, face extérieure sur l'axe, hauteur 3400; 0PtlP0M2LeNS$yrtou87ZV
+    mur RC-3-2N en RC, de 6/D décalé 3250 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2$c2zg3pjJIv18$$G0$cwX
     mur RC-3-2O en RC, de 6/D décalé 300 est 100 sud à 6/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 1UYy8pHXgnY3Zs26KJhUWE
-    escalier ES-3-1a en ES, de 3/C décalé 2394 est 950 nord à 3/D décalé 2394 est 2300 sud,
-            hauteur 1700, 10 marches; 1Ff0g0sApFT$NhgqZyJeQG
-    escalier ES-3-1b en ES, de 3/D décalé 1154 est 2300 sud à 3/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 3vm3lO1O33Pqoet6BIkvJ4
+    escalier ES-3-1a en ES, de 3/C décalé 2365 est 950 nord à 3/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 1Ff0g0sApFT$NhgqZyJeQG
+    escalier ES-3-1b en ES, de 3/D décalé 1183 est 2300 sud à 3/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 3vm3lO1O33Pqoet6BIkvJ4
     dalle PA-3-1 en CL, contour 3/D décalé 609 est 2300 sud, 3/D décalé 2939 est 2300 sud,
             3/D décalé 2939 est 409 sud et 3/D décalé 609 est 409 sud,
             dessus à 1700; 0z_VqBkOBdiBYOJpMALkzj
-    escalier ES-3-2a en ES, de 6/C décalé 2144 est 950 nord à 6/D décalé 2144 est 2300 sud,
-            hauteur 1700, 10 marches; 0iXd$KwziERqz4u2g2ESwo
-    escalier ES-3-2b en ES, de 6/D décalé 1154 est 2300 sud à 6/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 0S86D0ZHv6TFzva2sYiDXL
-    dalle PA-3-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2689 est 2300 sud,
-            6/D décalé 2689 est 409 sud et 6/D décalé 609 est 409 sud,
+    escalier ES-3-2a en ES, de 6/C décalé 2365 est 950 nord à 6/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 0iXd$KwziERqz4u2g2ESwo
+    escalier ES-3-2b en ES, de 6/D décalé 1183 est 2300 sud à 6/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 0S86D0ZHv6TFzva2sYiDXL
+    dalle PA-3-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2939 est 2300 sud,
+            6/D décalé 2939 est 409 sud et 6/D décalé 609 est 409 sud,
             dessus à 1700; 0j2WnjSntMM$qdtJ9LZubg
     # Les gicleurs : la conduite passe sous les poutres, les antennes entre elles, sous le CLT.
     tuyau GP-3 en G65, le long de 6/C décalé 500 ouest 1000 sud 2578 haut,
@@ -1466,7 +1466,7 @@ au n3
             le long de 6/C décalé 700 est 80 sud et 6/C décalé 700 est 80 sud 3400 haut; 3IJKuzIDEySdJJLwQjzX0A
     appareil AI-3-1 en AI, à 3/C décalé 100 ouest 100 sud, base 900,
             tourné 270; 2yefh6Vkft_7dO3kPwCf3q
-    appareil AI-3-2 en AI, à 7/C décalé 2700 ouest 600 nord, base 900,
+    appareil AI-3-2 en AI, à 7/C décalé 2450 ouest 600 nord, base 900,
             tourné 90; 2DBmL9fDYOhUqTmBfJxpDY
     conduit VE-3 en VE,
             le long de 5/C décalé 2000 ouest 1050 sud 2428 haut et 1/C décalé 1500 est 1050 sud 2428 haut; 0QSJ600y87MRNYourQj1uZ
@@ -1619,8 +1619,8 @@ au n4
             dessus à -50; 1eQpbdqyh6nf1AWGXQvOdu
         trémie CL-4-T1, contour 3/C décalé 609 est 950 nord, 3/C décalé 2941 est 950 nord,
                 3/D décalé 2941 est 2020 sud et 3/D décalé 609 est 2020 sud; 1HPWRiBm_GLofZrCYyrJKr
-        trémie CL-4-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2691 est 950 nord,
-                6/D décalé 2691 est 2020 sud et 6/D décalé 609 est 2020 sud; 3YTZ8_b4$yJOtqFzOl3H0Z
+        trémie CL-4-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2941 est 950 nord,
+                6/D décalé 2941 est 2020 sud et 6/D décalé 609 est 2020 sud; 3YTZ8_b4$yJOtqFzOl3H0Z
         trémie CL-4-T3, contour 4/C décalé 2740 ouest 191 sud, 4/C décalé 609 ouest 191 sud,
                 4/C décalé 609 ouest 2200 nord et 4/C décalé 2740 ouest 2200 nord; 36wfpe04iSq$tPyV72Ee75
     dalle PCS-4 en PCS, contour 1/A décalé 320 ouest 320 sud, 7/A décalé 320 est 320 sud,
@@ -1628,8 +1628,8 @@ au n4
             dessus à 0; 3LSKedFU11Jx3UDUg5nQPS
         trémie PCS-4-T1, contour 3/C décalé 300 est 500 sud, 4/C décalé 300 ouest 500 sud,
                 4/D décalé 300 ouest 100 sud et 3/D décalé 300 est 100 sud; 1CAtxK2$$4x7FGWsLURBm8
-        trémie PCS-4-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3000 est 500 sud,
-                6/D décalé 3000 est 100 sud et 6/D décalé 300 est 100 sud; 0qTFn7KC1rsCME7LMAdsFT
+        trémie PCS-4-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3250 est 500 sud,
+                6/D décalé 3250 est 100 sud et 6/D décalé 300 est 100 sud; 0qTFn7KC1rsCME7LMAdsFT
     poteau PO-4-A1 en PO, à 1/A, hauteur 3400, base -225; 11Ha5GpdFhlsOCCagNf1rj
     poteau PO-4-B1 en PO, à 1/B, hauteur 3400, base -225; 3U1T9QGIMoKcg5XJYQwSb7
     poteau PO-4-D1 en PO, à 1/D, hauteur 3400, base -225; 1HUGQmvI1MYywlxipBqar2
@@ -1710,24 +1710,24 @@ au n4
     mur RC-4-1N en RC, de 4/D décalé 300 ouest 100 sud à 3/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 3rN_7tBpbke5Cu98YLamAV
     mur RC-4-1O en RC, de 3/D décalé 300 est 100 sud à 3/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 3Nln5b846AMrH6sJr4LOIh
     mur RC-4-1M en RC, de 4/C décalé 2900 ouest 191 sud à 4/D décalé 2900 ouest 409 sud, centré sur l'axe, hauteur 3400; 1CT2e$oIAw$UUlnvP3HRbR
-    mur RC-4-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3000 est 500 sud, face extérieure sur l'axe, hauteur 3400; 3p7qc9sENuxz1rg$vePkdk
+    mur RC-4-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3250 est 500 sud, face extérieure sur l'axe, hauteur 3400; 3p7qc9sENuxz1rg$vePkdk
         porte P4-3 en P6, centrée à 1700; 1LjCCCDMW1MrOE65oHp_K2
-    mur RC-4-2E en RC, de 6/C décalé 3000 est 500 sud à 6/D décalé 3000 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2KGgIos2PFxh6lu$ppUU0e
-    mur RC-4-2N en RC, de 6/D décalé 3000 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 3$DRolKrpTOpObrwuoiRwS
+    mur RC-4-2E en RC, de 6/C décalé 3250 est 500 sud à 6/D décalé 3250 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2KGgIos2PFxh6lu$ppUU0e
+    mur RC-4-2N en RC, de 6/D décalé 3250 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 3$DRolKrpTOpObrwuoiRwS
     mur RC-4-2O en RC, de 6/D décalé 300 est 100 sud à 6/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 2FqPxrKdVTvtHdrJvaxnI0
-    escalier ES-4-1a en ES, de 3/C décalé 2394 est 950 nord à 3/D décalé 2394 est 2300 sud,
-            hauteur 1700, 10 marches; 0IgLTovKWdsts5CqmwZKiz
-    escalier ES-4-1b en ES, de 3/D décalé 1154 est 2300 sud à 3/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 3JtuRM9nWAnJdeEbAWNBjR
+    escalier ES-4-1a en ES, de 3/C décalé 2365 est 950 nord à 3/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 0IgLTovKWdsts5CqmwZKiz
+    escalier ES-4-1b en ES, de 3/D décalé 1183 est 2300 sud à 3/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 3JtuRM9nWAnJdeEbAWNBjR
     dalle PA-4-1 en CL, contour 3/D décalé 609 est 2300 sud, 3/D décalé 2939 est 2300 sud,
             3/D décalé 2939 est 409 sud et 3/D décalé 609 est 409 sud,
             dessus à 1700; 0ocLHZo5l$uETiMCMH$veG
-    escalier ES-4-2a en ES, de 6/C décalé 2144 est 950 nord à 6/D décalé 2144 est 2300 sud,
-            hauteur 1700, 10 marches; 2lPJTOFvWna8VjLC8p2Ywv
-    escalier ES-4-2b en ES, de 6/D décalé 1154 est 2300 sud à 6/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 2AJk2BG9VHIf4I0rPzCspK
-    dalle PA-4-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2689 est 2300 sud,
-            6/D décalé 2689 est 409 sud et 6/D décalé 609 est 409 sud,
+    escalier ES-4-2a en ES, de 6/C décalé 2365 est 950 nord à 6/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 2lPJTOFvWna8VjLC8p2Ywv
+    escalier ES-4-2b en ES, de 6/D décalé 1183 est 2300 sud à 6/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 2AJk2BG9VHIf4I0rPzCspK
+    dalle PA-4-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2939 est 2300 sud,
+            6/D décalé 2939 est 409 sud et 6/D décalé 609 est 409 sud,
             dessus à 1700; 383degaTWQ_OnOR8aWhy_G
     # Les gicleurs : la conduite passe sous les poutres, les antennes entre elles, sous le CLT.
     tuyau GP-4 en G65, le long de 6/C décalé 500 ouest 1000 sud 2578 haut,
@@ -1861,7 +1861,7 @@ au n4
             le long de 6/C décalé 700 est 80 sud et 6/C décalé 700 est 80 sud 3400 haut; 2LXr3MvvalRd0HvpuwZANU
     appareil AI-4-1 en AI, à 3/C décalé 100 ouest 100 sud, base 900,
             tourné 270; 1hr34rbvt58nqJH373ymHh
-    appareil AI-4-2 en AI, à 7/C décalé 2700 ouest 600 nord, base 900,
+    appareil AI-4-2 en AI, à 7/C décalé 2450 ouest 600 nord, base 900,
             tourné 90; 0S_yhTFJZ5iX56L9sOjQ9G
     conduit VE-4 en VE,
             le long de 5/C décalé 2000 ouest 1050 sud 2428 haut et 1/C décalé 1500 est 1050 sud 2428 haut; 35Waj7yXcScgva9o7R6xmC
@@ -2014,8 +2014,8 @@ au n5
             dessus à -50; 0IvLvWswPUFzlw4lShV2hd
         trémie CL-5-T1, contour 3/C décalé 609 est 950 nord, 3/C décalé 2941 est 950 nord,
                 3/D décalé 2941 est 2020 sud et 3/D décalé 609 est 2020 sud; 1xYRq1VQYrH_wnrZQyiuVb
-        trémie CL-5-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2691 est 950 nord,
-                6/D décalé 2691 est 2020 sud et 6/D décalé 609 est 2020 sud; 2vvxGVVWpsJ4vlYzjnvGuK
+        trémie CL-5-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2941 est 950 nord,
+                6/D décalé 2941 est 2020 sud et 6/D décalé 609 est 2020 sud; 2vvxGVVWpsJ4vlYzjnvGuK
         trémie CL-5-T3, contour 4/C décalé 2740 ouest 191 sud, 4/C décalé 609 ouest 191 sud,
                 4/C décalé 609 ouest 2200 nord et 4/C décalé 2740 ouest 2200 nord; 06WC03yl7CwnnOx4xmntj2
     dalle PCS-5 en PCS, contour 1/A décalé 320 ouest 320 sud, 7/A décalé 320 est 320 sud,
@@ -2023,8 +2023,8 @@ au n5
             dessus à 0; 31R77nLTwLuodZm5zGxvKA
         trémie PCS-5-T1, contour 3/C décalé 300 est 500 sud, 4/C décalé 300 ouest 500 sud,
                 4/D décalé 300 ouest 100 sud et 3/D décalé 300 est 100 sud; 01Vr1mfebBP2n9$zXZq4$3
-        trémie PCS-5-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3000 est 500 sud,
-                6/D décalé 3000 est 100 sud et 6/D décalé 300 est 100 sud; 3Y2wh$kcg9zDth7AwtQc$X
+        trémie PCS-5-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3250 est 500 sud,
+                6/D décalé 3250 est 100 sud et 6/D décalé 300 est 100 sud; 3Y2wh$kcg9zDth7AwtQc$X
     poteau PO-5-A1 en PO, à 1/A, hauteur 3400, base -225; 0SZbROtf$uTH2q$DSzClWP
     poteau PO-5-B1 en PO, à 1/B, hauteur 3400, base -225; 3_MGBH8K4DbDdDfflhs$NS
     poteau PO-5-D1 en PO, à 1/D, hauteur 3400, base -225; 32$Fbu5$wdwOCk_6MlQ47I
@@ -2105,24 +2105,24 @@ au n5
     mur RC-5-1N en RC, de 4/D décalé 300 ouest 100 sud à 3/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 0BbP8mYdV$_WNdiD5rxeqz
     mur RC-5-1O en RC, de 3/D décalé 300 est 100 sud à 3/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 0FhKHspq9LMYx8aDhLv$n0
     mur RC-5-1M en RC, de 4/C décalé 2900 ouest 191 sud à 4/D décalé 2900 ouest 409 sud, centré sur l'axe, hauteur 3400; 2MhjnrY6fNesjCzxwMTOlN
-    mur RC-5-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3000 est 500 sud, face extérieure sur l'axe, hauteur 3400; 1_pv2ui2IQem6f3L7r6GS5
+    mur RC-5-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3250 est 500 sud, face extérieure sur l'axe, hauteur 3400; 1_pv2ui2IQem6f3L7r6GS5
         porte P5-3 en P6, centrée à 1700; 0FnVsICuLfQss1mfAVDLBe
-    mur RC-5-2E en RC, de 6/C décalé 3000 est 500 sud à 6/D décalé 3000 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2ZWUCy_0bnT6prM$fJP7qE
-    mur RC-5-2N en RC, de 6/D décalé 3000 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2XniWvs2guJmwvf1rRvTmn
+    mur RC-5-2E en RC, de 6/C décalé 3250 est 500 sud à 6/D décalé 3250 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2ZWUCy_0bnT6prM$fJP7qE
+    mur RC-5-2N en RC, de 6/D décalé 3250 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 2XniWvs2guJmwvf1rRvTmn
     mur RC-5-2O en RC, de 6/D décalé 300 est 100 sud à 6/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 27JRh2J8u5$0s5slyJCiOK
-    escalier ES-5-1a en ES, de 3/C décalé 2394 est 950 nord à 3/D décalé 2394 est 2300 sud,
-            hauteur 1700, 10 marches; 0MSoX5Z6XvyWnEnKUYaC$N
-    escalier ES-5-1b en ES, de 3/D décalé 1154 est 2300 sud à 3/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 3pX_ax7QWdswd2zkAEl89u
+    escalier ES-5-1a en ES, de 3/C décalé 2365 est 950 nord à 3/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 0MSoX5Z6XvyWnEnKUYaC$N
+    escalier ES-5-1b en ES, de 3/D décalé 1183 est 2300 sud à 3/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 3pX_ax7QWdswd2zkAEl89u
     dalle PA-5-1 en CL, contour 3/D décalé 609 est 2300 sud, 3/D décalé 2939 est 2300 sud,
             3/D décalé 2939 est 409 sud et 3/D décalé 609 est 409 sud,
             dessus à 1700; 1VzpSCsyHMC3X9nd5nTR5r
-    escalier ES-5-2a en ES, de 6/C décalé 2144 est 950 nord à 6/D décalé 2144 est 2300 sud,
-            hauteur 1700, 10 marches; 08u6JxIJRyxr$Aa8N5AQC1
-    escalier ES-5-2b en ES, de 6/D décalé 1154 est 2300 sud à 6/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 1AjJU5S0FOa5KVmKfm7Czh
-    dalle PA-5-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2689 est 2300 sud,
-            6/D décalé 2689 est 409 sud et 6/D décalé 609 est 409 sud,
+    escalier ES-5-2a en ES, de 6/C décalé 2365 est 950 nord à 6/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 08u6JxIJRyxr$Aa8N5AQC1
+    escalier ES-5-2b en ES, de 6/D décalé 1183 est 2300 sud à 6/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 1AjJU5S0FOa5KVmKfm7Czh
+    dalle PA-5-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2939 est 2300 sud,
+            6/D décalé 2939 est 409 sud et 6/D décalé 609 est 409 sud,
             dessus à 1700; 3RnmLxTyrIhZiW_VbfGLM$
     # Les gicleurs : la conduite passe sous les poutres, les antennes entre elles, sous le CLT.
     tuyau GP-5 en G65, le long de 6/C décalé 500 ouest 1000 sud 2578 haut,
@@ -2256,7 +2256,7 @@ au n5
             le long de 6/C décalé 700 est 80 sud et 6/C décalé 700 est 80 sud 3400 haut; 2WFQroPTZjdAraCosoN8Mi
     appareil AI-5-1 en AI, à 3/C décalé 100 ouest 100 sud, base 900,
             tourné 270; 2Ppf116AiDYMOSIJ9GnpIp
-    appareil AI-5-2 en AI, à 7/C décalé 2700 ouest 600 nord, base 900,
+    appareil AI-5-2 en AI, à 7/C décalé 2450 ouest 600 nord, base 900,
             tourné 90; 2Hsv5bh8_cTwG1u2dfFjWc
     conduit VE-5 en VE,
             le long de 5/C décalé 2000 ouest 1050 sud 2428 haut et 1/C décalé 1500 est 1050 sud 2428 haut; 2WJTCs7J1ZezDgqokhXSQa
@@ -2409,8 +2409,8 @@ au n6
             dessus à -50; 1lli5CJxii78uwGnscnwVX
         trémie CL-6-T1, contour 3/C décalé 609 est 950 nord, 3/C décalé 2941 est 950 nord,
                 3/D décalé 2941 est 2020 sud et 3/D décalé 609 est 2020 sud; 1mDZVVYXFgk23O$2_bt9n3
-        trémie CL-6-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2691 est 950 nord,
-                6/D décalé 2691 est 2020 sud et 6/D décalé 609 est 2020 sud; 21peNE$dmXj4O1dQtZKt7u
+        trémie CL-6-T2, contour 6/C décalé 609 est 950 nord, 6/C décalé 2941 est 950 nord,
+                6/D décalé 2941 est 2020 sud et 6/D décalé 609 est 2020 sud; 21peNE$dmXj4O1dQtZKt7u
         trémie CL-6-T3, contour 4/C décalé 2740 ouest 191 sud, 4/C décalé 609 ouest 191 sud,
                 4/C décalé 609 ouest 2200 nord et 4/C décalé 2740 ouest 2200 nord; 0nKUPn7Fr4VFUZ_RIWrxHT
     dalle PCS-6 en PCS, contour 1/A décalé 320 ouest 320 sud, 7/A décalé 320 est 320 sud,
@@ -2418,8 +2418,8 @@ au n6
             dessus à 0; 2EgQRTPtbArfjmfP6jszyO
         trémie PCS-6-T1, contour 3/C décalé 300 est 500 sud, 4/C décalé 300 ouest 500 sud,
                 4/D décalé 300 ouest 100 sud et 3/D décalé 300 est 100 sud; 3ACIY7becRrIk1mjY6HVzz
-        trémie PCS-6-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3000 est 500 sud,
-                6/D décalé 3000 est 100 sud et 6/D décalé 300 est 100 sud; 2U_EiEVHxgE66KKos5o_UI
+        trémie PCS-6-T2, contour 6/C décalé 300 est 500 sud, 6/C décalé 3250 est 500 sud,
+                6/D décalé 3250 est 100 sud et 6/D décalé 300 est 100 sud; 2U_EiEVHxgE66KKos5o_UI
     poteau PO-6-A1 en PO, à 1/A, hauteur 3400, base -225; 1BOQnRaOwwngjE3C6MK5DE
     poteau PO-6-B1 en PO, à 1/B, hauteur 3400, base -225; 085PgO7PyhHPJi5vZRc6vr
     poteau PO-6-D1 en PO, à 1/D, hauteur 3400, base -225; 2VfvxcP1kvXaUnps2TVjn0
@@ -2500,25 +2500,20 @@ au n6
     mur RC-6-1N en RC, de 4/D décalé 300 ouest 100 sud à 3/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 1zJtJEMNzgG1nBippHGyE_
     mur RC-6-1O en RC, de 3/D décalé 300 est 100 sud à 3/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 3t5V7R28dz$Sl6i2zWQOdF
     mur RC-6-1M en RC, de 4/C décalé 2900 ouest 191 sud à 4/D décalé 2900 ouest 409 sud, centré sur l'axe, hauteur 3400; 3TGx6Yd39Qj7$F3tcV5SPe
-    mur RC-6-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3000 est 500 sud, face extérieure sur l'axe, hauteur 3400; 2Lv5NzbUQnKPCojQE26__V
+    mur RC-6-2S en RC, de 6/C décalé 300 est 500 sud à 6/C décalé 3250 est 500 sud, face extérieure sur l'axe, hauteur 3400; 2Lv5NzbUQnKPCojQE26__V
         porte P6-3 en P6, centrée à 1700; 1jeYnJuYh_kkV12tBbuYQU
-    mur RC-6-2E en RC, de 6/C décalé 3000 est 500 sud à 6/D décalé 3000 est 100 sud, face extérieure sur l'axe, hauteur 3400; 0w3BNWhUa1UrdyWskWRh3V
-    mur RC-6-2N en RC, de 6/D décalé 3000 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 1ohQXZWBGemOJaj$4JSCM3
+    mur RC-6-2E en RC, de 6/C décalé 3250 est 500 sud à 6/D décalé 3250 est 100 sud, face extérieure sur l'axe, hauteur 3400; 0w3BNWhUa1UrdyWskWRh3V
+    mur RC-6-2N en RC, de 6/D décalé 3250 est 100 sud à 6/D décalé 300 est 100 sud, face extérieure sur l'axe, hauteur 3400; 1ohQXZWBGemOJaj$4JSCM3
     mur RC-6-2O en RC, de 6/D décalé 300 est 100 sud à 6/C décalé 300 est 500 sud, face extérieure sur l'axe, hauteur 3400; 1eVdczFE$AjO7VxOk9HHqU
-    escalier ES-6-1a en ES, de 3/C décalé 2394 est 950 nord à 3/D décalé 2394 est 2300 sud,
-            hauteur 1700, 10 marches; 0fW9sdCEN8sonN$nOlEALj
-    escalier ES-6-1b en ES, de 3/D décalé 1154 est 2300 sud à 3/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 0PYtpTc$UXTgjo6AZM$D7J
+    escalier ES-6-1a en ES, de 3/C décalé 2365 est 950 nord à 3/D décalé 2365 est 2300 sud,
+            hauteur 1700, 10 marches, garde-corps à gauche, main courante à droite; 0fW9sdCEN8sonN$nOlEALj
+    escalier ES-6-1b en ES, de 3/D décalé 1183 est 2300 sud à 3/C décalé 1183 est 950 nord,
+            hauteur 1700, 10 marches, base 1700, garde-corps à gauche, main courante à droite; 0PYtpTc$UXTgjo6AZM$D7J
     dalle PA-6-1 en CL, contour 3/D décalé 609 est 2300 sud, 3/D décalé 2939 est 2300 sud,
             3/D décalé 2939 est 409 sud et 3/D décalé 609 est 409 sud,
             dessus à 1700; 2vZf4chUZuRayLK67E$Uz3
-    escalier ES-6-2a en ES, de 6/C décalé 2144 est 950 nord à 6/D décalé 2144 est 2300 sud,
-            hauteur 1700, 10 marches; 0UnFSjVMK6v3u9TbMLhu2O
-    escalier ES-6-2b en ES, de 6/D décalé 1154 est 2300 sud à 6/C décalé 1154 est 950 nord,
-            hauteur 1700, 10 marches, base 1700; 0rJXzxm_MYc6_pmWn0_uKT
-    dalle PA-6-2 en CL, contour 6/D décalé 609 est 2300 sud, 6/D décalé 2689 est 2300 sud,
-            6/D décalé 2689 est 409 sud et 6/D décalé 609 est 409 sud,
-            dessus à 1700; 1ExPsetnkpD_nyj1IPmu2I
+    vitrage GC-ES-2 en GC, le long de 6/C décalé 1790 est 930 nord et 6/C décalé 2940 est 930 nord,
+            centré sur l'axe, hauteur 1070; 0AYY65wDbFyR8gCrNwBARt
     # Les gicleurs : la conduite passe sous les poutres, les antennes entre elles, sous le CLT.
     tuyau GP-6 en G65, le long de 6/C décalé 500 ouest 1000 sud 2578 haut,
             6/B décalé 500 ouest 1050 nord 2578 haut et 1/B décalé 1500 est 1050 nord 2578 haut; 1e55ipNjv87UTyHl9Z_8Z5
@@ -2651,7 +2646,7 @@ au n6
             le long de 6/C décalé 700 est 80 sud et 6/C décalé 700 est 80 sud 3400 haut; 22JRvKVg7qZRBd76IQcYT8
     appareil AI-6-1 en AI, à 3/C décalé 100 ouest 100 sud, base 900,
             tourné 270; 2Aden2n9VPee9jJ5dnVDFv
-    appareil AI-6-2 en AI, à 7/C décalé 2700 ouest 600 nord, base 900,
+    appareil AI-6-2 en AI, à 7/C décalé 2450 ouest 600 nord, base 900,
             tourné 90; 0_AU3IgxyN127WTqqCYuRn
     conduit VE-6 en VE,
             le long de 5/C décalé 2000 ouest 1050 sud 2428 haut et 1/C décalé 1500 est 1050 sud 2428 haut; 0wjS_1b1pPMQ41FmFzrSxE
@@ -2824,6 +2819,8 @@ au toiture
             dessus à 158; 0a37TOf5$5s6Go5tFCrbTL
         trémie TB-1-T1, contour 3/C décalé 300 est 500 sud, 4/C décalé 300 ouest 500 sud,
                 4/D décalé 300 ouest 100 sud et 3/D décalé 300 est 100 sud; 3Mq83K68QpahIpF52kl_Qk
+    vitrage GC-ES-1 en GC, le long de 3/C décalé 1790 est 930 nord et 3/C décalé 2940 est 930 nord,
+            centré sur l'axe, hauteur 1070, base -50; 3tTo3onxzCv9ZW1EWxLmVn
     mur RC-T-S en RC, de 3/C décalé 300 est 500 sud à 4/C décalé 300 ouest 500 sud, face extérieure sur l'axe, hauteur 2600; 2md8G1_q5WAz3yRdxARNbB
         porte P-1 en P2, centrée à 2000; 3mGZ4aM7RWV5NKGCeAkbRd
     mur RC-T-E en RC, de 4/C décalé 300 ouest 500 sud à 4/D décalé 300 ouest 100 sud, face extérieure sur l'axe, hauteur 2600; 2u8hOSd_bU2D9$HU6k42bp
