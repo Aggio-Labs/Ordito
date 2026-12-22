@@ -3,6 +3,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { after, test } from 'node:test'
 import { Box3, Mesh, Raycaster, Vector3, type Group, type Object3D } from 'three'
 import { createServer } from 'vite'
@@ -161,4 +162,19 @@ type appareil RE (Regard)
     }
     // It is cut 300 under the deepest manhole.
     assert.equal(boxOf(ground).bottom, -3300)
+})
+
+void test('the ground of an example stays light, however many pavings lie on it', async () => {
+    for (const name of ['RowHouses', 'TimberOffice']) {
+        const tree = parser.parse(await readFile(new URL(`Language/Examples/${name}.fr.vbm`, root), 'utf8'))
+        assert.ok(tree)
+        let faces = 0
+        named(geometry.build(model.read(tree).project), 'TER').traverse((part) => {
+            if (part instanceof Mesh) {
+                const { index, attributes } = (part as Mesh).geometry
+                faces += (index ?? attributes.position).count / 3
+            }
+        })
+        assert.ok(faces < 100_000, `${name}: ${faces}`)
+    }
 })

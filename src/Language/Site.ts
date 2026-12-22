@@ -37,6 +37,9 @@ const squaresAcross = 150
 /** How far under the ground the top of something may be for the ground over it to be taken away. */
 const deepestDig = 600
 
+/** The smallest part of the ground that is dug, in square millimetres: less is only a rounding. */
+const leastArea = 1
+
 /** How far from the edge of what is laid its neighbour is looked for. */
 const nudge = 5
 
@@ -368,16 +371,21 @@ function digOut(face: GroundPoint[], parts: DigPart[]): GroundPoint[][] {
         const next: GroundPoint[][] = []
         for (const piece of left) {
             let inside = piece
+            const around: GroundPoint[][] = []
             for (let index = 0; index < 3 && inside.length > 0; index++) {
                 const [kept, away] = splitBy(inside, corners[index], corners[(index + 1) % 3])
                 if (away.length > 0) {
-                    next.push(away)
+                    around.push(away)
                 }
                 inside = kept
             }
-            if (inside.length === 0) {
+            // What is beside this part stays in one piece: cut for nothing by each of the parts around
+            // it, a ground would end up in millions of faces.
+            if (areaOf(inside) < leastArea) {
+                next.push(piece)
                 continue
             }
+            next.push(...around)
             const isDug = inside.some((point) => {
                 const underside = dig.undersideAt(point)
                 return underside < point.z && underside + dig.thickness > point.z - deepestDig
@@ -417,6 +425,15 @@ function holds({ corners }: DigPart, { x, y }: Point): boolean {
         const to = corners[(index + 1) % corners.length]
         return (to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x) >= 0
     })
+}
+
+// The area of a face seen from above.
+function areaOf(face: Point[]): number {
+    const twice = face.reduce((sum, { x, y }, index) => {
+        const next = face[(index + 1) % face.length]
+        return sum + x * next.y - next.x * y
+    }, 0)
+    return Math.abs(twice) / 2
 }
 
 // Cuts a convex face along a line: what is on its left, then what is on its right.
