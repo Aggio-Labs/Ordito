@@ -43,6 +43,12 @@ Ordito is published at <https://ordito.aggiolabs.app> at each change
 of `main`: open it on any device, and add it to the home screen of a tablet or
 a phone to use it as an app.
 
+Each open pull request can be tried before it is merged, at
+<https://ordito-dev.aggiolabs.app>, which lists them. It is published again a
+few minutes after each change; the projects kept there on the device are apart
+from those of the main site. The connector of Claude has no preview: both sites
+use the one of `main`.
+
 To run it on a computer, Ordito needs [Node.js](https://nodejs.org) 22 or later.
 
 ```sh
