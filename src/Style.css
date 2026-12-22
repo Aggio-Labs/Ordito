@@ -677,12 +677,126 @@ select.button {
 }
 
 .range[hidden],
+.cut-range[hidden],
+.cut-handle[hidden],
 .stick[hidden],
 #show-all[hidden],
 #clear-looks[hidden],
 .look-settings[hidden],
 .details[hidden] {
     display: none;
+}
+
+/* The cuts: the bubble, those placed in the model, and the buttons that place them */
+.cuts {
+    grid-template-columns: minmax(0, 1fr);
+    width: 22.5rem;
+    padding-bottom: 0.6rem;
+}
+
+.cut-range {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 3.5rem;
+    gap: 0 0.6rem;
+    align-items: center;
+}
+
+.cut-list {
+    max-height: 8.5rem;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+    touch-action: pan-y;
+}
+
+.cut-list li {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding-bottom: 0.4rem;
+}
+
+.cut-list span {
+    flex: 1;
+}
+
+.cut-list .button {
+    min-height: 2.5rem;
+    padding: 0 0.6rem;
+}
+
+.cut-list .remove {
+    width: 2.5rem;
+    font-size: 1.25rem;
+}
+
+.cut-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.cut-buttons .button {
+    padding: 0 0.4rem;
+}
+
+.cut-buttons .button[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent);
+}
+
+/* The handles of the cuts, laid over their places in the model; the arrow says which way each goes */
+.cut-handle {
+    --way: 0rad;
+
+    position: absolute;
+    top: -1.375rem;
+    left: -1.375rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #fff;
+    cursor: grab;
+    background: rgb(47 107 255 / 85%);
+    touch-action: none;
+}
+
+.cut-handle::before {
+    content: "↔";
+    rotate: var(--way);
+}
+
+.cut-handle.whole::before {
+    content: "✥";
+}
+
+/* A face of the box one sees from behind */
+.cut-handle.behind {
+    z-index: 0;
+    opacity: 0.5;
+}
+
+/* The number of a plane, as in the list */
+.cut-handle[data-number]::after {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    min-width: 1.2rem;
+    border-radius: 0.6rem;
+    font-size: 0.75rem;
+    line-height: 1.2rem;
+    color: #fff;
+    content: attr(data-number);
+    background: #16191f;
 }
 
 /* The dot under a finger that moves the camera or turns it */

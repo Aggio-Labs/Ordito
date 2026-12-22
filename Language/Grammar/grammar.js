@@ -49,6 +49,9 @@ const points = ($) =>
 export default grammar({
     name: 'vbm',
 
+    // After `sous V-1`, a comma goes on with the list of the slopes or with the rest of the line.
+    conflicts: ($) => [[$.top], [$.standing]],
+
     // Spaces part the words; the line ends are part of the grammar. A comment runs from # to the
     // end of its line.
     extras: ($) => [/[ \t]+/, $.comment],
@@ -215,22 +218,32 @@ export default grammar({
                 optional(seq(',', $.studs)),
             ),
 
-        // A framed layer: the thickness of the studs of a wall, the joists of a slab, the trusses of a
-        // roof, or the furring of a wall or a slab, and the step between them.
+        // A framed layer: the thickness of the studs of a wall, the joists of a slab, the trusses or
+        // the rafters of a roof, or the furring of a wall or a slab, and the step between them.
         studs: ($) =>
             seq(
-                words(['montants', 'studs'], ['solives', 'joists'], ['fermes', 'trusses'], ['fourrures', 'furring']),
+                words(
+                    ['montants', 'studs'],
+                    ['solives', 'joists'],
+                    ['fermes', 'trusses'],
+                    ['chevrons', 'rafters'],
+                    ['fourrures', 'furring'],
+                ),
                 field('width', $.length),
                 word('aux', 'every'),
                 field('spacing', $.length),
             ),
 
-        // What fills the room between the studs or the joists of the layer above it.
+        // What fills the room between the studs, the joists or the rafters of the layer above it.
         between: ($) =>
             seq(
                 field(
                     'kind',
-                    words(['entre les montants', 'between the studs'], ['entre les solives', 'between the joists']),
+                    words(
+                        ['entre les montants', 'between the studs'],
+                        ['entre les solives', 'between the joists'],
+                        ['entre les chevrons', 'between the rafters'],
+                    ),
                 ),
                 ',',
                 field('role', $.role),
@@ -391,7 +404,7 @@ export default grammar({
                 ',',
                 optional(seq(field('justify', $.justify), ',')),
                 field('top', $.top),
-                optional(seq(',', $.base)),
+                optional(seq(',', choice($.base, $.standing))),
                 optional(seq(',', $.ifc_class)),
                 optional($.guid),
             ),
@@ -419,6 +432,8 @@ export default grammar({
                     field('level', $.identifier),
                 ),
                 seq(word('hauteur', 'height'), field('height', $.length)),
+                // Up to the underside of the slopes of the roof it goes under.
+                seq(word('sous', 'under'), field('under', list($.identifier))),
             ),
 
         opening: ($) =>
@@ -471,6 +486,7 @@ export default grammar({
             words(
                 ['vitrage', 'glazing'],
                 ['dalle', 'slab'],
+                ['versant', 'slope'],
                 ['parapet', 'parapet'],
                 ['poteau', 'column'],
                 ['poutre', 'beam'],
@@ -509,6 +525,8 @@ export default grammar({
                 $.species,
                 $.size,
                 $.joists,
+                $.descent,
+                $.foot,
                 $.every,
                 $.ifc_class,
             ),
@@ -524,6 +542,19 @@ export default grammar({
 
         _grid_name: ($) => choice($.identifier, alias($.number, $.identifier)),
 
+        // How steep a slope of a roof is, and towards which side it goes down.
+        descent: ($) =>
+            seq(
+                word('pente', 'pitch'),
+                field('pitch', $.slope),
+                // `vers le nord`, but `vers l'est`.
+                choice(word('vers le', 'down to the'), "vers l'"),
+                field('towards', words(['nord', 'north'], ['sud', 'south'], ['est', 'east'], ['ouest', 'west'])),
+            ),
+
+        // The elevation of the underside of a slope at its lowest edge.
+        foot: ($) => seq(word('pied à', 'foot at'), $.length),
+
         // The step between the pieces laid along a path.
         every: ($) => seq(word('aux', 'every'), $.length),
 
@@ -534,6 +565,9 @@ export default grammar({
         place: ($) => seq(word('à', 'at'), $.point),
 
         base: ($) => seq('base', $.length),
+
+        // The slopes of a roof a wall stands on.
+        standing: ($) => seq(word('base sur', 'base on'), field('on', list($.identifier))),
 
         raised: ($) => seq(word('dessus à', 'top at'), $.length),
 

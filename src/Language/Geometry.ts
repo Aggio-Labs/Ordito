@@ -11,6 +11,7 @@ import {
     pointOf,
     thicknessOf,
     wallHeight,
+    wallTops,
     type Layer,
     type Millimetres,
     type ObjectType,
@@ -20,10 +21,12 @@ import {
     type Project,
     type Roof,
     type Wall,
+    type WallTop,
 } from './Model'
 import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
 import { buildReferences } from './References'
 import { buildRoof } from './Roofs'
+import { addUnderSlopes } from './Slopes'
 import { box, frameOf, Pieces, slopedBox, type Range } from './Shapes'
 
 /** What a 3D object stands for, kept in its `userData.item`. */
@@ -73,6 +76,12 @@ export interface Hole extends FramedHole {
     type: ObjectType
 }
 
+/** A layer of a wall and its two faces, across the wall. */
+export interface Slice {
+    layer?: Layer
+    across: Range
+}
+
 /** Where a wall is, and how it is made: its layers across it, its holes, the way its ends are cut. */
 export interface WallLayout {
     from: Point
@@ -85,10 +94,12 @@ export interface WallLayout {
     /** Its two faces across its path, the exterior one last. */
     across: Range
     /** Its layers, from the exterior face inwards; one solid when its type has none. */
-    slices: { layer?: Layer; across: Range }[]
+    slices: Slice[]
     holes: Hole[]
     /** How far each end moves along the wall for a step across it. */
     corners: [number, number]
+    /** Its top, part by part, when it goes up to slopes of a roof or stands on some. */
+    tops: WallTop[]
 }
 
 /**
@@ -113,7 +124,7 @@ export function layOutWall(project: Project, wall: Wall): WallLayout | undefined
     const type = project.types.find((candidate) => candidate.name === wall.type)
     const across = acrossOf(wall.justify, thicknessOf(type), depthToStructure(type))
 
-    const slices: WallLayout['slices'] = []
+    const slices: Slice[] = []
     let outer = across[1]
     for (const layer of type?.layers ?? []) {
         if (layer.thickness > 0) {
@@ -143,7 +154,8 @@ export function layOutWall(project: Project, wall: Wall): WallLayout | undefined
         })
         .sort((a, b) => a.along[0] - b.along[0])
     const [elevation, corners] = [level.elevation + wall.base, cornersOf(project, wall)]
-    return { from, to, elevation, length, height, type, across, slices, holes, corners }
+    const tops = wallTops(project, wall)
+    return { from, to, elevation, length, height, type, across, slices, holes, corners, tops }
 }
 
 /**
@@ -158,9 +170,13 @@ export function buildWall(project: Project, palette: Palette, wall: Wall): THREE
     if (!layout) {
         return undefined
     }
-    const { length, height, type, across, slices, holes, corners } = layout
+    const { length, height, type, across, slices, holes, corners, tops } = layout
     const frame = frameOf(layout.from, layout.to, layout.elevation)
     const pieces = new Pieces()
+    if (tops.length > 0) {
+        addUnderSlopes(pieces, palette, { ...layout, frame })
+        return finishWall(pieces, wall, palette, frame, holes, across)
+    }
     const face: Panel = { along: [0, length], up: [0, height] }
     for (const { layer, across: slice } of slices) {
         const put = (panels: Panel[], part: Layer | undefined, slopes: [number, number], isEnclosed = false): void => {
@@ -187,6 +203,18 @@ export function buildWall(project: Project, palette: Palette, wall: Wall): THREE
         }
     }
 
+    return finishWall(pieces, wall, palette, frame, holes, across)
+}
+
+/** Puts the pieces of a wall together, with what fills its openings. */
+function finishWall(
+    pieces: Pieces,
+    wall: Wall,
+    palette: Palette,
+    frame: THREE.Matrix4,
+    holes: Hole[],
+    across: Range,
+): THREE.Object3D {
     const fillings = holes.flatMap((hole) => buildFilling(palette, wall, frame, hole, across))
     const object = pieces.build(wall.name)
     object.userData.item = { kind: 'wall', wall } satisfies Item
@@ -218,7 +246,9 @@ function cornersOf(project: Project, wall: Wall): [number, number] {
                 other.justify === wall.justify &&
                 other.base === wall.base &&
                 thickness(other) === thickness(wall) &&
-                wallHeight(project, other) === wallHeight(project, wall)
+                (other.under.length > 0 ||
+                    wall.under.length > 0 ||
+                    wallHeight(project, other) === wallHeight(project, wall))
             return other !== wall && other.level === wall.level && touches && isLike
                 ? [[ends[0]!, ends[1]!, other]]
                 : []

@@ -16,6 +16,7 @@ export interface IfcClass {
 export const classes: Record<ObjectKind, IfcClass> = {
     glazing: { name: 'IfcCurtainWall', predefined: 'NOTDEFINED' },
     slab: { name: 'IfcSlab', predefined: 'NOTDEFINED' },
+    slope: { name: 'IfcSlab', predefined: 'ROOF' },
     parapet: { name: 'IfcRailing', predefined: 'GUARDRAIL' },
     column: { name: 'IfcColumn', predefined: 'COLUMN' },
     beam: { name: 'IfcBeam', predefined: 'BEAM' },

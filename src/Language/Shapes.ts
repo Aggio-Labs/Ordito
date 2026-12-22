@@ -159,19 +159,34 @@ export function box(frame: THREE.Matrix4, along: Range, across: Range, up: Range
  */
 export function push(points: THREE.Vector3[], by: THREE.Vector3): THREE.BufferGeometry {
     const far = points.map((point) => point.clone().add(by))
-    const positions: number[] = []
-    const face = (...corners: THREE.Vector3[]): void => corners.forEach(({ x, y, z }) => positions.push(x, y, z))
-    for (let index = 0; index < points.length; index++) {
-        const next = (index + 1) % points.length
-        face(points[index], points[next], far[next])
-        face(points[index], far[next], far[index])
-        if (index > 0 && next > 0) {
-            face(points[0], points[next], points[index])
-            face(far[0], far[index], far[next])
+    const corners = points.map((_, index) => index)
+    return join(
+        [points],
+        [far],
+        corners.slice(2).map((corner) => [0, corner - 1, corner]),
+    )
+}
+
+/**
+ * A solid between two flat shapes, each point of one joined to that of the other: a layer of a wall
+ * under a slope, whose ends may be cut at an angle.
+ *
+ * @param rings - The points around the first shape, then around each of its holes, the other way round.
+ * @param far - Those of the other shape, in the same order.
+ * @param faces - The triangles that fill the shape, by the places of their points in all the rings, turning as the
+ * first ring does.
+ */
+export function join(rings: THREE.Vector3[][], far: THREE.Vector3[][], faces: number[][]): THREE.BufferGeometry {
+    const [near, across] = [rings.flat(), far.flat()]
+    const points = faces.flatMap(([a, b, c]) => [near[a], near[c], near[b], across[a], across[b], across[c]])
+    for (const [ring, one] of rings.entries()) {
+        const other = far[ring]
+        for (let index = 0; index < one.length; index++) {
+            const next = (index + 1) % one.length
+            points.push(one[index], one[next], other[next], one[index], other[next], other[index])
         }
     }
-    const geometry = new THREE.BufferGeometry()
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    const geometry = new THREE.BufferGeometry().setFromPoints(points)
     geometry.computeVertexNormals()
     return geometry
 }

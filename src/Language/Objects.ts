@@ -10,6 +10,8 @@ import { cutColourOf, finishOf, type Palette } from './Materials'
 import {
     pointOf,
     thicknessOf,
+    undersideOf,
+    uprightOf,
     type Justify,
     type Layer,
     type Look,
@@ -23,7 +25,19 @@ import {
 } from './Model'
 import { randomFrom } from './Random'
 import { addRun } from './Runs'
-import { box, frameOf, isInside, parapetProfile, Pieces, push, raise, sweep, toScene, type Range } from './Shapes'
+import {
+    box,
+    frameOf,
+    isInside,
+    parapetProfile,
+    Pieces,
+    push,
+    raise,
+    sweep,
+    toScene,
+    withTextureInMetres,
+    type Range,
+} from './Shapes'
 import { buildRock, buildTrees, buildWaterfall, Ground, type Planting } from './Site'
 
 /** The size of the bars of a window when its type gives none. */
@@ -151,6 +165,18 @@ function buildObject(drawing: Drawing, object: PlacedObject): THREE.Object3D | u
     switch (object.kind) {
         case 'slab':
             return outline && type && buildSlab(drawing, object, type, outline, raised)
+        case 'slope': {
+            const type = drawing.types.get(`roof ${object.type}`)
+            const underside = undersideOf(project, object)
+            if (!type || !underside || !object.descent) {
+                return undefined
+            }
+            // Laid flat, as thick as it is measured upright, then tilted.
+            const upright = uprightOf(object.descent.pitch)
+            const flat = buildSlab(drawing, object, type, underside.outline, thicknessOf(type) * upright, upright)
+            tilt(flat, underside.elevationAt)
+            return flat
+        }
         case 'mass':
             if (!outline || top === undefined || top <= base) {
                 return undefined
@@ -302,13 +328,15 @@ function groundAt(drawing: Drawing, at: Point): Millimetres | undefined {
     return undefined
 }
 
-// A slab, one piece a layer from the top down, with its holes; only its thickest layer is rounded.
+// A slab, one piece a layer from the top down, with its holes; only its thickest layer is rounded. Its
+// layers are stretched when it is then tilted, to keep their thickness across the slope.
 function buildSlab(
     drawing: Drawing,
     object: PlacedObject,
     type: ObjectType,
     outline: Point[],
     top: Millimetres,
+    stretch = 1,
 ): THREE.Object3D {
     const pieces = new Pieces()
     const holes = object.voids.flatMap((hole) => {
@@ -319,36 +347,59 @@ function buildSlab(
     const thickest = Math.max(...type.layers.map((layer) => layer.thickness))
     let under = top
     for (const layer of layers) {
-        const thickness = layer?.thickness ?? thicknessOf(type)
+        const isThickest = !layer || layer.thickness === thickest
+        const thickness = (layer?.thickness ?? thicknessOf(type)) * stretch
         const name = layer?.material ?? type.material
         const material = drawing.palette.get(name, 'concrete', 0xd9c9a8, cutColourOf(layer))
-        if (layer?.studs && object.joists) {
-            // Seen from below when nothing is under them, or from above when nothing covers them.
-            const isEnclosed = layer !== layers[0] && layer !== layers[layers.length - 1]
-            addJoists(drawing, pieces, layer, object.joists, outline, holes, [under - thickness, under], isEnclosed)
+        const alongX = joistsAlongX(drawing.project, object)
+        if (layer?.studs && alongX !== undefined) {
+            // Seen from below when nothing is under them, or from above when nothing covers them; the
+            // rafters of a slope show at its edges.
+            const isEnclosed = !object.descent && layer !== layers[0] && layer !== layers[layers.length - 1]
+            addJoists(drawing, pieces, layer, alongX, outline, holes, [under - thickness, under], isEnclosed)
             under -= thickness
             continue
         }
-        const rounding = !layer || thickness === thickest ? (type.rounding ?? 0) : 0
+        const rounding = isThickest ? (type.rounding ?? 0) : 0
         pieces.add(raise(outline, holes, [under - thickness, under], rounding), material, layer)
         under -= thickness
     }
     return pieces.build(object.name)
 }
 
-// The joists of a layer of a slab, and what is between them.
+// Whether the joists of a slab run east-west, as from one x grid towards another, or north-south; the
+// rafters of a slope run down it. Undefined when it does not say.
+function joistsAlongX(project: Project, { joists, descent }: PlacedObject): boolean | undefined {
+    if (descent) {
+        return descent.towards === 'east' || descent.towards === 'west'
+    }
+    return joists && project.grids.find((grid) => grid.name === joists[0])?.axis === 'x'
+}
+
+// Tilts a flat slab: each of its points rises to the elevation of the slope over its place.
+function tilt(slab: THREE.Object3D, elevationAt: (point: Point) => Millimetres): void {
+    for (const part of slab.children as THREE.Mesh[]) {
+        const position = part.geometry.getAttribute('position')
+        for (let index = 0; index < position.count; index++) {
+            const place = { x: position.getX(index) * 1000, y: -position.getZ(index) * 1000 }
+            position.setY(index, position.getY(index) + elevationAt(place) / 1000)
+        }
+        part.geometry.computeVertexNormals()
+        withTextureInMetres(part.geometry)
+    }
+}
+
+// The joists of a layer of a slab, or the rafters of a slope, and what is between them.
 function addJoists(
     drawing: Drawing,
     pieces: Pieces,
     layer: Layer,
-    [from]: [string, string],
+    alongX: boolean,
     outline: Point[],
     holes: Point[][],
     up: Range,
     isEnclosed: boolean,
 ): void {
-    // From one x grid towards another they run east-west, from one y grid to another north-south.
-    const alongX = drawing.project.grids.find((grid) => grid.name === from)?.axis === 'x'
     const turn = (points: Point[]): Point[] => (alongX ? points : points.map(({ x, y }) => ({ x: y, y: x })))
     const { joists, between } = layJoists(turn(outline), holes.map(turn), layer.studs!)
     const plan = new THREE.Matrix4()

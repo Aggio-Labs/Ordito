@@ -307,3 +307,55 @@ type device PR (Outlet)
         (number))))
   (made_of
     (identifier)))
+
+================================================================================
+A roof type with its rafters and what is between them, in French and in English
+================================================================================
+
+type toit TC (Versant à chevrons)
+    couches, de haut en bas
+        286 structure (Chevrons), chevrons 38 aux 600
+            entre les chevrons, isolation (Cellulose)
+
+type roof TD (Slope on rafters)
+    layers, from the top down
+        286 structure (Rafters), rafters 38 every 600
+            between the rafters, insulation (Cellulose)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (between
+    (role)
+    (text))
+  (type
+    (identifier)
+    (text))
+  (layers)
+  (layer
+    (length
+      (number))
+    (role)
+    (text)
+    (studs
+      (length
+        (number))
+      (length
+        (number))))
+  (between
+    (role)
+    (text)))
