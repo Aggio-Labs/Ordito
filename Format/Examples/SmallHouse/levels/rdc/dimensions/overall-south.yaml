@@ -1,4 +1,0 @@
-id: overall-south
-class: dimension
-between: [ext-west.left, ext-east.left]
-line: { at: A/1, dy: -1500mm }
