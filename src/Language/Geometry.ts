@@ -1,6 +1,6 @@
 // Language/Geometry.ts - works out the 3D geometry of a project of Voice Building Modeling: its
 // walls, layer by layer, with the holes of their openings, its doors and windows, its roofs, its other objects
-// (Objects.ts) and its grid lines
+// (Objects.ts), its grid lines and its levels (References.ts)
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
@@ -20,6 +20,7 @@ import {
     type Wall,
 } from './Model'
 import { acrossOf, addGlass, buildObjects, usualFrame } from './Objects'
+import { buildReferences } from './References'
 import { box, frameOf, Pieces, slopedBox, toScene, type Range } from './Shapes'
 
 /** What a 3D object stands for, kept in its `userData.item`. */
@@ -29,21 +30,19 @@ export type Item =
     | { kind: 'roof'; roof: Roof }
     | { kind: 'object'; object: PlacedObject }
 
-/** The material of the roofs and of the grid lines, made once. */
-const materials = {
-    roof: new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8 }),
-    grid: new THREE.LineDashedMaterial({ color: 0x0f766e, dashSize: 0.4, gapSize: 0.25 }),
-}
+/** The material of the roofs, made once. */
+const roofMaterial = new THREE.MeshStandardMaterial({ color: 0x6b4f43, roughness: 0.8 })
 
 /** The thickness of a door leaf, in millimetres. */
 const leafThickness = 45
 
 /**
  * Builds the 3D objects of a project: one object a wall, opening, roof and placed object, named
- * after it, and the grid lines; what cannot be worked out (an unknown grid or type) is left out.
+ * after it, the grid lines and the levels; what cannot be worked out (an unknown grid or type) is left out.
  * The object of an element holds what it stands for in `userData.item` (an Item), a part of a wall
- * or a slab its layer in `userData.layer`, a door that swings on its hinge `userData.door`, and
- * what the visitor goes through `userData.isPassable`.
+ * or a slab its layer in `userData.layer`, a door that swings on its hinge `userData.door`, what
+ * the visitor goes through `userData.isPassable`, and what Display.ts draws in lines of its own
+ * way `userData.isGround` or `userData.isRound`.
  *
  * @param project - The project read from its text.
  */
@@ -64,10 +63,7 @@ export function build(project: Project): THREE.Group {
         }
     }
     buildObjects(project, palette).forEach((object) => group.add(object))
-    // The ground of a site would hide the grid lines in places, and leave them in the air in others.
-    if (!project.objects.some((object) => object.kind === 'terrain')) {
-        group.add(buildGrids(project))
-    }
+    buildReferences(project).forEach((object) => group.add(object))
     return group
 }
 
@@ -301,7 +297,7 @@ function buildRoof(project: Project, roof: Roof): THREE.Object3D | undefined {
             at(lengthStart, edge, eave),
         ]
         const bottom = top.map((point) => point.clone().add(new THREE.Vector3(0, -depth / 1000, 0)))
-        object.add(new THREE.Mesh(slab(top, bottom), materials.roof))
+        object.add(new THREE.Mesh(slab(top, bottom), roofMaterial))
     }
     return object
 }
@@ -332,30 +328,4 @@ function slab(top: THREE.Vector3[], bottom: THREE.Vector3[]): THREE.BufferGeomet
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
     geometry.computeVertexNormals()
     return geometry
-}
-
-/** The grid lines, dashed on the ground, a little past the others. */
-function buildGrids(project: Project): THREE.Object3D {
-    const object = new THREE.Group()
-    object.name = 'grids'
-    const xs = project.grids.filter((grid) => grid.axis === 'x').map((grid) => grid.at)
-    const ys = project.grids.filter((grid) => grid.axis === 'y').map((grid) => grid.at)
-    if (xs.length === 0 || ys.length === 0) {
-        return object
-    }
-    const margin = 1500
-    const [west, east] = [Math.min(...xs) - margin, Math.max(...xs) + margin]
-    const [south, north] = [Math.min(...ys) - margin, Math.max(...ys) + margin]
-    const lowest = Math.min(0, ...project.levels.map((level) => level.elevation))
-    for (const grid of project.grids) {
-        const ends =
-            grid.axis === 'x'
-                ? [toScene(grid.at, south, lowest), toScene(grid.at, north, lowest)]
-                : [toScene(west, grid.at, lowest), toScene(east, grid.at, lowest)]
-        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ends), materials.grid)
-        line.computeLineDistances()
-        line.name = grid.name
-        object.add(line)
-    }
-    return object
 }
