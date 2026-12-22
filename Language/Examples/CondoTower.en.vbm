@@ -187,8 +187,8 @@ type column PR (Round column of the lobby)
     material: beton-pale
 
 type stair ES (Concrete stair)
-    geometry: width 1100, thickness 60, stringers 80
-    material: beton
+    geometry: width 1100, thickness 60, cut stringers 550, guard 920 of acier
+    material: beton and beton
 
 type glazing MR (Curtain wall)
     geometry: module 1450 x 3000, frame 65
@@ -373,19 +373,19 @@ on ss1
     column PO-SS1-12 of PC, at 2/B, height 3170; 2Otc5o6nnwUxv4ShwUt3xY
     column PO-SS1-13 of PC, at 8/B, height 3170; 0Hi8xf$1j5FHeEPHChXNSv
     column PO-SS1-14 of PC, at 9/B, height 3170; 1g02dgmThXZtqVYzLIv6_Y
-    stair ES-SS1-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 1730 south,
-            height 1700, 9 steps; 3LScWJfcEDEZhrHe$4dGcO
-    stair ES-SS1-1b of ES, from 4/D offset 640 west 1730 south to 4/C offset 640 west 1350 north,
-            height 1700, 9 steps, base 1700; 0mMZZaKxCVI1PbYSqtpYTo
-    slab PA-SS1-1 of BC, outline 3/D offset 310 east 1730 south, 4/D offset 130 west 1730 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-SS1-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 1730 south,
+            height 1700, 10 steps, guard on the right, handrail on the left; 3LScWJfcEDEZhrHe$4dGcO
+    stair ES-SS1-1b of ES, from 4/D offset 680 west 1730 south to 4/C offset 680 west 1350 north,
+            height 1700, 10 steps, base 1700, guard on the right, handrail on the left; 0mMZZaKxCVI1PbYSqtpYTo
+    slab PA-SS1-1 of BC, outline 3/D offset 260 east 1730 south, 4/D offset 130 west 1730 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1700; 0rpmCIqp79qV1et_ZI0PvO
-    stair ES-SS1-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 1730 south,
-            height 1700, 9 steps; 1kPDyyo3yfe4LILZYE8_UD
-    stair ES-SS1-2b of ES, from 6/D offset 640 east 1730 south to 6/C offset 640 east 1350 north,
-            height 1700, 9 steps, base 1700; 2f7Y5LtveScUhY_IqeTYdE
-    slab PA-SS1-2 of BC, outline 6/D offset 80 east 1730 south, 7/D offset 360 west 1730 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-SS1-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 1730 south,
+            height 1700, 10 steps, guard on the left, handrail on the right; 1kPDyyo3yfe4LILZYE8_UD
+    stair ES-SS1-2b of ES, from 6/D offset 682 east 1730 south to 6/C offset 682 east 1350 north,
+            height 1700, 10 steps, base 1700, guard on the left, handrail on the right; 2f7Y5LtveScUhY_IqeTYdE
+    slab PA-SS1-2 of BC, outline 6/D offset 80 east 1730 south, 7/D offset 260 west 1730 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1700; 2xsDXaHvgwvlLF9b$rb1ob
     slab DS-1 of DS, outline 1/A offset 95 west 95 south, 9/A offset 95 east 95 south,
             9/E offset 95 east 95 north and 1/E offset 95 west 95 north,
@@ -530,20 +530,38 @@ on rdc
     column PO-RDC-12 of PC, at 2/B, height 4270; 07LKcuFeYfXuLrsNOkeUKt
     column PO-RDC-13 of PC, at 8/B, height 4270; 0QcM1vmknZ_TYSphIPZgHj
     column PO-RDC-14 of PC, at 9/B, height 4270; 2jCsVU3wzvjJlP6rs1YNNG
-    stair ES-RDC-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 1730 south,
-            height 2250, 12 steps; 1pfj_AMu6jqaWdmDbVhwzw
-    stair ES-RDC-1b of ES, from 4/D offset 640 west 1730 south to 4/C offset 640 west 1350 north,
-            height 2250, 12 steps, base 2250; 1HYrI3AtRtEFtJ0DDJ0E$w
-    slab PA-RDC-1 of BC, outline 3/D offset 310 east 1730 south, 4/D offset 130 west 1730 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
-            top at 2250; 0TSsNTdvTb$Un8eqbenuCj
-    stair ES-RDC-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 1730 south,
-            height 2250, 12 steps; 0Cp50Q4D3W7xY0ME19mZJB
-    stair ES-RDC-2b of ES, from 6/D offset 640 east 1730 south to 6/C offset 640 east 1350 north,
-            height 2250, 12 steps, base 2250; 3w8vckhOC5B$SZmlmP83PL
-    slab PA-RDC-2 of BC, outline 6/D offset 80 east 1730 south, 7/D offset 360 west 1730 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
-            top at 2250; 3B1V24ErOWc$0EXEdgwdmj
+    stair ES-RDC-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2290 south,
+            height 1200, 8 steps, guard on the right, handrail on the left; 1pfj_AMu6jqaWdmDbVhwzw
+    stair ES-RDC-1b of ES, from 4/D offset 680 west 2290 south to 4/C offset 680 west 1350 north,
+            height 1200, 8 steps, base 1200, guard on the right, handrail on the left; 1HYrI3AtRtEFtJ0DDJ0E$w
+    slab PA-RDC-1 of BC, outline 3/D offset 260 east 2290 south, 4/D offset 130 west 2290 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
+            top at 1200; 0TSsNTdvTb$Un8eqbenuCj
+    slab PA-RDC-1b of BC, outline 3/C offset 260 east 260 north, 4/C offset 130 west 260 north,
+            4/C offset 130 west 1350 north and 3/C offset 260 east 1350 north, top at 2400; 10Uwhwbu1DXPeSXfDe6mUL
+    stair ES-RDC-1c of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2570 south,
+            height 1050, 7 steps, base 2400, guard on the right, handrail on the left; 0HOgm$SOj1dxjB9JCMvTHm
+    stair ES-RDC-1d of ES, from 4/D offset 680 west 2570 south to 4/C offset 680 west 1350 north,
+            height 1050, 7 steps, base 3450, guard on the right, handrail on the left; 3xQw33w_50EvVSN2rR6mHM
+    slab PA-RDC-1c of BC, outline 3/D offset 260 east 2570 south, 4/D offset 130 west 2570 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
+            top at 3450; 2fuG6oW3H6ieqrBmNVeuv5
+    stair ES-RDC-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2290 south,
+            height 1200, 8 steps, guard on the left, handrail on the right; 0Cp50Q4D3W7xY0ME19mZJB
+    stair ES-RDC-2b of ES, from 6/D offset 682 east 2290 south to 6/C offset 682 east 1350 north,
+            height 1200, 8 steps, base 1200, guard on the left, handrail on the right; 3w8vckhOC5B$SZmlmP83PL
+    slab PA-RDC-2 of BC, outline 6/D offset 80 east 2290 south, 7/D offset 260 west 2290 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
+            top at 1200; 3B1V24ErOWc$0EXEdgwdmj
+    slab PA-RDC-2b of BC, outline 6/C offset 130 east 260 north, 7/C offset 260 west 260 north,
+            7/C offset 260 west 1350 north and 6/C offset 130 east 1350 north, top at 2400; 2kULUwxQj2GPpPSpKk$OY1
+    stair ES-RDC-2c of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2570 south,
+            height 1050, 7 steps, base 2400, guard on the left, handrail on the right; 0h5ZFAGL50XxJGEZgl4S_Z
+    stair ES-RDC-2d of ES, from 6/D offset 682 east 2570 south to 6/C offset 682 east 1350 north,
+            height 1050, 7 steps, base 3450, guard on the left, handrail on the right; 2e$O$dXzD70Qn6kfM4Dnyp
+    slab PA-RDC-2c of BC, outline 6/D offset 80 east 2570 south, 7/D offset 260 west 2570 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
+            top at 3450; 1TP0WlLln4jOaaA9UCdh1m
     glazing VH-S1 of VH, along 4/A offset 400 east 340 south,
             1/A offset 340 west 340 south and 1/C offset 340 west 1100 north, centred on the axis,
             height 4270; 0EC4NQgfd_ic20nR1cMoqH
@@ -685,19 +703,19 @@ on n2
     column PO-N2-12 of PC, at 2/B, height 2770; 2fNTS5_jfwTomZUaqbTHF8
     column PO-N2-13 of PC, at 8/B, height 2770; 02XOH2GMPHeB6ZF9p4tHa1
     column PO-N2-14 of PC, at 9/B, height 2770; 1KQ2WHsf2dAnNHQ3AOy2eJ
-    stair ES-N2-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 0Yo8_Ap147NhLPwyBMZaVr
-    stair ES-N2-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 1YpUMWBSED36rZccm8npVr
-    slab PA-N2-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N2-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 0Yo8_Ap147NhLPwyBMZaVr
+    stair ES-N2-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 1YpUMWBSED36rZccm8npVr
+    slab PA-N2-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 1qSng4OssyynO$D5KySoWT
-    stair ES-N2-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 2JS5RJtlmuXAwztzpdQg9H
-    stair ES-N2-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 2OeQqo$4iX69u5FBgLCfYi
-    slab PA-N2-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N2-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 2JS5RJtlmuXAwztzpdQg9H
+    stair ES-N2-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 2OeQqo$4iX69u5FBgLCfYi
+    slab PA-N2-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 3ZW_59cPfKzsvr9HmbdLD3
     plate BD-2 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -978,19 +996,19 @@ on n3
     column PO-N3-12 of PC, at 2/B, height 2770; 00M8lZieRVmcPyi66Xo1Ee
     column PO-N3-13 of PC, at 8/B, height 2770; 3zZ$_mAyCwdaQHOK_AyCCo
     column PO-N3-14 of PC, at 9/B, height 2770; 3izPLuHveU_z3JQivlpqK4
-    stair ES-N3-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 2QZUM0OMIWuGJ$GcufuCxr
-    stair ES-N3-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 0z7e6sFrI51ymwl4z7wgZ4
-    slab PA-N3-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N3-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 2QZUM0OMIWuGJ$GcufuCxr
+    stair ES-N3-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 0z7e6sFrI51ymwl4z7wgZ4
+    slab PA-N3-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 3Y$LTe252HWVmoy7vfZrfY
-    stair ES-N3-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 39FfIXSIGtzWYnWD3JjHjd
-    stair ES-N3-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 08kLvgsf$Eg0BLEDaPhqRV
-    slab PA-N3-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N3-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 39FfIXSIGtzWYnWD3JjHjd
+    stair ES-N3-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 08kLvgsf$Eg0BLEDaPhqRV
+    slab PA-N3-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 3WdBDt$5V$NlxangqunvQ1
     plate BD-3 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -1232,19 +1250,19 @@ on n4
     column PO-N4-12 of PC, at 2/B, height 2770; 1ADKEk29VB$xn1nCc_MCvh
     column PO-N4-13 of PC, at 8/B, height 2770; 3qHNA$L7dgT$FTmLFQ$hu$
     column PO-N4-14 of PC, at 9/B, height 2770; 0bZHZHNRepuD6VIB8xN1BG
-    stair ES-N4-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 3MfmNByjkizJqylOPJDaly
-    stair ES-N4-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 0$n_4xKXHHx3iVShLjlgnq
-    slab PA-N4-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N4-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 3MfmNByjkizJqylOPJDaly
+    stair ES-N4-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 0$n_4xKXHHx3iVShLjlgnq
+    slab PA-N4-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 1Z5$2BOcTMAqZEeRCpKwQv
-    stair ES-N4-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 1muTvs8m9tBaknW5tB_bH5
-    stair ES-N4-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 0q77CfbfyRpxCS9LhnWLF6
-    slab PA-N4-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N4-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 1muTvs8m9tBaknW5tB_bH5
+    stair ES-N4-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 0q77CfbfyRpxCS9LhnWLF6
+    slab PA-N4-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 3rV4UmMQwL9qLPxNCFRbXW
     plate BD-4 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -1486,19 +1504,19 @@ on n5
     column PO-N5-12 of PC, at 2/B, height 2770; 3l8OzlP8R32jW7JeACAc0R
     column PO-N5-13 of PC, at 8/B, height 2770; 1RaBOC$zg8b5W2gwuorgYo
     column PO-N5-14 of PC, at 9/B, height 2770; 2mmCfMdcqf1rGdPoE$3r5T
-    stair ES-N5-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 27VDUNf3B3gmGLGvylQHwK
-    stair ES-N5-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 2_wzXsNYT_cB$LOH1Md_b_
-    slab PA-N5-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N5-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 27VDUNf3B3gmGLGvylQHwK
+    stair ES-N5-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 2_wzXsNYT_cB$LOH1Md_b_
+    slab PA-N5-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 0c3z8jywmo_NWxCMpoeruq
-    stair ES-N5-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 1SlTid89TYbxUdVN72U0lg
-    stair ES-N5-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 1SBCIIgRJUpyFT$XQx30ua
-    slab PA-N5-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N5-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 1SlTid89TYbxUdVN72U0lg
+    stair ES-N5-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 1SBCIIgRJUpyFT$XQx30ua
+    slab PA-N5-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 0pIzoK0PQPR3zieiWh1wpX
     plate BD-5 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -1740,19 +1758,19 @@ on n6
     column PO-N6-12 of PC, at 2/B, height 2770; 1ZXzxgAui4tTp9wzWW9Wzk
     column PO-N6-13 of PC, at 8/B, height 2770; 27zLw3FG2bYKjLJlPdF2ML
     column PO-N6-14 of PC, at 9/B, height 2770; 2MC4MqyO$IzqDFFiHS6xfW
-    stair ES-N6-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 0NylSqvh_wogYr9lLU9JnX
-    stair ES-N6-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 3932eZ9sETYE8m5OW07doa
-    slab PA-N6-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N6-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 0NylSqvh_wogYr9lLU9JnX
+    stair ES-N6-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 3932eZ9sETYE8m5OW07doa
+    slab PA-N6-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 1DNVUY$mNLI8$E3jeUkuRl
-    stair ES-N6-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 2DQQQNSQ3HQBJCseBJ4oO3
-    stair ES-N6-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 2Uk5TNo_o$aWydya3iYkYV
-    slab PA-N6-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N6-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 2DQQQNSQ3HQBJCseBJ4oO3
+    stair ES-N6-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 2Uk5TNo_o$aWydya3iYkYV
+    slab PA-N6-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 13$lfDaA4xJfIAr5oQqLwU
     plate BD-6 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -1994,19 +2012,19 @@ on n7
     column PO-N7-12 of PC, at 2/B, height 2770; 2UXvnwDcBNQfXnOCJRfWlQ
     column PO-N7-13 of PC, at 8/B, height 2770; 3Rv3$uyZmoTspZqJgmYW92
     column PO-N7-14 of PC, at 9/B, height 2770; 1drR_ZJQpsmXkV$zgBSJh3
-    stair ES-N7-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 3kSWpfYC7KG4IHeKSNc3FP
-    stair ES-N7-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 2Nh1$T1F$mgW9jSIi85y6G
-    slab PA-N7-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N7-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 3kSWpfYC7KG4IHeKSNc3FP
+    stair ES-N7-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 2Nh1$T1F$mgW9jSIi85y6G
+    slab PA-N7-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 14tYsGAvBO3epLBghzJJn$
-    stair ES-N7-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 3lxacz15eZWcNn9ij0ZQHR
-    stair ES-N7-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 2_wqlNuVHysKeJFTGCHSku
-    slab PA-N7-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N7-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 3lxacz15eZWcNn9ij0ZQHR
+    stair ES-N7-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 2_wqlNuVHysKeJFTGCHSku
+    slab PA-N7-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 0poMNDDnczE7ynKsMdPH0x
     plate BD-7 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -2287,19 +2305,19 @@ on n8
     column PO-N8-12 of PC, at 2/B, height 2770; 3tZjnIlw6Re5QBg$VUoi3s
     column PO-N8-13 of PC, at 8/B, height 2770; 0$6xuaQE26p3LEHXQDjwZr
     column PO-N8-14 of PC, at 9/B, height 2770; 0GTJWQGQ5kOCiKssWq8$ur
-    stair ES-N8-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 19ZfvMkisgpJSMpQc8fOES
-    stair ES-N8-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 1q1IVLJlAHbXq13ljz0$XO
-    slab PA-N8-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N8-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 19ZfvMkisgpJSMpQc8fOES
+    stair ES-N8-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 1q1IVLJlAHbXq13ljz0$XO
+    slab PA-N8-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 0IVHPJzbwcqXDXrseM4bF6
-    stair ES-N8-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 1ba1WJpF3yv0o69wN3kQtn
-    stair ES-N8-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 18Uc$iEvSi67OnD1Zle73$
-    slab PA-N8-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N8-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 1ba1WJpF3yv0o69wN3kQtn
+    stair ES-N8-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 18Uc$iEvSi67OnD1Zle73$
+    slab PA-N8-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 3w7olJiN2J2qxAsD8lOUNQ
     plate BD-8 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -2541,19 +2559,19 @@ on n9
     column PO-N9-12 of PC, at 2/B, height 2770; 1juoABIqOEDovLwyatMp4$
     column PO-N9-13 of PC, at 8/B, height 2770; 3HqZq5upVjqMcMBmt4IJyg
     column PO-N9-14 of PC, at 9/B, height 2770; 0PEsSwYPkfSAxfnLgj00Ro
-    stair ES-N9-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 0XQ4FUjWg$2pSlUdUOI_6t
-    stair ES-N9-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 3gEa9sDdeq67EvgoklHA6w
-    slab PA-N9-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N9-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 0XQ4FUjWg$2pSlUdUOI_6t
+    stair ES-N9-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 3gEa9sDdeq67EvgoklHA6w
+    slab PA-N9-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 1c7AMDaENCdAaSCNtvsfKI
-    stair ES-N9-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 0uu6ZV2aLlhnhDJ6m0hT_r
-    stair ES-N9-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 0zZuCtW9bP9VGryVM4CRKf
-    slab PA-N9-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N9-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 0uu6ZV2aLlhnhDJ6m0hT_r
+    stair ES-N9-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 0zZuCtW9bP9VGryVM4CRKf
+    slab PA-N9-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 1JDmLkmC5$X1vn1yZ_Z79p
     plate BD-9 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -2795,19 +2813,19 @@ on n10
     column PO-N10-12 of PC, at 2/B, height 2770; 2t$HdUuup2XY6VeetdwG$k
     column PO-N10-13 of PC, at 8/B, height 2770; 0X8B9QNUloVdZjqKmDW8KN
     column PO-N10-14 of PC, at 9/B, height 2770; 3pDLiBxJ3VKeiEStMudjfP
-    stair ES-N10-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 04vsqLwRbX9QpO87KDEOub
-    stair ES-N10-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 0hUsO032Yir4Da_DmXJL8N
-    slab PA-N10-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N10-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 04vsqLwRbX9QpO87KDEOub
+    stair ES-N10-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 0hUsO032Yir4Da_DmXJL8N
+    slab PA-N10-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 24JNw_WdDTWFMP7kSJ5Jk$
-    stair ES-N10-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 1zfe882u7iqcYUeiWGXveI
-    stair ES-N10-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 0rlSeDILfNYHAtQeJkqTMv
-    slab PA-N10-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N10-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 1zfe882u7iqcYUeiWGXveI
+    stair ES-N10-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 0rlSeDILfNYHAtQeJkqTMv
+    slab PA-N10-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 0Xngy9P8IMqi7OtkG1pQhD
     plate BD-10 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -3049,19 +3067,19 @@ on n11
     column PO-N11-12 of PC, at 2/B, height 2770; 01UTjFPY5d2Y3zke$fs9vu
     column PO-N11-13 of PC, at 8/B, height 2770; 0Zd9SiJb_Vggqvm6WkEq1P
     column PO-N11-14 of PC, at 9/B, height 2770; 2X9eb06jnotdHdxYE0qWvx
-    stair ES-N11-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 0fle1wv_xFfSRdz2UA493G
-    stair ES-N11-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 37KslwPJ7AY48RSCsMC9EQ
-    slab PA-N11-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N11-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 0fle1wv_xFfSRdz2UA493G
+    stair ES-N11-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 37KslwPJ7AY48RSCsMC9EQ
+    slab PA-N11-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 32bqZD86JimC19F0KhJsrS
-    stair ES-N11-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 2rNA5J$$jlz2PojHSWKzDd
-    stair ES-N11-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 1nb4EtxgKpXNgsm61KuZqx
-    slab PA-N11-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N11-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 2rNA5J$$jlz2PojHSWKzDd
+    stair ES-N11-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 1nb4EtxgKpXNgsm61KuZqx
+    slab PA-N11-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 1saRzcALS2DkV4g$VfIOYE
     plate BD-11 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -3303,19 +3321,19 @@ on n12
     column PO-N12-12 of PC, at 2/B, height 2770; 1uFUvbAJoiZogwCwRQVeJR
     column PO-N12-13 of PC, at 8/B, height 2770; 3s2HH7b2mH1Le$PrFjU8d8
     column PO-N12-14 of PC, at 9/B, height 2770; 3KZ6EvyQ3_m8Y3BF40uVbD
-    stair ES-N12-1a of ES, from 3/C offset 870 east 1350 north to 3/D offset 870 east 2010 south,
-            height 1500, 8 steps; 1dP0leWG86MqcM$RCk1n1u
-    stair ES-N12-1b of ES, from 4/D offset 640 west 2010 south to 4/C offset 640 west 1350 north,
-            height 1500, 8 steps, base 1500; 1RJVRGY5VTMvTMFQ6Q06Dw
-    slab PA-N12-1 of BC, outline 3/D offset 310 east 2010 south, 4/D offset 130 west 2010 south,
-            4/D offset 130 west 300 south and 3/D offset 310 east 300 south,
+    stair ES-N12-1a of ES, from 3/C offset 812 east 1350 north to 3/D offset 812 east 2010 south,
+            height 1500, 9 steps, guard on the right, handrail on the left; 1dP0leWG86MqcM$RCk1n1u
+    stair ES-N12-1b of ES, from 4/D offset 680 west 2010 south to 4/C offset 680 west 1350 north,
+            height 1500, 9 steps, base 1500, guard on the right, handrail on the left; 1RJVRGY5VTMvTMFQ6Q06Dw
+    slab PA-N12-1 of BC, outline 3/D offset 260 east 2010 south, 4/D offset 130 west 2010 south,
+            4/D offset 130 west 300 south and 3/D offset 260 east 300 south,
             top at 1500; 0MmJcPHQ52CQqrQ12gNmrJ
-    stair ES-N12-2a of ES, from 7/C offset 870 west 1350 north to 7/D offset 870 west 2010 south,
-            height 1500, 8 steps; 1Ce36G78hR7o_fKjkRj99e
-    stair ES-N12-2b of ES, from 6/D offset 640 east 2010 south to 6/C offset 640 east 1350 north,
-            height 1500, 8 steps, base 1500; 20ECnSjjtZLWkXs7q_wjIz
-    slab PA-N12-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 360 west 2010 south,
-            7/D offset 360 west 300 south and 6/D offset 80 east 300 south,
+    stair ES-N12-2a of ES, from 7/C offset 812 west 1350 north to 7/D offset 812 west 2010 south,
+            height 1500, 9 steps, guard on the left, handrail on the right; 1Ce36G78hR7o_fKjkRj99e
+    stair ES-N12-2b of ES, from 6/D offset 682 east 2010 south to 6/C offset 682 east 1350 north,
+            height 1500, 9 steps, base 1500, guard on the left, handrail on the right; 20ECnSjjtZLWkXs7q_wjIz
+    slab PA-N12-2 of BC, outline 6/D offset 80 east 2010 south, 7/D offset 260 west 2010 south,
+            7/D offset 260 west 300 south and 6/D offset 80 east 300 south,
             top at 1500; 2QeAybgeVM4wfX7msfoxUQ
     plate BD-12 of BD, along 1/A offset 400 west 400 south, 9/A offset 400 east 400 south,
             9/E offset 400 east 400 north,
@@ -3569,6 +3587,10 @@ on toiture
                 4/D offset 130 west 1700 south and 3/D offset 260 east 1700 south; 2_v_2CGMpDE3WD3CxMVtma
         void DA-T-T2, outline 6/C offset 130 east 1350 north, 7/C offset 260 west 1350 north,
                 7/D offset 260 west 1700 south and 6/D offset 130 east 1700 south; 0aBh2ApfdX3Xi$tGRr0Ntu
+    glazing GC-ES-1 of GC, along 3/C offset 260 east 1330 north and 3/C offset 1365 east 1330 north,
+            centred on the axis, height 1070; 2nd6vzXAHARfBQC$Nr3_tq
+    glazing GC-ES-2 of GC, along 6/C offset 1235 east 1330 north and 6/C offset 2340 east 1330 north,
+            centred on the axis, height 1070; 3CNqpMAOj3z8nRh8S00t4n
     wall NO-TOITURE-S of NO, from 3/C to 7/C, exterior face on the axis, height 3070; 2yP82buyqHjh0b9zovhInL
         door P-16 of P6, centred at 800; 0XmNdBuu_sTAj0uTJXCe2$
         door P-17 of P6, centred at 9200; 2epVwpHo_rg349G1OXUugb

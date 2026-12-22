@@ -343,7 +343,7 @@ type furniture TC (Three-legged stool)
 | `parapet` | thickness x height, `rounded edge` | the parapet |
 | `column` | width x depth, or `round` and its diameter | the column |
 | `beam` | width x height | the beam |
-| `stair` | `width`, `thickness` of the steps, `hanging`, `stringers` | the steps, then the rods |
+| `stair` | `width` and `thickness` of the steps, `hanging`, `stringers` or `cut stringers`, `guard 920` | the steps, then the boards or the rods |
 | `footing`, `plate` | width x height | the piece |
 | `flashing` | how far it goes out x height, `thickness` | the sheet |
 | `anchor` | diameter x length | the bolt |
@@ -495,7 +495,7 @@ on premier
         void T-1, outline A/1 offset 900 east 900 north,
                 A/1 offset 1900 east 900 north and A/1 offset 1900 east 3900 north
     glazing V-1 of VS, along A/1, B/1 and B/2, up to toit, base 900
-    stair E-1 of ES, from A/1 to A/2, up to toit, 15 steps
+    stair E-1 of ES, from A/1 to A/2, up to toit, 15 steps, guard on the left
     furniture T-1 of TC, at A/1 offset 1200 east 600 north, turned 90
 ```
 
@@ -506,7 +506,7 @@ on premier
 | `parapet` | type | `along`, position on the path, `base` |
 | `column` | type | `at`, top, `base`, `turned` |
 | `beam` | type | `from … to …`, `top at` |
-| `stair` | type | `from … to …` going up, top, `15 steps`, `base` |
+| `stair` | type | `from … to …` going up, top, `15 steps`, `base`, `guard`, `handrail` |
 | `furniture` | type | `at`, `turned`, `base` |
 | `mass` | material | `outline`, top, `base`: a chimney, a pier, a low wall |
 
@@ -518,6 +518,14 @@ on premier
   not turned faces the south.
 - A slab with joists or furring says which way they run, from one grid towards
   another: `joists from 1 to 3`, `furring from A to E`.
+- A stair goes from its foot to the edge of the floor it reaches. Its steps count
+  every rise: on `stringers`, the last one is that floor. `width` is the clear
+  width of the steps; `stringers` stand on each side of them, `cut stringers`
+  under them; their number is the thickness of the board.
+- `guard on the left`, `on the right` or `on both sides` closes the open sides of
+  a stair, as one goes up; `handrail` puts only a rail, along a wall. The type
+  gives the height above the noses of the steps, and the material if it is not
+  the second one: `guard 920 of steel`.
 
 ### The Joints and the Networks
 
@@ -685,6 +693,8 @@ does not change: the ids, the numbers, the units and the guids.
 | `trusses`, `furring` | `fermes`, `fourrures` |
 | `rafters`, `between the rafters` | `chevrons`, `entre les chevrons` |
 | `heel`, `lining`, `stringers` | `talon`, `embrasure`, `limons` |
+| `cut stringers`, `guard`, `handrail` | `limons crantés`, `garde-corps`, `main courante` |
+| `on the left`, `on the right`, `on both sides` | `à gauche`, `à droite`, `des deux côtés` |
 | `joists from 1 to 3` | `solives de 1 à 3` |
 | `structure on the axis` | `structure sur l'axe` |
 | `gables of` | `pignons en` |
@@ -775,7 +785,7 @@ These points will be settled with the grammar, before version 1:
 - **Curves**: a rounded wall, parapet or glazing, a winding stair.
 - **The shape of made to measure objects**: a piece of furniture, a rock or a
   stepped ceiling that the shapes of the language cannot give.
-- **The other pieces of a frame**: joist hangers, blocking, bridging, a handrail,
+- **The other pieces of a frame**: joist hangers, blocking, bridging,
   gutters.
 - **Circuits**: which breaker feeds which device, and which fixture a pipe serves.
 - **Repetition**: eight beams at the same spacing, written in one line.
