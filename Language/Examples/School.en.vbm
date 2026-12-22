@@ -72,7 +72,7 @@ materials
     peinture (Floor paint) look plain, colour F2F2EE
     noir-air (Air space) look plain, colour 55524E
     bloc (Painted concrete block) look concrete, colour DAD6CB
-    brique (Ochre clay brick) look stone, colour C08E62
+    brique (Ochre clay brick) look brick, colour C08E62
     panneau (Metal panel) look metal, colour 5E7F8C
     lino (Linoleum) look plain, colour B9C2B4
     lino-couloir (Linoleum of the corridor) look plain, colour D2A85C
@@ -230,12 +230,12 @@ type glazing GC (Glass guard)
     material: acier and vitre
 
 type door P1 (Double doors of the hall)
-    geometry: 1830 x 2300, divided in 2 x 1, frame 80
+    geometry: 1830 x 2300, divided in 2 x 1, frame 80, threshold 25
     material: acier and vitre
     properties: exterior, thermal transmittance 1.6 W/m²K
 
 type door P2 (Emergency exit)
-    geometry: 965 x 2134, lining 40
+    geometry: 965 x 2134, lining 40, threshold 25
     material: acier
     properties: exterior
 

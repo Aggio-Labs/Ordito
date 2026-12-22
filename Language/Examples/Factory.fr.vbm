@@ -247,12 +247,12 @@ type vitrage GC (Garde-corps d'acier)
     matériau: jaune et vitre
 
 type porte P1 (Portes d'entrée)
-    géométrie: 1830 x 2400, divisée en 2 x 1, cadre 80
+    géométrie: 1830 x 2400, divisée en 2 x 1, cadre 80, seuil 25
     matériau: acier et vitre
     propriétés: extérieure
 
 type porte P2 (Issue de secours)
-    géométrie: 965 x 2134
+    géométrie: 965 x 2134, seuil 25
     matériau: acier
     propriétés: extérieure
 

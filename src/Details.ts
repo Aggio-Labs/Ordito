@@ -294,6 +294,12 @@ function textSheet(item: Item, touched: Layer | undefined, project: Project): Sh
         if (opening.doubled ?? type?.doubled) {
             rows.push({ label: words.doubled, value: words.yes })
         }
+        if (opening.kind === 'door' && type?.sliding) {
+            rows.push({ label: words.sliding, value: words.yes })
+        }
+        if (opening.kind === 'door' && type?.threshold) {
+            rows.push({ label: words.threshold, value: `${millimetres(type.threshold)}, ${words.aluminium}` })
+        }
         return {
             title: `${opening.kind === 'door' ? words.door : words.window} ${opening.name}`,
             subtitle: type?.text,

@@ -247,12 +247,12 @@ type glazing GC (Steel guard)
     material: jaune and vitre
 
 type door P1 (Entrance doors)
-    geometry: 1830 x 2400, divided in 2 x 1, frame 80
+    geometry: 1830 x 2400, divided in 2 x 1, frame 80, threshold 25
     material: acier and vitre
     properties: exterior
 
 type door P2 (Emergency exit)
-    geometry: 965 x 2134
+    geometry: 965 x 2134, threshold 25
     material: acier
     properties: exterior
 

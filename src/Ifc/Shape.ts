@@ -3,6 +3,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
+import { colourOf } from '../Language/Materials'
 import type { Millimetres, Point } from '../Language/Model'
 import type { Range } from '../Language/Shapes'
 import { derived, type Ref, type StepFile, whole, word } from './Step'
@@ -358,8 +359,8 @@ export class ShapeWriter {
  * @param material - The material.
  */
 export function paintOf(material: THREE.Material): Paint {
-    const { color } = material as THREE.MeshStandardMaterial
-    return { colour: color.getHex(), transparency: material.transparent ? 1 - material.opacity : 0 }
+    const colour = colourOf(material as THREE.MeshStandardMaterial).getHex()
+    return { colour, transparency: material.transparent ? 1 - material.opacity : 0 }
 }
 
 // What brings a point of the view into a frame of IFC.

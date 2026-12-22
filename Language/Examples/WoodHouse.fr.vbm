@@ -42,7 +42,8 @@ niveaux
 matériaux
     beton (Béton 25 MPa) aspect béton, couleur gris clair
     acier (Acier galvanisé) aspect métal, couleur gris
-    clin (Clin de bois peint) aspect bois, couleur 5F7480
+    clin (Clin de bois peint) aspect clin, couleur 5F7480
+    platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B08457
     garniture (Bois peint blanc) aspect uni, couleur blanc
     epinette (Épinette-pin-sapin, no 2 ou mieux) aspect bois, couleur E3C08A
     lvl (Bois de placage stratifié (LVL)) aspect bois, couleur C99A5B
@@ -214,6 +215,11 @@ type toit TT (Toit sur fermes à talon relevé)
 
 # Ce qui fait les jonctions : semelles, lisses, solives de rive, ancrages et solins.
 
+type dalle TE (Terrasse de cèdre)
+    couches, de haut en bas
+        32 revêtement (Planches de cèdre 32x114, joints de 5 mm) en platelage
+        184 structure (Solives 38x184 traitées) en epinette, solives 38 aux 400, solive de rive 76
+
 type semelle SE (Semelle filante)
     géométrie: 500 x 200
     matériau: beton
@@ -254,6 +260,10 @@ type poteau PA (Poteau d'acier réglable)
     géométrie: rond 89
     matériau: acier
 
+type poteau PI (Pilier de béton coulé sous le gel, 250)
+    géométrie: rond 250
+    matériau: beton
+
 type poteau PB (Poteau de bois 140x140)
     géométrie: 140 x 140
     matériau: epinette
@@ -273,12 +283,12 @@ type escalier EX (Perron de béton)
 # Les portes et les fenêtres.
 
 type porte P1 (Porte d'entrée isolée)
-    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés
+    géométrie: 974 x 2083, embrasure 30, linteau 235, montants doublés, seuil 25
     matériau: garniture
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
-type porte P2 (Porte-fenêtre de la cuisine)
-    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
+type porte P2 (Porte patio de la cuisine)
+    géométrie: 1524 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés, coulissante, seuil 30
     matériau: garniture et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
@@ -645,7 +655,7 @@ au rdc
     # Les solins au-dessus et au-dessous de chaque ouverture, sortis devant le clin.
     solin ST-F-101 en SL, le long de A/1 décalé 1150 est 50 sud et B/1 décalé 1150 ouest 50 sud, base 2100; 2YHnnlg1kOJzRbsPy13kN0
     solin SA-F-101 en SB, le long de A/1 décalé 1200 est 50 sud et B/1 décalé 1200 ouest 50 sud, base 675; 2KPK_lPXZYTDKKgMnFPSnP
-    solin ST-P-101 en SL, le long de B/1 décalé 18 est 50 sud et C/1 décalé 18 ouest 50 sud, base 2083; 1auhoXlGVyTsMqyCD5QUYy
+    solin ST-P-101 en SL, le long de B/1 décalé 12 ouest 50 sud et C/1 décalé 12 est 50 sud, base 2083; 1auhoXlGVyTsMqyCD5QUYy
     solin ST-F-102 en SL, le long de D/1 décalé 390 est 50 sud et E/1 décalé 1050 ouest 50 sud, base 2100; 1KYSRL19I9w0mYAlsPqFVV
     solin SA-F-102 en SB, le long de D/1 décalé 440 est 50 sud et E/1 décalé 1100 ouest 50 sud, base 675; 1ccccVPXqD4hwq8Kn8zNYZ
     solin ST-F-103 en SL, le long de E/1 décalé 50 est 1550 nord et E/2 décalé 50 est 1050 sud, base 2100; 0SOzF0tNcNkhDSqr4ZQ9RB
@@ -712,6 +722,11 @@ au rdc
             B/3 décalé 58 ouest 173 sud et B/3 décalé 1612 ouest 173 sud, fourrures de A à E, dessus à 2439; 0q9VR6r69t13m9YR9MxAYr
     escalier ES-2 en EI, de B/2 décalé 525 est 452 sud à B/3 décalé 525 est 1082 sud, jusqu'à etage, 14 marches, main courante à droite; 2ko7tF62eAjVljGDV6$orS
     escalier ES-3 en EX, de B/1 décalé 525 est 1300 sud à B/1 décalé 525 est 100 sud, hauteur 500, 3 marches, base -500; 1nhNONzVBjcK$h1w27dnPn
+    dalle TE-1 en TE, contour E/3 décalé 3150 ouest 95 nord, E/3 décalé 350 ouest 95 nord, E/3 décalé 350 ouest 2500 nord et E/3 décalé 3150 ouest 2500 nord, dessus à -20, solives de 1 à 3; 22_nGd52GOxKLscm1SXs86
+    poteau PI-1 en PI, à E/3 décalé 3000 ouest 2460 nord, hauteur 1764, base -2000; 3rbrkDpp5c7sVHbDtRVYXZ
+    poteau PI-2 en PI, à E/3 décalé 2400 ouest 2460 nord, hauteur 1764, base -2000; 199Z9miD3PM3MfwtjVOlwy
+    poteau PI-3 en PI, à E/3 décalé 500 ouest 2460 nord, hauteur 1764, base -2000; 2PGj8BwGGZmfs9qgCLB$b$
+    escalier ES-4 en EX, de E/3 décalé 1450 ouest 3340 nord à E/3 décalé 1450 ouest 2500 nord, hauteur 480, 3 marches, base -500; 0_ytgBuJb2Wad1SFthIwxx
     # Les appareils sanitaires et la cuisine.
     appareil TO-1 en TO, à B/3 décalé 1312 ouest 540 sud, base 19; 2hLXHnbsncSaSrXUIFAVeP
     appareil LV-1 en LV, à B/3 décalé 1350 ouest 1700 sud, base 19, tourné 90; 0n5Xpms4uMRnD4oGGuxuSh

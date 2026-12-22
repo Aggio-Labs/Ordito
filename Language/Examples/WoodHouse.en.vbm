@@ -42,7 +42,8 @@ levels
 materials
     beton (Concrete, 25 MPa) look concrete, colour light grey
     acier (Galvanized steel) look metal, colour grey
-    clin (Painted wood siding) look wood, colour 5F7480
+    clin (Painted wood siding) look siding, colour 5F7480
+    platelage (Cedar boards, gaps of 5 mm) look boards, colour B08457
     garniture (Wood painted white) look plain, colour white
     epinette (Spruce-pine-fir, No. 2 or better) look wood, colour E3C08A
     lvl (Laminated veneer lumber (LVL)) look wood, colour C99A5B
@@ -214,6 +215,11 @@ type roof TT (Roof on raised-heel trusses)
 
 # What makes the joints: footings, plates, rim joists, anchors and flashings.
 
+type slab TE (Cedar deck)
+    layers, from the top down
+        32 cladding (Cedar boards 32x114, gaps of 5 mm) of platelage
+        184 structure (Treated joists 38x184) of epinette, joists 38 every 400, rim joist 76
+
 type footing SE (Strip footing)
     geometry: 500 x 200
     material: beton
@@ -254,6 +260,10 @@ type column PA (Adjustable steel post)
     geometry: round 89
     material: acier
 
+type column PI (Concrete pier poured below the frost, 250)
+    geometry: round 250
+    material: beton
+
 type column PB (Wood post 140x140)
     geometry: 140 x 140
     material: epinette
@@ -273,12 +283,12 @@ type stair EX (Concrete stoop)
 # The doors and the windows.
 
 type door P1 (Insulated entrance door)
-    geometry: 914 x 2083, lining 30, lintel 235, doubled studs
+    geometry: 974 x 2083, lining 30, lintel 235, doubled studs, threshold 25
     material: garniture
     properties: exterior, thermal transmittance 1.4 W/m²K
 
 type door P2 (Patio door of the kitchen)
-    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs
+    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs, sliding, threshold 30
     material: garniture and vitre
     properties: exterior, thermal transmittance 1.4 W/m²K
 
@@ -645,7 +655,7 @@ on rdc
     # The flashings over and under each opening, brought out in front of the siding.
     flashing ST-F-101 of SL, along A/1 offset 1150 east 50 south and B/1 offset 1150 west 50 south, base 2100; 2YHnnlg1kOJzRbsPy13kN0
     flashing SA-F-101 of SB, along A/1 offset 1200 east 50 south and B/1 offset 1200 west 50 south, base 675; 2KPK_lPXZYTDKKgMnFPSnP
-    flashing ST-P-101 of SL, along B/1 offset 18 east 50 south and C/1 offset 18 west 50 south, base 2083; 1auhoXlGVyTsMqyCD5QUYy
+    flashing ST-P-101 of SL, along B/1 offset 12 west 50 south and C/1 offset 12 east 50 south, base 2083; 1auhoXlGVyTsMqyCD5QUYy
     flashing ST-F-102 of SL, along D/1 offset 390 east 50 south and E/1 offset 1050 west 50 south, base 2100; 1KYSRL19I9w0mYAlsPqFVV
     flashing SA-F-102 of SB, along D/1 offset 440 east 50 south and E/1 offset 1100 west 50 south, base 675; 1ccccVPXqD4hwq8Kn8zNYZ
     flashing ST-F-103 of SL, along E/1 offset 50 east 1550 north and E/2 offset 50 east 1050 south, base 2100; 0SOzF0tNcNkhDSqr4ZQ9RB
@@ -712,6 +722,11 @@ on rdc
             B/3 offset 58 west 173 south and B/3 offset 1612 west 173 south, furring from A to E, top at 2439; 0q9VR6r69t13m9YR9MxAYr
     stair ES-2 of EI, from B/2 offset 525 east 452 south to B/3 offset 525 east 1082 south, up to etage, 14 steps, handrail on the right; 2ko7tF62eAjVljGDV6$orS
     stair ES-3 of EX, from B/1 offset 525 east 1300 south to B/1 offset 525 east 100 south, height 500, 3 steps, base -500; 1nhNONzVBjcK$h1w27dnPn
+    slab TE-1 of TE, outline E/3 offset 3150 west 95 north, E/3 offset 350 west 95 north, E/3 offset 350 west 2500 north and E/3 offset 3150 west 2500 north, top at -20, joists from 1 to 3; 22_nGd52GOxKLscm1SXs86
+    column PI-1 of PI, at E/3 offset 3000 west 2460 north, height 1764, base -2000; 3rbrkDpp5c7sVHbDtRVYXZ
+    column PI-2 of PI, at E/3 offset 2400 west 2460 north, height 1764, base -2000; 199Z9miD3PM3MfwtjVOlwy
+    column PI-3 of PI, at E/3 offset 500 west 2460 north, height 1764, base -2000; 2PGj8BwGGZmfs9qgCLB$b$
+    stair ES-4 of EX, from E/3 offset 1450 west 3340 north to E/3 offset 1450 west 2500 north, height 480, 3 steps, base -500; 0_ytgBuJb2Wad1SFthIwxx
     # The plumbing fixtures and the kitchen.
     device TO-1 of TO, at B/3 offset 1312 west 540 south, base 19; 2hLXHnbsncSaSrXUIFAVeP
     device LV-1 of LV, at B/3 offset 1350 west 1700 south, base 19, turned 90; 0n5Xpms4uMRnD4oGGuxuSh

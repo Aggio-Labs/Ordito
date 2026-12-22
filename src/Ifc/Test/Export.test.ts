@@ -214,3 +214,35 @@ void test('a line of the site out of its place, or an angle too large, is a prob
     assert.deepEqual(codes(site, site), ['misplaced'])
     assert.deepEqual(codes(site, '        vents: 12 km/h'), ['misplaced'])
 })
+
+void test('a sliding door says which way it slides, and its brick wall keeps the colour of the clay', () => {
+    const { text } = exported(
+        [
+            'project (House), in English',
+            'grids\n    A at x 0\n    B at x 6000\n    1 at y 0\n    2 at y 3000',
+            'levels\n    rdc (Ground) at 0',
+            'materials\n    clay (Red brick) look brick, colour FF0000\n    clear (Glass) look glass, colour A9CFD6',
+            'type wall M (Brick)\n    layers, from the outside in\n        90 cladding (Clay brick) of clay',
+            'type door P (Patio door)\n    geometry: 1524 x 2083, divided in 2 x 1, sliding, threshold 30\n    material: clay and clear',
+            'type door Q (Wide patio door)\n    geometry: 2400 x 2083, divided in 4 x 1, sliding',
+            'on rdc\n    wall one of M, from A/1 to B/1, height 2400',
+            '        door D1 of P, centred at 1000\n        door D2 of Q, centred at 4000\n',
+        ].join('\n'),
+    )
+    assert.match(text, /IFCDOORTYPE\([^\n]*\.SLIDING_TO_LEFT\./)
+    assert.match(text, /IFCDOORTYPE\([^\n]*\.DOUBLE_DOOR_SLIDING\./)
+    assert.match(text, /IFCCOLOURRGB\(\$,1\.,0\.,0\.\)/)
+})
+
+void test('a deck is closed by a rim across the ends of its joists', () => {
+    const deck = (rim: string): string =>
+        [
+            'project (Deck), in English',
+            'grids\n    A at x 0\n    B at x 3000\n    1 at y 0\n    2 at y 2000',
+            'levels\n    rdc (Ground) at 0',
+            `type slab TE (Deck)\n    layers, from the top down\n        184 structure (Joists), joists 38 every 400${rim}`,
+            'on rdc\n    slab one of TE, outline A/1, B/1, B/2 and A/2, top at 0, joists from 1 to 2\n',
+        ].join('\n')
+    const joists = (text: string): number => [...text.matchAll(/=IFC(BEAM|MEMBER)\(/g)].length
+    assert.equal(joists(exported(deck(', rim joist 76')).text), joists(exported(deck('')).text) + 2)
+})

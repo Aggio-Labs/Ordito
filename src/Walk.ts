@@ -16,8 +16,10 @@ const stepHeight = 0.35
 const speed = { walk: 2.2, run: 5, climb: 3 }
 /** The distance at which a door opens. */
 const doorDistance = 1.6
-/** How far a door opens. */
+/** How far a door that swings opens. */
 const doorAngle = THREE.MathUtils.degToRad(95)
+/** How fast a door opens: one that swings in radians a second, one that slides in metres a second. */
+const doorSpeed = { swing: 3.5, slide: 1.6 }
 
 /**
  * Gathers the triangles of a solid that stops or carries the visitor.
@@ -37,7 +39,7 @@ export function makeObstacle(positions: Float32Array): MeshBVH | undefined {
 export class Walk {
     /** The solids that stop and carry the visitor. */
     obstacles: MeshBVH[] = []
-    /** The doors that open before the visitor, each a group that turns about its hinge. */
+    /** The doors that open before the visitor, each a group that turns about its hinge or slides along its wall. */
     doors: THREE.Object3D[] = []
     /** Whether the visitor goes through the walls and the objects; the floors carry them still. */
     isGhost = false
@@ -122,7 +124,7 @@ export class Walk {
         this.isActive = false
         this.isGhost = false
         for (const door of this.doors) {
-            this.turnDoor(door, 0)
+            this.moveDoor(door, 0)
         }
     }
 
@@ -153,7 +155,7 @@ export class Walk {
             }
         }
         this.settle(seconds)
-        this.swingDoors(seconds)
+        this.openDoors(seconds)
     }
 
     /** Pushes the visitor out of the walls, sideways only; what is lower than a step is climbed. */
@@ -230,27 +232,37 @@ export class Walk {
         return isInside || min.y > this.zero || max.y < this.zero ? min.y : this.zero
     }
 
-    /** Opens the doors near the visitor, away from them, and closes the others. */
-    private swingDoors(seconds: number): void {
+    /** Opens the doors near the visitor, those that swing away from them, and closes the others. */
+    private openDoors(seconds: number): void {
         for (const door of this.doors) {
             const leaf = door.children[0]
+            const slide = door.userData.slide as number | undefined
             // The middle of the closed leaf, and the visitor, seen from the hinge of the closed door.
-            const angle = (door.userData.angle as number | undefined) ?? 0
+            const opened = (door.userData.opened as number | undefined) ?? 0
             const place = door.worldToLocal(this.feet.clone())
-            place.applyAxisAngle(THREE.Object3D.DEFAULT_UP, angle)
+            if (slide === undefined) {
+                place.applyAxisAngle(THREE.Object3D.DEFAULT_UP, opened)
+            } else {
+                place.x += opened
+            }
             const isNear =
                 Math.hypot(place.x - leaf.position.x, place.z - leaf.position.z) < doorDistance &&
                 Math.abs(place.y) < bodyHeight
-            const target = isNear ? (angle === 0 ? Math.sign(place.z || 1) : Math.sign(angle)) * doorAngle : 0
-            const reach = 3.5 * seconds
-            this.turnDoor(door, angle + THREE.MathUtils.clamp(target - angle, -reach, reach))
+            const wide = slide ?? (opened === 0 ? Math.sign(place.z || 1) : Math.sign(opened)) * doorAngle
+            const target = isNear ? wide : 0
+            const reach = (slide === undefined ? doorSpeed.swing : doorSpeed.slide) * seconds
+            this.moveDoor(door, opened + THREE.MathUtils.clamp(target - opened, -reach, reach))
         }
     }
 
-    /** Turns a door about its hinge, to an angle from closed. */
-    private turnDoor(door: THREE.Object3D, angle: number): void {
-        const last = (door.userData.angle as number | undefined) ?? 0
-        door.rotateY(angle - last)
-        door.userData.angle = angle
+    /** Turns a door about its hinge to an angle from closed, or slides it to a distance from closed. */
+    private moveDoor(door: THREE.Object3D, opened: number): void {
+        const last = (door.userData.opened as number | undefined) ?? 0
+        if (door.userData.slide === undefined) {
+            door.rotateY(opened - last)
+        } else {
+            door.translateX(opened - last)
+        }
+        door.userData.opened = opened
     }
 }

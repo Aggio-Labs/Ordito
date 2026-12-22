@@ -239,12 +239,12 @@ type vitrage GC (Garde-corps de verre)
     matériau: acier et vitre
 
 type porte P1 (Portes vitrées)
-    géométrie: 1830 x 2400, divisée en 2 x 1, cadre 80
+    géométrie: 1830 x 2400, divisée en 2 x 1, cadre 80, seuil 25
     matériau: acier et vitre
     propriétés: extérieure, transmission thermique 1.4 W/m²K
 
 type porte P2 (Sortie)
-    géométrie: 965 x 2134, embrasure 40
+    géométrie: 965 x 2134, embrasure 40, seuil 25
     matériau: acier
     propriétés: extérieure
 
@@ -259,7 +259,7 @@ type porte P6 (Porte d'escalier)
     propriétés: intérieure, résistance au feu 60 min
 
 type porte P7 (Porte d'ascenseur)
-    géométrie: 1100 x 2134
+    géométrie: 1100 x 2134, coulissante
     matériau: inox
     propriétés: intérieure
 

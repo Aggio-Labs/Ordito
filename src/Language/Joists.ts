@@ -3,7 +3,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type { Point, Studs } from './Model'
-import type { Range } from './Shapes'
+import { isInside, type Range } from './Shapes'
 
 /** A rectangle of the plan: its ends along the joists, and across them. */
 export interface Strip {
@@ -22,13 +22,14 @@ export interface Joists {
  * and around each hole two joists on each side and two headers at each end. The outline is read
  * across the middle of each joist, so its sides are best along the joists or square to them.
  *
- * Furring only stops at the holes.
+ * With a rim, the joists stop against one that runs across their ends, along each side of the outline
+ * square to them, and one more lies along each other side. Furring only stops at the holes.
  *
  * @param outline - The points around the slab, x along the joists and y across them.
  * @param holes - Those around its holes, which are framed as rectangles.
  * @param studs - The thickness of the joists and their step.
  */
-export function layJoists(outline: Point[], holes: Point[][], { width, spacing, isFurring }: Studs): Joists {
+export function layJoists(outline: Point[], holes: Point[][], { width, spacing, isFurring, rim = 0 }: Studs): Joists {
     const edges = spanOf(outline.map((point) => point.y))
     const double = isFurring ? 0 : 2 * width
     /** The room each hole takes with its headers, and the doubled joists beside it. */
@@ -43,9 +44,16 @@ export function layJoists(outline: Point[], holes: Point[][], { width, spacing, 
     const held = beside.filter((range) => !isFurring && range[0] >= edges[0] && range[1] <= edges[1])
 
     const laid: Range[] = [[edges[0], edges[0] + width], [edges[1] - width, edges[1]], ...held]
+    const isTaken = (joist: Range): boolean => laid.some((other) => other[0] < joist[1] && other[1] > joist[0])
+    const sides = rim > 0 ? sidesOf(outline, rim, width) : { rims: [], joists: [] }
+    for (const joist of sides.joists) {
+        if (!isTaken(joist)) {
+            laid.push(joist)
+        }
+    }
     for (let at = edges[0] + spacing; at < edges[1] - width; at += spacing) {
         const joist: Range = [at - width / 2, at + width / 2]
-        if (!laid.some((other) => other[0] < joist[1] && other[1] > joist[0])) {
+        if (!isTaken(joist)) {
             laid.push(joist)
         }
     }
@@ -55,7 +63,8 @@ export function layJoists(outline: Point[], holes: Point[][], { width, spacing, 
     const cut = (across: Range): Strip[] => {
         const middle = (across[0] + across[1]) / 2
         const taken = framed.filter(({ hole }) => hole.across[0] < middle && hole.across[1] > middle)
-        return crossings(outline, middle).flatMap((whole) => {
+        return crossings(outline, middle).flatMap((edge) => {
+            const whole: Range = [edge[0] + rim, edge[1] - rim]
             let start = whole[0]
             const strips: Strip[] = []
             for (const { along } of taken.sort((a, b) => a.along[0] - b.along[0])) {
@@ -86,7 +95,27 @@ export function layJoists(outline: Point[], holes: Point[][], { width, spacing, 
         }
         reached = Math.max(reached, joist[1])
     }
-    return { joists: [...laid.flatMap(cut), ...headers], between }
+    return { joists: [...laid.flatMap(cut), ...headers, ...sides.rims], between }
+}
+
+/**
+ * What closes the sides of an outline: the rim along those square to the joists, and the place of a
+ * joist along the others, all inside it.
+ */
+function sidesOf(outline: Point[], rim: number, width: number): { rims: Strip[]; joists: Range[] } {
+    const [rims, joists]: [Strip[], Range[]] = [[], []]
+    for (const [index, a] of outline.entries()) {
+        const b = outline[(index + 1) % outline.length]
+        const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+        if (Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) > 1) {
+            const isStart = isInside({ x: middle.x + 1, y: middle.y }, outline)
+            rims.push({ along: isStart ? [a.x, a.x + rim] : [a.x - rim, a.x], across: spanOf([a.y, b.y]) })
+        } else if (Math.abs(a.y - b.y) < 1 && Math.abs(a.x - b.x) > 1) {
+            const isLow = isInside({ x: middle.x, y: middle.y + 1 }, outline)
+            joists.push(isLow ? [a.y, a.y + width] : [a.y - width, a.y])
+        }
+    }
+    return { rims, joists }
 }
 
 /** The lowest and the highest of some values. */

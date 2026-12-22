@@ -302,9 +302,14 @@ export default grammar({
                 ['uni', 'plain'],
                 ['béton', 'concrete'],
                 ['pierre', 'stone'],
+                ['brique', 'brick'],
                 ['dallage', 'paving'],
                 ['roche', 'rock'],
                 ['bois', 'wood'],
+                ['planches', 'boards'],
+                ['clin', 'siding'],
+                ['fibre de verre', 'fibreglass'],
+                ['strié', 'ribbed'],
                 ['métal', 'metal'],
                 ['verre', 'glass'],
                 ['tissu', 'fabric'],
@@ -380,7 +385,11 @@ export default grammar({
                 field('width', $.length),
                 word('aux', 'every'),
                 field('spacing', $.length),
+                optional(seq(',', $.rim)),
             ),
+
+        // The joist that closes a slab, across the ends of its joists.
+        rim: ($) => seq(word('solive de rive', 'rim joist'), $.length),
 
         // What fills the room between the studs, the joists or the rafters of the layer above it.
         between: ($) =>
@@ -431,6 +440,8 @@ export default grammar({
                 $.shape,
                 $.hanging,
                 $.lining,
+                $.sliding,
+                $.threshold,
                 $.stringers,
                 $.cut_stringers,
                 $.guard,
@@ -471,6 +482,12 @@ export default grammar({
 
         // The boards that line the hole of an opening, through the whole wall.
         lining: ($) => seq(word('embrasure', 'lining'), $.length),
+
+        // The panels of a door slide one before the other, in place of turning on hinges.
+        sliding: (_) => word('coulissante', 'sliding'),
+
+        // The aluminium threshold of a door, across the whole wall, and its height.
+        threshold: ($) => seq(word('seuil', 'threshold'), $.length),
 
         hanging: (_) => word('suspendu', 'hanging'),
 
