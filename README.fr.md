@@ -73,7 +73,8 @@ ossature de bois, détaillée de ses semelles à ses circuits électriques, et l
 Maison sur la cascade de Frank Lloyd Wright, avec son site et son mobilier ; la
 liste à côté coupe la maison à un étage, ou de haut en bas pour montrer ses
 jonctions. *Ouvrir* prend un projet `.vbm` ou un modèle IFC, *Enregistrer*
-télécharge le texte de celui gardé sur l'appareil, et *Claude* laisse [Claude
+télécharge le texte de celui gardé sur l'appareil, *Exporter* donne le projet
+en modèle IFC pour un autre logiciel BIM, et *Claude* laisse [Claude
 modifier le projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la
 vue 3D, un doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le
 bouton droit la font glisser, un pincement ou la molette l'approche, et le

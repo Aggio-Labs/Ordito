@@ -32,7 +32,8 @@ place costs a person working alone far less than three apps.*
   and `npm run grammar:test` passes.
 - IFC is the format of exchange: read to show a model on a site, written to
   give a model to another tool. Its vocabulary (the classes, the `GlobalId`) is
-  the one of the format, so the export loses as little as it can.
+  the one of the format, so the export loses as little as it can. It is
+  written by `src/Ifc`, and `npm run ifc:test` passes.
 
 *Why: IFC was made to share a model between tools, not to draw in: a file of
 STEP renumbers its lines at each change and keeps the result rather than the
