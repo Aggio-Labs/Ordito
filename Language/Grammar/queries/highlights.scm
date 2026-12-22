@@ -13,6 +13,18 @@
 ; The kind of a line: what it is.
 (project kind: _ @kind)
 (building kind: _ @kind)
+(site kind: _ @kind)
+(address kind: _ @kind)
+(position kind: _ @kind)
+(orientation kind: _ @kind)
+(climate kind: _ @kind)
+(temperatures kind: _ @kind)
+(precipitation kind: _ @kind)
+(winds kind: _ @kind)
+(design kind: _ @kind)
+(heating kind: _ @kind)
+(cooling kind: _ @kind)
+(loads kind: _ @kind)
 (grids) @kind
 (levels) @kind
 (materials) @kind
@@ -77,6 +89,9 @@
 (material colour: (identifier) @value)
 (shape_name) @value
 (species) @value
+(setting) @value
+(wind_side) @value
+(orientation towards: _ @value)
 (offset towards: _ @value)
 (descent towards: _ @value)
 (railing side: _ @value)
@@ -85,6 +100,20 @@
 [
   (project)
   (building)
+  (site)
+  (address)
+  (position)
+  (orientation)
+  (climate)
+  (temperature)
+  (temperatures)
+  (precipitation)
+  (winds)
+  (design)
+  (heating)
+  (cooling)
+  (load)
+  (loads)
   (grid)
   (level)
   (layers)

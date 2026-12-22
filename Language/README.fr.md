@@ -63,7 +63,7 @@ comme le journal du chantier.*
 Un projet tient dans un fichier `.vbm`, écrit en UTF-8. Ses parties viennent
 toujours dans cet ordre :
 
-1. le projet et son bâtiment ;
+1. le projet, son bâtiment et son site ;
 2. les grilles ;
 3. les niveaux ;
 4. les matériaux ;
@@ -187,6 +187,49 @@ projet (Petite maison), en français; 3r13O7VsPB2wPI1xLFT5qY
 
 La ligne `projet` donne le nom du projet et la langue du fichier. Le bâtiment
 est indenté dessous.
+
+## Le site
+
+Le site dit où est le projet, et le climat qu'il y fait. Il vient sous le projet,
+après le bâtiment ; rien n'y est obligatoire, sauf son milieu.
+
+```text
+projet (Triplex montréalais), en français; 2PM5FXyiRjrIUaselvJ$5I
+    bâtiment (Triplex); 2JT95VNLd7mEg7_H6qK0BZ
+    site (Rue de triplex, ruelle à l'arrière), en ville
+        adresse (4827, rue de l'Ourdissoir),
+                ville (Montréal), région (Québec), pays (Canada)
+        position: latitude 45.525, longitude -73.58, élévation 48 m
+        orientation: vrai nord à 57 degrés vers l'est
+        climat (Montréal-Trudeau, 1991 à 2020)
+            températures: moyenne 7.1 °C, janvier -9.2 °C, juillet 21.6 °C
+            précipitations: 1052 mm par an, neige 214 cm par an
+            vents: 15 km/h, surtout du sud-ouest
+        données de calcul (Code national du bâtiment 2020, tableau C-2, Montréal)
+            chauffage: -23 °C, 4200 degrés-jours
+            climatisation: 30 °C, bulbe humide 23 °C
+            charges: neige 2.6 kPa, pluie 0.4 kPa, vent 0.44 kPa
+```
+
+- **Le milieu** est `en ville`, `en banlieue`, `en campagne`, `en forêt`,
+  `en montagne`, `au bord de l'eau`, `dans le désert` ou
+  `dans un parc industriel`.
+- **`adresse`** peut être suivie de `ville`, `région`, `code postal` et `pays`,
+  dans cet ordre.
+- **`position:`** donne la latitude et la longitude en degrés, négatives au sud
+  et à l'ouest, puis l'élévation du niveau 0 au-dessus de la mer.
+- **`orientation:`** dit de combien de degrés le vrai nord s'écarte du nord du plan,
+  celui des grilles : `vers l'est` est dans le sens des aiguilles d'une montre.
+- **`climat`** nomme entre parenthèses la station et les années des moyennes.
+  `températures:` prend `moyenne` et n'importe quels mois ; `vents:` donne leur
+  vitesse moyenne et le côté d'où ils viennent le plus souvent.
+- **`données de calcul`** nomme le code du bâtiment d'où elles viennent.
+  `chauffage:` et `climatisation:` donnent les températures extérieures de
+  calcul ; `charges:`, la neige au sol, la pluie qu'elle retient et la pression
+  du vent.
+
+*Pourquoi : un même mur ne convient pas à Québec et au désert. Écrits dans le
+projet, le lieu et le climat servent à la personne comme à l'IA qui le dessine.*
 
 ## Les grilles
 
@@ -625,7 +668,8 @@ autre, on l'ajoute à la fin de la ligne, avant le guid :
 
 | Genre | Objet IFC | Type IFC |
 | --- | --- | --- |
-| `projet` | `IfcProject`, `IfcSite` | |
+| `projet` | `IfcProject` | |
+| `site` | `IfcSite`, `IfcPostalAddress` | |
 | `bâtiment` | `IfcBuilding` | |
 | `grilles` | `IfcGrid`, `IfcGridAxis` | |
 | un niveau | `IfcBuildingStorey` | |
@@ -674,6 +718,10 @@ texte ; une porte et une fenêtre ne peuvent que s'échanger la leur.
   solide.
 - **Le site** (terrain, eau, rochers, arbres) est dans l'`IfcSite`, pas dans un
   niveau.
+- **Le lieu** donne la latitude, la longitude, l'élévation et l'adresse de
+  l'`IfcSite`, et le vrai nord du modèle (`TrueNorth`). Les températures de
+  calcul et les vents vont dans `Pset_OutsideDesignCriteria`, sur le bâtiment ;
+  le reste du climat, dans l'ensemble `Ordito` du site.
 - **Les propriétés** vont dans l'ensemble standard de la classe
   (`Pset_WallCommon`) ; celle que cet ensemble n'a pas va dans un ensemble nommé
   `Ordito`.
@@ -689,6 +737,10 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | --- | --- |
 | `projet`, `en français` | `project`, `in English` |
 | `bâtiment` | `building` |
+| `site (...), en ville`, `adresse` | `site (...), in the city`, `address` |
+| `vrai nord à 57 degrés vers l'est` | `true north at 57 degrees to the east` |
+| `climat`, `températures:`, `précipitations:`, `vents:` | `climate`, `temperatures:`, `precipitation:`, `winds:` |
+| `données de calcul`, `chauffage:`, `climatisation:`, `charges:` | `design data`, `heating:`, `cooling:`, `loads:` |
 | `grilles`, `A à x 0` | `grids`, `A at x 0` |
 | `niveaux`, `rdc (...) à 0` | `levels`, `rdc (...) at 0` |
 | `type mur`, `type porte`, `type fenêtre` | `type wall`, `type door`, `type window` |

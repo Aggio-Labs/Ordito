@@ -62,7 +62,7 @@ site.*
 A project holds in one `.vbm` file, written in UTF-8. Its parts always come in
 this order:
 
-1. the project and its building;
+1. the project, its building and its site;
 2. the grids;
 3. the levels;
 4. the materials;
@@ -186,6 +186,48 @@ project (Small house), in English; 3r13O7VsPB2wPI1xLFT5qY
 
 The `project` line gives the name of the project and the language of the file.
 The building is indented under it.
+
+## The Site
+
+The site says where the project is, and what its climate is. It comes under the
+project, after the building; nothing in it is needed but its setting.
+
+```text
+project (Montreal triplex), in English; 2PM5FXyiRjrIUaselvJ$5I
+    building (Triplex); 2JT95VNLd7mEg7_H6qK0BZ
+    site (Street of triplexes, alley at the back), in the city
+        address (4827 rue de l'Ourdissoir),
+                town (Montréal), region (Quebec), country (Canada)
+        position: latitude 45.525, longitude -73.58, elevation 48 m
+        orientation: true north at 57 degrees to the east
+        climate (Montréal-Trudeau, 1991 to 2020)
+            temperatures: mean 7.1 °C, January -9.2 °C, July 21.6 °C
+            precipitation: 1052 mm a year, snow 214 cm a year
+            winds: 15 km/h, mostly from the south-west
+        design data (National Building Code 2020, table C-2, Montréal)
+            heating: -23 °C, 4200 degree-days
+            cooling: 30 °C, wet bulb 23 °C
+            loads: snow 2.6 kPa, rain 0.4 kPa, wind 0.44 kPa
+```
+
+- **The setting** is `in the city`, `in the suburbs`, `in the country`,
+  `in the forest`, `in the mountains`, `by the water`, `in the desert` or
+  `in an industrial park`.
+- **`address`** may be followed by `town`, `region`, `postal code` and `country`,
+  in this order.
+- **`position:`** gives the latitude and the longitude in degrees, negative to the
+  south and to the west, then the elevation of the level 0 above the sea.
+- **`orientation:`** says how many degrees the true north is from the north of the
+  plan, the one of the grids: `to the east` is clockwise.
+- **`climate`** names between parentheses the station and the years of the means.
+  `temperatures:` takes `mean` and any of the months; `winds:` gives their mean
+  speed and the side they come from most often.
+- **`design data`** names the building code it comes from. `heating:` and
+  `cooling:` give the outside temperatures to design for; `loads:`, the snow on
+  the ground, the rain it holds and the pressure of the wind.
+
+*Why: one wall does not suit both Québec and the desert. Written in the project,
+the place and the climate serve the person and the AI that draw it.*
 
 ## The Grids
 
@@ -621,7 +663,8 @@ another, it is added at the end of the line, before the guid:
 
 | Kind | IFC object | IFC type |
 | --- | --- | --- |
-| `project` | `IfcProject`, `IfcSite` | |
+| `project` | `IfcProject` | |
+| `site` | `IfcSite`, `IfcPostalAddress` | |
 | `building` | `IfcBuilding` | |
 | `grids` | `IfcGrid`, `IfcGridAxis` | |
 | a level | `IfcBuildingStorey` | |
@@ -667,6 +710,10 @@ door and a window may only change for one another.
   `IfcElementAssembly`, made of their members.
 - **The rest** has the shape drawn in the view, and a post or a beam its solid.
 - **The site** (terrain, water, rocks, trees) is in the `IfcSite`, not in a level.
+- **The place** gives the latitude, the longitude, the elevation and the address
+  of the `IfcSite`, and the true north of the model (`TrueNorth`). The design
+  temperatures and the winds go in `Pset_OutsideDesignCriteria`, on the building;
+  the rest of the climate, in the set `Ordito` of the site.
 - **The properties** go in the standard set of the class (`Pset_WallCommon`); one
   that this set does not have goes in a set named `Ordito`.
 
@@ -681,6 +728,10 @@ does not change: the ids, the numbers, the units and the guids.
 | --- | --- |
 | `project`, `in English` | `projet`, `en français` |
 | `building` | `bâtiment` |
+| `site (...), in the city`, `address` | `site (...), en ville`, `adresse` |
+| `true north at 57 degrees to the east` | `vrai nord à 57 degrés vers l'est` |
+| `climate`, `temperatures:`, `precipitation:`, `winds:` | `climat`, `températures:`, `précipitations:`, `vents:` |
+| `design data`, `heating:`, `cooling:`, `loads:` | `données de calcul`, `chauffage:`, `climatisation:`, `charges:` |
 | `grids`, `A at x 0` | `grilles`, `A à x 0` |
 | `levels`, `rdc (...) at 0` | `niveaux`, `rdc (...) à 0` |
 | `type wall`, `type door`, `type window` | `type mur`, `type porte`, `type fenêtre` |

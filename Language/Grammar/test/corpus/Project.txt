@@ -114,3 +114,68 @@ au rdc
 --------------------------------------------------------------------------------
 
 (source_file)
+
+================================================================================
+The site of a project, its climate and what it is designed for, in English
+================================================================================
+
+project (Dune house), in English
+    site (Oasis road), in the desert
+        address (12 palm road),
+                town (Oasis), country (Nowhere)
+        position: latitude 23.4, longitude -5.1, elevation 280 m
+        orientation: true north at 12 degrees to the west
+        climate (Oasis, 1991 to 2020)
+            temperatures: mean 22.1 °C, January 12 °C
+            precipitation: 40 mm a year
+            winds: 14 km/h, mostly from the north-east
+        design data (Local code)
+            loads: snow 0 kPa, wind 0.5 kPa
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (project
+    (text)
+    (language))
+  (site
+    (text)
+    (setting))
+  (address
+    (text)
+    (text)
+    (text))
+  (position
+    (number)
+    (number)
+    (length
+      (number)
+      (unit)))
+  (orientation
+    (number))
+  (climate
+    (text))
+  (temperatures
+    (temperature
+      (time)
+      (number)
+      (unit))
+    (temperature
+      (time)
+      (number)
+      (unit)))
+  (precipitation
+    (number))
+  (winds
+    (number)
+    (unit)
+    (wind_side))
+  (design
+    (text))
+  (loads
+    (load
+      (number)
+      (unit))
+    (load
+      (number)
+      (unit))))

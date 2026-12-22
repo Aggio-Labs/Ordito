@@ -6,6 +6,7 @@
 import type { Node, Tree } from 'web-tree-sitter'
 import { isAskable } from '../Ifc/Classes'
 import { colourOf, type Shade } from './Colours'
+import { readLocation, type Location } from './Location'
 
 /** A length, in millimetres. */
 export type Millimetres = number
@@ -355,6 +356,8 @@ export interface Project {
     name: string
     guid?: string
     building?: { name: string; guid?: string }
+    /** Where it is on Earth, and its climate, when the text says it. */
+    location?: Location
     language: 'fr' | 'en'
     grids: Grid[]
     levels: Level[]
@@ -390,6 +393,7 @@ export type ProblemCode =
     | 'noContours'
     | 'studsTooClose'
     | 'unknownClass'
+    | 'outOfRange'
 
 /** A problem found by the check, on a line of the text (from 0). */
 export interface Problem {
@@ -730,6 +734,20 @@ function readStatement(
             return undefined
         case 'building':
             project.building = { name: textOf(field('text')), guid: guidOf(node) }
+            return undefined
+        case 'site':
+        case 'address':
+        case 'position':
+        case 'orientation':
+        case 'climate':
+        case 'temperatures':
+        case 'precipitation':
+        case 'winds':
+        case 'design':
+        case 'heating':
+        case 'cooling':
+        case 'loads':
+            readLocation(node, parentType, project, report)
             return undefined
         case 'grid':
             project.grids.push({
@@ -1703,7 +1721,7 @@ function justifyOf(text: string): Justify {
 }
 
 /** The text between the parentheses of a free text. */
-function textOf(node: Node | null): string {
+export function textOf(node: Node | null): string {
     return node ? node.text.slice(1, -1) : ''
 }
 
@@ -1728,7 +1746,7 @@ function propertiesOf(node: Node): Property[] {
 }
 
 /** A length in millimetres, from a node `length` (a number and its unit). */
-function lengthOf(node: Node | null): Millimetres {
+export function lengthOf(node: Node | null): Millimetres {
     if (!node) {
         return 0
     }
@@ -1744,6 +1762,6 @@ function slopeOf(text: string): number {
 }
 
 /** The first line of a text, for a statement that goes on over several. */
-function firstLine(text: string): string {
+export function firstLine(text: string): string {
     return text.split('\n')[0]
 }
