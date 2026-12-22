@@ -33,6 +33,166 @@ body {
     background: var(--paper);
 }
 
+/* The home page, over the project: a column on a phone, two on a wider screen */
+.home {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow: auto;
+    background: var(--paper);
+}
+
+.home[hidden] {
+    display: none;
+}
+
+.home-page {
+    display: grid;
+    gap: 1rem;
+    box-sizing: border-box;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+.home-head {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.home-head h1,
+.home-head p,
+.card h2,
+.card p {
+    margin: 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.cards-side {
+    display: grid;
+    gap: 1rem;
+}
+
+.card {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: calc(2 * var(--radius));
+    background: var(--surface);
+}
+
+.card h2 {
+    font-size: 1.05rem;
+}
+
+.card.resume {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.resume-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.soft {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+}
+
+.home .error {
+    color: var(--error);
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.buttons:empty,
+.soft:empty,
+.repositories:empty,
+.inside:empty {
+    display: none;
+}
+
+.home a.button {
+    text-decoration: none;
+}
+
+.field {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.field[hidden],
+.everywhere[hidden] {
+    display: none;
+}
+
+.new-project {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.repositories {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.repositories li {
+    border-top: 1px solid var(--line);
+}
+
+.repository {
+    display: grid;
+    gap: 0.15rem;
+    width: 100%;
+    padding: 0.75rem 0.25rem;
+    border: none;
+    font: inherit;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    overflow-wrap: anywhere;
+}
+
+.repository:hover,
+.repository:focus-visible {
+    background: var(--paper);
+}
+
+.repository small {
+    color: var(--ink-soft);
+}
+
+.inside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0 0.25rem 0.75rem;
+}
+
 /* The bar: the name and the buttons, large enough for a finger */
 .bar {
     display: flex;
@@ -45,9 +205,34 @@ body {
 }
 
 .brand {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    min-width: 0;
     margin: 0 auto 0 0;
-    font-size: 1.15rem;
     color: var(--accent);
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.brand a {
+    display: block;
+    line-height: 2.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-name {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .button {
@@ -604,6 +789,7 @@ select.button {
 
 .dialog-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     justify-content: flex-end;
 }
@@ -648,6 +834,10 @@ select.button {
 
     .brand {
         flex-basis: 100%;
+    }
+
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* The data under the range of the cut, with room left below for the thumbs */

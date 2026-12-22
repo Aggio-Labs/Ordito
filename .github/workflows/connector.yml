@@ -2,7 +2,8 @@
 # https://ordito-claude.aggiolabs.app; on each push to main that changes what it is made of, or by
 # hand from the Actions tab. It needs the secret CLOUDFLARE_API_TOKEN, a token of Cloudflare made
 # from its template "Edit Cloudflare Workers", and the variable CLOUDFLARE_ACCOUNT_ID, the id of
-# the account; without the token, nothing is published. It is tried by build.yml (npm run
+# the account; without the token, nothing is published. The secret ORDITO_APP_SECRET is the one of the
+# GitHub App that signs in the home page; without it, the sign-in waits. It is tried by build.yml (npm run
 # connector:test).
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 name: Connector
@@ -32,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      HAS_APP_SECRET: ${{ secrets.ORDITO_APP_SECRET != '' }}
     steps:
       - name: Say that the token is missing
         if: env.HAS_TOKEN != 'true'
@@ -52,3 +54,11 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # The Worker keeps its secret from one publication to the next; it is given again to follow a new one.
+      - name: Give the secret of the GitHub App
+        if: env.HAS_TOKEN == 'true' && env.HAS_APP_SECRET == 'true'
+        run: printf '%s' "$ORDITO_APP_SECRET" | npx wrangler secret put GITHUB_CLIENT_SECRET --config Connector/wrangler.jsonc
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ORDITO_APP_SECRET: ${{ secrets.ORDITO_APP_SECRET }}

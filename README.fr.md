@@ -55,29 +55,36 @@ npm install
 npm run dev
 ```
 
-Ouvrez ensuite l'adresse affichée. La gauche contient le texte d'un projet en
-[Voice Building Modeling](Language/README.fr.md), la petite maison d'exemple la
-première fois : chaque changement s'affiche en 3D à droite, et les problèmes
-trouvés sont listés sous le texte. *Exemples* contient aussi une maison à
-ossature de bois, détaillée de ses semelles à ses circuits électriques, et la
-Maison sur la cascade de Frank Lloyd Wright, avec son site et son mobilier ; la
-liste à côté coupe la maison à un étage, ou de haut en bas pour montrer ses
-jonctions. *Ouvrir* prend un projet `.vbm` ou un modèle IFC,
-*Enregistrer* télécharge le texte, et *Claude* laisse [Claude modifier le
-projet](Connector/README.fr.md) pendant que la vue 3D suit. Sur la vue 3D, un
-doigt ou la souris tourne la caméra sur elle-même, deux doigts ou le bouton
-droit la font glisser, un pincement ou la molette l'approche, et le clavier la
-fait voler à travers tout. Les réglages sur la vue allument deux manettes : un
-doigt sur la moitié gauche déplace alors la caméra et un doigt sur la moitié
-droite la tourne, chacun à partir de l'endroit touché, de la sensibilité voulue,
-et le pincement est coupé. *Coupe* ouvre autour de la caméra une bulle, de la
-portée voulue, qui montre l'intérieur des murs qu'elle traverse, couche par
-couche ; *Visite* parcourt le modèle à pied, avec les manettes ou avec le
-clavier et la souris, et *Traverser* laisse passer à travers les murs là où il
-n'y a pas de porte ; toucher un élément montre ses données et ses couches, que
-l'on peut cacher une à une ; *Visibilité* coche ce qui est montré, par genre,
-étage, couche ou type. Pour une tablette ou un téléphone sur le même réseau,
-`npm run dev -- --host` donne une adresse à ouvrir sur l'appareil.
+Ouvrez ensuite l'adresse affichée. La page d'accueil reprend le dernier projet,
+en crée un nouveau, ou en ouvre un gardé sur GitHub : *Connecter GitHub* ouvre
+la session, et la personne y choisit les dépôts qu'Ordito peut voir. Un nouveau
+projet reçoit son propre dépôt, va dans un dépôt existant, ou reste sur
+l'appareil. *Enregistrer* écrit alors une version (un commit) dans le dépôt,
+jamais par-dessus un changement fait ailleurs sans le demander.
+
+Dans un projet, la gauche contient son texte en [Voice Building
+Modeling](Language/README.fr.md) : chaque changement s'affiche en 3D à droite,
+et les problèmes trouvés sont listés sous le texte. *Exemples* contient aussi
+une maison à ossature de bois, détaillée de ses semelles à ses circuits
+électriques, et la Maison sur la cascade de Frank Lloyd Wright, avec son site et
+son mobilier ; la liste à côté coupe la maison à un étage, ou de haut en bas
+pour montrer ses jonctions. *Ouvrir* prend un projet `.vbm` ou un modèle IFC,
+*Enregistrer* télécharge le texte de celui gardé sur l'appareil, et *Claude*
+laisse [Claude modifier le projet](Connector/README.fr.md) pendant que la vue 3D
+suit. Sur la vue 3D, un doigt ou la souris tourne la caméra sur elle-même, deux
+doigts ou le bouton droit la font glisser, un pincement ou la molette
+l'approche, et le clavier la fait voler à travers tout. Les réglages sur la vue
+allument deux manettes : un doigt sur la moitié gauche déplace alors la caméra
+et un doigt sur la moitié droite la tourne, chacun à partir de l'endroit touché,
+de la sensibilité voulue, et le pincement est coupé. *Coupe* ouvre autour de la
+caméra une bulle, de la portée voulue, qui montre l'intérieur des murs qu'elle
+traverse, couche par couche ; *Visite* parcourt le modèle à pied, avec les
+manettes ou avec le clavier et la souris, et *Traverser* laisse passer à travers
+les murs là où il n'y a pas de porte ; toucher un élément montre ses données et
+ses couches, que l'on peut cacher une à une ; *Visibilité* coche ce qui est
+montré, par genre, étage, couche ou type. Pour une tablette ou un téléphone sur
+le même réseau, `npm run dev -- --host` donne une adresse à ouvrir sur
+l'appareil.
 
 Le premier démarrage télécharge les outils qui construisent la grammaire en
 WebAssembly (environ 110 Mo, une seule fois).
@@ -91,7 +98,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | `src` | Le code de l'application, en TypeScript |
 | `public` | Les fichiers servis tels quels (les icônes) |
 | `Language` | Voice Building Modeling : sa description, sa grammaire et ses exemples |
-| `Connector` | Le connecteur qui laisse Claude modifier un projet ouvert dans Ordito |
+| `Connector` | Le connecteur qui laisse Claude modifier un projet ouvert dans Ordito, et la connexion à GitHub |
 | `Format` | Le format YAML d'un projet, que le langage remplace |
 | `Conventions` | Les règles de ce dépôt |
 | `.github` | Les workflows et les réglages des linters |
@@ -113,6 +120,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | [Tree-sitter](https://tree-sitter.github.io) | Max Brunsfeld et les auteurs de Tree-sitter, MIT | Fait l'analyseur de Voice Building Modeling à partir de sa grammaire, l'essaie, et lit le texte dans le navigateur (web-tree-sitter) |
 | [Model Context Protocol](https://modelcontextprotocol.io) et [Zod](https://zod.dev) | Anthropic et les contributeurs de MCP, MIT; Colin McDonnell, MIT | Donnent à Claude les outils du connecteur, et vérifient ce qu'il envoie |
 | [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur ; Wrangler le publie et l'essaie |
+| [GitHub](https://docs.github.com/fr/rest) | GitHub | Connecte la personne, et garde les projets et leurs versions dans les dépôts choisis |
 | [undici](https://undici.nodejs.org) | L'équipe de Node.js, MIT | Ouvre le projet comme une page, dans les essais du connecteur |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) et [WebAssembly](https://webassembly.org) | Le navigateur | Dessinent la vue 3D et font tourner web-ifc |
