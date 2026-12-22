@@ -137,6 +137,7 @@ export class Pilot {
         surface.addEventListener('pointerdown', (event) => {
             // The keys go to the view, no longer to the list or the text last used.
             ;(document.activeElement as HTMLElement | null)?.blur()
+            window.getSelection()?.removeAllRanges()
             surface.setPointerCapture(event.pointerId)
             const isMouse = event.pointerType === 'mouse'
             if (!isMouse && this.hasSticks && this.holdStick(event)) {
@@ -184,6 +185,8 @@ export class Pilot {
         }
         surface.addEventListener('pointerup', release)
         surface.addEventListener('pointercancel', release)
+        // A finger held still would select the text around the view on an iPad.
+        surface.addEventListener('touchstart', (event) => event.preventDefault(), { passive: false })
         surface.addEventListener('contextmenu', (event) => event.preventDefault())
 
         let lastWheel = -Infinity
