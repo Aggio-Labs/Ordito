@@ -1,0 +1,1535 @@
+# Elementary school, in Voice Building Modeling, English version.
+# School.fr.vbm is the same project in French: each line has its twin there.
+# A made-up elementary school: two storeys of classrooms, a glazed hall and a double gymnasium.
+# Steel structure. The axes follow the centre of the columns. The entrance is to the south, the yard to the north.
+# This is not a construction drawing: an architect and an engineer must check all of it.
+
+project (Elementary school), in English; 3myMu1hs01jLd5T1MaLID_
+    building (School); 0ZMjbNdhTWBdT9OBK8EyYe
+
+grids
+    1 at x 0
+    2 at x 8000
+    3 at x 16000
+    4 at x 24000
+    5 at x 32000
+    6 at x 40000
+    7 at x 48000
+    8 at x 54500
+    9 at x 61000
+    10 at x 67500
+    11 at x 74000
+    A at y 0
+    B at y 8500
+    C at y 11500
+    D at y 18000
+    E at y 20000
+    F at y 23300
+
+levels
+    rdc (Ground floor) at 0; 0TKtxLY3tE4e0_vGhwOG5C
+    etage (Upper floor) at 4000; 33rs8DX73sOqmNzj5PNGGa
+    toiture (Roof of the classrooms) at 8000; 3urdPauZfSBcwhA3f0aqXU
+    gymnase (Roof of the gymnasium) at 9000; 0sIUTeXR49Ltkt1WiDpV$D
+
+materials
+    beton (Concrete) look concrete, colour light grey
+    acier (Painted steel) look metal, colour 4A4F55
+    inox (Stainless steel) look metal, colour C4C8CB
+    garniture (Wood painted white) look plain, colour F4F3EF
+    epinette (Spruce-pine-fir) look wood, colour E3C08A
+    gypse (Painted gypsum board) look plain, colour F1EEE6
+    chene (Oak) look wood, colour C79A63
+    noyer-fonce (Walnut) look wood, colour 6E4A33
+    carreau (Ceramic tiles) look paving, colour light grey
+    laine (Mineral wool) look fabric, colour EAA9B4
+    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    caillou (Compacted clean stone) look gravel, colour grey
+    gazon (Topsoil and grass) look grass, colour green
+    asphalte (Asphalt) look gravel, colour 45474A
+    pave (Concrete pavers) look paving, colour B7B2A8
+    vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
+    email (Enamelled porcelain) look plain, colour FAFAF8
+    etoffe (Grey fabric) look fabric, colour 8C8F94
+    comptoir-pierre (Quartz) look stone, colour E8E6E0
+    galva (Galvanized steel) look metal, colour B4BABD
+    tablier (Steel deck) look metal, colour A9B0B4
+    membrane-toit (White membrane) look plain, colour E4E4E0
+    peinture (Floor paint) look plain, colour F2F2EE
+    noir-air (Air space) look plain, colour 55524E
+    bloc (Painted concrete block) look concrete, colour DAD6CB
+    brique (Ochre clay brick) look stone, colour C08E62
+    panneau (Metal panel) look metal, colour 5E7F8C
+    lino (Linoleum) look plain, colour B9C2B4
+    lino-couloir (Linoleum of the corridor) look plain, colour D2A85C
+    erable (Varnished maple) look wood, colour DDB477
+    tuile (Acoustic tiles) look paving, colour F0EFEA
+    tableau (Whiteboard) look plain, colour FBFBFB
+    plastique (Blue plastic) look plain, colour 3F78A8
+    casier (Lockers) look metal, colour 6FA08B
+
+# The walls, the slabs and the structure.
+
+type slab BP (Strip of clean stone)
+    geometry: thickness 200
+    material: caillou
+
+type slab AS (Asphalt)
+    geometry: thickness 160
+    material: asphalte
+
+type slab PV (Pavers)
+    geometry: thickness 160
+    material: pave
+
+type slab LI (Painted lines)
+    geometry: thickness 3
+    material: peinture
+
+type slab PJ (Open web steel joists)
+    layers, from the top down
+        350 structure (Open web joists 350 mm) of acier, joists 60 every 1600
+
+type slab TA (Flat roof on deck)
+    layers, from the top down
+        6 membrane (White modified bitumen membrane) of membrane-toit
+        150 insulation (Tapered polyisocyanurate) of laine
+        38 sheathing (Steel deck) of tablier
+
+type footing SE (Strip footing)
+    geometry: 600 x 300
+    material: beton
+
+type plate CO (Parapet coping)
+    geometry: 330 x 40
+    material: acier
+
+type wall MB (Brick wall)
+    layers, from the outside in
+        90 cladding (Clay brick) of brique
+        40 sheathing (Drained air space) of noir-air
+        75 insulation (Rigid mineral wool) of laine
+        1 membrane (Air and vapour barrier)
+        13 sheathing (Exterior gypsum board)
+        152 structure (Steel studs 152 mm) of galva, studs 41 every 400
+        16 finish (Gypsum board 15.9 mm, type X) of gypse
+    properties: exterior, thermal transmittance 0.24 W/m²K
+
+type wall MG (Gymnasium wall)
+    layers, from the outside in
+        40 cladding (Metal panel) of panneau
+        25 sheathing (Air space) of noir-air
+        100 insulation (Rigid mineral wool) of laine
+        1 membrane (Air and vapour barrier)
+        190 structure (Concrete block) of bloc
+    properties: exterior, load-bearing, thermal transmittance 0.25 W/m²K
+
+type wall MGR (Facing over the low roofs)
+    layers, from the outside in
+        40 cladding (Metal panel) of panneau
+        25 sheathing (Air space) of noir-air
+        100 insulation (Rigid mineral wool) of laine
+        1 membrane (Air and vapour barrier)
+    properties: exterior
+
+type wall BL (Block wall)
+    layers, from the outside in
+        190 structure (Concrete block) of bloc
+    properties: interior, load-bearing, fire rating 90 min
+
+type wall C1 (Steel stud partition)
+    layers, from the outside in
+        16 finish (Gypsum board 15.9 mm, type X) of gypse
+        92 structure (Steel studs 92 mm) of galva, studs 32 every 400
+            between the studs, insulation (Acoustic wool) of laine
+        16 finish (Gypsum board 15.9 mm, type X) of gypse
+    properties: interior, fire rating 45 min
+
+type wall MF (Foundation wall)
+    layers, from the outside in
+        250 structure (Concrete, 25 MPa) of beton
+        75 insulation (Extruded polystyrene) of xps
+    properties: exterior, load-bearing
+
+type slab DS (Slab on grade)
+    layers, from the top down
+        125 structure (Reinforced concrete) of beton
+        1 membrane (Polyethylene 0.25 mm)
+        50 insulation (Extruded polystyrene) of xps
+        150 sheathing (Clean stone) of caillou
+
+type slab DM (Composite slab)
+    layers, from the top down
+        140 structure (Concrete on steel deck) of beton
+
+type slab SL (Linoleum floor)
+    geometry: thickness 5
+    material: lino
+
+type slab SC (Corridor floor)
+    geometry: thickness 5
+    material: lino-couloir
+
+type slab FC (Ceramic floor)
+    geometry: thickness 10
+    material: carreau
+
+type slab SG (Gymnasium floor)
+    layers, from the top down
+        22 finish (Varnished maple) of erable
+        40 sheathing (Sleepers and pads) of epinette
+
+type slab PA (Suspended ceiling)
+    layers, from the top down
+        20 finish (Acoustic tiles) of tuile
+
+type column P20 (Steel column 203x203)
+    geometry: 203 x 203
+    material: acier
+
+type column P30 (Steel column 305x305)
+    geometry: 305 x 305
+    material: acier
+
+type beam W4 (Steel beam W410)
+    geometry: 180 x 410
+    material: acier
+
+type beam W9 (Steel truss of the gymnasium)
+    geometry: 300 x 900
+    material: acier
+
+type stair ES (Steel and concrete stair)
+    geometry: width 1500, thickness 60, stringers 50
+    material: beton and acier
+
+type stair EH (Stair of the hall)
+    geometry: width 2000, thickness 60, stringers 60
+    material: chene and acier
+
+type glazing VH (Curtain wall of the hall)
+    geometry: module 1500 x 2000, frame 70
+    material: acier and vitre
+
+type glazing GC (Glass guard)
+    geometry: module 1500 x 1070, frame 30
+    material: acier and vitre
+
+type door P1 (Double doors of the hall)
+    geometry: 1830 x 2300, divided in 2 x 1, frame 80
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.6 W/m²K
+
+type door P2 (Emergency exit)
+    geometry: 965 x 2134, lining 40
+    material: acier
+    properties: exterior
+
+type door P3 (Classroom door)
+    geometry: 965 x 2134, lining 30
+    material: chene
+    properties: interior, fire rating 20 min
+
+type door P4 (Inside double doors)
+    geometry: 1830 x 2134, divided in 2 x 1, frame 120
+    material: chene and vitre
+    properties: interior, fire rating 45 min
+
+type window F1 (Classroom window)
+    geometry: 2600 x 2000, sill 850, divided in 3 x 1, frame 60, lining 20
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.6 W/m²K
+
+type window F2 (High window of the gymnasium)
+    geometry: 4000 x 1400, sill 6000, divided in 4 x 1, frame 60
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.6 W/m²K
+
+type window F3 (Small window)
+    geometry: 1200 x 700, sill 1900, divided in 2 x 1, frame 50, lining 20
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.6 W/m²K
+
+# The furniture.
+
+type furniture CA (Sofa)
+    geometry: shape bench, 2200 x 900 x 750
+    material: chene and etoffe
+
+type furniture TB (Low table)
+    geometry: shape table, 1100 x 600 x 380
+    material: noyer-fonce
+
+type furniture BU (Desk)
+    geometry: shape desk, 1400 x 650 x 740
+    material: chene
+
+type furniture CH (Chair)
+    geometry: shape chair, 450 x 480 x 850
+    material: noyer-fonce and etoffe
+
+type furniture ET (Bookcase)
+    geometry: shape shelf, 1200 x 300 x 1900
+    material: chene
+
+type furniture WC (Toilet)
+    geometry: shape toilet, 380 x 680 x 760
+    material: email
+
+type furniture LV (Washbasin)
+    geometry: shape sink, 600 x 470 x 860
+    material: email
+
+type furniture TM (Dining table)
+    geometry: shape table, 1800 x 900 x 740
+    material: noyer-fonce
+
+type furniture FA (Armchair)
+    geometry: shape armchair, 800 x 820 x 780
+    material: chene and etoffe
+
+type furniture TE (Table for two pupils)
+    geometry: shape table, 1300 x 550 x 700
+    material: erable
+
+type furniture CE (Pupil's chair)
+    geometry: shape chair, 400 x 420 x 720
+    material: galva and plastique
+
+type furniture TA1 (Whiteboard)
+    geometry: shape box, 3600 x 40 x 1200
+    material: tableau
+
+type furniture CS (Lockers)
+    geometry: shape cabinet, 3000 x 380 x 1500
+    material: casier
+
+type furniture ET2 (Library shelving)
+    geometry: shape shelf, 3000 x 600 x 1500
+    material: erable
+
+type furniture AC1 (Reception counter)
+    geometry: shape counter, 3000 x 700 x 1050
+    material: chene and comptoir-pierre
+
+type furniture PB1 (Basketball backboard)
+    geometry: shape box, 1800 x 50 x 1100
+    material: tableau
+
+type furniture BN (Bench)
+    geometry: shape table, 1800 x 400 x 450
+    material: erable
+
+type furniture LV2 (Washbasins)
+    geometry: shape counter, 2000 x 550 x 850
+    material: email and comptoir-pierre
+
+type furniture CB (Toilet partition)
+    geometry: shape box, 20 x 1500 x 1800
+    material: casier
+
+on rdc
+    # The foundations.
+    wall MF-S of MF, from 1/A offset 300 west 300 south to 11/A offset 300 east 300 south, exterior face on the axis, height 1490, base -1500; 0uyOYKjDzWdCFA_g9xoSlq
+    wall MF-E of MF, from 11/A offset 300 east 300 south to 11/F offset 300 east 300 north, exterior face on the axis, height 1490, base -1500; 0Qlzdpk3f5gu2v36jFV1dq
+    wall MF-N1 of MF, from 11/F offset 300 east 300 north to 7/F offset 300 west 300 north, exterior face on the axis, height 1490, base -1500; 3kLz7QqzqayT6c7ewYm$UU
+    wall MF-O1 of MF, from 7/F offset 300 west 300 north to 7/E offset 300 west 300 north, exterior face on the axis, height 1490, base -1500; 1dGa_yVUK9IzNbvdlJNRy3
+    wall MF-N2 of MF, from 7/E offset 300 west 300 north to 1/E offset 300 west 300 north, exterior face on the axis, height 1490, base -1500; 2Vyxkn3ar9jeZ47gbIb3EC
+    wall MF-O2 of MF, from 1/E offset 300 west 300 north to 1/A offset 300 west 300 south, exterior face on the axis, height 1490, base -1500; 13MiiKlD2wNrlfKygmuxFe
+    footing SE-1 of SE, along 1/A offset 175 west 175 south, 11/A offset 175 east 175 south,
+            11/F offset 175 east 175 north, 7/F offset 175 west 175 north,
+            7/E offset 175 west 175 north,
+            1/E offset 175 west 175 north and 1/A offset 175 west 175 south, centred on the axis,
+            base -1800; 3SLE280n0qabE7MT5tWCXA
+    mass SI-1 of beton, outline 1/B offset 700 west 700 south, 1/B offset 700 east 700 south,
+            1/B offset 700 east 700 north and 1/B offset 700 west 700 north, height 400,
+            base -750; 1wEyw9$UT0vbrmXPFwQeG7
+    mass SI-2 of beton, outline 1/C offset 700 west 700 south, 1/C offset 700 east 700 south,
+            1/C offset 700 east 700 north and 1/C offset 700 west 700 north, height 400,
+            base -750; 3NeTt8_mwF_cf2DIo5JGE6
+    mass SI-3 of beton, outline 2/B offset 700 west 700 south, 2/B offset 700 east 700 south,
+            2/B offset 700 east 700 north and 2/B offset 700 west 700 north, height 400,
+            base -750; 2R$1kvvyLMKeXRuVv$tDPK
+    mass SI-4 of beton, outline 2/C offset 700 west 700 south, 2/C offset 700 east 700 south,
+            2/C offset 700 east 700 north and 2/C offset 700 west 700 north, height 400,
+            base -750; 1L76yWC2yzXWfMqef_p7rx
+    mass SI-5 of beton, outline 3/B offset 700 west 700 south, 3/B offset 700 east 700 south,
+            3/B offset 700 east 700 north and 3/B offset 700 west 700 north, height 400,
+            base -750; 072hP$SCbzqGALVvOWEVSX
+    mass SI-6 of beton, outline 3/C offset 700 west 700 south, 3/C offset 700 east 700 south,
+            3/C offset 700 east 700 north and 3/C offset 700 west 700 north, height 400,
+            base -750; 3tedhNADeAQMjdavuL6$99
+    mass SI-7 of beton, outline 4/B offset 700 west 700 south, 4/B offset 700 east 700 south,
+            4/B offset 700 east 700 north and 4/B offset 700 west 700 north, height 400,
+            base -750; 29RFwq6kSQUk9QOOJXD9lX
+    mass SI-8 of beton, outline 4/C offset 700 west 700 south, 4/C offset 700 east 700 south,
+            4/C offset 700 east 700 north and 4/C offset 700 west 700 north, height 400,
+            base -750; 2NBj8uXFxhlyCdvJx6Waqf
+    mass SI-9 of beton, outline 5/B offset 700 west 700 south, 5/B offset 700 east 700 south,
+            5/B offset 700 east 700 north and 5/B offset 700 west 700 north, height 400,
+            base -750; 0g2GE9uCgGrxMjV1ceE370
+    mass SI-10 of beton, outline 5/C offset 700 west 700 south, 5/C offset 700 east 700 south,
+            5/C offset 700 east 700 north and 5/C offset 700 west 700 north, height 400,
+            base -750; 0cujCqH6FrOs_vSzkc$_12
+    mass SI-11 of beton, outline 6/B offset 700 west 700 south, 6/B offset 700 east 700 south,
+            6/B offset 700 east 700 north and 6/B offset 700 west 700 north, height 400,
+            base -750; 3OryW5pyVmWPFr_pXKfXR3
+    mass SI-12 of beton, outline 6/C offset 700 west 700 south, 6/C offset 700 east 700 south,
+            6/C offset 700 east 700 north and 6/C offset 700 west 700 north, height 400,
+            base -750; 13SIWVhWA_HHv8$SZEHRZs
+    slab DS-1 of DS, outline 1/A offset 40 west 40 south, 11/A offset 10 west 40 south,
+            11/F offset 10 west 40 north, 7/F offset 40 east 40 north,
+            7/E offset 40 east 40 north and 1/E offset 40 west 40 north,
+            top at 0; 2aybPA5aXvWwrpiZtJUOhK
+    # The structure: columns, beams, joists and the slab above.
+    column PO1-A1 of P20, at 1/A, height 3450; 1e_7mZzvlpcIrBDeUblAdw
+    column PO1-B1 of P20, at 1/B, height 3450; 2a5JWM2yaWWhCt854XiDqQ
+    column PO1-C1 of P20, at 1/C, height 3450; 20kjIdyYIC79fEY5an1upT
+    column PO1-E1 of P20, at 1/E, height 3450; 3XHRnkhbkSbkP3iS93GKaq
+    column PO1-A2 of P20, at 2/A, height 3450; 3rUqRe_VvSVWBRsT3pSkAe
+    column PO1-B2 of P20, at 2/B, height 3450; 33WtaXXKnZX20re0ByOw$0
+    column PO1-C2 of P20, at 2/C, height 3450; 0NhD51CNQNLvT$iIf6jBNn
+    column PO1-E2 of P20, at 2/E, height 3450; 3s3fYWALus$ZrC7$byYhlj
+    column PO1-A3 of P20, at 3/A, height 3450; 0XApQJU$x1x70WXf5A3X4O
+    column PO1-B3 of P20, at 3/B, height 3450; 008VZylziD9s68YOgFMCOH
+    column PO1-C3 of P20, at 3/C, height 3450; 24tT3iKmZWTAKCLOhvzl$O
+    column PO1-E3 of P20, at 3/E, height 3450; 1euLmlG$7b0Sdxj7xF8sFM
+    column PO1-A4 of P20, at 4/A, height 3450; 198Pfq4xAjqLNWZqbZ0RwX
+    column PO1-B4 of P20, at 4/B, height 3450; 2sFadt_ardTlMxD0SOjkZR
+    column PO1-C4 of P20, at 4/C, height 3450; 2LHW23JZoEM_AeHxiayrbX
+    column PO1-E4 of P20, at 4/E, height 3450; 0wzgwNFnHj1UOrqpPoBtlc
+    column PO1-A5 of P20, at 5/A, height 3450; 0z4msLCr0O6lp_pFOTy33h
+    column PO1-B5 of P20, at 5/B, height 3450; 25YIsR2meUCdlMugyykITs
+    column PO1-C5 of P20, at 5/C, height 3450; 3p_5kMaEJSGsvJsvmSOTZh
+    column PO1-E5 of P20, at 5/E, height 3450; 1lgyaLc5r4efzS7HvTcYrE
+    column PO1-A6 of P20, at 6/A, height 3450; 0w5CKXpQWBSsGXT51NLMW6
+    column PO1-B6 of P20, at 6/B, height 3450; 2BZZwdojBCgHUB0cyelbE9
+    column PO1-C6 of P20, at 6/C, height 3450; 1_GW4sWAJJxf0CIHoaWyA1
+    column PO1-E6 of P20, at 6/E, height 3450; 2PhnFw$4w9hYg1PwM_$JDZ
+    column PO1-A7 of P20, at 7/A offset 500 west, height 3450; 2LLc7UF7aJAp08RhQ_rToz
+    column PO1-E7 of P20, at 7/E offset 500 west, height 3450; 2ASkd4D2hUipy2pvCwU5Ef
+    beam PR1-A1 of W4, from 1/A to 2/A, top at 3860; 083XVzKCXE6QJmi2_3Gmku
+    beam PR1-A2 of W4, from 2/A to 3/A, top at 3860; 20vzvC1iFO8sBFD7nK61$1
+    beam PR1-A3 of W4, from 3/A to 4/A, top at 3860; 37qNo_gZfQfi_rwYdqDu_x
+    beam PR1-A4 of W4, from 4/A to 5/A, top at 3860; 2fmdjNE4Hh14_2d$NvQW0G
+    beam PR1-A5 of W4, from 5/A to 6/A, top at 3860; 2ONn_ZpruZgT1LcRkbPWff
+    beam PR1-A6 of W4, from 6/A to 7/A offset 300 west, top at 3860; 1Lz1ljuXApgMOYQtUZcXGI
+    beam PR1-B1 of W4, from 1/B to 2/B, top at 3860; 2w3YOTsOqlHy1GWZsQuqYJ
+    beam PR1-B2 of W4, from 2/B to 3/B, top at 3860; 0gmEkUXEtdX3PKycTDX1hj
+    beam PR1-B3 of W4, from 3/B to 4/B, top at 3860; 0biTpRVruq5mQepXS35Odw
+    beam PR1-B4 of W4, from 4/B to 5/B, top at 3860; 0UiKzi6hrsfZAhWJgDX8uL
+    beam PR1-B5 of W4, from 5/B to 6/B, top at 3860; 3A8s3mD_a5RhOPK22Iulc8
+    beam PR1-B6 of W4, from 6/B to 7/B offset 300 west, top at 3860; 2xsCMhkM9caOCwzTm1$KwG
+    beam PR1-C1 of W4, from 1/C to 2/C, top at 3860; 1MLPiPws_oZKdiF10F$QZ$
+    beam PR1-C2 of W4, from 2/C to 3/C, top at 3860; 3J2jeFEZBC8JUpyxFDY5IC
+    beam PR1-C3 of W4, from 3/C to 4/C, top at 3860; 32nGxeeaNybA0$u4AXjNRz
+    beam PR1-C4 of W4, from 4/C to 5/C, top at 3860; 1jFQqSrosvKrv68R6C7W96
+    beam PR1-C5 of W4, from 5/C to 6/C, top at 3860; 1jUd1k7AdsfScio0rNCHFS
+    beam PR1-C6 of W4, from 6/C to 7/C offset 300 west, top at 3860; 2oib83f7BVOSRKVe5I9FNw
+    beam PR1-E1 of W4, from 1/E to 2/E, top at 3860; 2ZKjKqiU0qUBiXIAZk0s0T
+    beam PR1-E2 of W4, from 2/E to 3/E, top at 3860; 2JPn5bK1AhvZE0VKHFz5kK
+    beam PR1-E3 of W4, from 3/E to 4/E, top at 3860; 1RsTs9uXCM9Et47CNuFAT3
+    beam PR1-E4 of W4, from 4/E to 5/E, top at 3860; 1_TBorZcQ8jzSRCPf7QnK8
+    beam PR1-E5 of W4, from 5/E to 6/E, top at 3860; 2w7Ftbd_W$pyVBnmuOzYK8
+    beam PR1-E6 of W4, from 6/E to 7/E offset 300 west, top at 3860; 3sySzaajnBkS2pPVx5NNNE
+    slab PJ1-1 of PJ, outline 1/A offset 90 north, 6/A offset 100 west 90 north,
+            6/B offset 100 west 90 south and 1/B offset 90 south, top at 3860,
+            joists from A to B; 1hN9oyJ72uuQhGJM1yoMPx
+    slab PJ1-2 of PJ, outline 1/B offset 90 north, 7/B offset 300 west 90 north,
+            7/C offset 300 west 90 south and 1/C offset 90 south, top at 3860,
+            joists from A to B; 3K2lLZcHy2YgONJOPV476c
+    slab PJ1-3 of PJ, outline 1/C offset 1800 east 90 north, 7/C offset 300 west 90 north,
+            7/E offset 300 west 90 south and 1/E offset 1800 east 90 south, top at 3860,
+            joists from A to B; 2iRUnU5eiO_MOh3yHPdG2w
+    slab DM-1 of DM, outline 1/A offset 300 west 300 south, 6/A offset 300 south,
+            6/B offset 100 south, 7/B offset 300 west 100 south,
+            7/E offset 300 west 300 north and 1/E offset 300 west 300 north,
+            top at 4000; 3RgBB0TK9fQEfh8g9dJhgc
+        void DM-1-T1, outline 1/C offset 110 east 700 north, 1/C offset 1750 east 700 north,
+                1/D offset 1750 east 700 north and 1/D offset 110 east 700 north; 11I7ojJ_paKMUItLZukxIF
+    # The facade.
+    wall M1-S of MB, from 1/A offset 300 west 300 south to 6/A offset 300 south, interior face on the axis, height 4000; 00cEhROzpiso46ZdSh4syL
+        window F-1 of F1, centred at 2600; 2Z3mLLVWZTRVd9PAm0nHPy
+        window F-2 of F1, centred at 6200; 0HkGV1hFomnQ2I4IE9IcU0
+        window F-3 of F1, centred at 10600; 07p0v4PsPF5fxuIqII6o8d
+        window F-4 of F1, centred at 14200; 2UlXX8VRT8t36D5UlJwLLZ
+        window F-5 of F1, centred at 18600; 3oQ8gl0p05utZnS7jia17W
+        window F-6 of F1, centred at 22200; 18ONj5A0EUJh$XAz3Ef8ME
+        window F-7 of F1, centred at 26600; 1TtCh8Icyelx5wffrpIrgf
+        window F-8 of F1, centred at 30200; 0wwf$BwNm1XPNBpRknJ77$
+        window F-9 of F1, centred at 34600; 0rchfHSZN75HWm6kxl5KPF
+        window F-10 of F1, centred at 38200; 1PR3WzvcCTBPPdxr2qHH_N
+    wall M1-O of MB, from 1/E offset 300 west 300 north to 1/A offset 300 west 300 south, interior face on the axis, height 4000; 2BXVOUqEvTxnyXsSSKTPtI
+        door P-1 of P2, centred at 10300; 09hXV54MvuHPfxUSasSJTL
+    wall M1-N of MB, from 7/E offset 300 west 300 north to 1/E offset 300 west 300 north, interior face on the axis, height 4000; 0LiZarv2RyOm4lzCTYUfjr
+        window F-11 of F1, centred at 1800; 2bcOloMlu3H8luEOPMAAw6
+        window F-12 of F1, centred at 5400; 0P8Xq$gPhRJajdlsbJxZ3u
+        window F-13 of F1, centred at 9800; 0RTBuaBsN1KCyJDsMUny0Q
+        window F-14 of F1, centred at 13400; 2VIqNSPjeOPGyIG3AgfAv1
+        window F-15 of F1, centred at 17800; 1NZvSOMC2dJ4KH53kFx8uu
+        window F-16 of F1, centred at 21400; 0QpadN2$AhbrW_XJl7mdnd
+        window F-17 of F1, centred at 25800; 3XqfORHOXxsPp7a1qDRbQu
+        window F-18 of F1, centred at 29400; 0xwbfamwuKgKhKZMXkqyAF
+        window F-19 of F1, centred at 33800; 2lclcMYTc9AN8V3CYwKcOk
+        window F-20 of F1, centred at 37400; 318FNXU2B8OdcIkGHL3YjP
+        window F-21 of F3, centred at 40900; 3zJmuVEBff0_umDeBPvCUy
+        window F-22 of F3, centred at 43300; 2AeRBSi11qM2mZbcPv2Ybk
+        door P-2 of P2, centred at 45300; 10nnpXjaTYvBtoGoYkDajS
+    # The corridors and the partitions.
+    wall C1-B of C1, from 1/B offset 300 west to 6/B, centred on the axis, height 3450; 0EpGvtDjty5y1M2WtW3hoy
+        door P-3 of P3, centred at 7300; 3WIGcqEkvLjy2$o4kFOTPI
+        door P-4 of P3, centred at 15300; 2UFQoJcDysLRoHviDvbYNY
+        door P-5 of P3, centred at 23300; 3IEJdjnSk6KRTk1dxR2TeS
+        door P-6 of P3, centred at 31300; 1PNMjQnfM2DYyqqYU0Pl0C
+        door P-7 of P3, centred at 39300; 1STOp3wHFaKJ5WW$OFjbBb
+    wall C1-C of C1, from 1/C offset 300 west to 6/C, centred on the axis, height 3450; 0U$Yslm8Z2fPDwLGNU4x6V
+        door P-8 of P4, centred at 2600; 1nt24x1d1d9UprRyeKpd6j
+        door P-9 of P3, centred at 4700; 1Fqsn0jNjp7NmIAFiql1Uj
+        door P-10 of P3, centred at 7100; 1R$Iw9cvAbyUQcOGfEWhaf
+        door P-11 of P3, centred at 15300; 10_1B8c4DG1_52po1vBFSH
+        door P-12 of P3, centred at 23300; 3btfre69KizhRwqTav1Ag1
+        door P-13 of P3, centred at 31300; 2RKF3xE3SCMuDVGWAKCwGL
+    wall C1-S1 of C1, from 2/A offset 300 south to 2/B offset 70 south, centred on the axis, height 3450; 3geJ4ZAQ8H78omXK98ENtM
+    wall C1-S2 of C1, from 3/A offset 300 south to 3/B offset 70 south, centred on the axis, height 3450; 1VlYO8aW5MKFizcM4gR$ed
+    wall C1-S3 of C1, from 4/A offset 300 south to 4/B offset 70 south, centred on the axis, height 3450; 2M$3Cwl3_Jcu6DClLyhAdr
+    wall C1-S4 of C1, from 5/A offset 300 south to 5/B offset 70 south, centred on the axis, height 3450; 3bkfJoqyynSCAPJ0GFDvmo
+    wall C1-N1 of C1, from 2/C offset 70 north to 2/E offset 300 north, centred on the axis, height 3450; 3GUnwlhsBlE7vizu6chjni
+    wall C1-N2 of C1, from 3/C offset 70 north to 3/E offset 300 north, centred on the axis, height 3450; 3fYWup5w3fxLXE6Hv2bU6Z
+    wall C1-N3 of C1, from 4/C offset 70 north to 4/E offset 300 north, centred on the axis, height 3450; 1vko31wb08RV3KuL6bAAX5
+    wall C1-H1 of BL, from 6/A offset 300 south to 6/B, centred on the axis, height 3860; 086umLg46VcD6uyct4F2RQ
+    wall C1-H2 of BL, from 6/C to 6/E offset 300 north, centred on the axis, height 3860; 3oSEsOE807Ls8p9vgMFasB
+    wall C1-E1 of BL, from 1/C offset 3200 east 70 north to 1/E offset 3200 east 300 north, centred on the axis, height 3860; 2nxO0vLrS_rbuE3_wV4GBx
+    wall C1-E2 of C1, from 2/C offset 2400 west 70 north to 2/E offset 2400 west 300 north, centred on the axis, height 3450; 2UPaedMnqQQ5H6ohmR$Lpa
+    # The floors and the ceilings.
+    slab SC1-1 of SC, outline 1/B offset 300 west 70 north, 6/B offset 70 north,
+            6/C offset 70 south and 1/C offset 300 west 70 south, top at 5; 3JEFfHtaTNCHOZPCHOrXQt
+    slab FC-H of FC, outline 6/A offset 100 east 260 south, 7/A offset 410 west 260 south,
+            7/E offset 410 west 200 north and 6/E offset 100 east 200 north,
+            top at 10; 3ULOjyHW$2RGmrMoERAI6a
+    slab PAC-1 of PA, outline 1/B offset 300 west 70 north, 6/B offset 70 north,
+            6/C offset 70 south and 1/C offset 300 west 70 south,
+            top at 2700; 1EwJYkp2wuEioXK02Bk$oY
+    slab SL1-S1 of SL, outline 1/A offset 70 east 300 south, 2/A offset 70 west 300 south,
+            2/B offset 70 west 70 south and 1/B offset 70 east 70 south,
+            top at 5; 1k6aMnvf0IeGqgtyyWjZLx
+    slab PA1-S1 of PA, outline 1/A offset 70 east 300 south, 2/A offset 70 west 300 south,
+            2/B offset 70 west 70 south and 1/B offset 70 east 70 south,
+            top at 3000; 1RUdj2rRYhnUYOXh9gikxG
+    slab SL1-S2 of SL, outline 2/A offset 70 east 300 south, 3/A offset 70 west 300 south,
+            3/B offset 70 west 70 south and 2/B offset 70 east 70 south,
+            top at 5; 0npgCwoAHbCaz2RVIGBJ45
+    slab PA1-S2 of PA, outline 2/A offset 70 east 300 south, 3/A offset 70 west 300 south,
+            3/B offset 70 west 70 south and 2/B offset 70 east 70 south,
+            top at 3000; 18zjyoVS$FFch3Fjxsw8Ai
+    slab SL1-S3 of SL, outline 3/A offset 70 east 300 south, 4/A offset 70 west 300 south,
+            4/B offset 70 west 70 south and 3/B offset 70 east 70 south,
+            top at 5; 03Rs6TV$vqDGRYhN_MQ9cV
+    slab PA1-S3 of PA, outline 3/A offset 70 east 300 south, 4/A offset 70 west 300 south,
+            4/B offset 70 west 70 south and 3/B offset 70 east 70 south,
+            top at 3000; 3HdlQCKWDDPTf8YCDzMvJd
+    slab SL1-S4 of SL, outline 4/A offset 70 east 300 south, 5/A offset 70 west 300 south,
+            5/B offset 70 west 70 south and 4/B offset 70 east 70 south,
+            top at 5; 2ngXl3Sd6SgReDS2CXJQhS
+    slab PA1-S4 of PA, outline 4/A offset 70 east 300 south, 5/A offset 70 west 300 south,
+            5/B offset 70 west 70 south and 4/B offset 70 east 70 south,
+            top at 3000; 1IZydINXG3Q5f9Wz2vHogd
+    slab SL1-S5 of SL, outline 5/A offset 70 east 300 south, 6/A offset 70 west 300 south,
+            6/B offset 70 west 70 south and 5/B offset 70 east 70 south,
+            top at 5; 1FDXW4pA$u8SnVgj4a6R4u
+    slab PA1-S5 of PA, outline 5/A offset 70 east 300 south, 6/A offset 70 west 300 south,
+            6/B offset 70 west 70 south and 5/B offset 70 east 70 south,
+            top at 3000; 0vNHWgj$Bq7X0qeT218Whp
+    slab SL1-N2 of SL, outline 2/C offset 70 east 70 north, 3/C offset 70 west 70 north,
+            3/E offset 70 west 300 north and 2/E offset 70 east 300 north,
+            top at 5; 3kWKA5WsFLfHI4v2nfxHLi
+    slab PA1-N2 of PA, outline 2/C offset 70 east 70 north, 3/C offset 70 west 70 north,
+            3/E offset 70 west 300 north and 2/E offset 70 east 300 north,
+            top at 3000; 3HF6w2o_WApHdCft9FvpVy
+    slab SL1-N3 of SL, outline 3/C offset 70 east 70 north, 4/C offset 70 west 70 north,
+            4/E offset 70 west 300 north and 3/E offset 70 east 300 north,
+            top at 5; 3zxtUPbYG5SH3aQqBSMiQD
+    slab PA1-N3 of PA, outline 3/C offset 70 east 70 north, 4/C offset 70 west 70 north,
+            4/E offset 70 west 300 north and 3/E offset 70 east 300 north,
+            top at 3000; 2wfXwoO2jPmtebToOGwHtr
+    slab SL1-N4 of SL, outline 4/C offset 70 east 70 north, 6/C offset 100 west 70 north,
+            6/E offset 100 west 300 north and 4/E offset 70 east 300 north,
+            top at 5; 09Gq$w0iKmS1aVVwHfLV2_
+    slab PA1-N4 of PA, outline 4/C offset 70 east 70 north, 6/C offset 100 west 70 north,
+            6/E offset 100 west 300 north and 4/E offset 70 east 300 north,
+            top at 3000; 1cOV44g6XRNTENcUxkfNB4
+    slab FC1-1 of FC, outline 1/C offset 3300 east 70 north, 2/C offset 70 west 70 north,
+            2/E offset 70 west 300 north and 1/E offset 3300 east 300 north,
+            top at 10; 2CxbV_b1rZOZl2pp9myZ8l
+    slab PA1-T of PA, outline 1/C offset 3300 east 70 north, 2/C offset 70 west 70 north,
+            2/E offset 70 west 300 north and 1/E offset 3300 east 300 north,
+            top at 2700; 1LLnvxbiEP8pafH81SGE0b
+    # The west stair and the toilets.
+    stair ES-1 of ES, from 1/C offset 930 east 700 north to 1/D offset 930 east 700 north,
+            height 4000, 24 steps; 3IXwmd8hTma2vYZdcmcLlX
+    furniture WC-1 of WC, at 1/D offset 3700 east 3000 south, turned 90; 0rq02DUPP3Bad800EWvvSO
+    furniture WC-2 of WC, at 1/D offset 3700 east 2000 south, turned 90; 1fbjOiMwIWwlnnrD6FJbCw
+    furniture WC-3 of WC, at 1/D offset 3700 east 1000 south, turned 90; 3HXLldfVv9yz3Z8Jb0EmnV
+    furniture WC-4 of WC, at 1/D offset 3700 east, turned 90; 0kePEW4_Zumrek__VJfr8f
+    furniture CB-1 of CB, at 2/D offset 3930 west 2500 south, turned 90; 30rqGUVMamYAGnrIYz0$XJ
+    furniture CB-2 of CB, at 2/D offset 3930 west 1500 south, turned 90; 3x30CT09EuS0XgFf1Ixts_
+    furniture CB-3 of CB, at 2/D offset 3930 west 500 south, turned 90; 3hFcVv31JLWM7hLrWXIwTE
+    furniture CB-4 of CB, at 2/D offset 3930 west 500 north, turned 90; 0Z4WAPDB7TtCA6s4n1oaUj
+    furniture LV2-1 of LV2, at 1/C offset 3630 east 1250 north, turned 90; 3dYLY0HbUWzvJ2wpT1v14G
+    furniture WC-5 of WC, at 2/D offset 1930 west 3000 south, turned 90; 2P3H0a_XdbIgahv_xkNoEj
+    furniture WC-6 of WC, at 2/D offset 1930 west 2000 south, turned 90; 2KkdjESd9CxXgNssNzQ1NJ
+    furniture WC-7 of WC, at 2/D offset 1930 west 1000 south, turned 90; 1jAhJg4krNeCnABU$HwZTC
+    furniture WC-8 of WC, at 2/D offset 1930 west, turned 90; 3TxDxWMkRTgE5AZ3vlUvq3
+    furniture CB-5 of CB, at 2/D offset 1560 west 2500 south, turned 90; 3hsYayqbj_d1w4AmGV3fVl
+    furniture CB-6 of CB, at 2/D offset 1560 west 1500 south, turned 90; 2wCZnsiCQSOo0kjNiehuMu
+    furniture CB-7 of CB, at 2/D offset 1560 west 500 south, turned 90; 3hCll84rXl5GYGULI_5ZiM
+    furniture CB-8 of CB, at 2/D offset 1560 west 500 north, turned 90; 2QzzhD_nzao62D4MuyNBPy
+    furniture LV2-2 of LV2, at 2/C offset 2000 west 1250 north, turned 90; 28pgZPAcy2Am9NWEv7eZOG
+    # The classrooms.
+    furniture TA1-1 of TA1, at 1/A offset 85 east 4250 north, base 850,
+            turned 90; 15nWMXmug4hqMT3g3RuzSs
+    furniture BU-1 of BU, at 1/A offset 1250 east 2300 north, turned 270; 2BkXf5dFclTBlnPEjUicEB
+    furniture CH-1 of CH, at 1/A offset 750 east 2300 north, turned 90; 3AvhzTOOOhLHY2o82kkS8B
+    furniture TE-1 of TE, at 1/A offset 2700 east 2700 north, turned 90; 3ZPSDTcQvh02rZicA2S6Qv
+    furniture CE-1 of CE, at 1/A offset 3170 east 2370 north, turned 270; 0NPpvH3nbVdXa20CORrwJq
+    furniture CE-2 of CE, at 1/A offset 3170 east 3030 north, turned 270; 2zSRIwkSfQSiZqQjfHMgTw
+    furniture TE-2 of TE, at 1/B offset 2700 east 2800 south, turned 90; 1yOko9OK1hVYfPHMKGmYSr
+    furniture CE-3 of CE, at 1/B offset 3170 east 3130 south, turned 270; 3gbMtbso5lhLVeKumJrGnV
+    furniture CE-4 of CE, at 1/B offset 3170 east 2470 south, turned 270; 3okqK0LLjvMeSKuuoHOqVX
+    furniture TE-3 of TE, at 2/A offset 3950 west 2700 north, turned 90; 3g7TVRDMPKcguCAgQRErSt
+    furniture CE-5 of CE, at 2/A offset 3480 west 2370 north, turned 270; 38Ym043qj$d7XjcH_lVm0t
+    furniture CE-6 of CE, at 2/A offset 3480 west 3030 north, turned 270; 2YqdiU7b7rXrBvFFz3AFTu
+    furniture TE-4 of TE, at 2/B offset 3950 west 2800 south, turned 90; 1WTgmjgKeMJkqDN7VFPCUT
+    furniture CE-7 of CE, at 2/B offset 3480 west 3130 south, turned 270; 1MZksB3zRYAIYlM0p9Q2um
+    furniture CE-8 of CE, at 2/B offset 3480 west 2470 south, turned 270; 10_rq_f5OUT2IQsOn3fayB
+    furniture TE-5 of TE, at 2/A offset 2600 west 2700 north, turned 90; 1ApoMlIr6tUUb5w36TbH$v
+    furniture CE-9 of CE, at 2/A offset 2130 west 2370 north, turned 270; 1kJWiDxXzh8J67anggBam8
+    furniture CE-10 of CE, at 2/A offset 2130 west 3030 north, turned 270; 1kc7gC84WH0NO0tpwA4DUk
+    furniture TE-6 of TE, at 2/B offset 2600 west 2800 south, turned 90; 1htfM09IDRapksjjqK8e7s
+    furniture CE-11 of CE, at 2/B offset 2130 west 3130 south, turned 270; 3f9k7JZ1$eOUc_5gUdFJ94
+    furniture CE-12 of CE, at 2/B offset 2130 west 2470 south, turned 270; 3WtSY3Ensrmkzh6mfG$sxi
+    furniture TE-7 of TE, at 2/A offset 1250 west 2700 north, turned 90; 35aE4Kv2tw_qBV7QRj1xTB
+    furniture CE-13 of CE, at 2/A offset 780 west 2370 north, turned 270; 0fkiyCtRGDGtGNpyMz1Ph$
+    furniture CE-14 of CE, at 2/A offset 780 west 3030 north, turned 270; 0vWvOWwGoKbuu18O87ICmk
+    furniture TE-8 of TE, at 2/B offset 1250 west 2800 south, turned 90; 3Pa_sb$u6g1muwx7pRQUlM
+    furniture CE-15 of CE, at 2/B offset 780 west 3130 south, turned 270; 0$1b4k7NZsue8xIovptu_O
+    furniture CE-16 of CE, at 2/B offset 780 west 2470 south, turned 270; 1LrHNOKyK$gWK$Jp5C6SMl
+    furniture ET-1 of ET, at 2/A offset 220 west 4250 north, turned 270; 1vJYOtgmYO5AysDMGo0zat
+    furniture TA1-2 of TA1, at 2/A offset 85 east 4250 north, base 850,
+            turned 90; 0jUMZvEEdQQK9rCKZv_Ada
+    furniture BU-2 of BU, at 2/A offset 1250 east 2300 north, turned 270; 1GCSTpM1PtjnI5FrMaGVP6
+    furniture CH-2 of CH, at 2/A offset 750 east 2300 north, turned 90; 3Pgo9$vN$$IuJZfE0XR9$o
+    furniture TE-9 of TE, at 2/A offset 2700 east 2700 north, turned 90; 2ipK$wMZpP8Hitw$Oc9OUe
+    furniture CE-17 of CE, at 2/A offset 3170 east 2370 north, turned 270; 22zhbJqxQf41DVEZtSbkTQ
+    furniture CE-18 of CE, at 2/A offset 3170 east 3030 north, turned 270; 0HTVEAwNaLMo6AppnQDviG
+    furniture TE-10 of TE, at 2/B offset 2700 east 2800 south, turned 90; 3kMtiR6bxbJ1339y5UgkAB
+    furniture CE-19 of CE, at 2/B offset 3170 east 3130 south, turned 270; 3oJa5kptWU5P6udHfoiuVQ
+    furniture CE-20 of CE, at 2/B offset 3170 east 2470 south, turned 270; 2EA4GUXvWxLbN3SsG5wV59
+    furniture TE-11 of TE, at 3/A offset 3950 west 2700 north, turned 90; 1NDc1AT0FzU$q_SyT5Cyiy
+    furniture CE-21 of CE, at 3/A offset 3480 west 2370 north, turned 270; 0idSyM6$4G2QIv4DMIe9aT
+    furniture CE-22 of CE, at 3/A offset 3480 west 3030 north, turned 270; 15PeraEuEjpmAZsJga4B5V
+    furniture TE-12 of TE, at 3/B offset 3950 west 2800 south, turned 90; 2LwsUQY87RWbt$4hRbldex
+    furniture CE-23 of CE, at 3/B offset 3480 west 3130 south, turned 270; 3nW4HwcFeP1OnQaoNsnKML
+    furniture CE-24 of CE, at 3/B offset 3480 west 2470 south, turned 270; 2AN5fXdnxPVjSCVA6U$CGs
+    furniture TE-13 of TE, at 3/A offset 2600 west 2700 north, turned 90; 1l1lq$C3Ti8BBgsa_Tn8Ao
+    furniture CE-25 of CE, at 3/A offset 2130 west 2370 north, turned 270; 3GoOUcXMIa4865UWkLsSka
+    furniture CE-26 of CE, at 3/A offset 2130 west 3030 north, turned 270; 1lmRgUsnbzgWddJaCaKEzW
+    furniture TE-14 of TE, at 3/B offset 2600 west 2800 south, turned 90; 0cG$ciX2PgyIVGaFgPpsUk
+    furniture CE-27 of CE, at 3/B offset 2130 west 3130 south, turned 270; 0fkqS5lrpY$W_JwBDTF_Lk
+    furniture CE-28 of CE, at 3/B offset 2130 west 2470 south, turned 270; 2p1tiZsjZXFlFmnYOUcq31
+    furniture TE-15 of TE, at 3/A offset 1250 west 2700 north, turned 90; 2_uMptfFp$31X5RujwPV6y
+    furniture CE-29 of CE, at 3/A offset 780 west 2370 north, turned 270; 0IejlW1ZBnrP6NJaY51m$e
+    furniture CE-30 of CE, at 3/A offset 780 west 3030 north, turned 270; 24E16AzQdJ0c1sn9k78_UY
+    furniture TE-16 of TE, at 3/B offset 1250 west 2800 south, turned 90; 2teZnncNoxyfdEdf$58y2v
+    furniture CE-31 of CE, at 3/B offset 780 west 3130 south, turned 270; 0r8S3hKBBdyJhfuOnr57fd
+    furniture CE-32 of CE, at 3/B offset 780 west 2470 south, turned 270; 3wI7Mnhw5tYHOUv3mNoxKB
+    furniture ET-2 of ET, at 3/A offset 220 west 4250 north, turned 270; 3q2HQQSE8NRmzYhP_4Su$n
+    furniture TA1-3 of TA1, at 3/A offset 85 east 4250 north, base 850,
+            turned 90; 1TJT9RiYxIUcbkAIRYRd2j
+    furniture BU-3 of BU, at 3/A offset 1250 east 2300 north, turned 270; 3ptcsZ4dxtkASrLOzVwqKI
+    furniture CH-3 of CH, at 3/A offset 750 east 2300 north, turned 90; 29nPkaDBy$WKydJxiBLOsw
+    furniture TE-17 of TE, at 3/A offset 2700 east 2700 north, turned 90; 3WMZHg8GoyQjFScJsLreIw
+    furniture CE-33 of CE, at 3/A offset 3170 east 2370 north, turned 270; 2qUfjy_4hLszCvO$9Ouihr
+    furniture CE-34 of CE, at 3/A offset 3170 east 3030 north, turned 270; 059qww1CQ0pQKUhaSiM1k3
+    furniture TE-18 of TE, at 3/B offset 2700 east 2800 south, turned 90; 39bCU23DWmBl5_TQaS3uGw
+    furniture CE-35 of CE, at 3/B offset 3170 east 3130 south, turned 270; 0JYOix6rB_Z9qkXrnLkmy4
+    furniture CE-36 of CE, at 3/B offset 3170 east 2470 south, turned 270; 1Hhgqmw5b_2GLmsGwXlCKb
+    furniture TE-19 of TE, at 4/A offset 3950 west 2700 north, turned 90; 2_a7Dorzu$fQBloAimsEKc
+    furniture CE-37 of CE, at 4/A offset 3480 west 2370 north, turned 270; 3TNgNTXgePuTcUm1kacLRc
+    furniture CE-38 of CE, at 4/A offset 3480 west 3030 north, turned 270; 3OABtn8fjYUC6fRANcQwnO
+    furniture TE-20 of TE, at 4/B offset 3950 west 2800 south, turned 90; 01tMN2Bu1CO53ICtnH5C7Q
+    furniture CE-39 of CE, at 4/B offset 3480 west 3130 south, turned 270; 3mWa_76mXEUOddqDOdErA6
+    furniture CE-40 of CE, at 4/B offset 3480 west 2470 south, turned 270; 19k4_OiZSfLEc$oCj4Pyd4
+    furniture TE-21 of TE, at 4/A offset 2600 west 2700 north, turned 90; 1Klpkd8Zey3m3prfi9SXpt
+    furniture CE-41 of CE, at 4/A offset 2130 west 2370 north, turned 270; 2VXzt5FkTOaoJ0aPReXzui
+    furniture CE-42 of CE, at 4/A offset 2130 west 3030 north, turned 270; 3U1fvAYwEA2Tv_DIQfJ27t
+    furniture TE-22 of TE, at 4/B offset 2600 west 2800 south, turned 90; 2xzE1G6_aI$WswzyL$qZAM
+    furniture CE-43 of CE, at 4/B offset 2130 west 3130 south, turned 270; 1TP5iid9Yz0gMzkY616iua
+    furniture CE-44 of CE, at 4/B offset 2130 west 2470 south, turned 270; 3q4Tun6JJw0bB9RKYwwPOO
+    furniture TE-23 of TE, at 4/A offset 1250 west 2700 north, turned 90; 3BwhqO1pBM$uFG1EOfFCYO
+    furniture CE-45 of CE, at 4/A offset 780 west 2370 north, turned 270; 1nVNTw8SK8kX4wtVX8RU78
+    furniture CE-46 of CE, at 4/A offset 780 west 3030 north, turned 270; 3hYtHM8nD_y1d1PuovkSvM
+    furniture TE-24 of TE, at 4/B offset 1250 west 2800 south, turned 90; 2ve_8QuBvygGg8nxyvvrK6
+    furniture CE-47 of CE, at 4/B offset 780 west 3130 south, turned 270; 1Y3hB4nwzKXb1l4z67sCpL
+    furniture CE-48 of CE, at 4/B offset 780 west 2470 south, turned 270; 1QscKOtHdM0ZjygwjkrnK0
+    furniture ET-3 of ET, at 4/A offset 220 west 4250 north, turned 270; 2ipFZdZ1O_NNCRgllZa_ei
+    furniture TA1-4 of TA1, at 4/A offset 85 east 4250 north, base 850,
+            turned 90; 0yAfJZSRG1_aG8Ni22WTKv
+    furniture BU-4 of BU, at 4/A offset 1250 east 2300 north, turned 270; 2EGOKzlXIY$vSVQV7gg9vD
+    furniture CH-4 of CH, at 4/A offset 750 east 2300 north, turned 90; 07jTscNs1ULrrQ7n1yFDZ8
+    furniture TE-25 of TE, at 4/A offset 2700 east 2700 north, turned 90; 0AAP_scdRqRN$f$dd_6ok0
+    furniture CE-49 of CE, at 4/A offset 3170 east 2370 north, turned 270; 1VU16u$6enR4d2x$XwpYH$
+    furniture CE-50 of CE, at 4/A offset 3170 east 3030 north, turned 270; 1J7DAH2mw_m8ZBryHpL_1R
+    furniture TE-26 of TE, at 4/B offset 2700 east 2800 south, turned 90; 36RpBKlaIv1AjZjr814SF7
+    furniture CE-51 of CE, at 4/B offset 3170 east 3130 south, turned 270; 3DdsWyquE$l003GxwCwQM7
+    furniture CE-52 of CE, at 4/B offset 3170 east 2470 south, turned 270; 30Cc9LfPCdS6VP2y5ACHxy
+    furniture TE-27 of TE, at 5/A offset 3950 west 2700 north, turned 90; 1Z223qOCtWHNJMXAjJusCv
+    furniture CE-53 of CE, at 5/A offset 3480 west 2370 north, turned 270; 0CidDMPKpVqk$IM0RzYwJN
+    furniture CE-54 of CE, at 5/A offset 3480 west 3030 north, turned 270; 1RAaN81X_lmnJL$_P_w84x
+    furniture TE-28 of TE, at 5/B offset 3950 west 2800 south, turned 90; 0NLmyr0VJ5vhb8bYxUcxYg
+    furniture CE-55 of CE, at 5/B offset 3480 west 3130 south, turned 270; 2CuovDIrIWISEtEbtF9hgl
+    furniture CE-56 of CE, at 5/B offset 3480 west 2470 south, turned 270; 1PV6ZgJGBfoyzj_A2bN_9V
+    furniture TE-29 of TE, at 5/A offset 2600 west 2700 north, turned 90; 3NqFReNpXt20AQoRx6eBn2
+    furniture CE-57 of CE, at 5/A offset 2130 west 2370 north, turned 270; 0X_0PPerd85xdw0ZhvM5Z_
+    furniture CE-58 of CE, at 5/A offset 2130 west 3030 north, turned 270; 3BnKmvQEtqn2t9fmPPYenV
+    furniture TE-30 of TE, at 5/B offset 2600 west 2800 south, turned 90; 10mYqPQY2udrhSippHEkdo
+    furniture CE-59 of CE, at 5/B offset 2130 west 3130 south, turned 270; 2xIusdoGOXfBnLZnMpl$WL
+    furniture CE-60 of CE, at 5/B offset 2130 west 2470 south, turned 270; 2IVSLeMMQrWd9yZfYqUdP7
+    furniture TE-31 of TE, at 5/A offset 1250 west 2700 north, turned 90; 1ltGCdaFRpPi1NwP6WrOp8
+    furniture CE-61 of CE, at 5/A offset 780 west 2370 north, turned 270; 234_iY122XzZUfzKlyisHv
+    furniture CE-62 of CE, at 5/A offset 780 west 3030 north, turned 270; 2nQxbi_gN5MQkyB71vx5Vz
+    furniture TE-32 of TE, at 5/B offset 1250 west 2800 south, turned 90; 1o0IOjSqXiHU5Bsp$OWoTA
+    furniture CE-63 of CE, at 5/B offset 780 west 3130 south, turned 270; 0zehpcfzqy5RVsYmT5RvuM
+    furniture CE-64 of CE, at 5/B offset 780 west 2470 south, turned 270; 0yzIp4Wte_4XdrJ8bJEtoz
+    furniture ET-4 of ET, at 5/A offset 220 west 4250 north, turned 270; 3ph25hd0CZkLVQS24vborF
+    furniture TA1-5 of TA1, at 5/A offset 85 east 4250 north, base 850,
+            turned 90; 04QVbdonrI_f8VJuXNdb3q
+    furniture BU-5 of BU, at 5/A offset 1250 east 2300 north, turned 270; 1wJiFAyGJXYjDqQAsbxnMC
+    furniture CH-5 of CH, at 5/A offset 750 east 2300 north, turned 90; 1RD_IQ4BiCO1JReycOJcRf
+    furniture TE-33 of TE, at 5/A offset 2700 east 2700 north, turned 90; 226R1DoiHW8Nof3lUjAcal
+    furniture CE-65 of CE, at 5/A offset 3170 east 2370 north, turned 270; 3OyZYxr0k$ihoelAsIjc7p
+    furniture CE-66 of CE, at 5/A offset 3170 east 3030 north, turned 270; 23DKZ1wlvQO0MOhgSR9eXO
+    furniture TE-34 of TE, at 5/B offset 2700 east 2800 south, turned 90; 0EKqZmICEriF7s9A4vF8B2
+    furniture CE-67 of CE, at 5/B offset 3170 east 3130 south, turned 270; 1bvnEylKrvWxsulOqQuy1J
+    furniture CE-68 of CE, at 5/B offset 3170 east 2470 south, turned 270; 3mVu$YQM3ekO5x$_DoPhY0
+    furniture TE-35 of TE, at 6/A offset 3950 west 2700 north, turned 90; 3het3ZBthqLNy6L4T9pD_2
+    furniture CE-69 of CE, at 6/A offset 3480 west 2370 north, turned 270; 0NarLRbWs7j9hRlw71_DmF
+    furniture CE-70 of CE, at 6/A offset 3480 west 3030 north, turned 270; 00zaKekUnSvmK8oZTotAqb
+    furniture TE-36 of TE, at 6/B offset 3950 west 2800 south, turned 90; 2uvb6cyPGruUfkhIjxUDFA
+    furniture CE-71 of CE, at 6/B offset 3480 west 3130 south, turned 270; 26p4ly8Y$cBoRhiDN_FBVg
+    furniture CE-72 of CE, at 6/B offset 3480 west 2470 south, turned 270; 1ZXKnVQrLKn_s4tMw3vNgR
+    furniture TE-37 of TE, at 6/A offset 2600 west 2700 north, turned 90; 0beU$5X2KuOlHNmj_qkwCV
+    furniture CE-73 of CE, at 6/A offset 2130 west 2370 north, turned 270; 0YRzMr1cCEB962eCR8$x1V
+    furniture CE-74 of CE, at 6/A offset 2130 west 3030 north, turned 270; 1lpdJbLE2xdSoZN$gAw2Gq
+    furniture TE-38 of TE, at 6/B offset 2600 west 2800 south, turned 90; 33pffYHWGY_UW30nurIZiF
+    furniture CE-75 of CE, at 6/B offset 2130 west 3130 south, turned 270; 0__dKyXJBsezIU4Wf$Hp7F
+    furniture CE-76 of CE, at 6/B offset 2130 west 2470 south, turned 270; 3uVtVer1WnWmxWJJIfT7_w
+    furniture TE-39 of TE, at 6/A offset 1250 west 2700 north, turned 90; 1IVxPRSvL4rTI2x$kN7g9i
+    furniture CE-77 of CE, at 6/A offset 780 west 2370 north, turned 270; 03ILAg7IMu_FUSWvRT5KTv
+    furniture CE-78 of CE, at 6/A offset 780 west 3030 north, turned 270; 1IR4JRXqMfkx0FTK7u0tr1
+    furniture TE-40 of TE, at 6/B offset 1250 west 2800 south, turned 90; 0wlpu2XGYGP9jz0L2Ovg53
+    furniture CE-79 of CE, at 6/B offset 780 west 3130 south, turned 270; 13XzF7M_65DpPETdJuvYNc
+    furniture CE-80 of CE, at 6/B offset 780 west 2470 south, turned 270; 3EKakCCY2E3Dc9iOkP2e9y
+    furniture ET-5 of ET, at 6/A offset 220 west 4250 north, turned 270; 0y5ACqq6LyRS9atx4DGHea
+    furniture TA1-6 of TA1, at 2/D offset 85 east 2250 south, base 850,
+            turned 90; 3qgfjYvkTwbGIOu76Pw2Ot
+    furniture BU-6 of BU, at 2/C offset 1250 east 2300 north, turned 270; 1ZDCqj2bBjxLxdPAhAmzyj
+    furniture CH-6 of CH, at 2/C offset 750 east 2300 north, turned 90; 3A36j_3TY7LhOqBiHZu9ov
+    furniture TE-41 of TE, at 2/C offset 2700 east 2700 north, turned 90; 10za36HWCZDnhQjRDeBtSu
+    furniture CE-81 of CE, at 2/C offset 3170 east 2370 north, turned 270; 1hz9X0aYxsFR$8J_a$ocis
+    furniture CE-82 of CE, at 2/C offset 3170 east 3030 north, turned 270; 3TV4$l_BO1eOcfidlt1Ro2
+    furniture TE-42 of TE, at 2/D offset 2700 east 800 south, turned 90; 3Lip2sx_PG7ZHEnRfDfwaH
+    furniture CE-83 of CE, at 2/D offset 3170 east 1130 south, turned 270; 1UQ4b1tVDyoEZ33KI_LFc6
+    furniture CE-84 of CE, at 2/D offset 3170 east 470 south, turned 270; 1qBtsQwHNFhLi5pWuGAEXv
+    furniture TE-43 of TE, at 3/C offset 3950 west 2700 north, turned 90; 03i0H4FxHcTtgW1NHoU4ar
+    furniture CE-85 of CE, at 3/C offset 3480 west 2370 north, turned 270; 1y8HY_fvSx0STMGxrMnzH6
+    furniture CE-86 of CE, at 3/C offset 3480 west 3030 north, turned 270; 1OB8xVOtZgpbj50VkjmSfQ
+    furniture TE-44 of TE, at 3/D offset 3950 west 800 south, turned 90; 1hZSiYZetmxQrz$wOFgf5v
+    furniture CE-87 of CE, at 3/D offset 3480 west 1130 south, turned 270; 3BvMdo$q_RUW8sPwVCrnZe
+    furniture CE-88 of CE, at 3/D offset 3480 west 470 south, turned 270; 1QWEIpSGtADAH2WETKyUCU
+    furniture TE-45 of TE, at 3/C offset 2600 west 2700 north, turned 90; 0JssUDUp_hFhOM0s4N9y6a
+    furniture CE-89 of CE, at 3/C offset 2130 west 2370 north, turned 270; 3_W8R5b0PalgJvZ4tRF_Of
+    furniture CE-90 of CE, at 3/C offset 2130 west 3030 north, turned 270; 1EPTo9I6OfQHItGWKJGdj2
+    furniture TE-46 of TE, at 3/D offset 2600 west 800 south, turned 90; 02IOOhbzR6Eb9ucDS2786P
+    furniture CE-91 of CE, at 3/D offset 2130 west 1130 south, turned 270; 2ZhxlqaMJOjhtlwZIm6e1g
+    furniture CE-92 of CE, at 3/D offset 2130 west 470 south, turned 270; 0BVJ4nqb0GAiRGROlNPL7E
+    furniture TE-47 of TE, at 3/C offset 1250 west 2700 north, turned 90; 0QkNm6Cm9ebjerow1ARX7U
+    furniture CE-93 of CE, at 3/C offset 780 west 2370 north, turned 270; 1IAghYzya7HCC2C4keTwfc
+    furniture CE-94 of CE, at 3/C offset 780 west 3030 north, turned 270; 02bXpo_k8vdG2uM8eRmY2n
+    furniture TE-48 of TE, at 3/D offset 1250 west 800 south, turned 90; 1Z9XNqDV5iNLKONmGzdwUI
+    furniture CE-95 of CE, at 3/D offset 780 west 1130 south, turned 270; 342_UuHk3DTuku9pMy2oBx
+    furniture CE-96 of CE, at 3/D offset 780 west 470 south, turned 270; 2aRktlTrQwNF6FosMw2IPy
+    furniture ET-6 of ET, at 3/D offset 220 west 2250 south, turned 270; 1hxUwFlMwVI51hI0WHgJme
+    furniture TA1-7 of TA1, at 3/D offset 85 east 2250 south, base 850,
+            turned 90; 07eeiQWpd5qTosXicwSkHQ
+    furniture BU-7 of BU, at 3/C offset 1250 east 2300 north, turned 270; 0P1o8GJdtn_W9i2fjwM45n
+    furniture CH-7 of CH, at 3/C offset 750 east 2300 north, turned 90; 24Nuh7gOELbmUYC16uuAtq
+    furniture TE-49 of TE, at 3/C offset 2700 east 2700 north, turned 90; 2tCCe74Ai0VXpg7d_dtea3
+    furniture CE-97 of CE, at 3/C offset 3170 east 2370 north, turned 270; 1AfesBc3Q8JnUE3aXk0TD$
+    furniture CE-98 of CE, at 3/C offset 3170 east 3030 north, turned 270; 2j$0iJcXAV5TTn2UqWXhj0
+    furniture TE-50 of TE, at 3/D offset 2700 east 800 south, turned 90; 2Fr1Cp$WJN2ZZQhpmdC2hU
+    furniture CE-99 of CE, at 3/D offset 3170 east 1130 south, turned 270; 1vsMqzo7Xro3NA_n49gZyl
+    furniture CE-100 of CE, at 3/D offset 3170 east 470 south, turned 270; 3pqi5CnORFzSj1UVFbPaV0
+    furniture TE-51 of TE, at 4/C offset 3950 west 2700 north, turned 90; 1d$QrMmGHX6o00SjZvl5_R
+    furniture CE-101 of CE, at 4/C offset 3480 west 2370 north, turned 270; 37ZxueDv37mVDMczmVLI3p
+    furniture CE-102 of CE, at 4/C offset 3480 west 3030 north, turned 270; 0Uj8BuIlSDaL8$oKipcZxG
+    furniture TE-52 of TE, at 4/D offset 3950 west 800 south, turned 90; 0sH6pEEod3fEV8aw2IlTr$
+    furniture CE-103 of CE, at 4/D offset 3480 west 1130 south, turned 270; 3OoilFuT8iov7gqJXrejgY
+    furniture CE-104 of CE, at 4/D offset 3480 west 470 south, turned 270; 1gM_fD3u0eAV23DDmyR$YW
+    furniture TE-53 of TE, at 4/C offset 2600 west 2700 north, turned 90; 1A7SZOkpk9DeUyebY1TI71
+    furniture CE-105 of CE, at 4/C offset 2130 west 2370 north, turned 270; 0M0tyJsXCe8fopjy7zRXI1
+    furniture CE-106 of CE, at 4/C offset 2130 west 3030 north, turned 270; 1q7r33m21RXYOni77AR3kO
+    furniture TE-54 of TE, at 4/D offset 2600 west 800 south, turned 90; 3UwmkhgRzNDotmTmysgCRG
+    furniture CE-107 of CE, at 4/D offset 2130 west 1130 south, turned 270; 11FrOvPHbgz$S0r1BJSb29
+    furniture CE-108 of CE, at 4/D offset 2130 west 470 south, turned 270; 0hHiX9dlqhkl6W$CLdQFVz
+    furniture TE-55 of TE, at 4/C offset 1250 west 2700 north, turned 90; 1zMYuYtQUPdj4cIc_ZuIs7
+    furniture CE-109 of CE, at 4/C offset 780 west 2370 north, turned 270; 2Q3POAkAQ42kQoM7C9bxv1
+    furniture CE-110 of CE, at 4/C offset 780 west 3030 north, turned 270; 0pk$8OGNeBQbzpQp8HPscg
+    furniture TE-56 of TE, at 4/D offset 1250 west 800 south, turned 90; 3jqpO3K3bu2SvLardLpxeD
+    furniture CE-111 of CE, at 4/D offset 780 west 1130 south, turned 270; 24DIyywjF1QQ5B2nLsE5Cn
+    furniture CE-112 of CE, at 4/D offset 780 west 470 south, turned 270; 3LhT6UwAeI2RWg_Hp$oLrL
+    furniture ET-7 of ET, at 4/D offset 220 west 2250 south, turned 270; 252SoGeqBLuVaJUzfhhAxf
+    furniture CS-1 of CS, at 1/B offset 3600 east 270 north, turned 180; 3ZFBuh5PwXkv_KdP96TLv1
+    furniture CS-2 of CS, at 2/B offset 3600 east 270 north, turned 180; 1gLkqiW8ZWQUI3CG8Ed9DL
+    furniture CS-3 of CS, at 3/B offset 3600 east 270 north, turned 180; 0R1BEJegaCmDjZZXCdLL0V
+    furniture CS-4 of CS, at 4/B offset 3600 east 270 north, turned 180; 3PFOIRpHZb3LOwaSdUWpn8
+    furniture CS-5 of CS, at 5/B offset 3600 east 270 north, turned 180; 2TThRQqGa2JY$9vwj2pdJ5
+    # The library.
+    furniture ET2-1 of ET2, at 4/D offset 2500 east 200 south, turned 90; 23PbgPaLkFbgfuMa1DV_Ni
+    furniture ET2-2 of ET2, at 5/D offset 3600 west 200 south, turned 90; 0CrTxzDvkLzeg073x9pCFE
+    furniture ET2-3 of ET2, at 5/D offset 1700 west 200 south, turned 90; 0TsqWfcMwC5klZzYJZy0Mr
+    furniture ET2-4 of ET2, at 5/D offset 200 east 200 south, turned 90; 1ECV9_aqrb4Q8fyJInPsDo
+    furniture TM-1 of TM, at 4/C offset 2500 east 1800 north; 0E2OiNiAWAUTQiggqkJvjn
+    furniture CH-8 of CH, at 4/C offset 1892 east 1180 north, turned 180; 2gIh8xjX_jB8JviQVFNFYX
+    furniture CH-9 of CH, at 4/C offset 1892 east 2420 north; 3epq12FjxdZXIBfQW436HA
+    furniture CH-10 of CH, at 4/C offset 2500 east 1180 north, turned 180; 2Tcta9a7guGp6E$ZVlfhPh
+    furniture CH-11 of CH, at 4/C offset 2500 east 2420 north; 2H7qHohxPEeI5tHy97FtQv
+    furniture CH-12 of CH, at 4/C offset 3108 east 1180 north, turned 180; 2x7_4o8UVpXP4i9QiR8_A2
+    furniture CH-13 of CH, at 4/C offset 3108 east 2420 north; 3y_dkxantD37lhQCIqh8S7
+    furniture TM-2 of TM, at 5/C offset 2000 west 1800 north; 3cnqPHUd_kXOAnuYvzeMZg
+    furniture CH-14 of CH, at 5/C offset 2608 west 1180 north, turned 180; 2VIzEoHtX8Ro5FLFr3SJW2
+    furniture CH-15 of CH, at 5/C offset 2608 west 2420 north; 1S5FqIIFIrUQLRaE29sCQE
+    furniture CH-16 of CH, at 5/C offset 2000 west 1180 north, turned 180; 0LMPA2Z_q1LGUQslUqxQea
+    furniture CH-17 of CH, at 5/C offset 2000 west 2420 north; 2ZGGlejbSrwdGqVWSNDmM4
+    furniture CH-18 of CH, at 5/C offset 1392 west 1180 north, turned 180; 0Gfh8bb_0gL_NSVDRfQDOR
+    furniture CH-19 of CH, at 5/C offset 1392 west 2420 north; 0w5AbYPGRCnOLX$NUbRQNw
+    furniture TM-3 of TM, at 6/C offset 3500 west 1800 north; 1ApswwAVYIK7U1U_sYSXWE
+    furniture CH-20 of CH, at 5/C offset 3892 east 1180 north, turned 180; 085jrWb51$DIpQZ6zr3i3d
+    furniture CH-21 of CH, at 5/C offset 3892 east 2420 north; 38$n0SUqyS0RmTBqurQbYI
+    furniture CH-22 of CH, at 6/C offset 3500 west 1180 north, turned 180; 09ZtBW3Mvp1ewoVrDygahy
+    furniture CH-23 of CH, at 6/C offset 3500 west 2420 north; 1ceq_dbbuPyj6o9nqPOSSx
+    furniture CH-24 of CH, at 6/C offset 2892 west 1180 north, turned 180; 1F1GwcTTEJOzUFlYjjtuiv
+    furniture CH-25 of CH, at 6/C offset 2892 west 2420 north; 1v0f0GEi8oznpss1M$NfuO
+    furniture CA-1 of CA, at 6/E offset 3000 west 700 south; 3NKJpcUyNVzv72ig_lUrxD
+    furniture CA-2 of CA, at 6/D offset 700 west 500 south, turned 270; 1D3RjrvmEo5yOnIAum7r7R
+    furniture TB-1 of TB, at 6/D offset 2800 west 400 south; 2xov1q0mPxwDSUNugGUABI
+    furniture BU-8 of BU, at 5/C offset 2000 east 1100 north, turned 180; 18DMqxwsd_mssMU_7KmFGG
+    furniture CH-26 of CH, at 5/C offset 2000 east 600 north, turned 180; 0THcnodhDpVmc0GLTZ$0Lc
+    # The hall: the glazed entrance, the stair, the reception and the offices.
+    wall M-H of MB, from 6/A offset 2600 east 300 south to 7/A offset 1600 west 300 south, interior face on the axis, height 2550; 2VxC4J33_P6LY37hdbRwQo
+        door P-14 of P1, centred at 950; 1c4yOOXNpYGc6fejXUqEtf
+        door P-15 of P1, centred at 2850; 1bQxaj45YyVH931nKn_dlD
+    glazing VH-1 of VH, along 6/A offset 200 east 400 south and 6/A offset 2600 east 400 south,
+            centred on the axis, height 2550; 2orbSVXXmQuBxXj8l83JRL
+    glazing VH-2 of VH, along 7/A offset 1600 west 400 south and 7/A offset 300 west 400 south,
+            centred on the axis, height 2550; 3K_I2tH8prk0LkvAFgJm9k
+    glazing VH-3 of VH, along 6/A offset 200 east 400 south and 7/A offset 300 west 400 south,
+            centred on the axis, height 6000, base 2550; 2DR0e8r5rVHAc3_U8fpUNS
+    stair ES-2 of EH, from 6/A offset 3000 east 1500 north to 6/B offset 3000 east 100 south,
+            height 4000, 24 steps; 0Ge$$vbSRN2nq3UUD_6jGc
+    wall C1-A of C1, from 6/C offset 100 east to 7/C offset 410 west, centred on the axis, height 3450; 2tsn1B0Lfj9rCdMs$P$YI5
+        door P-16 of P3, centred at 1400; 2eSHT3WT1p2CfVISU4H7a_
+        door P-17 of P3, centred at 5900; 2yxi22iOJ3z7GUKMn8Ei3L
+    wall C1-A2 of C1, from 6/C offset 3800 east 70 north to 6/E offset 3800 east 300 north, centred on the axis, height 3450; 2EttIiHbjfyO$VTIlrLT7a
+    furniture AC1-1 of AC1, at 7/B offset 1100 west 1500 south, turned 270; 1Pmt8F$0Mh7O7FCVDRfPRu
+    furniture BU-9 of BU, at 6/D offset 1900 east 500 south; 1mdw5TjpPGj$Y3MpQ_T$9S
+    furniture CH-27 of CH, at 6/D offset 1900 east 100 north; 0Jvfw5TvEHdsb5FANReiLd
+    furniture ET-8 of ET, at 6/E offset 1900 east 50 north; 05sqfg2D1pTRUcr6Qax9so
+    furniture BU-10 of BU, at 7/D offset 2300 west 500 south; 1BIZk_bCM2ESMGIY0Lfomq
+    furniture CH-28 of CH, at 7/D offset 2300 west 100 north; 25TLpabSpn8YJUjRoEdya4
+    furniture ET-9 of ET, at 7/E offset 2300 west 50 north; 0m7DF_GMPIASgDRQF_M1_d
+    furniture BN-1 of BN, at 7/A offset 1500 west 3500 north, turned 90; 2aweGrhaS36ivpgxGaonGj
+    # The gymnasium: bearing walls, trusses and roof. It rises to 9 m.
+    wall G-O of BL, from 7/D offset 110 west 95 north to 7/A offset 110 west 300 south, interior face on the axis, height 9500, base 0; 1Fq0Cz$3XZZjAZDbHSVivF
+        door P-18 of P4, centred at 8095; 36m$lZnA_6cMr9Ni8puXif
+    wall G-S of MG, from 7/A offset 110 west 300 south to 11/A offset 300 east 300 south, interior face on the axis, height 9500, base 0; 2IpTjo0vfIbpCYTD8sNvdD
+        window F-23 of F2, centred at 3360; 1D2HQWZmANhrO9l_QVUN1j
+        window F-24 of F2, centred at 9860; 1DiuA0DzFmig_QQWAwtp3J
+        window F-25 of F2, centred at 16360; 2dihos5HVqjF$GDMU7F3pW
+        window F-26 of F2, centred at 22860; 1lPqCn6sabgcdfuuxN3AlU
+    wall G-E of MG, from 11/A offset 300 east 300 south to 11/D offset 300 east 190 north, interior face on the axis, height 9500, base 0; 1KzzbDSabt5ka91$ZDaoA_
+        door P-19 of P2, centred at 16500; 1sFL81kvNNG984kgMTCXKh
+    wall G-N of BL, from 11/D offset 300 east to 7/D offset 110 west, exterior face on the axis, height 9500, base 0; 0KR164EwJB_Sz8_Y2MqTaD
+        door P-20 of P4, centred at 9300; 2ZbImPA$O50$oesprCIMqF
+        door P-21 of P3, centred at 16300; 21bweUv8ivLNMf1z_uvTi5
+        door P-22 of P3, centred at 23300; 2d2qqzesR$Kqvd7CHhqeOk
+    wall G-NR of MGR, from 11/D offset 300 east 190 north to 7/D offset 300 west 190 north, interior face on the axis, height 5300, base 4200; 0rKyGQ$KVHGYfNbBWy2ndM
+    wall G-OR of MGR, from 7/D offset 300 west 190 north to 7/A offset 300 west 300 south, interior face on the axis, height 1440, base 8060; 3T9iVuwvFAxuKKGYa854bP
+    column PG-A1 of P30, at 8/A, height 7900, base 22; 08tlc7H6CsLF_IZCJlVtT3
+    column PG-D1 of P30, at 8/D offset 200 south, height 7900, base 22; 1n4TJQ6brNMmQ9LLFEwm79
+    beam FG-1 of W9, from 8/A offset 150 south to 8/D offset 50 south,
+            top at 8800; 3ipLe_6UHY8dikgD54a6k5
+    column PG-A2 of P30, at 9/A, height 7900, base 22; 0xneoWqKln_FbFzqvXcWs7
+    column PG-D2 of P30, at 9/D offset 200 south, height 7900, base 22; 0nSz2M96eoCJLzGzV9Q$oJ
+    beam FG-2 of W9, from 9/A offset 150 south to 9/D offset 50 south,
+            top at 8800; 1OAwMootUf$sjzcFI3Q$Lt
+    column PG-A3 of P30, at 10/A, height 7900, base 22; 1iDfdzY$$MTxgbs2F1bOco
+    column PG-D3 of P30, at 10/D offset 200 south, height 7900, base 22; 286lcNQhE_ixS9V63rKabS
+    beam FG-3 of W9, from 10/A offset 150 south to 10/D offset 50 south,
+            top at 8800; 3LK2uAPiXQ3k9dL$Ncpi7A
+    slab SG-1 of SG, outline 7/A offset 100 west 300 south, 11/A offset 290 east 300 south,
+            11/D offset 290 east 10 south and 7/D offset 100 west 10 south,
+            top at 22; 2LGfYHSheP1HJ8$F5v8xMX
+    # The lines of the court, the baskets and the bleachers.
+    slab LI-1 of LI, outline 7/A offset 2000 east 3800 north, 11/A offset 2000 west 3800 north,
+            11/D offset 2000 west 1000 south and 7/D offset 2000 east 1000 south,
+            top at 24; 0mcE8S7BJ4klP4gKabTaV0
+        void LI-1-T1, outline 7/A offset 2050 east 3850 north, 11/A offset 2050 west 3850 north,
+                11/D offset 2050 west 1050 south and 7/D offset 2050 east 1050 south; 2pvKxiUaTRrlp0odouHTNw
+    slab LI-2 of LI, outline 7/B offset 2000 east 550 south, 8/B offset 1300 east 550 south,
+            8/C offset 1300 east 1350 north and 7/C offset 2000 east 1350 north,
+            top at 24; 0pc1g64Tb$L6Kf40HkKFmo
+        void LI-2-T1, outline 7/B offset 2050 east 500 south, 8/B offset 1250 east 500 south,
+                8/C offset 1250 east 1300 north and 7/C offset 2050 east 1300 north; 0sNe8WifFicbAhEnPZMNp4
+    slab LI-3 of LI, outline 10/B offset 1300 west 550 south, 11/B offset 2000 west 550 south,
+            11/C offset 2000 west 1350 north and 10/C offset 1300 west 1350 north,
+            top at 24; 0xTzw5bGK_YLd_5em81ePk
+        void LI-3-T1, outline 10/B offset 1250 west 500 south, 11/B offset 2050 west 500 south,
+                11/C offset 2050 west 1300 north and 10/C offset 1250 west 1300 north; 32C_s4$8MuR_ivDphO5mhQ
+    slab LI-4 of LI, outline 9/A offset 25 west 3850 north, 9/A offset 25 east 3850 north,
+            9/D offset 25 east 1050 south and 9/D offset 25 west 1050 south,
+            top at 24; 2zNZtZJShFPLd4jlcW1qbA
+    furniture PB1-1 of PB1, at 7/C offset 1400 east 1100 south, base 2900,
+            turned 90; 3J8vjZZ6RVEBG0ek2kNL0a
+    column PBK-1 of P20, at 7/C offset 1100 east 1100 south, height 3500,
+            base 22; 2sJTp5NcRT0imVNPC_w_mB
+    furniture PB1-2 of PB1, at 11/C offset 1400 west 1100 south, base 2900,
+            turned 270; 27dAooQJ55S3BHawR3MLoG
+    column PBK-2 of P20, at 11/C offset 1100 west 1100 south, height 3500,
+            base 22; 1NQDKnmqVvJ1YmcqFLbZmo
+    mass GR-1 of erable, outline 7/A offset 2500 east 250 south, 11/A offset 2500 west 250 south,
+            11/A offset 2500 west 2600 north and 7/A offset 2500 east 2600 north, height 400,
+            base 22; 0cx9sf4IG3Jjg4J8XPOunw
+    mass GR-2 of erable, outline 7/A offset 2500 east 250 south, 11/A offset 2500 west 250 south,
+            11/A offset 2500 west 1800 north and 7/A offset 2500 east 1800 north, height 400,
+            base 422; 1_Szt8c70WeUeauLLy85oe
+    mass GR-3 of erable, outline 7/A offset 2500 east 250 south, 11/A offset 2500 west 250 south,
+            11/A offset 2500 west 1000 north and 7/A offset 2500 east 1000 north, height 400,
+            base 822; 0onV69d4LQNBBE914rj$1l
+    # The changing rooms and the storage, under a lower roof.
+    wall V-E of MB, from 11/D offset 300 east 190 north to 11/F offset 300 east 300 north, interior face on the axis, height 4400, base 0; 2gub9CM_bftx1o5xNZ23ex
+    wall V-N of MB, from 11/F offset 300 east 300 north to 7/F offset 300 west 300 north, interior face on the axis, height 4400, base 0; 0WKsN$RjQoMtb1I6g5nGyx
+        door P-23 of P2, centred at 2300; 2ED46pmgQpL83faxS7ZtAW
+        window F-27 of F3, centred at 16000; 1inq4sKQKUjnJNmpy5rFb8
+        window F-28 of F3, centred at 23000; 2xbFlMIi1T998QFJchTPKB
+    wall V-O of MB, from 7/F offset 300 west 300 north to 7/E offset 300 west 300 north, interior face on the axis, height 4400, base 0; 2IGNpzKrJTDyV3PKOIYZEA
+    wall V-O2 of BL, from 7/E offset 300 west 300 north to 7/D offset 300 west 190 north, interior face on the axis, height 3700, base 0; 2oBzJrAWLakKsx1Jb8chzY
+    wall V-C1 of BL, from 8/D offset 190 north to 8/F offset 300 north, centred on the axis, height 3700, base 0; 3Tfr_8CqyWSKoP$bDzwcFI
+    wall V-C2 of BL, from 9/D offset 500 east 190 north to 9/F offset 500 east 300 north, centred on the axis, height 3700, base 0; 29d99ppursAuPl2SgaOWSW
+    slab FC-V of FC, outline 7/D offset 100 west 190 north, 9/D offset 400 east 190 north,
+            9/F offset 400 east 300 north and 7/F offset 100 west 300 north,
+            top at 10; 1BfiQGAsCpqTsqKZ6OTfGU
+    slab PJV-1 of PJ, outline 7/D offset 100 west 190 north, 11/D offset 290 east 190 north,
+            11/F offset 290 east 290 north and 7/F offset 100 west 290 north, top at 4000,
+            joists from A to B; 1nQhTcVCidShGbh1ASsoxV
+    slab TAV-1 of TA, outline 7/D offset 300 west 190 north, 11/D offset 300 east 190 north,
+            11/F offset 300 east 300 north and 7/F offset 300 west 300 north,
+            top at 4194; 2t5TvTW2U6751aJDJPj5at
+    plate CO-4 of CO, along 11/D offset 710 east 190 north, 11/F offset 710 east 710 north,
+            7/F offset 710 west 710 north and 7/E offset 710 west 700 north,
+            interior face on the axis, base 4400; 1NajLlv9MhzW$penn9mv2F
+    furniture BN-2 of BN, at 7/E offset 2200 east; 3zaxoRWBlUs2IecXI43uUX
+    furniture BN-3 of BN, at 8/E offset 2200 west; 0MBVw5hK2HYEOB0$5RKGfk
+    furniture BN-4 of BN, at 7/F offset 2200 east 1500 south; 2YqrDOTDQrmPaE_bIBVnkt
+    furniture BN-5 of BN, at 8/F offset 2200 west 1500 south; 1DprUaC5IOlmmZCOPpH1TF
+    furniture CS-6 of CS, at 8/E offset 300 west 1000 north, turned 270; 1yAiHgs8twkagwI41VSREz
+    furniture CS-7 of CS, at 7/E offset 210 east 1000 north, turned 90; 0rJ$9mfgWUHGDP6m4yJI25
+    furniture BN-6 of BN, at 8/E offset 2500 east; 2XuOwyGQhzPrUFmQRG5H_Z
+    furniture BN-7 of BN, at 9/E offset 1900 west; 0ZKtgtN2gvC4oNpKKKjsWo
+    furniture BN-8 of BN, at 8/F offset 2500 east 1500 south; 2MljGqWbLTxSDU9172iWa_
+    furniture BN-9 of BN, at 9/F offset 1900 west 1500 south; 30b6sjNUczXapZv$wKsfwZ
+    furniture CS-8 of CS, at 9/E offset 1000 north, turned 270; 2ZIX7a597$5w77As5jYSMC
+    furniture CS-9 of CS, at 8/E offset 510 east 1000 north, turned 90; 22GiBu0z7KgEknr6OkskTJ
+    # The grounds: the entrance plaza, the bus lane and the yard.
+    terrain TER of gazon, outline 1/A offset 12000 west 24000 south,
+            11/A offset 12000 east 24000 south, 11/F offset 12000 east 22700 north,
+            1/F offset 12000 west 22700 north, 1/A offset 12000 west 24000 south,
+            1/A offset 170 west 170 south, 1/E offset 170 west 170 north,
+            7/E offset 170 west 170 north, 7/F offset 170 west 170 north,
+            11/F offset 170 east 170 north,
+            11/A offset 170 east 170 south and 1/A offset 170 west 170 south; 2ih10R1ngjV6HI6JC24FuL
+        contour at -210, through 1/A offset 12000 west 24000 south,
+                11/A offset 12000 east 24000 south, 11/F offset 12000 east 22700 north,
+                1/F offset 12000 west 22700 north and 1/A offset 12000 west 24000 south
+    slab BP-1 of BP, outline 1/A offset 1020 west 1020 south, 11/A offset 1020 east 1020 south,
+            11/F offset 1020 east 1020 north, 7/F offset 1020 west 1020 north,
+            7/E offset 1020 west 1020 north and 1/E offset 1020 west 1020 north,
+            top at -130; 3Qc$aL2K64DsxRLkQuIzO9
+        void BP-1-T1, outline 1/A offset 525 west 525 south, 11/A offset 525 east 525 south,
+                11/F offset 525 east 525 north, 7/F offset 525 west 525 north,
+                7/E offset 525 west 525 north and 1/E offset 525 west 525 north; 0bsmGXgaUQVmGO6Ez8l8FV
+    slab PV-1 of PV, outline 6/A offset 3000 west 11500 south, 7/A offset 2500 east 11500 south,
+            7/A offset 2500 east 560 south and 6/A offset 3000 west 560 south,
+            top at -60; 2dtpH6kLz_Vu9Jrundrg$c
+    slab AS-1 of AS, outline 1/A offset 12000 west 19500 south, 11/A offset 12000 east 19500 south,
+            11/A offset 12000 east 11500 south and 1/A offset 12000 west 11500 south,
+            top at -90; 0U7VEP_KjU$RB2coCU0FS9
+    slab AS-2 of AS, outline 1/E offset 1500 east 1100 north, 7/E offset 1500 west 1100 north,
+            7/F offset 1500 west 18700 north and 1/F offset 1500 east 18700 north,
+            top at -90; 1L5tWsvfvpUCKGy8N_h5rZ
+    slab PV-2 of PV, outline 1/E offset 1400 east 560 north, 1/E offset 3400 east 560 north,
+            1/E offset 3400 east 1100 north and 1/E offset 1400 east 1100 north,
+            top at -60; 23H9GPuHsJ3f6N6aJ0w3_I
+    slab LC-1 of LI, outline 2/F offset 3000 west 1700 north, 3/F offset 3000 east 1700 north,
+            3/F offset 3000 east 15700 north and 2/F offset 3000 west 15700 north,
+            top at -87; 1y2GZoW9x538zBLsKkyp9u
+        void LC-1-T1, outline 2/F offset 2920 west 1780 north, 3/F offset 2920 east 1780 north,
+                3/F offset 2920 east 15620 north and 2/F offset 2920 west 15620 north; 3I7kBuLvblsV0aqMZZ3eVM
+    slab LC-2 of LI, outline 4/F offset 3700 north, 6/F offset 2000 east 3700 north,
+            6/F offset 2000 east 13700 north and 4/F offset 13700 north,
+            top at -87; 3sDzW709vgmSJvczS53OdK
+        void LC-2-T1, outline 4/F offset 80 east 3780 north, 6/F offset 1920 east 3780 north,
+                6/F offset 1920 east 13620 north and 4/F offset 80 east 13620 north; 3V5B1FxMWmp3p24cul_0uG
+    furniture BN-10 of BN, at 2/F offset 2000 west 1000 south, base -90; 1LZIYQ6Q_4irJkvN_7aLAo
+    furniture BN-11 of BN, at 3/F offset 2000 west 1000 south, base -90; 2fhabBYs$BKlnK0AeHdiE6
+    furniture BN-12 of BN, at 4/F offset 3000 east 1000 south, base -90; 34I5I2115SEY34jN5_y5Gg
+    furniture BN-13 of BN, at 6/F offset 2000 west 1000 south, base -90; 2aeRSAIWsBHySDxrnCnLLV
+    tree AR-1, broadleaf, at 1/A offset 6000 west 7000 south, height 7 m; 3T1IqwtbiWqRCIm6dPi1$G
+    tree AR-2, broadleaf, at 2/A offset 2000 west 7000 south, height 7 m; 3IoX7gXEuRHCMTCNGQwh6E
+    tree AR-3, broadleaf, at 3/A offset 2000 west 7000 south, height 7 m; 34B2CDc$PdcjvUE8UgKcXH
+    tree AR-4, broadleaf, at 4/A offset 2000 west 7000 south, height 7 m; 2H9BVxLF4YVrPMQR2OhviS
+    tree AR-5, broadleaf, at 5/A offset 2000 west 7000 south, height 7 m; 2vJAzFai6OmkQOnxkH_hi3
+    tree AR-6, broadleaf, at 8/A offset 1500 east 7000 south, height 7 m; 2pZT1_BDUEG6AcGfPZyThX
+    tree AR-7, broadleaf, at 10/A offset 1500 west 7000 south, height 7 m; 0Jsq$Yk$G58Mu6CyzouBdo
+    tree AR-8, broadleaf, at 11/A offset 2000 east 7000 south, height 7 m; 1upA5Byuipb6NoA0X8PnUy
+    tree AR-9, broadleaf, at 1/B offset 7000 west 500 south, height 9 m; 0vgMkTmsttJoPha$kdKOKR
+    tree AR-10, broadleaf, at 1/F offset 7000 west 2700 north, height 9 m; 22EvSNfiJW2W0GsN3N5ZUH
+    tree AR-11, broadleaf, at 8/F offset 2500 west 18700 north, height 9 m; 1$EFU2w6WeNisf2nTz7MQu
+    tree AR-12, broadleaf, at 9/F offset 2000 east 15700 north, height 9 m; 2lhubGh4Bjio8GBEEvlytD
+    tree AR-13, broadleaf, at 11/F offset 2000 west 10700 north, height 9 m; 3hIS4yUOL4AKqadvH9N3G7
+    tree AR-14, broadleaf, at 11/E offset 6000 east, height 9 m; 3RQMZbiFRd7mpQ5m0c8ggd
+    tree AR-15, broadleaf, at 11/B offset 7000 east 2500 south, height 9 m; 0yFQAduLa527nWMpJOqLc3
+
+on etage
+    # The structure: columns, beams, joists and the slab above.
+    column PO2-A1 of P20, at 1/A, height 3450; 0LgvBZPaKm7xcrkUF51Cyz
+    column PO2-B1 of P20, at 1/B, height 3450; 0KwxEMacUdpmEimj2zcGo6
+    column PO2-C1 of P20, at 1/C, height 3450; 0MF$VFzFSS3tY1aA0PjNrs
+    column PO2-E1 of P20, at 1/E, height 3450; 2g9E7PPrtjFxvGX8VrSR8K
+    column PO2-A2 of P20, at 2/A, height 3450; 30NXeJfRl7eK_8ZI5Dquvq
+    column PO2-B2 of P20, at 2/B, height 3450; 16WLIqii7BEWymUG7DBJEL
+    column PO2-C2 of P20, at 2/C, height 3450; 0iXGYT1rVhvkvU0tVsmwou
+    column PO2-E2 of P20, at 2/E, height 3450; 1idbKFOSU7U_NRz7FxwApQ
+    column PO2-A3 of P20, at 3/A, height 3450; 1K78_gcCrkDAywt8Dd8N6_
+    column PO2-B3 of P20, at 3/B, height 3450; 38tKrznrgQG63cWbk5LxPh
+    column PO2-C3 of P20, at 3/C, height 3450; 2weNllRDSxcrYi1xh$SwoY
+    column PO2-E3 of P20, at 3/E, height 3450; 0PXcrF1NhjXC3E0srK7jrf
+    column PO2-A4 of P20, at 4/A, height 3450; 0D4dh5S5mNBzS3opGO071d
+    column PO2-B4 of P20, at 4/B, height 3450; 1ooPUYQcaelC_u4VB$ZvFC
+    column PO2-C4 of P20, at 4/C, height 3450; 1BAcVjZDrnQ7B1Qa8zC4k3
+    column PO2-E4 of P20, at 4/E, height 3450; 1jxcYvFIb$vKT3MKRrMju5
+    column PO2-A5 of P20, at 5/A, height 3450; 17qlzAMZSqb9aDjTnhtz2C
+    column PO2-B5 of P20, at 5/B, height 3450; 2rSM43J9M6hBYO5qwqiXzG
+    column PO2-C5 of P20, at 5/C, height 3450; 2DtuyhnNhPeO64qmFC1E8z
+    column PO2-E5 of P20, at 5/E, height 3450; 02J6_Aa$M4ncKlJqk9KMsQ
+    column PO2-A6 of P20, at 6/A, height 3450; 0hmwlW37Jk5L9whOOcfkxL
+    column PO2-B6 of P20, at 6/B, height 3450; 1gS7jEgKkkJBb0xL0JqYut
+    column PO2-C6 of P20, at 6/C, height 3450; 2UiP$sMM$Hu$Qd1u4XsfWn
+    column PO2-E6 of P20, at 6/E, height 3450; 1qTP4u1BCq$tVyLcOhS0vx
+    column PO2-A7 of P20, at 7/A offset 500 west, height 3450; 3jWm8RbkN_0tb3V5M_b_Pe
+    column PO2-E7 of P20, at 7/E offset 500 west, height 3450; 3_8YMlsJj193t5uS0R9V6y
+    beam PR2-A1 of W4, from 1/A to 2/A, top at 3860; 2I9cunBVzls_r6Uu2v0IO1
+    beam PR2-A2 of W4, from 2/A to 3/A, top at 3860; 1$iMJBgsS4YWt0Jkh$B3KW
+    beam PR2-A3 of W4, from 3/A to 4/A, top at 3860; 0u9qL1sM6lOs83YoLEyVss
+    beam PR2-A4 of W4, from 4/A to 5/A, top at 3860; 1UryPMRNjGHF1ZlFTuAlhF
+    beam PR2-A5 of W4, from 5/A to 6/A, top at 3860; 2ZQ7aTJ_qwAofRlQj9UJs7
+    beam PR2-A6 of W4, from 6/A to 7/A offset 300 west, top at 3860; 1qhko6JSjYOryA_sIbOTyO
+    beam PR2-B1 of W4, from 1/B to 2/B, top at 3860; 0e9pascQvLqw4KIuwckPZL
+    beam PR2-B2 of W4, from 2/B to 3/B, top at 3860; 05MEO6y1ovB2qbW_$Bvtuu
+    beam PR2-B3 of W4, from 3/B to 4/B, top at 3860; 1SU9dXo3e_5AfaFOO5l9pC
+    beam PR2-B4 of W4, from 4/B to 5/B, top at 3860; 3jo4IjuxFhR3SMXit58WXQ
+    beam PR2-B5 of W4, from 5/B to 6/B, top at 3860; 1RA3aVbmeOm$o2fpBHE75F
+    beam PR2-B6 of W4, from 6/B to 7/B offset 300 west, top at 3860; 299lVVLGbaOogZL0nueaam
+    beam PR2-C1 of W4, from 1/C to 2/C, top at 3860; 1WAQ0iEs2Ii$LYl9m79kBr
+    beam PR2-C2 of W4, from 2/C to 3/C, top at 3860; 07P5jpm6f6YL8OV10qYogW
+    beam PR2-C3 of W4, from 3/C to 4/C, top at 3860; 0ixTce4vm235VxM0gefuDd
+    beam PR2-C4 of W4, from 4/C to 5/C, top at 3860; 07NFS3b8G5QoipePSxHKx1
+    beam PR2-C5 of W4, from 5/C to 6/C, top at 3860; 3mOrOnJMmuRVpHyiujeafV
+    beam PR2-C6 of W4, from 6/C to 7/C offset 300 west, top at 3860; 24dO16nBAG9iWvGnZF53YA
+    beam PR2-E1 of W4, from 1/E to 2/E, top at 3860; 2uPmSn0o1OQ36G4zXQrPwM
+    beam PR2-E2 of W4, from 2/E to 3/E, top at 3860; 32cgYc8k7WQNHSZqhSCAxc
+    beam PR2-E3 of W4, from 3/E to 4/E, top at 3860; 3lvgv48y_uUGhT6QLeVND0
+    beam PR2-E4 of W4, from 4/E to 5/E, top at 3860; 3Rc$hOgNnLaONi3Co58yDQ
+    beam PR2-E5 of W4, from 5/E to 6/E, top at 3860; 3xSHQSlr77PPRDAnSzJCIV
+    beam PR2-E6 of W4, from 6/E to 7/E offset 300 west, top at 3860; 0xHz2P3N5pA1YlXZPfWGFO
+    slab PJ2-1 of PJ, outline 1/A offset 90 north, 7/A offset 300 west 90 north,
+            7/B offset 300 west 90 south and 1/B offset 90 south, top at 3860,
+            joists from A to B; 0a3pAViO4JKw4S73Y7KZ1K
+    slab PJ2-2 of PJ, outline 1/B offset 90 north, 7/B offset 300 west 90 north,
+            7/C offset 300 west 90 south and 1/C offset 90 south, top at 3860,
+            joists from A to B; 3itEzybtKsP7rXu$RsaBCp
+    slab PJ2-3 of PJ, outline 1/C offset 90 north, 7/C offset 300 west 90 north,
+            7/E offset 300 west 90 south and 1/E offset 90 south, top at 3860,
+            joists from A to B; 2eM0pNdd0BtxWakjBQEDtC
+    slab TA-1 of TA, outline 1/A offset 300 west 300 south, 7/A offset 300 west 300 south,
+            7/E offset 300 west 300 north and 1/E offset 300 west 300 north,
+            top at 4054; 2KH2mbjuPOHL_ucdYw7GBd
+    # The facade.
+    wall M2-S of MB, from 1/A offset 300 west 300 south to 6/A offset 300 south, interior face on the axis, height 4600; 2oQe9t9wAHam28w4DT410q
+        window F-29 of F1, centred at 2600; 3GC0Sifj8KgS8CZj7$cok3
+        window F-30 of F1, centred at 6200; 35P_W5yW_kwbLJNzgk8QH3
+        window F-31 of F1, centred at 10600; 0njn0WH2dZGOt2hOTT5Hlm
+        window F-32 of F1, centred at 14200; 2ochQIgRypgNEaAGA8gim3
+        window F-33 of F1, centred at 18600; 0lPF3Rte31BuXPBL5Bi_Gw
+        window F-34 of F1, centred at 22200; 1j4fFp5HAeygc1KJNhsbm4
+        window F-35 of F1, centred at 26600; 1cvsO4Tq36_nXBUQtV9VOz
+        window F-36 of F1, centred at 30200; 350pC4QpXu86UkvEhjj2gg
+        window F-37 of F1, centred at 34600; 1_pVUDcxfUVg_HlJbgboUb
+        window F-38 of F1, centred at 38200; 1h1c_z1cX0du1cyGYM_lBQ
+    wall M2-O of MB, from 1/E offset 300 west 300 north to 1/A offset 300 west 300 south, interior face on the axis, height 4600; 2Rj8qL$O6wwre$cCu25r88
+        window F-39 of F3, centred at 10300, sill 1200; 1zEcCu10vqQ7h3QrEEmPRc
+    wall M2-N of MB, from 7/E offset 300 west 300 north to 1/E offset 300 west 300 north, interior face on the axis, height 4600; 1z0dBOJVmVqdJoCf6b8Jb1
+        window F-40 of F1, centred at 1800; 12U586GLjTod8lNT0bZM7k
+        window F-41 of F1, centred at 5400; 2Q6ejCmv3R6qW7KTfcjymQ
+        window F-42 of F1, centred at 9800; 2NaL96CEvZfji_3uHSUXQ4
+        window F-43 of F1, centred at 13400; 1ol0BamZKX4ZetuhjulrAW
+        window F-44 of F1, centred at 17800; 0WH$TUWx7lPBU6INZkIj4b
+        window F-45 of F1, centred at 21400; 3BaRCbINBci3f1nvGt9LEw
+        window F-46 of F1, centred at 25800; 3pmMuYJPaTEHXJ$TdVe5so
+        window F-47 of F1, centred at 29400; 0sScu397pziuuc6WqW$xy9
+        window F-48 of F1, centred at 33800; 0F_fLxokuHraCy_r0ZPdeL
+        window F-49 of F1, centred at 37400; 0nh$nYeff3Pccz9EXQ4pZH
+        window F-50 of F3, centred at 40900; 1gaGeRQ2CQGwozAx_00ujO
+        window F-51 of F3, centred at 43300; 2CilSVTmBaXhMxQODC5LdA
+        window F-52 of F3, centred at 46000; 3ay$R9X651S5vg6QgCk$U9
+    # The corridors and the partitions.
+    wall C2-B of C1, from 1/B offset 300 west to 6/B, centred on the axis, height 3450; 2ewlc2qMpGUAqo1aZ83Sky
+        door P-24 of P3, centred at 7300; 0O0dDC8NP7_PLM5ad8N4vx
+        door P-25 of P3, centred at 15300; 2Knrvqv7TqMus$NtA43sWy
+        door P-26 of P3, centred at 23300; 0spwEGWrfTJyOE$ek14ikJ
+        door P-27 of P3, centred at 31300; 27BSAkjRmgX6Smvt40$ME9
+        door P-28 of P3, centred at 39300; 2qHlYTdTsc2vDMknYLIbUZ
+    wall C2-C of C1, from 1/C offset 300 west to 6/C, centred on the axis, height 3450; 0jNv0tkAVwh1$E$u0L58Jz
+        door P-29 of P4, centred at 2600; 0bKoN6R0I9tt1o5pFvnugi
+        door P-30 of P3, centred at 4700; 3eXOLxsacALchJj5nPMLuV
+        door P-31 of P3, centred at 7100; 1Ocs7LAylC2MpYShozhAk3
+        door P-32 of P3, centred at 15300; 07q$RUztyq4wpv$vs58$d$
+        door P-33 of P3, centred at 23300; 2GyEi9iNTnVMTLs$9Y0aJr
+        door P-34 of P3, centred at 31300; 3q1orTd3NH$LyEs1QOCwVx
+        door P-35 of P3, centred at 39300; 2bnv4$S$Hf2CgEPcunTjmi
+    wall C2-S1 of C1, from 2/A offset 300 south to 2/B offset 70 south, centred on the axis, height 3450; 1HmX7$JitX_ZgL6VNL7CmK
+    wall C2-S2 of C1, from 3/A offset 300 south to 3/B offset 70 south, centred on the axis, height 3450; 2IWSg1uvzwtZcOM1ciIx4t
+    wall C2-S3 of C1, from 4/A offset 300 south to 4/B offset 70 south, centred on the axis, height 3450; 2DddUfeu0m8Nk6b1xtC_62
+    wall C2-S4 of C1, from 5/A offset 300 south to 5/B offset 70 south, centred on the axis, height 3450; 37dAb2qNCH$FwRcz005F0$
+    wall C2-N1 of C1, from 2/C offset 70 north to 2/E offset 300 north, centred on the axis, height 3450; 1Bj8DConYG3N_6luhPRSjy
+    wall C2-N2 of C1, from 3/C offset 70 north to 3/E offset 300 north, centred on the axis, height 3450; 39td38IWLQmHR0gXZXIrsz
+    wall C2-N3 of C1, from 4/C offset 70 north to 4/E offset 300 north, centred on the axis, height 3450; 31KmPRIZ33pMNCoC27kwaq
+    wall C2-N4 of C1, from 5/C offset 70 north to 5/E offset 300 north, centred on the axis, height 3450; 1E3H9No7D5milrLrRwtsxI
+    wall C2-H1 of BL, from 6/A offset 300 south to 6/B, centred on the axis, height 3860; 0Qc5Hglh2B3jlgxW0L5tKo
+    wall C2-H2 of BL, from 6/C to 6/E offset 300 north, centred on the axis, height 3860; 0aZ5Z5edKlzNnBjuA$D3DQ
+    wall C2-E1 of BL, from 1/C offset 3200 east 70 north to 1/E offset 3200 east 300 north, centred on the axis, height 3860; 1aA9J$PfLOtNlZw9rhp$LG
+    wall C2-E2 of C1, from 2/C offset 2400 west 70 north to 2/E offset 2400 west 300 north, centred on the axis, height 3450; 3AQDAWj6TJypOE49B0NMbc
+    # The floors and the ceilings.
+    slab SC2-1 of SC, outline 1/B offset 300 west 70 north, 7/B offset 310 west 70 north,
+            7/C offset 310 west 70 south and 1/C offset 300 west 70 south,
+            top at 5; 3mAWfsMZx4adY3P56hIOT8
+    slab PAC-2 of PA, outline 1/B offset 300 west 70 north, 6/B offset 70 north,
+            6/C offset 70 south and 1/C offset 300 west 70 south,
+            top at 2700; 2PLab2WZkqyvupvaQslT7M
+    slab SL2-S1 of SL, outline 1/A offset 70 east 300 south, 2/A offset 70 west 300 south,
+            2/B offset 70 west 70 south and 1/B offset 70 east 70 south,
+            top at 5; 3fH5oujUJrUN6Oli_Cb02R
+    slab PA2-S1 of PA, outline 1/A offset 70 east 300 south, 2/A offset 70 west 300 south,
+            2/B offset 70 west 70 south and 1/B offset 70 east 70 south,
+            top at 3000; 24ZH9lNo0BhR0kZD3ejsPI
+    slab SL2-S2 of SL, outline 2/A offset 70 east 300 south, 3/A offset 70 west 300 south,
+            3/B offset 70 west 70 south and 2/B offset 70 east 70 south,
+            top at 5; 3B$o9_oKmsoQnrqm1Hh1Ab
+    slab PA2-S2 of PA, outline 2/A offset 70 east 300 south, 3/A offset 70 west 300 south,
+            3/B offset 70 west 70 south and 2/B offset 70 east 70 south,
+            top at 3000; 2HxT8YBH$$6MAqPfMv7fzH
+    slab SL2-S3 of SL, outline 3/A offset 70 east 300 south, 4/A offset 70 west 300 south,
+            4/B offset 70 west 70 south and 3/B offset 70 east 70 south,
+            top at 5; 13vcDOQe8cJbskNDne8dGn
+    slab PA2-S3 of PA, outline 3/A offset 70 east 300 south, 4/A offset 70 west 300 south,
+            4/B offset 70 west 70 south and 3/B offset 70 east 70 south,
+            top at 3000; 2SLUNrDxvfiOe_R4F0WN$h
+    slab SL2-S4 of SL, outline 4/A offset 70 east 300 south, 5/A offset 70 west 300 south,
+            5/B offset 70 west 70 south and 4/B offset 70 east 70 south,
+            top at 5; 0EXM0w1adWzRdorrAv5Fyz
+    slab PA2-S4 of PA, outline 4/A offset 70 east 300 south, 5/A offset 70 west 300 south,
+            5/B offset 70 west 70 south and 4/B offset 70 east 70 south,
+            top at 3000; 1sEWcs$fhDLshO$mqeKl8W
+    slab SL2-S5 of SL, outline 5/A offset 70 east 300 south, 6/A offset 70 west 300 south,
+            6/B offset 70 west 70 south and 5/B offset 70 east 70 south,
+            top at 5; 1tOgWHEeeXPYa4$pLeFRNN
+    slab PA2-S5 of PA, outline 5/A offset 70 east 300 south, 6/A offset 70 west 300 south,
+            6/B offset 70 west 70 south and 5/B offset 70 east 70 south,
+            top at 3000; 2xOihRvDpIaFa9874OMIQc
+    slab SL2-N2 of SL, outline 2/C offset 70 east 70 north, 3/C offset 70 west 70 north,
+            3/E offset 70 west 300 north and 2/E offset 70 east 300 north,
+            top at 5; 3Lfrxmm5EKID5E7u0GJ194
+    slab PA2-N2 of PA, outline 2/C offset 70 east 70 north, 3/C offset 70 west 70 north,
+            3/E offset 70 west 300 north and 2/E offset 70 east 300 north,
+            top at 3000; 1oxJVFd985bhbFHkMaVAMV
+    slab SL2-N3 of SL, outline 3/C offset 70 east 70 north, 4/C offset 70 west 70 north,
+            4/E offset 70 west 300 north and 3/E offset 70 east 300 north,
+            top at 5; 19SHnXjBjhg2Qc_w9xCI2$
+    slab PA2-N3 of PA, outline 3/C offset 70 east 70 north, 4/C offset 70 west 70 north,
+            4/E offset 70 west 300 north and 3/E offset 70 east 300 north,
+            top at 3000; 0d$UzS77mqUZ_2N9oDhXm$
+    slab SL2-N4 of SL, outline 4/C offset 70 east 70 north, 5/C offset 70 west 70 north,
+            5/E offset 70 west 300 north and 4/E offset 70 east 300 north,
+            top at 5; 0u6PpLTZHRbyfD_wnfLxfq
+    slab PA2-N4 of PA, outline 4/C offset 70 east 70 north, 5/C offset 70 west 70 north,
+            5/E offset 70 west 300 north and 4/E offset 70 east 300 north,
+            top at 3000; 3K3zOf09dJKpJ_FICC6yqP
+    slab SL2-N5 of SL, outline 5/C offset 70 east 70 north, 6/C offset 100 west 70 north,
+            6/E offset 100 west 300 north and 5/E offset 70 east 300 north,
+            top at 5; 2jAAjCBgogUMSxLy0seuoH
+    slab PA2-N5 of PA, outline 5/C offset 70 east 70 north, 6/C offset 100 west 70 north,
+            6/E offset 100 west 300 north and 5/E offset 70 east 300 north,
+            top at 3000; 1s6GG9_RIginEuvV5clb4A
+    slab FC2-1 of FC, outline 1/C offset 3300 east 70 north, 2/C offset 70 west 70 north,
+            2/E offset 70 west 300 north and 1/E offset 3300 east 300 north,
+            top at 10; 13xl9sLm2m08gAlI$TkxOE
+    slab PA2-T of PA, outline 1/C offset 3300 east 70 north, 2/C offset 70 west 70 north,
+            2/E offset 70 west 300 north and 1/E offset 3300 east 300 north,
+            top at 2700; 0nnVZtikFXZvCmEDUXouMd
+    # The west stair and the toilets.
+    glazing GC-1 of GC, along 1/C offset 110 east 680 north,
+            1/C offset 1780 east 680 north and 1/D offset 1780 east 700 north, centred on the axis,
+            height 1070; 3xKm$AP0bm41KOCyAiaUlV
+    furniture WC-9 of WC, at 1/D offset 3700 east 3000 south, turned 90; 1mST4sniC74uNFcWk2KHYh
+    furniture WC-10 of WC, at 1/D offset 3700 east 2000 south, turned 90; 3gSSL$Nh3$8XXd773zHnPR
+    furniture WC-11 of WC, at 1/D offset 3700 east 1000 south, turned 90; 1XvB6_gntA$vYqeuJEfepc
+    furniture WC-12 of WC, at 1/D offset 3700 east, turned 90; 0kH9j6Wz_ceMeycoverGdN
+    furniture CB-9 of CB, at 2/D offset 3930 west 2500 south, turned 90; 1shvrqidJ67rtXLQ2pk7fv
+    furniture CB-10 of CB, at 2/D offset 3930 west 1500 south, turned 90; 1xpNUN9FKUK7wCGKwMAS8u
+    furniture CB-11 of CB, at 2/D offset 3930 west 500 south, turned 90; 368hiK2rtEfKfAXvrriO8s
+    furniture CB-12 of CB, at 2/D offset 3930 west 500 north, turned 90; 2DyBNAwPj1wETFQh6wJBDI
+    furniture LV2-3 of LV2, at 1/C offset 3630 east 1250 north, turned 90; 1QoipFIHzMyTW8GpG1Gqdl
+    furniture WC-13 of WC, at 2/D offset 1930 west 3000 south, turned 90; 2M13pdIeqm2rAQ5O0N$fpd
+    furniture WC-14 of WC, at 2/D offset 1930 west 2000 south, turned 90; 2NnZ8BsXPXqOAuQ8HsS89t
+    furniture WC-15 of WC, at 2/D offset 1930 west 1000 south, turned 90; 0iTKPx4mv6yNUvIs$U_OoU
+    furniture WC-16 of WC, at 2/D offset 1930 west, turned 90; 0M0SzwwezTSCwfXl9_cFOx
+    furniture CB-13 of CB, at 2/D offset 1560 west 2500 south, turned 90; 3WU9V$Pbe1HcyUY6lT4C8P
+    furniture CB-14 of CB, at 2/D offset 1560 west 1500 south, turned 90; 19vKqfcw4nxuQOx0bu_y2b
+    furniture CB-15 of CB, at 2/D offset 1560 west 500 south, turned 90; 2r7vh0eON0oYkexgbiOoCP
+    furniture CB-16 of CB, at 2/D offset 1560 west 500 north, turned 90; 0rVjaekzoufx$1Eu9yiRyI
+    furniture LV2-4 of LV2, at 2/C offset 2000 west 1250 north, turned 90; 0sKvqbMaJx$pmaEdTdX0$N
+    # The classrooms.
+    furniture TA1-8 of TA1, at 1/A offset 85 east 4250 north, base 850,
+            turned 90; 0Qtl_gkCvF4YS3srsFzmJg
+    furniture BU-11 of BU, at 1/A offset 1250 east 2300 north, turned 270; 05uwOoBdakVuc94vx15njm
+    furniture CH-29 of CH, at 1/A offset 750 east 2300 north, turned 90; 2oAmsuQTosYSTCI9PsTwC4
+    furniture TE-57 of TE, at 1/A offset 2700 east 2700 north, turned 90; 39PuoVRdUjWRmfE$J0X5ci
+    furniture CE-113 of CE, at 1/A offset 3170 east 2370 north, turned 270; 3LF6GTVX$O6DZw5OtIGhLW
+    furniture CE-114 of CE, at 1/A offset 3170 east 3030 north, turned 270; 0uiNe5rMbzSHI3BurvJQkE
+    furniture TE-58 of TE, at 1/B offset 2700 east 2800 south, turned 90; 2adZana4kb1l6b_j87dKhw
+    furniture CE-115 of CE, at 1/B offset 3170 east 3130 south, turned 270; 0Ok5egZvY9WabvcpTpDG0F
+    furniture CE-116 of CE, at 1/B offset 3170 east 2470 south, turned 270; 01LcsVCxSEwtP0vxbBCx2m
+    furniture TE-59 of TE, at 2/A offset 3950 west 2700 north, turned 90; 3WEetSHdqay8XJpfFhZLan
+    furniture CE-117 of CE, at 2/A offset 3480 west 2370 north, turned 270; 3d37FQq$9fS9cF_6KTWKXw
+    furniture CE-118 of CE, at 2/A offset 3480 west 3030 north, turned 270; 0UA_J6Gj9$UIBXfvDwWRhS
+    furniture TE-60 of TE, at 2/B offset 3950 west 2800 south, turned 90; 0oQb7qyieS1XQ7ORZOWVCr
+    furniture CE-119 of CE, at 2/B offset 3480 west 3130 south, turned 270; 36ifnJZc36mI1WJMP71w0r
+    furniture CE-120 of CE, at 2/B offset 3480 west 2470 south, turned 270; 2YmqJrzPn$u3lu_kWMTlVw
+    furniture TE-61 of TE, at 2/A offset 2600 west 2700 north, turned 90; 2NLH9OfeckTgEE6MHtB6lo
+    furniture CE-121 of CE, at 2/A offset 2130 west 2370 north, turned 270; 2ifM6xJi5W$158uO8qJtz3
+    furniture CE-122 of CE, at 2/A offset 2130 west 3030 north, turned 270; 2cKPeOm5Dlrr_Uc_EFuTB2
+    furniture TE-62 of TE, at 2/B offset 2600 west 2800 south, turned 90; 0yvWsazlCih$ScWCV4JddF
+    furniture CE-123 of CE, at 2/B offset 2130 west 3130 south, turned 270; 1$CoVrEycq6dni81jNL$1O
+    furniture CE-124 of CE, at 2/B offset 2130 west 2470 south, turned 270; 1Q7x4JMJfcXbWVy$RHLtJM
+    furniture TE-63 of TE, at 2/A offset 1250 west 2700 north, turned 90; 0lfN7PEAgXgeNgRWcW8V1c
+    furniture CE-125 of CE, at 2/A offset 780 west 2370 north, turned 270; 2jG7_CoGW8lnxYEh9cFgiJ
+    furniture CE-126 of CE, at 2/A offset 780 west 3030 north, turned 270; 27QIHTQUPvMas1DeXyTxOe
+    furniture TE-64 of TE, at 2/B offset 1250 west 2800 south, turned 90; 1iGPbo1IGAgUuePDzh8ohs
+    furniture CE-127 of CE, at 2/B offset 780 west 3130 south, turned 270; 2EIhL5kpmfPMyW1Vl91wl$
+    furniture CE-128 of CE, at 2/B offset 780 west 2470 south, turned 270; 1WA50LZk_voKkliGui_SoE
+    furniture ET-10 of ET, at 2/A offset 220 west 4250 north, turned 270; 3Rri1IFR1zEc9td4a7_Qak
+    furniture TA1-9 of TA1, at 2/A offset 85 east 4250 north, base 850,
+            turned 90; 2QGyJ9psvWgQO$SSfhMLkp
+    furniture BU-12 of BU, at 2/A offset 1250 east 2300 north, turned 270; 0Ao5cIg21Nkhww_Xs$sKB1
+    furniture CH-30 of CH, at 2/A offset 750 east 2300 north, turned 90; 3O4XyjEgr2vNB97Hq3dT6y
+    furniture TE-65 of TE, at 2/A offset 2700 east 2700 north, turned 90; 1dJEoD2iUThU$OWRHswRg$
+    furniture CE-129 of CE, at 2/A offset 3170 east 2370 north, turned 270; 21D5Qv2WTXEnQTsu0yE_pf
+    furniture CE-130 of CE, at 2/A offset 3170 east 3030 north, turned 270; 1ULKoLdFzGfINrNUXdXpRl
+    furniture TE-66 of TE, at 2/B offset 2700 east 2800 south, turned 90; 2ixIYVZnM7Mk7CqsRHZoVf
+    furniture CE-131 of CE, at 2/B offset 3170 east 3130 south, turned 270; 1GdtB96yvLwfBYE8sdAbmt
+    furniture CE-132 of CE, at 2/B offset 3170 east 2470 south, turned 270; 0gAt2AKtKzs2Tzv5RNYLuD
+    furniture TE-67 of TE, at 3/A offset 3950 west 2700 north, turned 90; 2s7NimkNjmu5BKFFCGhqsk
+    furniture CE-133 of CE, at 3/A offset 3480 west 2370 north, turned 270; 3XPuj9VNgRg5IZm01SBFvQ
+    furniture CE-134 of CE, at 3/A offset 3480 west 3030 north, turned 270; 31B9cTvn0L2WndjAoJUARq
+    furniture TE-68 of TE, at 3/B offset 3950 west 2800 south, turned 90; 04U7B1UAIV$wGTAN4qkUlY
+    furniture CE-135 of CE, at 3/B offset 3480 west 3130 south, turned 270; 0KrLS8Tv6Lg8vlkP7Faimv
+    furniture CE-136 of CE, at 3/B offset 3480 west 2470 south, turned 270; 0rjhA1nDdsa5Vta7f$1fQ4
+    furniture TE-69 of TE, at 3/A offset 2600 west 2700 north, turned 90; 3n2x2G_PTcCwKE5Efmy7s7
+    furniture CE-137 of CE, at 3/A offset 2130 west 2370 north, turned 270; 3TXNNBVLhe1KQ1b7XdU$il
+    furniture CE-138 of CE, at 3/A offset 2130 west 3030 north, turned 270; 01cyP2Povzh_BgOks5Zzsq
+    furniture TE-70 of TE, at 3/B offset 2600 west 2800 south, turned 90; 0AmS1eMtD60YDZrs3ArQxi
+    furniture CE-139 of CE, at 3/B offset 2130 west 3130 south, turned 270; 3Lr9J$vfewGVrgr9br4MAJ
+    furniture CE-140 of CE, at 3/B offset 2130 west 2470 south, turned 270; 2vlwODNBCb64HGXToeYz57
+    furniture TE-71 of TE, at 3/A offset 1250 west 2700 north, turned 90; 3KvKm79a6MLZSm3lL2c5UY
+    furniture CE-141 of CE, at 3/A offset 780 west 2370 north, turned 270; 3oIDyRgkmcKo4MjlrNW88e
+    furniture CE-142 of CE, at 3/A offset 780 west 3030 north, turned 270; 3NkRhz_AJtshAHUdewMmdG
+    furniture TE-72 of TE, at 3/B offset 1250 west 2800 south, turned 90; 2Bbb$QkrvnxxCvfDhysPIq
+    furniture CE-143 of CE, at 3/B offset 780 west 3130 south, turned 270; 08ntj9EMe1mzJNljKdumlp
+    furniture CE-144 of CE, at 3/B offset 780 west 2470 south, turned 270; 0A$MFJABBlCyrdadpuUgmO
+    furniture ET-11 of ET, at 3/A offset 220 west 4250 north, turned 270; 15hMNlpnxRjexP_IRPhZEK
+    furniture TA1-10 of TA1, at 3/A offset 85 east 4250 north, base 850,
+            turned 90; 11GSH54vDWJuMFD3yXgdLG
+    furniture BU-13 of BU, at 3/A offset 1250 east 2300 north, turned 270; 1njY37766ZWGb8nRsi6cal
+    furniture CH-31 of CH, at 3/A offset 750 east 2300 north, turned 90; 2PQsbJO$6WviWzbucPSHhf
+    furniture TE-73 of TE, at 3/A offset 2700 east 2700 north, turned 90; 18OREZdFCoN4w2rDfYDwej
+    furniture CE-145 of CE, at 3/A offset 3170 east 2370 north, turned 270; 3TOrGDpVoBWRR96Qxg4kvc
+    furniture CE-146 of CE, at 3/A offset 3170 east 3030 north, turned 270; 0ODLzwQs5rJNImsZfHG2V9
+    furniture TE-74 of TE, at 3/B offset 2700 east 2800 south, turned 90; 2Q3Vhxfu6ipeBOT_448xXJ
+    furniture CE-147 of CE, at 3/B offset 3170 east 3130 south, turned 270; 28ZYch87BoRMRhGzJAo6NP
+    furniture CE-148 of CE, at 3/B offset 3170 east 2470 south, turned 270; 1N3_wGgEC$7spcqgKM8U_I
+    furniture TE-75 of TE, at 4/A offset 3950 west 2700 north, turned 90; 2O2gv$_woL_r28Fy90Jhsi
+    furniture CE-149 of CE, at 4/A offset 3480 west 2370 north, turned 270; 2t8OPvQJJzxSyy9rDw8HRb
+    furniture CE-150 of CE, at 4/A offset 3480 west 3030 north, turned 270; 3cVP0brdnUSmPqSj8Auy$Y
+    furniture TE-76 of TE, at 4/B offset 3950 west 2800 south, turned 90; 2Q7XiHVlQksAeixlSq3MTF
+    furniture CE-151 of CE, at 4/B offset 3480 west 3130 south, turned 270; 3qBJzO34jyUBFFFfdVb7N2
+    furniture CE-152 of CE, at 4/B offset 3480 west 2470 south, turned 270; 3mCBW4DLnEYKsrmcpbEJOU
+    furniture TE-77 of TE, at 4/A offset 2600 west 2700 north, turned 90; 29zQB$Aq79QkepiZdnJCG0
+    furniture CE-153 of CE, at 4/A offset 2130 west 2370 north, turned 270; 1_2occWBdEGDuUT_4v7YZA
+    furniture CE-154 of CE, at 4/A offset 2130 west 3030 north, turned 270; 0cOTtUvcD0FRvH5qbiOCjP
+    furniture TE-78 of TE, at 4/B offset 2600 west 2800 south, turned 90; 1t7VtYBiJtHnBcDhbX9Gqs
+    furniture CE-155 of CE, at 4/B offset 2130 west 3130 south, turned 270; 12JLRxqplgGqpUXVctuzmp
+    furniture CE-156 of CE, at 4/B offset 2130 west 2470 south, turned 270; 2VbmdNCWrONpllbzgdtqKD
+    furniture TE-79 of TE, at 4/A offset 1250 west 2700 north, turned 90; 2SFTIjjXeUpioq6lwni4SU
+    furniture CE-157 of CE, at 4/A offset 780 west 2370 north, turned 270; 0bGmRtJV5KjlLGfMf7694X
+    furniture CE-158 of CE, at 4/A offset 780 west 3030 north, turned 270; 2UxJ$rpZ8AYUQBpYRVWRI_
+    furniture TE-80 of TE, at 4/B offset 1250 west 2800 south, turned 90; 1n6BIZR5OQCQ7mebQzGCL2
+    furniture CE-159 of CE, at 4/B offset 780 west 3130 south, turned 270; 2n_r33u1EQ$oYHWBGkkVnL
+    furniture CE-160 of CE, at 4/B offset 780 west 2470 south, turned 270; 22MtCsYSRZv1AYvnIxs$Jm
+    furniture ET-12 of ET, at 4/A offset 220 west 4250 north, turned 270; 1LY04uileL7xbOvT7jUvT5
+    furniture TA1-11 of TA1, at 4/A offset 85 east 4250 north, base 850,
+            turned 90; 1mc2$rwkDN8k$Gz34_CZOK
+    furniture BU-14 of BU, at 4/A offset 1250 east 2300 north, turned 270; 0RE$C$jLq8uL1TLkYoMC0X
+    furniture CH-32 of CH, at 4/A offset 750 east 2300 north, turned 90; 2tWv1E1tMFAb1X6gRR_TE3
+    furniture TE-81 of TE, at 4/A offset 2700 east 2700 north, turned 90; 0jDgjEpCSQnoQBdKI87QdS
+    furniture CE-161 of CE, at 4/A offset 3170 east 2370 north, turned 270; 0KX6Jx4Lpp3DJ3OvDQ6NGh
+    furniture CE-162 of CE, at 4/A offset 3170 east 3030 north, turned 270; 0LHi6v36wrKNs_Tz52lkrg
+    furniture TE-82 of TE, at 4/B offset 2700 east 2800 south, turned 90; 2IYmtcfQxiVtBrr8_UOPZz
+    furniture CE-163 of CE, at 4/B offset 3170 east 3130 south, turned 270; 01HhQ28v3LJM4Ipv02BMe1
+    furniture CE-164 of CE, at 4/B offset 3170 east 2470 south, turned 270; 329C6anuLajgNLhiZ8P65l
+    furniture TE-83 of TE, at 5/A offset 3950 west 2700 north, turned 90; 1oDy_2OX6dNz$LLup4JkH3
+    furniture CE-165 of CE, at 5/A offset 3480 west 2370 north, turned 270; 1Cv6WLj6pldbAFUb1y7Vjt
+    furniture CE-166 of CE, at 5/A offset 3480 west 3030 north, turned 270; 0mifqxrlJ4Aih19u4MAGfb
+    furniture TE-84 of TE, at 5/B offset 3950 west 2800 south, turned 90; 1Yt0zskaCriy8gEo5QIV8m
+    furniture CE-167 of CE, at 5/B offset 3480 west 3130 south, turned 270; 3Yr82XvJ1UMqGMKKGfeBPI
+    furniture CE-168 of CE, at 5/B offset 3480 west 2470 south, turned 270; 3MdJ3wBP0YZgv2yqVM$z7a
+    furniture TE-85 of TE, at 5/A offset 2600 west 2700 north, turned 90; 3ZWwuV8CuuTzB1w8RVHGg4
+    furniture CE-169 of CE, at 5/A offset 2130 west 2370 north, turned 270; 1Mus$04503KkixduSAlB$e
+    furniture CE-170 of CE, at 5/A offset 2130 west 3030 north, turned 270; 1f0w0IHlvAFt99tNWwA85f
+    furniture TE-86 of TE, at 5/B offset 2600 west 2800 south, turned 90; 2WHraDpkff9jWQWjGer5pV
+    furniture CE-171 of CE, at 5/B offset 2130 west 3130 south, turned 270; 0rjn_PURnyKHcJBuIl95UL
+    furniture CE-172 of CE, at 5/B offset 2130 west 2470 south, turned 270; 26toNHic1iS2Z43_DavWcP
+    furniture TE-87 of TE, at 5/A offset 1250 west 2700 north, turned 90; 320jSqMo4ngH4Jh0Rb3xZs
+    furniture CE-173 of CE, at 5/A offset 780 west 2370 north, turned 270; 30m9kihvqNW6Q7UG5tXZWX
+    furniture CE-174 of CE, at 5/A offset 780 west 3030 north, turned 270; 2L1tw84$VFFYQ4CBi_WtOm
+    furniture TE-88 of TE, at 5/B offset 1250 west 2800 south, turned 90; 0k_r7_zJIiRGNFamgaEGO9
+    furniture CE-175 of CE, at 5/B offset 780 west 3130 south, turned 270; 3TgP1llTAfGozdMtD49Vzz
+    furniture CE-176 of CE, at 5/B offset 780 west 2470 south, turned 270; 0AsegWsYL7NIZl0c4XzL6c
+    furniture ET-13 of ET, at 5/A offset 220 west 4250 north, turned 270; 1pCH2hF574G2sWfTkaHltO
+    furniture TA1-12 of TA1, at 5/A offset 85 east 4250 north, base 850,
+            turned 90; 32u6e_S0gyYgM$mt2plOiH
+    furniture BU-15 of BU, at 5/A offset 1250 east 2300 north, turned 270; 398zOtSYs8N2dOEnYVMKxB
+    furniture CH-33 of CH, at 5/A offset 750 east 2300 north, turned 90; 1XR59f8NVe_QWNTA5JM$3I
+    furniture TE-89 of TE, at 5/A offset 2700 east 2700 north, turned 90; 3wYyaeWsqf9bo$uvW7Bal1
+    furniture CE-177 of CE, at 5/A offset 3170 east 2370 north, turned 270; 2elXguUL4FGOqbARY0TGZd
+    furniture CE-178 of CE, at 5/A offset 3170 east 3030 north, turned 270; 0e99i887iafXL$5tMX04HS
+    furniture TE-90 of TE, at 5/B offset 2700 east 2800 south, turned 90; 0iXgGYDQeXxVdIF0$pyIZ8
+    furniture CE-179 of CE, at 5/B offset 3170 east 3130 south, turned 270; 3vFVltU_hv4Y75ZeZGPr2h
+    furniture CE-180 of CE, at 5/B offset 3170 east 2470 south, turned 270; 2J8kACzUqe7XuDIGkuMIPA
+    furniture TE-91 of TE, at 6/A offset 3950 west 2700 north, turned 90; 3dhCFupunZiA5VyRTqvRXq
+    furniture CE-181 of CE, at 6/A offset 3480 west 2370 north, turned 270; 1lRtz6NC4iKhC2APZBrrS6
+    furniture CE-182 of CE, at 6/A offset 3480 west 3030 north, turned 270; 3yphqtWFm7VQvW87rIUaIJ
+    furniture TE-92 of TE, at 6/B offset 3950 west 2800 south, turned 90; 3Nq6rJCdcbDa2hsHx$DCc4
+    furniture CE-183 of CE, at 6/B offset 3480 west 3130 south, turned 270; 2CTRR7q4fK$onmxRL8HnHg
+    furniture CE-184 of CE, at 6/B offset 3480 west 2470 south, turned 270; 3BT67Hl$3S7X1IOIwI2$$P
+    furniture TE-93 of TE, at 6/A offset 2600 west 2700 north, turned 90; 37lUcfiiXCLdBM6LrvWhsb
+    furniture CE-185 of CE, at 6/A offset 2130 west 2370 north, turned 270; 26nxV31qMFs2zmBKqRh6tB
+    furniture CE-186 of CE, at 6/A offset 2130 west 3030 north, turned 270; 0Ocf6XArVcDE56vbr6u5yI
+    furniture TE-94 of TE, at 6/B offset 2600 west 2800 south, turned 90; 3eX5N4MELBovJEXC5pvJJc
+    furniture CE-187 of CE, at 6/B offset 2130 west 3130 south, turned 270; 1Nh9YdMWhBW7B21MxW5m3i
+    furniture CE-188 of CE, at 6/B offset 2130 west 2470 south, turned 270; 0heBNyr9CbKMTqagMmwbz0
+    furniture TE-95 of TE, at 6/A offset 1250 west 2700 north, turned 90; 1p_8c4GuacElIwkERK049$
+    furniture CE-189 of CE, at 6/A offset 780 west 2370 north, turned 270; 3GykF$7XuJAiiKMnpjfCF2
+    furniture CE-190 of CE, at 6/A offset 780 west 3030 north, turned 270; 2qwbzNSyy5fAShlbbQM2R5
+    furniture TE-96 of TE, at 6/B offset 1250 west 2800 south, turned 90; 0TyXnnYTHFA3RxLG7ll4sQ
+    furniture CE-191 of CE, at 6/B offset 780 west 3130 south, turned 270; 1v3iFO$PxABOKQW9Y1agIR
+    furniture CE-192 of CE, at 6/B offset 780 west 2470 south, turned 270; 0hRD$o2nWaz0lXhngh2AhQ
+    furniture ET-14 of ET, at 6/A offset 220 west 4250 north, turned 270; 1lry1p35VdnHV58OsxlGj2
+    furniture TA1-13 of TA1, at 2/D offset 85 east 2250 south, base 850,
+            turned 90; 0u0_$IMed_Ri0dYy6SUM2n
+    furniture BU-16 of BU, at 2/C offset 1250 east 2300 north, turned 270; 15x8xouiuwPbkIhULV3c7H
+    furniture CH-34 of CH, at 2/C offset 750 east 2300 north, turned 90; 2auSD9IHNK1H$vrDRF$lCk
+    furniture TE-97 of TE, at 2/C offset 2700 east 2700 north, turned 90; 05SafzddB62gfZ5TFPlGUk
+    furniture CE-193 of CE, at 2/C offset 3170 east 2370 north, turned 270; 39Y5pIGWS027U365Ugi8K5
+    furniture CE-194 of CE, at 2/C offset 3170 east 3030 north, turned 270; 0epUq4gLzNzzim7CPNGwVL
+    furniture TE-98 of TE, at 2/D offset 2700 east 800 south, turned 90; 3Bz5oIoPEbpGB6gsJ1150D
+    furniture CE-195 of CE, at 2/D offset 3170 east 1130 south, turned 270; 2olwmC6qTzMvpm0frrLbKb
+    furniture CE-196 of CE, at 2/D offset 3170 east 470 south, turned 270; 1EEpjJyqtZdnV7n4KBbxGh
+    furniture TE-99 of TE, at 3/C offset 3950 west 2700 north, turned 90; 3qkXsZR7p8ScGxtWjeQFJr
+    furniture CE-197 of CE, at 3/C offset 3480 west 2370 north, turned 270; 1TdCAuMjuyXkZ_FJORZpaZ
+    furniture CE-198 of CE, at 3/C offset 3480 west 3030 north, turned 270; 2Mj6r0i1yYINKWR6BTjHSD
+    furniture TE-100 of TE, at 3/D offset 3950 west 800 south, turned 90; 3KytaCCjtGkBAD4$mfBYnh
+    furniture CE-199 of CE, at 3/D offset 3480 west 1130 south, turned 270; 02cdOrPkBeuevQHwzzkEYZ
+    furniture CE-200 of CE, at 3/D offset 3480 west 470 south, turned 270; 0lyMpJWGtngVsW47XYztHW
+    furniture TE-101 of TE, at 3/C offset 2600 west 2700 north, turned 90; 1aKIlDM1BPdx_9OiW2dIL2
+    furniture CE-201 of CE, at 3/C offset 2130 west 2370 north, turned 270; 0nLpyjZ$j5DxqECQtmJN6L
+    furniture CE-202 of CE, at 3/C offset 2130 west 3030 north, turned 270; 3wQyQgJBdkQn7EzRTix9OG
+    furniture TE-102 of TE, at 3/D offset 2600 west 800 south, turned 90; 2XU1hGp2UcZ7vyqA8$QgYU
+    furniture CE-203 of CE, at 3/D offset 2130 west 1130 south, turned 270; 0uB60RwKlgeAMbFtKFtM_r
+    furniture CE-204 of CE, at 3/D offset 2130 west 470 south, turned 270; 1arXWt7O_668YRwWGDt51O
+    furniture TE-103 of TE, at 3/C offset 1250 west 2700 north, turned 90; 3QEgejIyhiHTy4IYhDP669
+    furniture CE-205 of CE, at 3/C offset 780 west 2370 north, turned 270; 0$Eo4_PPrMS7tKhTBhbm6e
+    furniture CE-206 of CE, at 3/C offset 780 west 3030 north, turned 270; 3MQcvzIWaAqj2_NPYrxZG7
+    furniture TE-104 of TE, at 3/D offset 1250 west 800 south, turned 90; 03$Zyjb6Vmg6A7UTjrlElf
+    furniture CE-207 of CE, at 3/D offset 780 west 1130 south, turned 270; 29W22UyEEeNTmrMdhOc_g5
+    furniture CE-208 of CE, at 3/D offset 780 west 470 south, turned 270; 1qX2BuBYWaxS4P65kpS0TQ
+    furniture ET-15 of ET, at 3/D offset 220 west 2250 south, turned 270; 1SH49unPKXwMESAGJ5K_nm
+    furniture TA1-14 of TA1, at 3/D offset 85 east 2250 south, base 850,
+            turned 90; 2BRGjbAmz_gQn3GIVM3z$t
+    furniture BU-17 of BU, at 3/C offset 1250 east 2300 north, turned 270; 1dROBWLFA65icGhk6nujy1
+    furniture CH-35 of CH, at 3/C offset 750 east 2300 north, turned 90; 38bs5Mzw6TuAeqIi$MBbDo
+    furniture TE-105 of TE, at 3/C offset 2700 east 2700 north, turned 90; 0YYT9cJAGYl_LVrKRVDSe9
+    furniture CE-209 of CE, at 3/C offset 3170 east 2370 north, turned 270; 2EORN6wAwFBTKVhrenAJyS
+    furniture CE-210 of CE, at 3/C offset 3170 east 3030 north, turned 270; 3iS67tvKVn$lrnZrurocyX
+    furniture TE-106 of TE, at 3/D offset 2700 east 800 south, turned 90; 14B9Z_M02gSgdgRluxOiwE
+    furniture CE-211 of CE, at 3/D offset 3170 east 1130 south, turned 270; 1hG45FKXMbnHLiQ6DMUvbK
+    furniture CE-212 of CE, at 3/D offset 3170 east 470 south, turned 270; 2s3q6A0ebyS4TXiYA0OKj2
+    furniture TE-107 of TE, at 4/C offset 3950 west 2700 north, turned 90; 0FmTQ_I_UNISwzjWQyDr5M
+    furniture CE-213 of CE, at 4/C offset 3480 west 2370 north, turned 270; 3UuBLoUYlkFDXewWRGcwHO
+    furniture CE-214 of CE, at 4/C offset 3480 west 3030 north, turned 270; 13hKIKx3X41DW81BFInsPB
+    furniture TE-108 of TE, at 4/D offset 3950 west 800 south, turned 90; 3mVq0JHhxWeA3iA31l9eKM
+    furniture CE-215 of CE, at 4/D offset 3480 west 1130 south, turned 270; 0FHh124U7M8dgglf8aTgPm
+    furniture CE-216 of CE, at 4/D offset 3480 west 470 south, turned 270; 099JVzMSKBdX$WxyNRzphy
+    furniture TE-109 of TE, at 4/C offset 2600 west 2700 north, turned 90; 221LwsLmkNemtRxzF7dc$o
+    furniture CE-217 of CE, at 4/C offset 2130 west 2370 north, turned 270; 0XNOMM7t_cp0zk0$Q$eRYN
+    furniture CE-218 of CE, at 4/C offset 2130 west 3030 north, turned 270; 0M0tzn6ZMEqhjuqzkB0geu
+    furniture TE-110 of TE, at 4/D offset 2600 west 800 south, turned 90; 3xsjM$vQHcB_Sh1X9LgWS$
+    furniture CE-219 of CE, at 4/D offset 2130 west 1130 south, turned 270; 2ZxAN18LcRRmxrk1Vop$aN
+    furniture CE-220 of CE, at 4/D offset 2130 west 470 south, turned 270; 24dljj04SQwVXWKQJW3hZW
+    furniture TE-111 of TE, at 4/C offset 1250 west 2700 north, turned 90; 26VMfI4X0$SV1OLcC9okzb
+    furniture CE-221 of CE, at 4/C offset 780 west 2370 north, turned 270; 34EExcwIKMjvQGcYTl0UQh
+    furniture CE-222 of CE, at 4/C offset 780 west 3030 north, turned 270; 2tctz_tT3e3MYups3NkMxI
+    furniture TE-112 of TE, at 4/D offset 1250 west 800 south, turned 90; 1K5k2p_nHpM9ZQvP6H60Wk
+    furniture CE-223 of CE, at 4/D offset 780 west 1130 south, turned 270; 0Jahkj7$YHHtUK6qvqsTMV
+    furniture CE-224 of CE, at 4/D offset 780 west 470 south, turned 270; 2g0l1kFOHUMq19lYip2Iz0
+    furniture ET-16 of ET, at 4/D offset 220 west 2250 south, turned 270; 1WRPkKZMivXOV36BSR0RUG
+    furniture TA1-15 of TA1, at 4/D offset 85 east 2250 south, base 850,
+            turned 90; 2tJqGygtMp_6K7jZVwhkMG
+    furniture BU-18 of BU, at 4/C offset 1250 east 2300 north, turned 270; 1w0hK3z0IZGjySFVBI7i1t
+    furniture CH-36 of CH, at 4/C offset 750 east 2300 north, turned 90; 0OY3b_P1LKcJqybVokJBdc
+    furniture TE-113 of TE, at 4/C offset 2700 east 2700 north, turned 90; 32TbGnKSyM1i23fYFBeS4I
+    furniture CE-225 of CE, at 4/C offset 3170 east 2370 north, turned 270; 2KBwsxjF2q0Mn1I25_ul2B
+    furniture CE-226 of CE, at 4/C offset 3170 east 3030 north, turned 270; 1JhIilAhiE6$wn3aWQE2PL
+    furniture TE-114 of TE, at 4/D offset 2700 east 800 south, turned 90; 31QngDgfv9OCeYLdWYTvu_
+    furniture CE-227 of CE, at 4/D offset 3170 east 1130 south, turned 270; 3zXM2mFESqTLdn5dgD_z8w
+    furniture CE-228 of CE, at 4/D offset 3170 east 470 south, turned 270; 0Maxq6NqM$XKVWMLeVlPSq
+    furniture TE-115 of TE, at 5/C offset 3950 west 2700 north, turned 90; 2dx6igcQH2UUsXo$CdgDWj
+    furniture CE-229 of CE, at 5/C offset 3480 west 2370 north, turned 270; 1nrv5fVTT0_rbSC3kNJHKX
+    furniture CE-230 of CE, at 5/C offset 3480 west 3030 north, turned 270; 2ib7iU_xxwBh4vXBWsz3Ow
+    furniture TE-116 of TE, at 5/D offset 3950 west 800 south, turned 90; 0kEPNozV2O3$lLXJ12iMhQ
+    furniture CE-231 of CE, at 5/D offset 3480 west 1130 south, turned 270; 2SBh9_gOdJ8Smdy_z$DILm
+    furniture CE-232 of CE, at 5/D offset 3480 west 470 south, turned 270; 1MnBt6JIUIoXghppMN6LK_
+    furniture TE-117 of TE, at 5/C offset 2600 west 2700 north, turned 90; 2O2L_vSt2A2J3dN_RBSfwv
+    furniture CE-233 of CE, at 5/C offset 2130 west 2370 north, turned 270; 0Sdb8tJMFmPkpvQKoUYzT3
+    furniture CE-234 of CE, at 5/C offset 2130 west 3030 north, turned 270; 0AY06z1wHB$NKiAk5MK5Y3
+    furniture TE-118 of TE, at 5/D offset 2600 west 800 south, turned 90; 3pfZJLcTF8I1$Ll7MwibYC
+    furniture CE-235 of CE, at 5/D offset 2130 west 1130 south, turned 270; 0Sqc1fgDIB$B73P9Khsp_a
+    furniture CE-236 of CE, at 5/D offset 2130 west 470 south, turned 270; 2kPB3ZPW3haDROUE866O5X
+    furniture TE-119 of TE, at 5/C offset 1250 west 2700 north, turned 90; 3e4dvA00u3RyBZLQw_mw0r
+    furniture CE-237 of CE, at 5/C offset 780 west 2370 north, turned 270; 3eO_4i4lnTLOTfct8iXB6f
+    furniture CE-238 of CE, at 5/C offset 780 west 3030 north, turned 270; 1rYwgSZkUoDD0GYTSQ7tDZ
+    furniture TE-120 of TE, at 5/D offset 1250 west 800 south, turned 90; 0Ui8JtY0$6d32iIVXRsm$w
+    furniture CE-239 of CE, at 5/D offset 780 west 1130 south, turned 270; 0mh_y3kuW4nvWY7DrW0E_Y
+    furniture CE-240 of CE, at 5/D offset 780 west 470 south, turned 270; 1s9uYd$9LEg_7qH7LWASqG
+    furniture ET-17 of ET, at 5/D offset 220 west 2250 south, turned 270; 1rQMzLK3YNgGwyWiwospFj
+    furniture TA1-16 of TA1, at 5/D offset 85 east 2250 south, base 850,
+            turned 90; 3n2or5WEROkGBvip6uQedc
+    furniture BU-19 of BU, at 5/C offset 1250 east 2300 north, turned 270; 3kiPdR1CwZNrlyrlJWw3AO
+    furniture CH-37 of CH, at 5/C offset 750 east 2300 north, turned 90; 31Z36soxlKlGFwlTkUiXK2
+    furniture TE-121 of TE, at 5/C offset 2700 east 2700 north, turned 90; 0pfuK0W3aHbi7_bkj$K7Y$
+    furniture CE-241 of CE, at 5/C offset 3170 east 2370 north, turned 270; 2tRyaWiR3VDNynWhtxlKSh
+    furniture CE-242 of CE, at 5/C offset 3170 east 3030 north, turned 270; 2aYSkK$Ba5Cd8sKm8BxyfE
+    furniture TE-122 of TE, at 5/D offset 2700 east 800 south, turned 90; 3HtAWGwP4A4jc1o5WTDLbk
+    furniture CE-243 of CE, at 5/D offset 3170 east 1130 south, turned 270; 2kK9$CnxzW3Y3KKc3l6ho6
+    furniture CE-244 of CE, at 5/D offset 3170 east 470 south, turned 270; 1YUSMlf32GnuPGavpdCQKA
+    furniture TE-123 of TE, at 6/C offset 3950 west 2700 north, turned 90; 02MqJwZEraweenC75Fxrfp
+    furniture CE-245 of CE, at 6/C offset 3480 west 2370 north, turned 270; 3WAmE825S5BTyorJkHaj0o
+    furniture CE-246 of CE, at 6/C offset 3480 west 3030 north, turned 270; 06PNq7z922aEZBxwyQmVTZ
+    furniture TE-124 of TE, at 6/D offset 3950 west 800 south, turned 90; 2RICpnsSOd584sLJaB_oXi
+    furniture CE-247 of CE, at 6/D offset 3480 west 1130 south, turned 270; 2hqA0pa63QtMAX0fJGtmUU
+    furniture CE-248 of CE, at 6/D offset 3480 west 470 south, turned 270; 1hmQ_kuDjBrTJDwsX5u5ne
+    furniture TE-125 of TE, at 6/C offset 2600 west 2700 north, turned 90; 1ryT6smlnlMYFKuZ8iSAEz
+    furniture CE-249 of CE, at 6/C offset 2130 west 2370 north, turned 270; 0fkuc$R3zQZZTWhJoon04n
+    furniture CE-250 of CE, at 6/C offset 2130 west 3030 north, turned 270; 2OpsLRqSe0SAZkZupfvYeL
+    furniture TE-126 of TE, at 6/D offset 2600 west 800 south, turned 90; 3GYnr1IaopqLkxupl2cbSJ
+    furniture CE-251 of CE, at 6/D offset 2130 west 1130 south, turned 270; 2_QHIRskT2wCStqI7T27vb
+    furniture CE-252 of CE, at 6/D offset 2130 west 470 south, turned 270; 1eSwm5AjfZXsvyECRaneAG
+    furniture TE-127 of TE, at 6/C offset 1250 west 2700 north, turned 90; 1wj_Rg8HHLjlxgc5F19kzB
+    furniture CE-253 of CE, at 6/C offset 780 west 2370 north, turned 270; 07yEtlakCFRG4FIT1AKChU
+    furniture CE-254 of CE, at 6/C offset 780 west 3030 north, turned 270; 1zwfnd9Kj3UNsDsXai6hYN
+    furniture TE-128 of TE, at 6/D offset 1250 west 800 south, turned 90; 0NeHa1IN6nVzYnSB6HgNqB
+    furniture CE-255 of CE, at 6/D offset 780 west 1130 south, turned 270; 1HxHJYfm4Bvv_h5BFJvs$y
+    furniture CE-256 of CE, at 6/D offset 780 west 470 south, turned 270; 2jiq06pQXrEILxSVajOpMP
+    furniture ET-18 of ET, at 6/D offset 220 west 2250 south, turned 270; 0EAajAlD1F59befBOP_2Wm
+    furniture CS-10 of CS, at 1/B offset 3600 east 270 north, turned 180; 2gPxLCOwC9hTHyUmHXbLfU
+    furniture CS-11 of CS, at 2/B offset 3600 east 270 north, turned 180; 0jo49C514i1y83fPL6qhfZ
+    furniture CS-12 of CS, at 3/B offset 3600 east 270 north, turned 180; 24Kug1noKWyFryGGSIMbz$
+    furniture CS-13 of CS, at 4/B offset 3600 east 270 north, turned 180; 2dOz6FzIS$PeAgffniUhfP
+    furniture CS-14 of CS, at 5/B offset 3600 east 270 north, turned 180; 11iMiM2cMYw9$e0nsuzqZr
+    # The gallery over the hall and the staff room.
+    glazing GC-2 of GC, along 6/B offset 100 east 70 south and 6/B offset 1980 east 70 south,
+            centred on the axis, height 1070; 3ai22nejCNFJF1l73O95Z9
+    glazing GC-3 of GC, along 7/B offset 3980 west 70 south and 7/B offset 310 west 70 south,
+            centred on the axis, height 1070; 0dXrc6vERLH5pMjOt1RbmQ
+    wall C2-A of C1, from 6/C offset 100 east to 7/C offset 310 west, centred on the axis, height 3450; 0w8QEHSBzCX53Low4$6RKb
+        door P-36 of P3, centred at 1400; 2IhsfNQAxcNmzerVDFG8rm
+    wall M2-E of MB, from 7/D offset 300 west 190 north to 7/E offset 300 west 300 north, interior face on the axis, height 4600; 0ZJchOzZVIw1ODjwwamLKE
+    slab SL2-P of SL, outline 6/C offset 100 east 70 north, 7/C offset 310 west 70 north,
+            7/E offset 310 west 300 north and 6/E offset 100 east 300 north,
+            top at 5; 1zNcWdcET0sVqK4QB6OOfD
+    furniture TM-4 of TM, at 6/C offset 3000 east 3000 north; 0gXsY04rsWQjIK0E8Vz$mx
+    furniture CH-38 of CH, at 6/C offset 2392 east 2380 north, turned 180; 07Fuu1xHYAfJyLNsYXbnS2
+    furniture CH-39 of CH, at 6/D offset 2392 east 2880 south; 32btFHKggP5yAW0MBubmM4
+    furniture CH-40 of CH, at 6/C offset 3000 east 2380 north, turned 180; 0_0PyCeMeipb8kYWEkqS4_
+    furniture CH-41 of CH, at 6/D offset 3000 east 2880 south; 3X12MuAqU8Lwhd3aKiIsrE
+    furniture CH-42 of CH, at 6/C offset 3608 east 2380 north, turned 180; 0uTwLtUyJ3QFhhYh4a1OkS
+    furniture CH-43 of CH, at 6/D offset 3608 east 2880 south; 3Saq4ppa9bJJ$$jsNdVmnf
+    furniture TM-5 of TM, at 6/D offset 3000 east 500 south; 2pbuP7VGJ2jncvsNNw5$N8
+    furniture CH-44 of CH, at 6/D offset 2392 east 1120 south, turned 180; 3yPu6yFun8bqB6ckoSUKcG
+    furniture CH-45 of CH, at 6/D offset 2392 east 120 north; 1CDQqJXUlg8mFNZJYFGpw8
+    furniture CH-46 of CH, at 6/D offset 3000 east 1120 south, turned 180; 2ODm3SdMcR5Zdj1Z1v38AH
+    furniture CH-47 of CH, at 6/D offset 3000 east 120 north; 2LtoYaiB9eAiOJ9kqm99kU
+    furniture CH-48 of CH, at 6/D offset 3608 east 1120 south, turned 180; 2jXe7xQDqQNe7NTuEsa1Y2
+    furniture CH-49 of CH, at 6/D offset 3608 east 120 north; 1M_DStDkUj6XAm3HaF0JVB
+    furniture CA-3 of CA, at 7/D offset 850 west 2500 south, turned 270; 2RrX7NvHuiLiEF06ebVGuZ
+    furniture ET-19 of ET, at 6/D offset 280 east 2500 south, turned 90; 15TDKOU8tvfSEbyDskQ2gT
+
+on toiture
+    # The parapet of the classrooms.
+    plate CO-1 of CO, along 7/E offset 300 west 710 north, 1/E offset 710 west 710 north,
+            1/A offset 710 west 710 south and 7/A offset 300 west 710 south,
+            interior face on the axis, base 600; 2c5_Vir_0SRW6vxjiq1LME
+    wall M-HP of MB, from 6/A offset 300 south to 7/A offset 300 west 300 south, interior face on the axis, height 600; 2WWP5JgJRd8sWEtETz_OaL
+
+on gymnase
+    # The roof of the gymnasium, on its trusses.
+    slab PJG-1 of PJ, outline 7/A offset 100 west 300 south, 11/A offset 290 east 300 south,
+            11/D offset 290 east 10 south and 7/D offset 100 west 10 south, top at 150,
+            joists from 7 to 8; 2TgIQcdqoK8RYupjkL0wzP
+    slab TAG-1 of TA, outline 7/A offset 100 west 300 south, 11/A offset 290 east 300 south,
+            11/D offset 290 east 10 south and 7/D offset 100 west 10 south,
+            top at 344; 3ZQRNXo2ES1FnueNs$IKfj
+    plate CO-2 of CO, along 7/A offset 310 west 690 south,
+            11/A offset 690 east 690 south and 11/D offset 690 east 200 north,
+            exterior face on the axis, base 500; 0bup2zigElbDZnParv7_VU
+    plate CO-3 of CO, along 11/D offset 690 east 20 north,
+            7/D offset 310 west 20 north and 7/A offset 310 west 690 south,
+            exterior face on the axis, base 500; 0$cwTsPV8j97l3Wk5JYo9q
