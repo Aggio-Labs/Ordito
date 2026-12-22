@@ -26,29 +26,30 @@ levels
 materials
     beton (Concrete) look concrete, colour light grey
     acier (Painted steel) look metal, colour 4A4F55
-    inox (Stainless steel) look metal, colour C4C8CB
+    inox (Stainless steel) look brushed metal, colour C4C8CB
     garniture (Wood painted white) look plain, colour F4F3EF
     epinette (Spruce-pine-fir) look wood, colour E3C08A
     gypse (Painted gypsum board) look plain, colour F1EEE6
     chene (Oak) look wood, colour C79A63
     noyer-fonce (Walnut) look wood, colour 6E4A33
-    carreau (Ceramic tiles) look paving, colour light grey
-    laine (Mineral wool) look fabric, colour EAA9B4
-    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    carreau (Ceramic tiles) look tile, colour light grey
+    laine (Mineral wool) look wool, colour EAA9B4
+    xps (Extruded polystyrene) look foam, colour 8FB6D9
     caillou (Compacted clean stone) look gravel, colour grey
     gazon (Topsoil and grass) look grass, colour green
-    asphalte (Asphalt) look gravel, colour 45474A
-    pave (Concrete pavers) look paving, colour B7B2A8
+    asphalte (Asphalt) look asphalt, colour 45474A
+    pave (Concrete pavers) look paver, colour B7B2A8
     vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
     email (Enamelled porcelain) look plain, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
-    comptoir-pierre (Quartz) look stone, colour E8E6E0
+    comptoir-pierre (Quartz) look terrazzo, colour E8E6E0
     cedre (Oiled cedar) look wood, colour B47B4C
     clin-cedre (Oiled cedar siding, laid horizontally) look siding, colour B47B4C
     platelage (Cedar boards, gaps of 5 mm) look boards, colour B47B4C
-    fibrociment (Fibre cement panels) look plain, colour 3F464C
-    toile (Standing seam steel) look metal, colour 53585E
-    poli (Polished concrete) look concrete, colour C9C5BC
+    fibrociment (Fibre cement panels) look cladding panel, colour 3F464C
+    toile (Standing seam steel) look standing seam, colour 53585E
+    poli (Polished concrete) look polished concrete, colour C9C5BC
+    tole-pliee (Folded steel sheet) look metal, colour 53585E
 
 # The walls, the floors and the roof.
 
@@ -105,7 +106,7 @@ type slab DG (Garage slab)
 
 type slab TG (Flat roof of the garage)
     layers, from the top down
-        6 membrane (Modified bitumen membrane) of toile
+        6 membrane (Modified bitumen membrane) of tole-pliee
         75 insulation (Tapered polyisocyanurate) of laine
         16 sheathing (Plywood)
         235 structure (Joists 38x235) of epinette, joists 38 every 400
@@ -147,11 +148,11 @@ type footing SE (Strip footing)
 
 type plate BT (Fascia)
     geometry: 25 x 340
-    material: toile
+    material: tole-pliee
 
 type plate CO (Wall coping)
     geometry: 290 x 30
-    material: toile
+    material: tole-pliee
 
 type column PI (Concrete pier poured below the frost, 250)
     geometry: round 250

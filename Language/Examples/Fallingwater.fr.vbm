@@ -52,9 +52,9 @@ matériaux
     laine (Coussins de laine crème) aspect tissu, couleur crème
     laine-rouge (Coussins de laine rouge) aspect tissu, couleur rouge
     laine-ocre (Coussins de laine jaune) aspect tissu, couleur jaune
-    fourrure (Peau de mouton) aspect tissu, couleur blanc
+    fourrure (Peau de mouton) aspect moquette, couleur blanc
     enduit (Enduit intérieur) aspect uni, couleur crème
-    liege (Carreaux de liège des salles de bain) aspect dallage, couleur ocre
+    liege (Carreaux de liège des salles de bain) aspect linoléum 305 x 305, joint 1, joints alignés, couleur ocre
     email (Émail blanc) aspect uni, couleur blanc
     fonte (Fonte noire) aspect métal, couleur noir
     gravier (Gravier beige des toits) aspect gravier, couleur beige clair
@@ -65,7 +65,7 @@ matériaux
     automne (Feuillage qui tourne à l'automne) aspect uni, couleur orange
     rhododendron (Rhododendrons) aspect uni, couleur 3F5636
     mortier (Mortier et blocage) aspect béton, couleur B8AE9C
-    sequoia (Planches de séquoia) aspect bois, couleur 9A5B3C
+    sequoia (Planches de séquoia) aspect planche embouvetée, couleur 9A5B3C
     bitume (Membrane bitumineuse) aspect uni, couleur 3A3A3C
     cuivre (Cuivre) aspect métal, couleur B87333
     retour (Retour du chauffage, cuivre) aspect métal, couleur 4F6D8F

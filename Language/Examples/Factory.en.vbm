@@ -28,38 +28,40 @@ levels
 materials
     beton (Concrete) look concrete, colour light grey
     acier (Painted steel) look metal, colour 4A4F55
-    inox (Stainless steel) look metal, colour C4C8CB
+    inox (Stainless steel) look brushed metal, colour C4C8CB
     garniture (Wood painted white) look plain, colour F4F3EF
     epinette (Spruce-pine-fir) look wood, colour E3C08A
     gypse (Painted gypsum board) look plain, colour F1EEE6
     chene (Oak) look wood, colour C79A63
     noyer-fonce (Walnut) look wood, colour 6E4A33
-    carreau (Ceramic tiles) look paving, colour light grey
-    laine (Mineral wool) look fabric, colour EAA9B4
-    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    carreau (Ceramic tiles) look tile, colour light grey
+    laine (Mineral wool) look wool, colour EAA9B4
+    xps (Extruded polystyrene) look foam, colour 8FB6D9
     caillou (Compacted clean stone) look gravel, colour grey
     gazon (Topsoil and grass) look grass, colour green
-    asphalte (Asphalt) look gravel, colour 45474A
-    pave (Concrete pavers) look paving, colour B7B2A8
+    asphalte (Asphalt) look asphalt, colour 45474A
+    pave (Concrete pavers) look paver, colour B7B2A8
     vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
     email (Enamelled porcelain) look plain, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
-    comptoir-pierre (Quartz) look stone, colour E8E6E0
+    comptoir-pierre (Quartz) look terrazzo, colour E8E6E0
     galva (Galvanized steel) look metal, colour B4BABD
-    tablier (Steel deck) look metal, colour A9B0B4
-    membrane-toit (White membrane) look plain, colour E4E4E0
+    tablier (Steel deck) look profiled metal, colour A9B0B4
+    membrane-toit (White membrane) look roof membrane, colour E4E4E0
     peinture (Floor paint) look plain, colour F2F2EE
     noir-air (Air space) look plain, colour 55524E
-    bloc (Painted concrete block) look concrete, colour DAD6CB
+    bloc (Painted concrete block) look concrete block, colour DAD6CB
     panneau-blanc (White insulated panel) look metal, colour E6E8E8
     panneau-bleu (Blue insulated panel) look metal, colour 2F5D83
     jaune (Safety yellow paint) look plain, colour F0B81E
     machine (Painted cast iron) look metal, colour 5E8C7A
     carton (Cardboard boxes) look plain, colour B98D5E
     rayonnage (Orange painted steel) look metal, colour D9632A
-    lino (Linoleum) look plain, colour A9B3AE
-    tuile (Acoustic tiles) look paving, colour F0EFEA
-    caoutchouc (Black rubber) look plain, colour 1E1F20
+    lino (Linoleum) look linoleum, colour A9B3AE
+    tuile (Acoustic tiles) look acoustic tile, colour F0EFEA
+    caoutchouc (Black rubber) look rubber, colour 1E1F20
+    tole-blanche (White profiled metal) look profiled metal, colour E6E8E8
+    tole-bleue (Blue profiled metal) look profiled metal, colour 2F5D83
 
 # The walls, the slabs and the structure.
 
@@ -99,16 +101,16 @@ type plate CO (Parapet coping)
 
 type wall PB (White insulated panel)
     layers, from the outside in
-        15 cladding (Prefinished ribbed steel) of panneau-blanc
+        15 cladding (Prefinished ribbed steel) of tole-blanche
         90 insulation (Mineral wool) of laine
-        15 finish (Prefinished ribbed steel) of panneau-blanc
+        15 finish (Prefinished ribbed steel) of tole-blanche
     properties: exterior, thermal transmittance 0.35 W/m²K
 
 type wall PU (Blue insulated panel)
     layers, from the outside in
-        15 cladding (Prefinished ribbed steel) of panneau-bleu
+        15 cladding (Prefinished ribbed steel) of tole-bleue
         90 insulation (Mineral wool) of laine
-        15 finish (Prefinished ribbed steel) of panneau-blanc
+        15 finish (Prefinished ribbed steel) of tole-blanche
     properties: exterior, thermal transmittance 0.35 W/m²K
 
 type wall ML (Insulated concrete curb and foundation)

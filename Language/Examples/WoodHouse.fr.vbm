@@ -32,16 +32,16 @@ matériaux
     platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B08457
     garniture (Bois peint blanc) aspect uni, couleur blanc
     epinette (Épinette-pin-sapin, no 2 ou mieux) aspect bois, couleur E3C08A
-    lvl (Bois de placage stratifié (LVL)) aspect bois, couleur C99A5B
-    bardeau (Bardeaux d'asphalte) aspect gravier, couleur gris foncé
+    lvl (Bois de placage stratifié (LVL)) aspect bois lamellé, couleur C99A5B
+    bardeau (Bardeaux d'asphalte) aspect bardeau d'asphalte, couleur gris foncé
     gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
     erable (Lames d'érable) aspect bois, couleur D9B27C
-    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
-    laine (Laine minérale) aspect tissu, couleur EAA9B4
-    rigide (Laine minérale rigide) aspect tissu, couleur C9B36A
-    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
-    urethane (Uréthane giclé, 32 kg/m³) aspect uni, couleur E9D9A0
-    cellulose (Cellulose soufflée) aspect tissu, couleur B9B4A8
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    rigide (Laine minérale rigide) aspect laine, couleur C9B36A
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
+    urethane (Uréthane giclé, 32 kg/m³) aspect mousse, couleur E9D9A0
+    cellulose (Cellulose soufflée) aspect laine, couleur B9B4A8
     caillou (Pierre nette 20 mm) aspect gravier, couleur gris
     gazon (Terre végétale et gazon) aspect herbe, couleur vert
     remblai (Remblai drainant) aspect gravier, couleur brun clair
@@ -57,6 +57,7 @@ matériaux
     coffret (Coffret d'acier peint) aspect métal, couleur gris foncé
     email (Porcelaine émaillée) aspect uni, couleur blanc
     etoffe (Tissu gris) aspect tissu, couleur gris
+    parquet-erable (Lames d'érable clouées) aspect parquet, couleur D9B27C
 
 # Les murs. Les couches se suivent d'un mur à la rive du plancher, pour que l'isolant et le pare-air ne s'arrêtent pas.
 
@@ -142,7 +143,7 @@ type dalle SP (Support de plancher)
 
 type dalle FE (Plancher d'érable)
     couches, de haut en bas
-        19 finition (Lames d'érable clouées) en erable
+        19 finition (Lames d'érable clouées) en parquet-erable
 
 type dalle FC (Plancher de céramique)
     couches, de haut en bas

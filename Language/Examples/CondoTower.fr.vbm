@@ -44,31 +44,34 @@ niveaux
 matériaux
     beton (Béton) aspect béton, couleur gris clair
     acier (Acier peint) aspect métal, couleur 4A4F55
-    inox (Acier inoxydable) aspect métal, couleur C4C8CB
+    inox (Acier inoxydable) aspect métal brossé, couleur C4C8CB
     garniture (Bois peint blanc) aspect uni, couleur F4F3EF
     epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
     gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
     chene (Chêne) aspect bois, couleur C79A63
     noyer-fonce (Noyer) aspect bois, couleur 6E4A33
-    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
-    laine (Laine minérale) aspect tissu, couleur EAA9B4
-    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
     caillou (Pierre nette compactée) aspect gravier, couleur gris
     gazon (Terre végétale et gazon) aspect herbe, couleur vert
-    asphalte (Asphalte) aspect gravier, couleur 45474A
-    pave (Pavé de béton) aspect dallage, couleur B7B2A8
+    asphalte (Asphalte) aspect asphalte, couleur 45474A
+    pave (Pavé de béton) aspect pavé, couleur B7B2A8
     vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
     email (Porcelaine émaillée) aspect uni, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
-    comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
+    comptoir-pierre (Quartz) aspect terrazzo, couleur E8E6E0
     beton-pale (Béton architectural clair) aspect béton, couleur DDD9D0
-    panneau-noir (Panneau d'aluminium anthracite) aspect métal, couleur 3E4247
-    panneau-bois (Panneau stratifié aspect bois) aspect bois, couleur A97548
-    membrane-toit (Membrane blanche) aspect uni, couleur E4E4E0
+    panneau-noir (Panneau d'aluminium anthracite) aspect panneau métallique, couleur 3E4247
+    panneau-bois (Panneau stratifié aspect bois) aspect bois 2400 x 600, joint 8, joints alignés, couleur A97548
+    membrane-toit (Membrane blanche) aspect membrane de toit, couleur E4E4E0
     peinture (Peinture de sol) aspect uni, couleur F2D25A
-    marbre (Marbre du hall) aspect pierre, couleur E3DED4
+    marbre (Marbre du hall) aspect marbre, couleur E3DED4
     aluminium (Aluminium anodisé) aspect métal, couleur 7C8388
     plantes (Toit vert extensif) aspect herbe, couleur 7F9A55
+    parquet-chene (Lames de chêne) aspect parquet, couleur C79A63
+    moquette (Moquette du corridor) aspect moquette, couleur 8C8F94
+    dalles-plots (Dalles de béton sur plots) aspect pavé 600 x 600, joint 5, joints alignés, couleur B7B2A8
 
 # Les murs et les dalles.
 
@@ -133,7 +136,7 @@ type dalle BC (Balcon)
 
 type dalle FE (Plancher de chêne)
     géométrie: épaisseur 15
-    matériau: chene
+    matériau: parquet-chene
 
 type dalle FC (Sol de céramique)
     géométrie: épaisseur 16
@@ -145,11 +148,11 @@ type dalle FM (Sol du hall)
 
 type dalle FT (Tapis du corridor)
     géométrie: épaisseur 15
-    matériau: etoffe
+    matériau: moquette
 
 type dalle TT (Toit-terrasse)
     couches, de haut en bas
-        50 revêtement (Dalles de béton sur plots) en pave
+        50 revêtement (Dalles de béton sur plots) en dalles-plots
         150 isolation (Polystyrène extrudé) en xps
         6 membrane (Membrane élastomère) en membrane-toit
 

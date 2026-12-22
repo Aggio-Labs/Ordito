@@ -28,31 +28,32 @@ levels
 materials
     beton (Concrete) look concrete, colour light grey
     acier (Painted steel) look metal, colour 4A4F55
-    inox (Stainless steel) look metal, colour C4C8CB
+    inox (Stainless steel) look brushed metal, colour C4C8CB
     garniture (Wood painted white) look plain, colour F4F3EF
     epinette (Spruce-pine-fir) look wood, colour E3C08A
     gypse (Painted gypsum board) look plain, colour F1EEE6
     chene (Oak) look wood, colour C79A63
     noyer-fonce (Walnut) look wood, colour 6E4A33
-    carreau (Ceramic tiles) look paving, colour light grey
-    laine (Mineral wool) look fabric, colour EAA9B4
-    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    carreau (Ceramic tiles) look tile, colour light grey
+    laine (Mineral wool) look wool, colour EAA9B4
+    xps (Extruded polystyrene) look foam, colour 8FB6D9
     caillou (Compacted clean stone) look gravel, colour grey
     gazon (Topsoil and grass) look grass, colour green
-    asphalte (Asphalt) look gravel, colour 45474A
-    pave (Concrete pavers) look paving, colour B7B2A8
+    asphalte (Asphalt) look asphalt, colour 45474A
+    pave (Concrete pavers) look paver, colour B7B2A8
     vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
     email (Enamelled porcelain) look plain, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
-    comptoir-pierre (Quartz) look stone, colour E8E6E0
+    comptoir-pierre (Quartz) look terrazzo, colour E8E6E0
     brique (Red clay brick) look brick, colour A9614A
     noir-air (Air space) look plain, colour 55524E
-    bloc (Concrete block) look concrete, colour A7A39A
+    bloc (Concrete block) look concrete block, colour A7A39A
     corniche (Painted wood and sheet metal) look plain, colour 2F4A43
     planche (Painted treated wood) look wood, colour 9A8F80
     fibre (Fibreglass, slip resistant finish) look fibreglass, colour A9ABA6
     lame-alu (Aluminium planks fitted together, ribbed finish) look ribbed, colour B4B8BB
-    membrane-toit (White membrane) look plain, colour E4E4E0
+    membrane-toit (White membrane) look roof membrane, colour E4E4E0
+    parquet-chene (Oak strips) look strip flooring, colour C79A63
 
 # The walls, the floors and the roof.
 
@@ -115,7 +116,7 @@ type slab PS (Floor on joists)
 
 type slab FE (Oak floor)
     layers, from the top down
-        19 finish (Oak strips) of chene
+        19 finish (Oak strips) of parquet-chene
 
 type slab FC (Ceramic floor)
     layers, from the top down

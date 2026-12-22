@@ -35,35 +35,37 @@ niveaux
 matériaux
     beton (Béton) aspect béton, couleur gris clair
     acier (Acier peint) aspect métal, couleur 4A4F55
-    inox (Acier inoxydable) aspect métal, couleur C4C8CB
+    inox (Acier inoxydable) aspect métal brossé, couleur C4C8CB
     garniture (Bois peint blanc) aspect uni, couleur F4F3EF
     epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
     gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
     chene (Chêne) aspect bois, couleur C79A63
     noyer-fonce (Noyer) aspect bois, couleur 6E4A33
-    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
-    laine (Laine minérale) aspect tissu, couleur EAA9B4
-    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
+    carreau (Carreaux de céramique) aspect céramique, couleur gris clair
+    laine (Laine minérale) aspect laine, couleur EAA9B4
+    xps (Polystyrène extrudé) aspect mousse, couleur 8FB6D9
     caillou (Pierre nette compactée) aspect gravier, couleur gris
     gazon (Terre végétale et gazon) aspect herbe, couleur vert
-    asphalte (Asphalte) aspect gravier, couleur 45474A
-    pave (Pavé de béton) aspect dallage, couleur B7B2A8
+    asphalte (Asphalte) aspect asphalte, couleur 45474A
+    pave (Pavé de béton) aspect pavé, couleur B7B2A8
     vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
     email (Porcelaine émaillée) aspect uni, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
-    comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
-    blc (Bois lamellé-collé, épinette noire) aspect bois, couleur D6A566
-    clt (Bois lamellé-croisé, pli en long) aspect bois, couleur E0B981
-    clt-travers (Bois lamellé-croisé, pli en travers) aspect bois, couleur C99E66
+    comptoir-pierre (Quartz) aspect terrazzo, couleur E8E6E0
+    blc (Bois lamellé-collé, épinette noire) aspect bois lamellé, couleur D6A566
+    clt (Bois lamellé-croisé, pli en long) aspect bois lamellé 140, couleur E0B981
+    clt-travers (Bois lamellé-croisé, pli en travers) aspect bois lamellé 140, vertical, couleur C99E66
     chape (Panneaux de gypse renforcé de fibres) aspect uni, couleur CFCBC2
-    moquette (Tapis en carreaux) aspect tissu, couleur 6F7A80
-    metal-fonce (Panneau d'acier foncé) aspect métal, couleur 41474B
+    moquette (Tapis en carreaux) aspect moquette en carreaux, couleur 6F7A80
+    metal-fonce (Panneau d'acier foncé) aspect panneau métallique, couleur 41474B
     cedre (Lattes de cèdre) aspect bois, couleur A8774A
     gicleur-rouge (Acier peint rouge) aspect métal, couleur C2281D
     laiton (Laiton) aspect métal, couleur C9A34A
-    membrane-toit (Membrane blanche) aspect uni, couleur E4E4E0
+    membrane-toit (Membrane blanche) aspect membrane de toit, couleur E4E4E0
     plantes (Toit vert extensif) aspect herbe, couleur 7F9A55
     solaire (Cellules photovoltaïques) aspect verre, couleur 1D2B4A
+    poli (Béton poli) aspect béton poli, couleur B4B0A8
+    blc-poteau (Bois lamellé-collé, debout) aspect bois lamellé, vertical, couleur D6A566
 
 # Les murs et les dalles.
 
@@ -135,7 +137,7 @@ type dalle PCS (Plancher sur chape sèche)
 
 type dalle DS (Dalle sur sol)
     couches, de haut en bas
-        150 structure (Béton poli) en beton
+        150 structure (Béton poli) en poli
         1 membrane (Polyéthylène 0.25 mm)
         75 isolation (Polystyrène extrudé) en xps
         150 support (Pierre nette) en caillou
@@ -171,7 +173,7 @@ type dalle BP (Bordure de pierre nette)
 
 type poteau PO (Poteau lamellé-collé 362x480)
     géométrie: 362 x 480
-    matériau: blc
+    matériau: blc-poteau
     propriétés: porteur, résistance au feu 60 min
 
 type poutre PP (Poutre lamellée-collée 362x527)
