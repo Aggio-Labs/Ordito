@@ -1,0 +1,1471 @@
+# Maisons en rangée, en Voice Building Modeling, version française.
+# RowHouses.en.vbm est le même projet en anglais : chaque ligne y a sa jumelle.
+# Cinq maisons de ville inventées, une sur deux reculée de 900 mm, chacune avec son sous-sol, deux étages et un jardin.
+# Entre deux maisons, chacune a son propre mur, avec un vide de 25 mm : le bruit et le feu s'arrêtent là.
+# La rue est au sud. Les identifiants d'une maison finissent par sa lettre, de a à e.
+# Ce n'est pas un plan de construction : un architecte et un ingénieur doivent tout vérifier.
+
+projet (Maisons en rangée), en français; 3fxwHgShdG5qbjuvJ87tYp
+    bâtiment (Maisons en rangée); 2nFUrouH2IGG2kyN17ShaS
+
+grilles
+    A à x 0
+    B à x 6000
+    C à x 12000
+    D à x 18000
+    E à x 24000
+    F à x 30000
+    1 à y 0
+    2 à y 3800
+    3 à y 7500
+    4 à y 8600
+    5 à y 12000
+
+niveaux
+    sous-sol (Sous-sol) à -2750; 2uzTRiU93iv4fZYK1m8aw6
+    rdc (Rez-de-chaussée) à 0; 3wt76c62J8POCRCIRUUTkO
+    etage (Étage) à 2900; 3mjO2nnaSSP3$xMLdJ_6mT
+    comble (Haut des murs) à 5400; 3JbZHxr3VHPUXRr3Hcayr9
+
+matériaux
+    beton (Béton) aspect béton, couleur gris clair
+    acier (Acier peint) aspect métal, couleur 4A4F55
+    inox (Acier inoxydable) aspect métal, couleur C4C8CB
+    garniture (Bois peint blanc) aspect uni, couleur F4F3EF
+    epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
+    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    chene (Chêne) aspect bois, couleur C79A63
+    noyer-fonce (Noyer) aspect bois, couleur 6E4A33
+    carreau (Carreaux de céramique) aspect dallage, couleur gris clair
+    laine (Laine minérale) aspect tissu, couleur EAA9B4
+    xps (Polystyrène extrudé) aspect uni, couleur 8FB6D9
+    caillou (Pierre nette compactée) aspect gravier, couleur gris
+    gazon (Terre végétale et gazon) aspect herbe, couleur vert
+    asphalte (Asphalte) aspect gravier, couleur 45474A
+    pave (Pavé de béton) aspect dallage, couleur B7B2A8
+    vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
+    email (Porcelaine émaillée) aspect uni, couleur FAFAF8
+    etoffe (Tissu gris) aspect tissu, couleur 8C8F94
+    comptoir-pierre (Quartz) aspect pierre, couleur E8E6E0
+    brique-grise (Brique d'argile grise) aspect pierre, couleur 9A958D
+    brique-rouge (Brique d'argile brune) aspect pierre, couleur 8E6350
+    clin-blanc (Clin de fibrociment blanc) aspect bois, couleur E9E7E0
+    clin-bleu (Clin de fibrociment bleu) aspect bois, couleur 5A6E7F
+    noir-air (Lame d'air) aspect uni, couleur 55524E
+    bardeau (Bardeaux d'asphalte) aspect gravier, couleur 4B4C50
+    cedre (Cèdre) aspect bois, couleur B08457
+
+# Les murs, les planchers et les toits.
+
+type mur MG (Mur de brique grise)
+    couches, de l'extérieur vers l'intérieur
+        90 revêtement (Brique d'argile) en brique-grise
+        25 support (Lame d'air drainée) en noir-air
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+        140 structure (Montants 38x140) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale, RSI 3.87) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur, transmission thermique 0.22 W/m²K
+
+type mur MGR (Mur de brique grise, devant la rive)
+    couches, de l'extérieur vers l'intérieur
+        90 revêtement (Brique d'argile) en brique-grise
+        25 support (Lame d'air drainée) en noir-air
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+    propriétés: extérieur
+
+type mur MB (Mur de brique brune)
+    couches, de l'extérieur vers l'intérieur
+        90 revêtement (Brique d'argile) en brique-rouge
+        25 support (Lame d'air drainée) en noir-air
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+        140 structure (Montants 38x140) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale, RSI 3.87) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur, transmission thermique 0.22 W/m²K
+
+type mur MBR (Mur de brique brune, devant la rive)
+    couches, de l'extérieur vers l'intérieur
+        90 revêtement (Brique d'argile) en brique-rouge
+        25 support (Lame d'air drainée) en noir-air
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+    propriétés: extérieur
+
+type mur ML (Mur de clin blanc)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de fibrociment) en clin-blanc
+        19 support (Fourrures 19x64 et lame d'air) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+        140 structure (Montants 38x140) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale, RSI 3.87) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur, transmission thermique 0.2 W/m²K
+
+type mur MLR (Mur de clin blanc, devant la rive)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de fibrociment) en clin-blanc
+        19 support (Fourrures 19x64 et lame d'air) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+    propriétés: extérieur
+
+type mur MU (Mur de clin bleu)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de fibrociment) en clin-bleu
+        19 support (Fourrures 19x64 et lame d'air) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+        140 structure (Montants 38x140) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine minérale, RSI 3.87) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur, transmission thermique 0.2 W/m²K
+
+type mur MUR (Mur de clin bleu, devant la rive)
+    couches, de l'extérieur vers l'intérieur
+        19 revêtement (Clin de fibrociment) en clin-bleu
+        19 support (Fourrures 19x64 et lame d'air) en epinette, fourrures 64 aux 400
+        1 membrane (Pare-air et pare-intempéries)
+        38 isolation (Laine minérale rigide) en laine
+        11 support (Panneau OSB)
+    propriétés: extérieur
+
+type mur MM (Moitié de mur mitoyen)
+    couches, de l'extérieur vers l'intérieur
+        16 support (Plaque de plâtre, noyau en gypse type X) en gypse
+        89 structure (Montants 38x89) en epinette, montants 38 aux 400
+            entre les montants, isolation (Laine acoustique) en laine
+        16 finition (Plaque de plâtre 15.9 mm, type X) en gypse
+        16 finition (Plaque de plâtre 15.9 mm, type X) en gypse
+    propriétés: intérieur, porteur, résistance au feu 60 min
+
+type mur MF (Mur de fondation)
+    couches, de l'extérieur vers l'intérieur
+        250 structure (Béton 25 MPa) en beton
+        51 isolation (Polystyrène extrudé) en xps
+        89 structure (Montants 38x89) en epinette, montants 38 aux 600
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: extérieur, porteur
+
+type mur MFM (Mur de fondation mitoyen)
+    couches, de l'extérieur vers l'intérieur
+        187 structure (Béton 25 MPa) en beton
+    propriétés: intérieur, porteur
+
+type mur C1 (Cloison 38x89)
+    couches, de l'extérieur vers l'intérieur
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+        89 structure (Montants 38x89) en epinette, montants 38 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: intérieur
+
+type mur C2 (Mur porteur 38x89)
+    couches, de l'extérieur vers l'intérieur
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+        89 structure (Montants 38x89) en epinette, montants 38 aux 300
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+    propriétés: intérieur, porteur
+
+type dalle PS (Plancher sur solives)
+    couches, de haut en bas
+        16 support (Contreplaqué collé et vissé)
+        235 structure (Solives 38x235) en epinette, solives 38 aux 400
+            entre les solives, isolation (Laine acoustique) en laine
+
+type dalle FE (Plancher de chêne)
+    couches, de haut en bas
+        19 finition (Lames de chêne) en chene
+
+type dalle FC (Plancher de céramique)
+    couches, de haut en bas
+        10 finition (Carreaux et coulis) en carreau
+        9 support (Panneau de support)
+
+type dalle PF (Plafond)
+    couches, de haut en bas
+        19 support (Barres résilientes) en acier, fourrures 64 aux 400
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+
+type dalle BP (Bordure de pierre nette)
+    géométrie: épaisseur 200
+    matériau: caillou
+
+type dalle PV (Pavés)
+    géométrie: épaisseur 160
+    matériau: pave
+
+type semelle SE (Semelle filante)
+    géométrie: 600 x 250
+    matériau: beton
+
+type dalle DB (Dalle du sous-sol)
+    couches, de haut en bas
+        100 structure (Béton 25 MPa) en beton
+        1 membrane (Polyéthylène 0.15 mm)
+        51 isolation (Polystyrène extrudé) en xps
+        150 support (Pierre nette) en caillou
+
+type dalle IC (Plafond isolé sous le comble)
+    couches, de haut en bas
+        350 isolation (Cellulose soufflée, RSI 8) en laine
+        1 membrane (Polyéthylène 0.15 mm)
+        13 finition (Plaque de plâtre 12.7 mm) en gypse
+
+type dalle TE (Terrasse de cèdre)
+    couches, de haut en bas
+        32 revêtement (Planches 32x140) en cedre
+        140 structure (Solives traitées 38x140) en cedre, solives 38 aux 400
+
+type dalle PB (Perron de béton)
+    géométrie: épaisseur 200
+    matériau: beton
+
+type dalle AS (Stationnement)
+    géométrie: épaisseur 160
+    matériau: asphalte
+
+type dalle AU (Auvent de l'entrée)
+    géométrie: épaisseur 160
+    matériau: acier
+
+type toit TC (Versant à chevrons)
+    couches, de haut en bas
+        6 revêtement (Bardeaux d'asphalte) en bardeau
+        1 membrane (Sous-couche)
+        16 support (Contreplaqué)
+        235 structure (Chevrons 38x235) en epinette, chevrons 38 aux 400
+
+type lisse SR (Solive de rive 38x235)
+    géométrie: 38 x 235
+    matériau: epinette
+
+type lisse BF (Bordure de toit)
+    géométrie: 25 x 270
+    matériau: acier
+
+type lisse PF1 (Poutre faîtière 3 LVL)
+    géométrie: 134 x 302
+    matériau: epinette
+
+type poutre PL (Poutre 3 LVL 45x235)
+    géométrie: 134 x 235
+    matériau: epinette
+
+type poteau PT (Poteau d'acier réglable)
+    géométrie: rond 89
+    matériau: acier
+
+type parapet GC (Garde-corps)
+    géométrie: 50 x 950
+    matériau: garniture
+
+type parapet CL (Clôture de cèdre)
+    géométrie: 40 x 1800
+    matériau: cedre
+
+type escalier EI (Escalier intérieur)
+    géométrie: largeur 900, épaisseur 32, limons 38
+    matériau: chene et epinette
+
+type escalier EX (Marches de béton)
+    géométrie: largeur 1500
+    matériau: beton
+
+type escalier ET1 (Marches de la terrasse)
+    géométrie: largeur 1500
+    matériau: cedre
+
+type porte P1 (Porte d'entrée)
+    géométrie: 914 x 2083, embrasure 30, linteau 235, montants doublés
+    matériau: cedre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type porte P2 (Porte coulissante du jardin)
+    géométrie: 2400 x 2083, divisée en 2 x 1, cadre 70, embrasure 30, linteau 235, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type porte P3 (Porte intérieure)
+    géométrie: 762 x 2032, embrasure 19
+    matériau: garniture
+    propriétés: intérieure
+
+type porte P4 (Porte de salle de bains)
+    géométrie: 711 x 2032, embrasure 19
+    matériau: garniture
+    propriétés: intérieure
+
+type fenêtre F1 (Fenêtre du séjour)
+    géométrie: 2400 x 1700, allège 500, divisée en 3 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F2 (Fenêtre de chambre)
+    géométrie: 1500 x 1400, allège 700, divisée en 2 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F3 (Fenêtre étroite)
+    géométrie: 600 x 1400, allège 700, divisée en 1 x 1, cadre 60, embrasure 19, linteau 235, montants doublés
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+type fenêtre F4 (Fenêtre de sous-sol)
+    géométrie: 1000 x 500, allège 1850, divisée en 2 x 1, cadre 50, embrasure 19
+    matériau: acier et vitre
+    propriétés: extérieure, transmission thermique 1.4 W/m²K
+
+# Les meubles et les appareils.
+
+type meuble LD (Lit double)
+    géométrie: forme lit, 1600 x 2050 x 520
+    matériau: chene et etoffe
+
+type meuble LS (Lit simple)
+    géométrie: forme lit, 1000 x 2000 x 500
+    matériau: chene et etoffe
+
+type meuble GR (Garde-robe)
+    géométrie: forme armoire, 1800 x 600 x 2100
+    matériau: garniture
+
+type meuble CV (Chevet)
+    géométrie: forme boîte, 420 x 380 x 480
+    matériau: chene
+
+type meuble CA (Canapé)
+    géométrie: forme banquette, 2200 x 900 x 750
+    matériau: chene et etoffe
+
+type meuble FA (Fauteuil)
+    géométrie: forme fauteuil, 800 x 820 x 780
+    matériau: chene et etoffe
+
+type meuble TB (Table basse)
+    géométrie: forme table, 1100 x 600 x 380
+    matériau: noyer-fonce
+
+type meuble TP (Tapis)
+    géométrie: forme tapis, 2800 x 2000 x 12
+    matériau: etoffe et etoffe
+
+type meuble TM (Table à manger)
+    géométrie: forme table, 1800 x 900 x 740
+    matériau: noyer-fonce
+
+type meuble CH (Chaise)
+    géométrie: forme chaise, 450 x 480 x 850
+    matériau: noyer-fonce et etoffe
+
+type meuble CC (Comptoir de cuisine)
+    géométrie: forme comptoir, 2400 x 640 x 910
+    matériau: garniture et comptoir-pierre
+
+type meuble AC (Armoires hautes)
+    géométrie: forme armoire, 2400 x 350 x 750
+    matériau: garniture
+
+type meuble RF (Réfrigérateur)
+    géométrie: forme boîte, 800 x 700 x 1780
+    matériau: inox
+
+type meuble CU (Cuisinière)
+    géométrie: forme boîte, 760 x 660 x 920
+    matériau: inox
+
+type meuble BA (Baignoire)
+    géométrie: forme baignoire, 1520 x 760 x 520
+    matériau: email
+
+type meuble WC (Toilette)
+    géométrie: forme toilette, 380 x 680 x 760
+    matériau: email
+
+type meuble LV (Lavabo)
+    géométrie: forme lavabo, 600 x 470 x 860
+    matériau: email
+
+type meuble LG (Laveuse et sécheuse)
+    géométrie: forme boîte, 1380 x 720 x 950
+    matériau: email
+
+type meuble BU (Bureau)
+    géométrie: forme bureau, 1400 x 650 x 740
+    matériau: chene
+
+type meuble ET (Bibliothèque)
+    géométrie: forme étagère, 1200 x 300 x 1900
+    matériau: chene
+
+type appareil CE (Chauffe-eau 270 L)
+    géométrie: forme cylindre, 580 x 580 x 1500
+    matériau: email
+
+au sous-sol
+    # La maison a.
+    mur MFS-a en MF, de A/1 à B/1 décalé 12 ouest, structure sur l'axe, hauteur 2499; 0eu5qkshI24BQ_yjTLBxu3
+        fenêtre Fa-1 en F4, centrée à 1700; 3a3kafiS9CKqOuztF$2FnC
+    mur MFN-a en MF, de B/5 décalé 12 ouest à A/5, structure sur l'axe, hauteur 2499; 1wEWQzZHroAA7BZMWKosjs
+        fenêtre Fa-2 en F4, centrée à 2288; 3Uv8Tt090QjS7wc91pGDGk
+        fenêtre Fa-3 en F4, centrée à 4488; 1sR$2aNalSkPIaEHcldTF_
+    mur MFE1-a en MF, de B/1 à B/1 décalé 900 nord, structure sur l'axe, hauteur 2499; 3rfKOGd1S9_M$eO74WrSBI
+    mur MFE2-a en MFM, de B/1 décalé 12 ouest 900 nord à B/5 décalé 12 ouest, structure sur l'axe, hauteur 2499; 1G7_4_BwinKOeDg6jKiDMJ
+    mur MFO-a en MF, de A/5 à A/1, structure sur l'axe, hauteur 2499; 3oIwict69FTPOLfPNWzZeN
+    semelle SE-a en SE, le long de A/1 décalé 125 est 125 nord, B/1 décalé 125 ouest 125 nord,
+            B/5 décalé 125 ouest 125 sud,
+            A/5 décalé 125 est 125 sud et A/1 décalé 125 est 125 nord, centrée sur l'axe,
+            base -350; 1sJ7uwoT3t2tvZEG$XLPZJ
+    dalle DB-a en DB, contour A/1 décalé 300 est 410 nord, B/1 décalé 300 ouest 410 nord,
+            B/5 décalé 300 ouest 410 sud et A/5 décalé 300 est 410 sud,
+            dessus à 0; 2Fmgc7TqIXoxA6gG_68wYP
+    poutre PLS-a en PL, de B/1 décalé 1250 ouest 250 nord à B/5 décalé 1250 ouest 250 sud,
+            dessus à 2499; 2gd_ErdBJirc2q7dHGm0B4
+    poteau PT1-a en PT, à B/2 décalé 1250 ouest 300 sud, hauteur 2264; 1G$UQla51CEYqWw1DQiPuX
+    poteau PT2-a en PT, à B/3 décalé 1250 ouest 200 nord, hauteur 2264; 2ipcXmXyIPoQC3lLLtNM$h
+    escalier ESS-a en EI, de B/2 décalé 640 ouest à B/3 décalé 640 ouest 25 sud, hauteur 2750,
+            15 marches; 3SyPpUBxrvsyqiOcHc_N6o
+    mur CS1-a en C1, de A/4 décalé 187 est à B/4 décalé 187 ouest, centré sur l'axe, hauteur 2499; 28NlXgJQdrTQqs4f8iY4mJ
+        porte Pa-1 en P3, centrée à 3613; 0PVWl7LEJqIhMjK1K6zaqB
+    meuble CAa-1 en CA, à A/3 décalé 2300 est 400 nord; 3vxY6lCVTWpGkZZHs_KAxW
+    meuble TPa-1 en TP, à A/3 décalé 2300 est 1200 sud; 1WLDkWGf4WnJxFROv2dKch
+    meuble ETa-1 en ET, à A/2 décalé 370 est 200 nord, tourné 90; 1lOGbEhXRZ$6y79m4c8qdn
+    appareil CEa-1 en CE, à A/5 décalé 700 est 1000 sud; 3YL3Lj2aKZRoAzo5YhjA3A
+    meuble LGa-1 en LG, à A/5 décalé 2300 est 900 sud; 3CRRgl2s5Jsd2BUN872XSV
+    # La maison b.
+    mur MFS-b en MF, de B/1 décalé 12 est 900 nord à C/1 décalé 12 ouest 900 nord, structure sur l'axe, hauteur 2499; 2tQ8hMQLpjc5z28FiW4Hsl
+        fenêtre Fb-1 en F4, centrée à 1688; 0yVdhpMVE_1wU9l$ZLagn0
+    mur MFN-b en MF, de C/5 décalé 12 ouest 900 nord à B/5 décalé 12 est 900 nord, structure sur l'axe, hauteur 2499; 3dGTozIr7momHNbZUTyHF$
+        fenêtre Fb-2 en F4, centrée à 2288; 3znDhSWXaLSLiZlBQMmiwl
+        fenêtre Fb-3 en F4, centrée à 4488; 2jYCARfPzJpL3Csn465U32
+    mur MFE1-b en MFM, de C/1 décalé 12 ouest 900 nord à C/5 décalé 12 ouest, structure sur l'axe, hauteur 2499; 2tlIIKDCys20QWNypOylQx
+    mur MFE2-b en MF, de C/5 à C/5 décalé 900 nord, structure sur l'axe, hauteur 2499; 3CeQRUGpvjM$vLTDLzAGnO
+    mur MFO1-b en MFM, de B/5 décalé 12 est à B/1 décalé 12 est 900 nord, structure sur l'axe, hauteur 2499; 1DxmZGPx_7NQqe1zRMSIiz
+    mur MFO2-b en MF, de B/5 décalé 900 nord à B/5, structure sur l'axe, hauteur 2499; 0q8nU97CU3MNzNX3zf1k7$
+    semelle SE-b en SE, le long de B/1 décalé 125 est 1025 nord, C/1 décalé 125 ouest 1025 nord,
+            C/5 décalé 125 ouest 775 nord,
+            B/5 décalé 125 est 775 nord et B/1 décalé 125 est 1025 nord, centrée sur l'axe,
+            base -350; 1V7$sHR4lwl6vv4GdoKeqe
+    dalle DB-b en DB, contour B/1 décalé 300 est 1310 nord, C/1 décalé 300 ouest 1310 nord,
+            C/5 décalé 300 ouest 490 nord et B/5 décalé 300 est 490 nord,
+            dessus à 0; 2sjQ55dRr7xXrwLCGVVFZK
+    poutre PLS-b en PL, de C/1 décalé 1250 ouest 1150 nord à C/5 décalé 1250 ouest 650 nord,
+            dessus à 2499; 3CQRdz32TjG3vyuw4AXY3y
+    poteau PT1-b en PT, à C/2 décalé 1250 ouest 600 nord, hauteur 2264; 30Rpn4qbq7R8NFTnsV1B78
+    poteau PT2-b en PT, à C/4 décalé 1250 ouest, hauteur 2264; 2DOF3BCsSaEUZqCl_xy19t
+    escalier ESS-b en EI, de C/2 décalé 640 ouest 900 nord à C/4 décalé 640 ouest 225 sud,
+            hauteur 2750, 15 marches; 3xofp0euRH9lRI1S2rMgaK
+    mur CS1-b en C1, de B/4 décalé 187 est 900 nord à C/4 décalé 187 ouest 900 nord, centré sur l'axe, hauteur 2499; 3A3309TyJBImnpRXIm8gMI
+        porte Pb-1 en P3, centrée à 3613; 0dMoj2UpCDnK1Se_WC1B5Z
+    meuble CAb-1 en CA, à B/4 décalé 2300 est 200 nord; 0pi5Y3t5VIdw7aIQqgAgVe
+    meuble TPb-1 en TP, à B/3 décalé 2300 est 300 sud; 1TAfWSujRWsWkFmmrKsrDx
+    meuble ETb-1 en ET, à B/2 décalé 370 est 1100 nord, tourné 90; 30gcuYQl5MjZ5R0PoMEeWB
+    appareil CEb-1 en CE, à B/5 décalé 700 est 100 sud; 1Lm3N93rgpi8i$EqVu0j0f
+    meuble LGb-1 en LG, à B/5 décalé 2300 est; 3u2wVJdKV36b_tuKtwncr$
+    # La maison c.
+    mur MFS-c en MF, de C/1 décalé 12 est à D/1 décalé 12 ouest, structure sur l'axe, hauteur 2499; 0SETGPinYeDIrabf3OG7Ky
+        fenêtre Fc-1 en F4, centrée à 1688; 0ORTULT6UMkiF53gUuPPWU
+    mur MFN-c en MF, de D/5 décalé 12 ouest à C/5 décalé 12 est, structure sur l'axe, hauteur 2499; 1WeAT2vHkGX5eIARXnTEG4
+        fenêtre Fc-2 en F4, centrée à 2288; 0acDCIxMcSveKB5jbDBjsf
+        fenêtre Fc-3 en F4, centrée à 4488; 0HtzQW5G_qxR_E326pWs_K
+    mur MFE1-c en MF, de D/1 à D/1 décalé 900 nord, structure sur l'axe, hauteur 2499; 0t8coT_7Uq$V03ZRpMwmka
+    mur MFE2-c en MFM, de D/1 décalé 12 ouest 900 nord à D/5 décalé 12 ouest, structure sur l'axe, hauteur 2499; 3DHHKI5dh6qYi$n5b70LIB
+    mur MFO1-c en MF, de C/1 décalé 900 nord à C/1, structure sur l'axe, hauteur 2499; 0HSN9NQorlRVuB8moVP6tt
+    mur MFO2-c en MFM, de C/5 décalé 12 est à C/1 décalé 12 est 900 nord, structure sur l'axe, hauteur 2499; 2susu6AtpKO26VbLgphyg3
+    semelle SE-c en SE, le long de C/1 décalé 125 est 125 nord, D/1 décalé 125 ouest 125 nord,
+            D/5 décalé 125 ouest 125 sud,
+            C/5 décalé 125 est 125 sud et C/1 décalé 125 est 125 nord, centrée sur l'axe,
+            base -350; 1yXNxz7n5sUfNVutnN_N_j
+    dalle DB-c en DB, contour C/1 décalé 300 est 410 nord, D/1 décalé 300 ouest 410 nord,
+            D/5 décalé 300 ouest 410 sud et C/5 décalé 300 est 410 sud,
+            dessus à 0; 1H9rjyUQF8PcAbP8qO07Oo
+    poutre PLS-c en PL, de D/1 décalé 1250 ouest 250 nord à D/5 décalé 1250 ouest 250 sud,
+            dessus à 2499; 3mZ4rq0$DhJxV7Uuh8am2H
+    poteau PT1-c en PT, à D/2 décalé 1250 ouest 300 sud, hauteur 2264; 1zqpO$P6Ci2deE7rmojCJ_
+    poteau PT2-c en PT, à D/3 décalé 1250 ouest 200 nord, hauteur 2264; 1kLluMIUaORxfvvjzAq_k5
+    escalier ESS-c en EI, de D/2 décalé 640 ouest à D/3 décalé 640 ouest 25 sud, hauteur 2750,
+            15 marches; 0JfBz7IzhZg$FnV_UhwpyL
+    mur CS1-c en C1, de C/4 décalé 187 est à D/4 décalé 187 ouest, centré sur l'axe, hauteur 2499; 1y9RCDO0MJADVoVGyf0X$t
+        porte Pc-1 en P3, centrée à 3613; 03i2WOXRUlC6fWwwQVkc5d
+    meuble CAc-1 en CA, à C/3 décalé 2300 est 400 nord; 2Q8CCakJmgdwN15zo3Pn2w
+    meuble TPc-1 en TP, à C/3 décalé 2300 est 1200 sud; 2_s$0QDRUJOeqazxQIIsL4
+    meuble ETc-1 en ET, à C/2 décalé 370 est 200 nord, tourné 90; 1US_i3_unUsu0UsFWBwH_z
+    appareil CEc-1 en CE, à C/5 décalé 700 est 1000 sud; 3gZuJsff1iTekOtJtI7Bwz
+    meuble LGc-1 en LG, à C/5 décalé 2300 est 900 sud; 3vvuZNbcjDux52m0g45QCR
+    # La maison d.
+    mur MFS-d en MF, de D/1 décalé 12 est 900 nord à E/1 décalé 12 ouest 900 nord, structure sur l'axe, hauteur 2499; 3Sa_6BuBOw6tTzWfpNYz_Q
+        fenêtre Fd-1 en F4, centrée à 1688; 2hkEQyGkLeFM1lJKeybODu
+    mur MFN-d en MF, de E/5 décalé 12 ouest 900 nord à D/5 décalé 12 est 900 nord, structure sur l'axe, hauteur 2499; 11Ori32WvFdFqfCGyHVf0x
+        fenêtre Fd-2 en F4, centrée à 2288; 0ucsmnM_deh7QAF78DnhL8
+        fenêtre Fd-3 en F4, centrée à 4488; 3iheOGMhDBRI4qpSsfro7l
+    mur MFE1-d en MFM, de E/1 décalé 12 ouest 900 nord à E/5 décalé 12 ouest, structure sur l'axe, hauteur 2499; 2lvmrjn9dVXbh02o0XgbfY
+    mur MFE2-d en MF, de E/5 à E/5 décalé 900 nord, structure sur l'axe, hauteur 2499; 1uieQm7$tzCC6p1qaQuF8S
+    mur MFO1-d en MFM, de D/5 décalé 12 est à D/1 décalé 12 est 900 nord, structure sur l'axe, hauteur 2499; 3ZacR3A2kYXSXKrWGLtqfK
+    mur MFO2-d en MF, de D/5 décalé 900 nord à D/5, structure sur l'axe, hauteur 2499; 2Ov2tqA4TOFn4ee1S7MuLl
+    semelle SE-d en SE, le long de D/1 décalé 125 est 1025 nord, E/1 décalé 125 ouest 1025 nord,
+            E/5 décalé 125 ouest 775 nord,
+            D/5 décalé 125 est 775 nord et D/1 décalé 125 est 1025 nord, centrée sur l'axe,
+            base -350; 11X$gFkK1QkK3QKMvh1paw
+    dalle DB-d en DB, contour D/1 décalé 300 est 1310 nord, E/1 décalé 300 ouest 1310 nord,
+            E/5 décalé 300 ouest 490 nord et D/5 décalé 300 est 490 nord,
+            dessus à 0; 1o5Nhq5us3oPmcQTgzcfZ4
+    poutre PLS-d en PL, de E/1 décalé 1250 ouest 1150 nord à E/5 décalé 1250 ouest 650 nord,
+            dessus à 2499; 0GlaGeWj98fxZ9J2yfgdQ0
+    poteau PT1-d en PT, à E/2 décalé 1250 ouest 600 nord, hauteur 2264; 1yKRy3gjasH3mSAhcQwu8S
+    poteau PT2-d en PT, à E/4 décalé 1250 ouest, hauteur 2264; 2Y38Y$OrP7aymfvsj6QZ0P
+    escalier ESS-d en EI, de E/2 décalé 640 ouest 900 nord à E/4 décalé 640 ouest 225 sud,
+            hauteur 2750, 15 marches; 3EfnyMNu4SZ_WAQYvXV42S
+    mur CS1-d en C1, de D/4 décalé 187 est 900 nord à E/4 décalé 187 ouest 900 nord, centré sur l'axe, hauteur 2499; 1ak_Q4vB8U4BwJy_Fd6rfE
+        porte Pd-1 en P3, centrée à 3613; 08gNNu2mxAt6gYStJK4lNG
+    meuble CAd-1 en CA, à D/4 décalé 2300 est 200 nord; 3O1EpA6CMlzEgybTpP0d7L
+    meuble TPd-1 en TP, à D/3 décalé 2300 est 300 sud; 2al_75XxCDudx1rkopheK6
+    meuble ETd-1 en ET, à D/2 décalé 370 est 1100 nord, tourné 90; 3$sh3X7TDmQmO5XyNx9Uqu
+    appareil CEd-1 en CE, à D/5 décalé 700 est 100 sud; 0ULARodU3rd_Pw3yEoSlRu
+    meuble LGd-1 en LG, à D/5 décalé 2300 est; 24yOYecldGkD774ktquML_
+    # La maison e.
+    mur MFS-e en MF, de E/1 décalé 12 est à F/1, structure sur l'axe, hauteur 2499; 2RrrKvCpT9FpImWvXmEdGc
+        fenêtre Fe-1 en F4, centrée à 1688; 3eVwUewjjKoUawKW94lUrA
+    mur MFN-e en MF, de F/5 à E/5 décalé 12 est, structure sur l'axe, hauteur 2499; 26FqCeRHlPtdoCIWGYl0cM
+        fenêtre Fe-2 en F4, centrée à 2300; 0kiVy5FWP1lUaDHaei_FkT
+        fenêtre Fe-3 en F4, centrée à 4500; 0TSfWyMf6tiMcFTtkAL2ew
+    mur MFE-e en MF, de F/1 à F/5, structure sur l'axe, hauteur 2499; 1ACXDkebUnlCTzfNUBzm68
+    mur MFO1-e en MF, de E/1 décalé 900 nord à E/1, structure sur l'axe, hauteur 2499; 2mT5BflYS_img0gtquGKk3
+    mur MFO2-e en MFM, de E/5 décalé 12 est à E/1 décalé 12 est 900 nord, structure sur l'axe, hauteur 2499; 1kZGUaExLqXe4OE00Ebsbb
+    semelle SE-e en SE, le long de E/1 décalé 125 est 125 nord, F/1 décalé 125 ouest 125 nord,
+            F/5 décalé 125 ouest 125 sud,
+            E/5 décalé 125 est 125 sud et E/1 décalé 125 est 125 nord, centrée sur l'axe,
+            base -350; 2wwsnaDgPmnCx0EDQzoMZC
+    dalle DB-e en DB, contour E/1 décalé 300 est 410 nord, F/1 décalé 300 ouest 410 nord,
+            F/5 décalé 300 ouest 410 sud et E/5 décalé 300 est 410 sud,
+            dessus à 0; 1GklpfnqaJDqqTvr4OeKDb
+    poutre PLS-e en PL, de F/1 décalé 1250 ouest 250 nord à F/5 décalé 1250 ouest 250 sud,
+            dessus à 2499; 3rJcPJIW6IeMrx6UX5ZOBj
+    poteau PT1-e en PT, à F/2 décalé 1250 ouest 300 sud, hauteur 2264; 0Ax23RvTQ$MbAj0jgLOv6I
+    poteau PT2-e en PT, à F/3 décalé 1250 ouest 200 nord, hauteur 2264; 18VcIWFc$QKx1RYgqRtWQr
+    escalier ESS-e en EI, de F/2 décalé 640 ouest à F/3 décalé 640 ouest 25 sud, hauteur 2750,
+            15 marches; 2ypyueNDo5MECpmCsYWBwa
+    mur CS1-e en C1, de E/4 décalé 187 est à F/4 décalé 187 ouest, centré sur l'axe, hauteur 2499; 3CDcrV4lZlOBy96GGjaqQk
+        porte Pe-1 en P3, centrée à 3613; 2ToNp8JJWdgy0UnN7fbR6u
+    meuble CAe-1 en CA, à E/3 décalé 2300 est 400 nord; 2VeB9HSO8egd$JB3BWSRL3
+    meuble TPe-1 en TP, à E/3 décalé 2300 est 1200 sud; 30VFjvip8t7wrQCF4lloV9
+    meuble ETe-1 en ET, à E/2 décalé 370 est 200 nord, tourné 90; 3oLmpV9Xm9CV4O18OM9M_u
+    appareil CEe-1 en CE, à E/5 décalé 700 est 1000 sud; 3anh76$9vnHIS3nJVfPBNH
+    meuble LGe-1 en LG, à E/5 décalé 2300 est 900 sud; 2A4h1hFytMrgTPBtuY6qxI
+
+au rdc
+    # Le terrain.
+    terrain TER en gazon, contour A/1 décalé 5000 ouest 8000 sud, F/1 décalé 5000 est 8000 sud,
+            F/5 décalé 5000 est 10000 nord, A/5 décalé 5000 ouest 10000 nord,
+            A/1 décalé 5000 ouest 8000 sud, A/1 décalé 150 est 150 nord,
+            A/5 décalé 150 est 150 sud, B/5 décalé 150 est 150 sud,
+            B/5 décalé 150 est 750 nord, C/5 décalé 150 ouest 750 nord,
+            C/5 décalé 150 ouest 150 sud, D/5 décalé 150 est 150 sud,
+            D/5 décalé 150 est 750 nord, E/5 décalé 150 ouest 750 nord,
+            E/5 décalé 150 ouest 150 sud, F/5 décalé 150 ouest 150 sud,
+            F/1 décalé 150 ouest 150 nord, E/1 décalé 150 est 150 nord,
+            E/1 décalé 150 est 1050 nord, D/1 décalé 150 ouest 1050 nord,
+            D/1 décalé 150 ouest 150 nord, C/1 décalé 150 est 150 nord,
+            C/1 décalé 150 est 1050 nord, B/1 décalé 150 ouest 1050 nord,
+            B/1 décalé 150 ouest 150 nord et A/1 décalé 150 est 150 nord; 3gloMR2DkXdAcd_zQPpLx5
+        courbe à -510, par A/1 décalé 5000 ouest 8000 sud, F/1 décalé 5000 est 8000 sud,
+                F/5 décalé 5000 est 10000 nord,
+                A/5 décalé 5000 ouest 10000 nord et A/1 décalé 5000 ouest 8000 sud
+    arbre AR-1, feuillu, à A/2 décalé 3000 ouest 800 sud, hauteur 8 m; 1jn74C9kswGdpBQ2BQl3ml
+    arbre AR-2, feuillu, à F/4 décalé 3000 est 400 nord, hauteur 9 m; 0nwpCi4QwEDcB62L4RK$7W
+    arbre AR-3, feuillu, à A/5 décalé 3000 est 7500 nord, hauteur 6 m; 2gv2W1rySz5DqD9T1Wlt81
+    arbre AR-4, feuillu, à D/5 décalé 2500 ouest 8000 nord, hauteur 7 m; 2X820TRyAla5K2_fQZf4HO
+    arbre AR-5, feuillu, à F/5 décalé 2500 ouest 7500 nord, hauteur 6 m; 2QCafNe$D8_fXE3S1Boddk
+    arbre AR-6, feuillu, à A/1 décalé 600 est 5800 sud, hauteur 5 m; 2dqg0p8fbWROBiHKG2ImVq
+    arbre AR-7, feuillu, à B/1 décalé 600 est 5800 sud, hauteur 5 m; 38gkA9rSEi_0Slf5tIRP_k
+    arbre AR-8, feuillu, à C/1 décalé 600 est 5800 sud, hauteur 5 m; 3CPtyjQNcN5i2J3PM0usjk
+    arbre AR-9, feuillu, à D/1 décalé 600 est 5800 sud, hauteur 5 m; 0tWAQUE1YMvM3VgVRs7pMe
+    arbre AR-10, feuillu, à E/1 décalé 600 est 5800 sud, hauteur 5 m; 3T$1YnwKlZbXv78eOVlp2z
+    parapet CL-0 en CL, le long de A/5 décalé 9500 nord et F/5 décalé 9500 nord, centré sur l'axe,
+            base -450; 349G_GQUIhmUEcHWeL6MEJ
+    # La maison a.
+    mur R0S-a en MGR, de A/1 à B/1 décalé 12 ouest, face intérieure sur l'axe, hauteur 251, base -251; 1qrHklEvrjkp5PpCR6ha$g
+    mur R0N-a en MLR, de B/5 décalé 12 ouest à A/5, face intérieure sur l'axe, hauteur 251, base -251; 1PFDs_t5ODjRyZIkFkDOQZ
+    mur R0E1-a en MLR, de B/1 à B/1 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 1wx1GMAmD_l7TFWohO_pct
+    mur R0O-a en MLR, de A/5 à A/1, face intérieure sur l'axe, hauteur 251, base -251; 3G3NbzSp3V9_OFvMCvd6vF
+    mur R1S-a en MGR, de A/1 à B/1 décalé 12 ouest, face intérieure sur l'axe, hauteur 251, base 2649; 3lLySSea50MelHpcC7z49d
+    mur R1N-a en MLR, de B/5 décalé 12 ouest à A/5, face intérieure sur l'axe, hauteur 251, base 2649; 0vqaxtGAwGIWheCJMEUfzk
+    mur R1E1-a en MLR, de B/1 à B/1 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 0wKy8Ey0VNg8ra1fpNtpKK
+    mur R1O-a en MLR, de A/5 à A/1, face intérieure sur l'axe, hauteur 251, base 2649; 0q9i5LL5dHhqYirn6L$reN
+    dalle PS1-a en PS, contour A/1 décalé 15 est 38 nord, B/1 décalé 15 ouest 38 nord,
+            B/5 décalé 15 ouest 38 sud et A/5 décalé 15 est 38 sud, dessus à 0,
+            solives de A à F; 2YPI0EHVsoa9BUJDKDAOhp
+        trémie PS1-a-T1, contour B/2 décalé 1090 ouest, B/2 décalé 150 ouest,
+                B/3 décalé 150 ouest 25 sud et B/3 décalé 1090 ouest 25 sud; 040XvAZDDPkvsanKYm5CVj
+    mur MRS-a en MG, de A/1 à B/1 décalé 12 ouest, structure sur l'axe, hauteur 2649; 2NK4SPQeihymc9fOEJidO4
+        fenêtre Fa-4 en F1, centrée à 2200; 1LwLTNCilJXc5o9l_7RNJC
+        porte Pa-2 en P1, centrée à 5150; 2tw5P7uaMTsENR4Icn6$DJ
+    mur MRN-a en ML, de B/5 décalé 12 ouest à A/5, structure sur l'axe, hauteur 2649; 2SPFaFGf0qTTOotifGQVzx
+        fenêtre Fa-5 en F2, centrée à 1288, allège 900; 1J0VVxApCBdJeQESnn4kAB
+        porte Pa-3 en P2, centrée à 4088; 0qRqoiFNd2i1qLTJZJUAu9
+    mur MRE1-a en ML, de B/1 à B/1 décalé 900 nord, structure sur l'axe, hauteur 2649; 2evou8axEQJHQMZLX4A1Fz
+    mur MRE2-a en MM, de B/1 décalé 12 ouest 900 nord à B/5 décalé 12 ouest, face extérieure sur l'axe, hauteur 2900; 23ia94eBomvqDmJ3M1AFKP
+    mur MRO-a en ML, de A/5 à A/1, structure sur l'axe, hauteur 2649; 2QrNkwB48qgstuWvR21bql
+    dalle FE1-a en FE, contour A/1 décalé 153 est 153 nord, B/1 décalé 150 ouest 153 nord,
+            B/5 décalé 150 ouest 153 sud et A/5 décalé 153 est 153 sud,
+            dessus à 19; 1JxATNDXHyPOjbyIanNdRe
+        trémie FE1-a-T1, contour B/2 décalé 1090 ouest, B/2 décalé 150 ouest,
+                B/3 décalé 150 ouest 25 sud et B/3 décalé 1090 ouest 25 sud; 1QWdAo$DRqc962vInH62Ep
+        trémie FE1-a-T2, contour A/2 décalé 155 est 1350 nord, A/2 décalé 1700 est 1350 nord,
+                A/3 décalé 1700 est 350 sud et A/3 décalé 155 est 350 sud; 2zBxy0JULi3SI58cuwFWYC
+    dalle FC1-a en FC, contour A/2 décalé 155 est 1350 nord, A/2 décalé 1700 est 1350 nord,
+            A/3 décalé 1700 est 350 sud et A/3 décalé 155 est 350 sud,
+            dessus à 19; 2wMOlbWWcesLbmSWq_9clS
+    dalle PF1-a en PF, contour A/1 décalé 153 est 153 nord, B/1 décalé 150 ouest 153 nord,
+            B/5 décalé 150 ouest 153 sud et A/5 décalé 153 est 153 sud, dessus à 2649,
+            fourrures de 1 à 5; 1HWRC4ikjCJwnyuCHIsfRY
+        trémie PF1-a-T1, contour B/2 décalé 1090 ouest, B/2 décalé 150 ouest,
+                B/3 décalé 150 ouest 25 sud et B/3 décalé 1090 ouest 25 sud; 3xyqrA9$mLWOOAwGnMsN7S
+    mur CR1-a en C1, de A/2 décalé 150 est 1300 nord à A/2 décalé 1700 est 1300 nord, centré sur l'axe, hauteur 2649; 2_SrRT2AJkQ5lUz0yN0ZHU
+    mur CR2-a en C1, de A/2 décalé 1700 est 1240 nord à A/3 décalé 1700 est 240 sud, centré sur l'axe, hauteur 2649; 1AnqvB2jaGxin1suKQDSNt
+        porte Pa-4 en P4, centrée à 1560; 30i7ShhpaSVAJOJXlVgfEG
+    mur CR3-a en C1, de A/3 décalé 150 est 300 sud à A/3 décalé 1640 est 300 sud, centré sur l'axe, hauteur 2649; 2b$EBjLwsHixhVB0rNiAGt
+    mur CR4-a en C2, de B/2 décalé 1140 ouest 100 nord à B/3 décalé 1140 ouest 25 sud, centré sur l'axe, hauteur 2649; 3cMV$d3SnhkJSOAWu3BJYz
+    escalier ESR-a en EI, de B/2 décalé 640 ouest à B/3 décalé 640 ouest 25 sud, hauteur 2900,
+            16 marches; 2o4jF2uazfcnHSphvBHlH5
+    meuble TPa-2 en TP, à A/2 décalé 2100 est 1500 sud, base 19; 1q8xbduRW6WjDOzEr8DN8l
+    meuble CAa-2 en CA, à A/2 décalé 650 est 1500 sud, base 19,
+            tourné 90; 3h7Sxmg5Q5rSKIPQR6BruQ
+    meuble TBa-1 en TB, à A/2 décalé 2100 est 1500 sud, base 19,
+            tourné 90; 104eSfILE2o4C9Asqusfei
+    meuble FAa-1 en FA, à B/1 décalé 2500 ouest 1300 nord, base 19,
+            tourné 250; 2XCeP4rQ_FaliZPxzqQ6IL
+    meuble ETa-2 en ET, à A/2 décalé 1000 est 1080 nord, base 19; 02NeGoa4vLdWV9ciPrB5Lr
+    meuble WCa-1 en WC, à A/2 décalé 700 est 1710 nord, base 19,
+            tourné 180; 34L6TEys6vRP2Yzx0HwRJK
+    meuble LVa-1 en LV, à A/3 décalé 700 est 600 sud, base 19; 3v39$tTn8m4xRv9J_dJNTo
+    meuble RFa-1 en RF, à B/5 décalé 520 ouest 750 sud, base 19,
+            tourné 270; 3i9HC4Zw34LUbJ78P54_Dg
+    meuble CCa-1 en CC, à B/4 décalé 480 ouest 1050 nord, base 19,
+            tourné 270; 3z__eGECzoxrhhLyaGidl$
+    meuble CUa-1 en CU, à B/4 décalé 490 ouest 540 sud, base 19,
+            tourné 270; 2AYtecKhPm$kIzyC2A89wV
+    meuble ACa-1 en AC, à B/4 décalé 335 ouest 1050 nord, base 1469,
+            tourné 270; 3kebHpM53pRyNTeucGgK0O
+    meuble TMa-1 en TM, à A/4 décalé 2000 est 800 nord, base 19,
+            tourné 90; 1x_cpA$Ntr7vsc8c6iGKxh
+    meuble CHa-1 en CH, à A/4 décalé 1380 est 192 nord, base 19,
+            tourné 90; 20rTAs$vc2UywCdQUrNR4B
+    meuble CHa-2 en CH, à A/4 décalé 2620 est 192 nord, base 19,
+            tourné 270; 1C3l7H4ozIa2GITtqKOmXY
+    meuble CHa-3 en CH, à A/4 décalé 1380 est 800 nord, base 19,
+            tourné 90; 2LAsTAGa1mVjUkSahfbGxO
+    meuble CHa-4 en CH, à A/4 décalé 2620 est 800 nord, base 19,
+            tourné 270; 13$E43OTNWkVYSiZQ9hxY_
+    meuble CHa-5 en CH, à A/4 décalé 1380 est 1408 nord, base 19,
+            tourné 90; 3sLP0lzOAWDs0ZAqzJiafd
+    meuble CHa-6 en CH, à A/4 décalé 2620 est 1408 nord, base 19,
+            tourné 270; 33yIPuQLAYv4BZiQpOFPZL
+    dalle PB-a en PB, contour B/1 décalé 1800 ouest 1500 sud, B/1 décalé 100 ouest 1500 sud,
+            B/1 décalé 100 ouest 170 sud et B/1 décalé 1800 ouest 170 sud,
+            dessus à -40; 2n3AD8qsNbNYvtGPDYYNni
+    escalier ESP-a en EX, de B/1 décalé 950 ouest 2100 sud à B/1 décalé 950 ouest 1500 sud,
+            hauteur 390, 2 marches, base -450; 1WMSmW7GKiXkzWrflWpd3Z
+    dalle AU-a en AU, contour B/1 décalé 1800 ouest 1300 sud, B/1 décalé 100 ouest 1300 sud,
+            B/1 décalé 100 ouest 170 sud et B/1 décalé 1800 ouest 170 sud,
+            dessus à 2500; 2NCD9sH$8ZJrKolnFW829u
+    dalle PV-a en PV, contour B/1 décalé 1700 ouest 8000 sud, B/1 décalé 200 ouest 8000 sud,
+            B/1 décalé 200 ouest 2100 sud et B/1 décalé 1700 ouest 2100 sud,
+            dessus à -385; 2k0allj6bK$yFQuWNTMNt1
+    dalle AS-a en AS, contour A/1 décalé 1300 est 8000 sud, B/1 décalé 2000 ouest 8000 sud,
+            B/1 décalé 2000 ouest 2600 sud et A/1 décalé 1300 est 2600 sud,
+            dessus à -385; 0LskznWQEEMEyuU_X9izGl
+    dalle TE-a en TE, contour A/5 décalé 300 est 130 nord, B/5 décalé 1700 ouest 130 nord,
+            B/5 décalé 1700 ouest 3300 nord et A/5 décalé 300 est 3300 nord, dessus à -40,
+            solives de A à F; 0Nv1GNw43QpAcpiBybbgQT
+    escalier EST-a en ET1, de A/5 décalé 2300 est 3900 nord à A/5 décalé 2300 est 3300 nord,
+            hauteur 390, 2 marches, base -450; 2QOky$re3vCFlrAKindY6U
+    parapet CL-a en CL, le long de B/5 décalé 1070 nord et B/5 décalé 9500 nord, centré sur l'axe,
+            base -450; 0F0naB_wwEsLnBSbXKT8uR
+    # La maison b.
+    mur R0S-b en MBR, de B/1 décalé 12 est 900 nord à C/1 décalé 12 ouest 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 0hujkpIx0giIe5A_xewXav
+    mur R0N-b en MUR, de C/5 décalé 12 ouest 900 nord à B/5 décalé 12 est 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 2DR8rs4naWW3Nlv8AJ$JAA
+    mur R0E2-b en MUR, de C/5 à C/5 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 2CJT6CyKYDM_YHJUEprvyI
+    mur R0O2-b en MUR, de B/5 décalé 900 nord à B/5, face intérieure sur l'axe, hauteur 251, base -251; 0MWO1DJdaA5Dz7BpTxTbyv
+    mur R1S-b en MBR, de B/1 décalé 12 est 900 nord à C/1 décalé 12 ouest 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 2M3ZED$KfI4IU3CAedzyc_
+    mur R1N-b en MUR, de C/5 décalé 12 ouest 900 nord à B/5 décalé 12 est 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 2MKTheVj8wn7ZC02S3Q0Mn
+    mur R1E2-b en MUR, de C/5 à C/5 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 0tZ4sVA8yh64nJ$ZLaAtZX
+    mur R1O2-b en MUR, de B/5 décalé 900 nord à B/5, face intérieure sur l'axe, hauteur 251, base 2649; 2ZMaNJudNFv8sOhB5iQrF4
+    dalle PS1-b en PS, contour B/1 décalé 15 est 938 nord, C/1 décalé 15 ouest 938 nord,
+            C/5 décalé 15 ouest 862 nord et B/5 décalé 15 est 862 nord, dessus à 0,
+            solives de A à F; 0ZFQJEictiR_lp7XcFUKXG
+        trémie PS1-b-T1, contour C/2 décalé 1090 ouest 900 nord, C/2 décalé 150 ouest 900 nord,
+                C/4 décalé 150 ouest 225 sud et C/4 décalé 1090 ouest 225 sud; 02Hdc94Qc5dHNa0z3yfiO3
+    mur MRS-b en MB, de B/1 décalé 12 est 900 nord à C/1 décalé 12 ouest 900 nord, structure sur l'axe, hauteur 2649; 09nZKV6stbOsS5eCvlSvw$
+        fenêtre Fb-4 en F1, centrée à 2188; 2zQEvaV0ltN3FtHrvXiwzs
+        porte Pb-2 en P1, centrée à 5138; 0CrcgjXH8mJTHRucrti4Wc
+    mur MRN-b en MU, de C/5 décalé 12 ouest 900 nord à B/5 décalé 12 est 900 nord, structure sur l'axe, hauteur 2649; 0BRO6zSN06g17K0p5poFNC
+        fenêtre Fb-5 en F2, centrée à 1288, allège 900; 1cacDt937iM$nhTMmyBI2A
+        porte Pb-3 en P2, centrée à 4088; 1xn34zQbiE21bztHqETTE8
+    mur MRE1-b en MM, de C/1 décalé 12 ouest 900 nord à C/5 décalé 12 ouest, face extérieure sur l'axe, hauteur 2900; 2ga1TYTLFPWQ05bHYOL6uN
+    mur MRE2-b en MU, de C/5 à C/5 décalé 900 nord, structure sur l'axe, hauteur 2649; 0HaSTUA_a7Oshba98O4diw
+    mur MRO1-b en MM, de B/5 décalé 12 est à B/1 décalé 12 est 900 nord, face extérieure sur l'axe, hauteur 2900; 2xLFISODXpDEYoHiGA0omt
+    mur MRO2-b en MU, de B/5 décalé 900 nord à B/5, structure sur l'axe, hauteur 2649; 2d7YaoYy13r70WJlg9Xwld
+    dalle FE1-b en FE, contour B/1 décalé 150 est 1053 nord, C/1 décalé 150 ouest 1053 nord,
+            C/5 décalé 150 ouest 747 nord et B/5 décalé 150 est 747 nord,
+            dessus à 19; 0lrMYnM1NaZgmds7MjW4E8
+        trémie FE1-b-T1, contour C/2 décalé 1090 ouest 900 nord, C/2 décalé 150 ouest 900 nord,
+                C/4 décalé 150 ouest 225 sud et C/4 décalé 1090 ouest 225 sud; 1osVM0flbeoH9imTma2yff
+        trémie FE1-b-T2, contour B/3 décalé 155 est 1450 sud, B/3 décalé 1700 est 1450 sud,
+                B/3 décalé 1700 est 550 nord et B/3 décalé 155 est 550 nord; 0Md9HFxXxL9UreDr$AdfV0
+    dalle FC1-b en FC, contour B/3 décalé 155 est 1450 sud, B/3 décalé 1700 est 1450 sud,
+            B/3 décalé 1700 est 550 nord et B/3 décalé 155 est 550 nord,
+            dessus à 19; 3gRkypNiB$ffeUHQJEhTNd
+    dalle PF1-b en PF, contour B/1 décalé 150 est 1053 nord, C/1 décalé 150 ouest 1053 nord,
+            C/5 décalé 150 ouest 747 nord et B/5 décalé 150 est 747 nord, dessus à 2649,
+            fourrures de 1 à 5; 2I0qUN$cqN_pxNE3h_uaSd
+        trémie PF1-b-T1, contour C/2 décalé 1090 ouest 900 nord, C/2 décalé 150 ouest 900 nord,
+                C/4 décalé 150 ouest 225 sud et C/4 décalé 1090 ouest 225 sud; 1$cje6fdwhklD_sj2Zm6Bb
+    mur CR1-b en C1, de B/3 décalé 150 est 1500 sud à B/3 décalé 1700 est 1500 sud, centré sur l'axe, hauteur 2649; 0KvHl3oc$shxkPcgfviqU4
+    mur CR2-b en C1, de B/3 décalé 1700 est 1560 sud à B/4 décalé 1700 est 440 sud, centré sur l'axe, hauteur 2649; 33$5rw$PV2WitiGkny1MIM
+        porte Pb-4 en P4, centrée à 1560; 0x1rVUIz43tYEIcMVZ7eaH
+    mur CR3-b en C1, de B/4 décalé 150 est 500 sud à B/4 décalé 1640 est 500 sud, centré sur l'axe, hauteur 2649; 2HW1Ee4U$0VhE0X2EZpxsj
+    mur CR4-b en C2, de C/2 décalé 1140 ouest 1000 nord à C/4 décalé 1140 ouest 225 sud, centré sur l'axe, hauteur 2649; 2knMGzIjULDHNPUGo6cMUH
+    escalier ESR-b en EI, de C/2 décalé 640 ouest 900 nord à C/4 décalé 640 ouest 225 sud,
+            hauteur 2900, 16 marches; 1Zn8ln$u_zHt0hz99yVPji
+    meuble TPb-2 en TP, à B/2 décalé 2100 est 600 sud, base 19; 3IJBsdlOyxG9QXW0X3Ia4Z
+    meuble CAb-2 en CA, à B/2 décalé 650 est 600 sud, base 19,
+            tourné 90; 3UyJQwop56woPIkzNGutF4
+    meuble TBb-1 en TB, à B/2 décalé 2100 est 600 sud, base 19,
+            tourné 90; 1p9sHVgHPsSaCeTxnRbkeY
+    meuble FAb-1 en FA, à C/2 décalé 2500 ouest 1600 sud, base 19,
+            tourné 250; 2slPi6NaN6uQ3RTKZmOYbX
+    meuble ETb-2 en ET, à B/3 décalé 1000 est 1720 sud, base 19; 0IDpoUgkYEt5ThGnUo7dRN
+    meuble WCb-1 en WC, à B/3 décalé 700 est 1090 sud, base 19,
+            tourné 180; 0NFmXSsabRlfweBH2uv4Me
+    meuble LVb-1 en LV, à B/3 décalé 700 est 300 nord, base 19; 2YJpMPJ8c$8LZ8q8cSQXpX
+    meuble RFb-1 en RF, à C/5 décalé 520 ouest 150 nord, base 19,
+            tourné 270; 3eo7qnFvG9fuDRqZkZqyzy
+    meuble CCb-1 en CC, à C/5 décalé 480 ouest 1450 sud, base 19,
+            tourné 270; 0PjyFEzqzmEoqJjKMlgdDC
+    meuble CUb-1 en CU, à C/4 décalé 490 ouest 360 nord, base 19,
+            tourné 270; 2TZZzhMNhvLrYW$tipq98s
+    meuble ACb-1 en AC, à C/5 décalé 335 ouest 1450 sud, base 1469,
+            tourné 270; 1U5GRPD8xgEIaFPc_xC$$O
+    meuble TMb-1 en TM, à B/4 décalé 2000 est 1700 nord, base 19,
+            tourné 90; 0mdplHNnnMzWQJ8qUDMCPx
+    meuble CHb-1 en CH, à B/4 décalé 1380 est 1092 nord, base 19,
+            tourné 90; 24zJI2MHHXDniwNNC1CdWr
+    meuble CHb-2 en CH, à B/4 décalé 2620 est 1092 nord, base 19,
+            tourné 270; 1JuTm888g4m5qhn1FsXQ6Z
+    meuble CHb-3 en CH, à B/4 décalé 1380 est 1700 nord, base 19,
+            tourné 90; 2VUIJ3uoLMQtI4JXgM1f_L
+    meuble CHb-4 en CH, à B/4 décalé 2620 est 1700 nord, base 19,
+            tourné 270; 2MQgIuhYnlnhe3AsdhOYf1
+    meuble CHb-5 en CH, à B/5 décalé 1380 est 1092 sud, base 19,
+            tourné 90; 3a92YwLkJ1EeFrsH585Mjn
+    meuble CHb-6 en CH, à B/5 décalé 2620 est 1092 sud, base 19,
+            tourné 270; 088E2U4izd9GXLEZxBXzzp
+    dalle PB-b en PB, contour C/1 décalé 1800 ouest 600 sud, C/1 décalé 100 ouest 600 sud,
+            C/1 décalé 100 ouest 730 nord et C/1 décalé 1800 ouest 730 nord,
+            dessus à -40; 3Bv93$NaDng1$dUggoXX7K
+    escalier ESP-b en EX, de C/1 décalé 950 ouest 1200 sud à C/1 décalé 950 ouest 600 sud,
+            hauteur 390, 2 marches, base -450; 2T8QpYjbX0LLLhV6l6fk8Z
+    dalle AU-b en AU, contour C/1 décalé 1800 ouest 400 sud, C/1 décalé 100 ouest 400 sud,
+            C/1 décalé 100 ouest 730 nord et C/1 décalé 1800 ouest 730 nord,
+            dessus à 2500; 1g047GeQvdHZT6PHPOrYBY
+    dalle PV-b en PV, contour C/1 décalé 1700 ouest 8000 sud, C/1 décalé 200 ouest 8000 sud,
+            C/1 décalé 200 ouest 1200 sud et C/1 décalé 1700 ouest 1200 sud,
+            dessus à -385; 25oqWvdooedr0eQjTuh75M
+    dalle AS-b en AS, contour B/1 décalé 1300 est 8000 sud, C/1 décalé 2000 ouest 8000 sud,
+            C/1 décalé 2000 ouest 2600 sud et B/1 décalé 1300 est 2600 sud,
+            dessus à -385; 18rt2jVqG8yRWKERqiM1_K
+    dalle TE-b en TE, contour B/5 décalé 300 est 1030 nord, C/5 décalé 1700 ouest 1030 nord,
+            C/5 décalé 1700 ouest 4200 nord et B/5 décalé 300 est 4200 nord, dessus à -40,
+            solives de A à F; 3JoRtIP9NSrYGs5SUEKXLg
+    escalier EST-b en ET1, de B/5 décalé 2300 est 4800 nord à B/5 décalé 2300 est 4200 nord,
+            hauteur 390, 2 marches, base -450; 2N3Dv030ieQSc34LluKtn1
+    parapet CL-b en CL, le long de C/5 décalé 1070 nord et C/5 décalé 9500 nord, centré sur l'axe,
+            base -450; 1Ug9AogbZwzcc9kTMXWQ_i
+    # La maison c.
+    mur R0S-c en MGR, de C/1 décalé 12 est à D/1 décalé 12 ouest, face intérieure sur l'axe, hauteur 251, base -251; 0AEOdV8YTYJtS7jh2LBpYU
+    mur R0N-c en MLR, de D/5 décalé 12 ouest à C/5 décalé 12 est, face intérieure sur l'axe, hauteur 251, base -251; 3uXOqv8MrpUGKdi1yc0D81
+    mur R0E1-c en MLR, de D/1 à D/1 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 2TRjLV7k3ZKX94lOe7FsGM
+    mur R0O1-c en MLR, de C/1 décalé 900 nord à C/1, face intérieure sur l'axe, hauteur 251, base -251; 3TMZ9osJHXvHPBqBw4Rxqo
+    mur R1S-c en MGR, de C/1 décalé 12 est à D/1 décalé 12 ouest, face intérieure sur l'axe, hauteur 251, base 2649; 12KCCny2MYtyzu918UxIeK
+    mur R1N-c en MLR, de D/5 décalé 12 ouest à C/5 décalé 12 est, face intérieure sur l'axe, hauteur 251, base 2649; 1ilmffcTWNepLo0$qkXEnj
+    mur R1E1-c en MLR, de D/1 à D/1 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 2G5gh3eFm_OdFCw_TXWIvE
+    mur R1O1-c en MLR, de C/1 décalé 900 nord à C/1, face intérieure sur l'axe, hauteur 251, base 2649; 1aNSXlFzT3pEZ77Zv1WWv7
+    dalle PS1-c en PS, contour C/1 décalé 15 est 38 nord, D/1 décalé 15 ouest 38 nord,
+            D/5 décalé 15 ouest 38 sud et C/5 décalé 15 est 38 sud, dessus à 0,
+            solives de A à F; 3yn$2kI2GOri4yUcpLWswu
+        trémie PS1-c-T1, contour D/2 décalé 1090 ouest, D/2 décalé 150 ouest,
+                D/3 décalé 150 ouest 25 sud et D/3 décalé 1090 ouest 25 sud; 1wrqtc3H3ykzcQQR2tIKR8
+    mur MRS-c en MG, de C/1 décalé 12 est à D/1 décalé 12 ouest, structure sur l'axe, hauteur 2649; 2yrdK9VOvYpWMtjWBZu0m0
+        fenêtre Fc-4 en F1, centrée à 2188; 143fR5KjrypX2pvxX95Rmm
+        porte Pc-2 en P1, centrée à 5138; 3dDhsarGIz7vGv95EDfx52
+    mur MRN-c en ML, de D/5 décalé 12 ouest à C/5 décalé 12 est, structure sur l'axe, hauteur 2649; 3c8Z4vC$irRhZvYqnjsWUo
+        fenêtre Fc-5 en F2, centrée à 1288, allège 900; 0hjNQ7KRgv3_vOdlCcwsuP
+        porte Pc-3 en P2, centrée à 4088; 3$sZSR1TP8ghVZ_nrJIE$C
+    mur MRE1-c en ML, de D/1 à D/1 décalé 900 nord, structure sur l'axe, hauteur 2649; 3NO$e126xwH7plka0vHZzL
+    mur MRE2-c en MM, de D/1 décalé 12 ouest 900 nord à D/5 décalé 12 ouest, face extérieure sur l'axe, hauteur 2900; 0nFOYizRMN8HF8SSDHAVcm
+    mur MRO1-c en ML, de C/1 décalé 900 nord à C/1, structure sur l'axe, hauteur 2649; 1uazYZTlslzqjfsTmPSXir
+    mur MRO2-c en MM, de C/5 décalé 12 est à C/1 décalé 12 est 900 nord, face extérieure sur l'axe, hauteur 2900; 3P8$0Rv9q2BF2j1kBvXQR3
+    dalle FE1-c en FE, contour C/1 décalé 150 est 153 nord, D/1 décalé 150 ouest 153 nord,
+            D/5 décalé 150 ouest 153 sud et C/5 décalé 150 est 153 sud,
+            dessus à 19; 0SJ6lN22AsflR81JmzaQph
+        trémie FE1-c-T1, contour D/2 décalé 1090 ouest, D/2 décalé 150 ouest,
+                D/3 décalé 150 ouest 25 sud et D/3 décalé 1090 ouest 25 sud; 1zu6Y9ritstOkLb4AqDr_L
+        trémie FE1-c-T2, contour C/2 décalé 155 est 1350 nord, C/2 décalé 1700 est 1350 nord,
+                C/3 décalé 1700 est 350 sud et C/3 décalé 155 est 350 sud; 1FXKiqRgilQHJxNrE7YhDb
+    dalle FC1-c en FC, contour C/2 décalé 155 est 1350 nord, C/2 décalé 1700 est 1350 nord,
+            C/3 décalé 1700 est 350 sud et C/3 décalé 155 est 350 sud,
+            dessus à 19; 2fnrO0v2_XGf9Sk4oWCVKt
+    dalle PF1-c en PF, contour C/1 décalé 150 est 153 nord, D/1 décalé 150 ouest 153 nord,
+            D/5 décalé 150 ouest 153 sud et C/5 décalé 150 est 153 sud, dessus à 2649,
+            fourrures de 1 à 5; 2B1QNWRQ6THpKuQuyWzdIP
+        trémie PF1-c-T1, contour D/2 décalé 1090 ouest, D/2 décalé 150 ouest,
+                D/3 décalé 150 ouest 25 sud et D/3 décalé 1090 ouest 25 sud; 2rPQQcHzxF1x3YUw3x0efv
+    mur CR1-c en C1, de C/2 décalé 150 est 1300 nord à C/2 décalé 1700 est 1300 nord, centré sur l'axe, hauteur 2649; 2glzI44a7TB4J3QklTLqnG
+    mur CR2-c en C1, de C/2 décalé 1700 est 1240 nord à C/3 décalé 1700 est 240 sud, centré sur l'axe, hauteur 2649; 2HoVL07g_st_ETs8WSP3i8
+        porte Pc-4 en P4, centrée à 1560; 0wcyfCRzW19JmLVw0rMLm1
+    mur CR3-c en C1, de C/3 décalé 150 est 300 sud à C/3 décalé 1640 est 300 sud, centré sur l'axe, hauteur 2649; 3HgMImKK$_lkX5UqW1tBcE
+    mur CR4-c en C2, de D/2 décalé 1140 ouest 100 nord à D/3 décalé 1140 ouest 25 sud, centré sur l'axe, hauteur 2649; 1AwhFryisae2T8r07teOl1
+    escalier ESR-c en EI, de D/2 décalé 640 ouest à D/3 décalé 640 ouest 25 sud, hauteur 2900,
+            16 marches; 2OppIU75UtAyEncE05cEIK
+    meuble TPc-2 en TP, à C/2 décalé 2100 est 1500 sud, base 19; 09U8L2bBwAzujXoI$F5cLR
+    meuble CAc-2 en CA, à C/2 décalé 650 est 1500 sud, base 19,
+            tourné 90; 2WtWprE61PiuY3HE$k6rEr
+    meuble TBc-1 en TB, à C/2 décalé 2100 est 1500 sud, base 19,
+            tourné 90; 2ckiZjO26iPB4Q7yNZZc1S
+    meuble FAc-1 en FA, à D/1 décalé 2500 ouest 1300 nord, base 19,
+            tourné 250; 2ftdiDGtsq1LdMXBDTa4QM
+    meuble ETc-2 en ET, à C/2 décalé 1000 est 1080 nord, base 19; 3ug2uGcYW7sS1L3EZksUj1
+    meuble WCc-1 en WC, à C/2 décalé 700 est 1710 nord, base 19,
+            tourné 180; 2RhldrkdSmDvjmclAriF1F
+    meuble LVc-1 en LV, à C/3 décalé 700 est 600 sud, base 19; 17XS6Uixnuwnq2$N84ntex
+    meuble RFc-1 en RF, à D/5 décalé 520 ouest 750 sud, base 19,
+            tourné 270; 0_Bg55Hqz7co6lr3zrezvi
+    meuble CCc-1 en CC, à D/4 décalé 480 ouest 1050 nord, base 19,
+            tourné 270; 3vI43cBJ9NT5qGWpv5Vub1
+    meuble CUc-1 en CU, à D/4 décalé 490 ouest 540 sud, base 19,
+            tourné 270; 3P5LefGjJs3QiNVi51fGnu
+    meuble ACc-1 en AC, à D/4 décalé 335 ouest 1050 nord, base 1469,
+            tourné 270; 05UJveOKIJVEDu$mO$gDWa
+    meuble TMc-1 en TM, à C/4 décalé 2000 est 800 nord, base 19,
+            tourné 90; 3gumk6o2dJptnlrTtTtU4i
+    meuble CHc-1 en CH, à C/4 décalé 1380 est 192 nord, base 19,
+            tourné 90; 2imStiP8bcsNhDJ8PRT82n
+    meuble CHc-2 en CH, à C/4 décalé 2620 est 192 nord, base 19,
+            tourné 270; 0EgA32JJE1ADeIVFKT4sKg
+    meuble CHc-3 en CH, à C/4 décalé 1380 est 800 nord, base 19,
+            tourné 90; 0THmhTYnmA4bf2R2SFs5ur
+    meuble CHc-4 en CH, à C/4 décalé 2620 est 800 nord, base 19,
+            tourné 270; 11JwZJ04TG7h3erB2FaEGJ
+    meuble CHc-5 en CH, à C/4 décalé 1380 est 1408 nord, base 19,
+            tourné 90; 2c2_VsvVX4dP4a1AJDu_w_
+    meuble CHc-6 en CH, à C/4 décalé 2620 est 1408 nord, base 19,
+            tourné 270; 2f0qV6UB6tRhX1GW2TBmjT
+    dalle PB-c en PB, contour D/1 décalé 1800 ouest 1500 sud, D/1 décalé 100 ouest 1500 sud,
+            D/1 décalé 100 ouest 170 sud et D/1 décalé 1800 ouest 170 sud,
+            dessus à -40; 22PWppChjjASazvqFyXUaf
+    escalier ESP-c en EX, de D/1 décalé 950 ouest 2100 sud à D/1 décalé 950 ouest 1500 sud,
+            hauteur 390, 2 marches, base -450; 0cSraBaMB1oTOxzdDqwCc7
+    dalle AU-c en AU, contour D/1 décalé 1800 ouest 1300 sud, D/1 décalé 100 ouest 1300 sud,
+            D/1 décalé 100 ouest 170 sud et D/1 décalé 1800 ouest 170 sud,
+            dessus à 2500; 0oO_OGNaqzWChC4T61CJhz
+    dalle PV-c en PV, contour D/1 décalé 1700 ouest 8000 sud, D/1 décalé 200 ouest 8000 sud,
+            D/1 décalé 200 ouest 2100 sud et D/1 décalé 1700 ouest 2100 sud,
+            dessus à -385; 1r4Vi$VDr8KoyuivLyvOlM
+    dalle AS-c en AS, contour C/1 décalé 1300 est 8000 sud, D/1 décalé 2000 ouest 8000 sud,
+            D/1 décalé 2000 ouest 2600 sud et C/1 décalé 1300 est 2600 sud,
+            dessus à -385; 3GxqOzV26QJvsrqvIadTd2
+    dalle TE-c en TE, contour C/5 décalé 300 est 130 nord, D/5 décalé 1700 ouest 130 nord,
+            D/5 décalé 1700 ouest 3300 nord et C/5 décalé 300 est 3300 nord, dessus à -40,
+            solives de A à F; 23QhaWZ1w2exT0Tb1kCL9H
+    escalier EST-c en ET1, de C/5 décalé 2300 est 3900 nord à C/5 décalé 2300 est 3300 nord,
+            hauteur 390, 2 marches, base -450; 0agK2ECn4qDo$f5BmwEO9X
+    parapet CL-c en CL, le long de D/5 décalé 1070 nord et D/5 décalé 9500 nord, centré sur l'axe,
+            base -450; 3zty7koLAXl5CU$PZqODU5
+    # La maison d.
+    mur R0S-d en MBR, de D/1 décalé 12 est 900 nord à E/1 décalé 12 ouest 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 2dQP5dJYCvhx6Pp4WChKhe
+    mur R0N-d en MUR, de E/5 décalé 12 ouest 900 nord à D/5 décalé 12 est 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 30YHO5iAzeImt27j_SB6Gs
+    mur R0E2-d en MUR, de E/5 à E/5 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base -251; 3CaZC5WvMU8u1ygTQJPZat
+    mur R0O2-d en MUR, de D/5 décalé 900 nord à D/5, face intérieure sur l'axe, hauteur 251, base -251; 0Xrzbo_yLIsZXNKQmfGwF3
+    mur R1S-d en MBR, de D/1 décalé 12 est 900 nord à E/1 décalé 12 ouest 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 0Xx4a2hh9C6TjaC0tzaxR2
+    mur R1N-d en MUR, de E/5 décalé 12 ouest 900 nord à D/5 décalé 12 est 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 1$AFvtji5iKASZrh$9802B
+    mur R1E2-d en MUR, de E/5 à E/5 décalé 900 nord, face intérieure sur l'axe, hauteur 251, base 2649; 1KfX$BM6dXtjdqlcByKPt9
+    mur R1O2-d en MUR, de D/5 décalé 900 nord à D/5, face intérieure sur l'axe, hauteur 251, base 2649; 3cAAly0fww5hBPQw5FkPig
+    dalle PS1-d en PS, contour D/1 décalé 15 est 938 nord, E/1 décalé 15 ouest 938 nord,
+            E/5 décalé 15 ouest 862 nord et D/5 décalé 15 est 862 nord, dessus à 0,
+            solives de A à F; 1s0lgO$8HXYSTgtb7w2ky5
+        trémie PS1-d-T1, contour E/2 décalé 1090 ouest 900 nord, E/2 décalé 150 ouest 900 nord,
+                E/4 décalé 150 ouest 225 sud et E/4 décalé 1090 ouest 225 sud; 2nM000oY4RBvBO7o$61F9b
+    mur MRS-d en MB, de D/1 décalé 12 est 900 nord à E/1 décalé 12 ouest 900 nord, structure sur l'axe, hauteur 2649; 1sOOeO9kqg6_qXKAxxmwED
+        fenêtre Fd-4 en F1, centrée à 2188; 1jo$ZXohsA2kjZE$xje43g
+        porte Pd-2 en P1, centrée à 5138; 3g6CYLtFGjtiR7SR7TKwvy
+    mur MRN-d en MU, de E/5 décalé 12 ouest 900 nord à D/5 décalé 12 est 900 nord, structure sur l'axe, hauteur 2649; 1rREJYrsvGS8D23jNeR1Az
+        fenêtre Fd-5 en F2, centrée à 1288, allège 900; 1DqHKxhZ9YAzVKeKi59PvO
+        porte Pd-3 en P2, centrée à 4088; 2owUUJ7FyB17FQZea9Csvd
+    mur MRE1-d en MM, de E/1 décalé 12 ouest 900 nord à E/5 décalé 12 ouest, face extérieure sur l'axe, hauteur 2900; 1T_bSMNkdeckLhMvUV6c90
+    mur MRE2-d en MU, de E/5 à E/5 décalé 900 nord, structure sur l'axe, hauteur 2649; 0tgrhd6OjWVnCH1GPqtUUc
+    mur MRO1-d en MM, de D/5 décalé 12 est à D/1 décalé 12 est 900 nord, face extérieure sur l'axe, hauteur 2900; 3xSbRPtpIaWYGaOC6T_lXy
+    mur MRO2-d en MU, de D/5 décalé 900 nord à D/5, structure sur l'axe, hauteur 2649; 2AtyjDjT$oHwF69PuCtL$u
+    dalle FE1-d en FE, contour D/1 décalé 150 est 1053 nord, E/1 décalé 150 ouest 1053 nord,
+            E/5 décalé 150 ouest 747 nord et D/5 décalé 150 est 747 nord,
+            dessus à 19; 2dLFF6$T7ki8eumjB41lUr
+        trémie FE1-d-T1, contour E/2 décalé 1090 ouest 900 nord, E/2 décalé 150 ouest 900 nord,
+                E/4 décalé 150 ouest 225 sud et E/4 décalé 1090 ouest 225 sud; 1780CapUCmVU6V$cA3joRX
+        trémie FE1-d-T2, contour D/3 décalé 155 est 1450 sud, D/3 décalé 1700 est 1450 sud,
+                D/3 décalé 1700 est 550 nord et D/3 décalé 155 est 550 nord; 3vvr9AOHeyedNY7pAZAVpA
+    dalle FC1-d en FC, contour D/3 décalé 155 est 1450 sud, D/3 décalé 1700 est 1450 sud,
+            D/3 décalé 1700 est 550 nord et D/3 décalé 155 est 550 nord,
+            dessus à 19; 2LZTd3nkS5O5h9uaZX09Bf
+    dalle PF1-d en PF, contour D/1 décalé 150 est 1053 nord, E/1 décalé 150 ouest 1053 nord,
+            E/5 décalé 150 ouest 747 nord et D/5 décalé 150 est 747 nord, dessus à 2649,
+            fourrures de 1 à 5; 3CWj5vNPt$udz3X6C_3B0p
+        trémie PF1-d-T1, contour E/2 décalé 1090 ouest 900 nord, E/2 décalé 150 ouest 900 nord,
+                E/4 décalé 150 ouest 225 sud et E/4 décalé 1090 ouest 225 sud; 2Lkk6d6Lc8$fwT2uSDxRAF
+    mur CR1-d en C1, de D/3 décalé 150 est 1500 sud à D/3 décalé 1700 est 1500 sud, centré sur l'axe, hauteur 2649; 0d8QrteWxs3EAO6s3cYNTu
+    mur CR2-d en C1, de D/3 décalé 1700 est 1560 sud à D/4 décalé 1700 est 440 sud, centré sur l'axe, hauteur 2649; 29gDEKIUOj0Fot4jAdRMD5
+        porte Pd-4 en P4, centrée à 1560; 0TYfZ7y6VMcc5ifEO78fix
+    mur CR3-d en C1, de D/4 décalé 150 est 500 sud à D/4 décalé 1640 est 500 sud, centré sur l'axe, hauteur 2649; 2sD51_PBk1sA4ZMqnHXyFp
+    mur CR4-d en C2, de E/2 décalé 1140 ouest 1000 nord à E/4 décalé 1140 ouest 225 sud, centré sur l'axe, hauteur 2649; 3CiIDO6zPAxh5ZK9rVM_uS
+    escalier ESR-d en EI, de E/2 décalé 640 ouest 900 nord à E/4 décalé 640 ouest 225 sud,
+            hauteur 2900, 16 marches; 0AIc7iKKcemmB3AdpP$L1h
+    meuble TPd-2 en TP, à D/2 décalé 2100 est 600 sud, base 19; 1Nnh7L9iJ$8NT_nadi6$Dv
+    meuble CAd-2 en CA, à D/2 décalé 650 est 600 sud, base 19,
+            tourné 90; 0ilJ8Dckv7AQnBtmHckpYx
+    meuble TBd-1 en TB, à D/2 décalé 2100 est 600 sud, base 19,
+            tourné 90; 2bv7clIWjxba$8SV5JrvqO
+    meuble FAd-1 en FA, à E/2 décalé 2500 ouest 1600 sud, base 19,
+            tourné 250; 14qQOSkkBqQ9It8WDTrz8G
+    meuble ETd-2 en ET, à D/3 décalé 1000 est 1720 sud, base 19; 3RP9DK5KMh$$jxU3tzIIMj
+    meuble WCd-1 en WC, à D/3 décalé 700 est 1090 sud, base 19,
+            tourné 180; 3OgQXRKWMSogP191irqxne
+    meuble LVd-1 en LV, à D/3 décalé 700 est 300 nord, base 19; 37OX9NherD4fvJx61gLfns
+    meuble RFd-1 en RF, à E/5 décalé 520 ouest 150 nord, base 19,
+            tourné 270; 0YMQWOT1xOMDXLr2lg6kQM
+    meuble CCd-1 en CC, à E/5 décalé 480 ouest 1450 sud, base 19,
+            tourné 270; 3x1igzvJVK1jXZiXILwzow
+    meuble CUd-1 en CU, à E/4 décalé 490 ouest 360 nord, base 19,
+            tourné 270; 0WmKxfW4Y0sz5jyzRTx6qD
+    meuble ACd-1 en AC, à E/5 décalé 335 ouest 1450 sud, base 1469,
+            tourné 270; 1Xmt4coLUlnQhJdx1vcWkW
+    meuble TMd-1 en TM, à D/4 décalé 2000 est 1700 nord, base 19,
+            tourné 90; 1Te4FEhXvMyo4b_nau$Wcb
+    meuble CHd-1 en CH, à D/4 décalé 1380 est 1092 nord, base 19,
+            tourné 90; 3mWaPfhOwbyw8VKx_Y3CYQ
+    meuble CHd-2 en CH, à D/4 décalé 2620 est 1092 nord, base 19,
+            tourné 270; 0fSAzeBugsnarVJXLx3mqA
+    meuble CHd-3 en CH, à D/4 décalé 1380 est 1700 nord, base 19,
+            tourné 90; 25BW_dSfASoq3o4X_9DSrT
+    meuble CHd-4 en CH, à D/4 décalé 2620 est 1700 nord, base 19,
+            tourné 270; 2jTQUBLl_4GV0hFdzoLNbw
+    meuble CHd-5 en CH, à D/5 décalé 1380 est 1092 sud, base 19,
+            tourné 90; 2aC$aGQOsiMHP1W1vfjrnJ
+    meuble CHd-6 en CH, à D/5 décalé 2620 est 1092 sud, base 19,
+            tourné 270; 27WFHVLa1K1pXmi7roKX33
+    dalle PB-d en PB, contour E/1 décalé 1800 ouest 600 sud, E/1 décalé 100 ouest 600 sud,
+            E/1 décalé 100 ouest 730 nord et E/1 décalé 1800 ouest 730 nord,
+            dessus à -40; 285z7h$CHlxTD5Z91KE2C7
+    escalier ESP-d en EX, de E/1 décalé 950 ouest 1200 sud à E/1 décalé 950 ouest 600 sud,
+            hauteur 390, 2 marches, base -450; 0t9mcOJIsIy0fSTMNtGAdM
+    dalle AU-d en AU, contour E/1 décalé 1800 ouest 400 sud, E/1 décalé 100 ouest 400 sud,
+            E/1 décalé 100 ouest 730 nord et E/1 décalé 1800 ouest 730 nord,
+            dessus à 2500; 3d2O0U2VzFgF6Nmt$oHSp_
+    dalle PV-d en PV, contour E/1 décalé 1700 ouest 8000 sud, E/1 décalé 200 ouest 8000 sud,
+            E/1 décalé 200 ouest 1200 sud et E/1 décalé 1700 ouest 1200 sud,
+            dessus à -385; 3V04ljKWY$xrElYpr1Menq
+    dalle AS-d en AS, contour D/1 décalé 1300 est 8000 sud, E/1 décalé 2000 ouest 8000 sud,
+            E/1 décalé 2000 ouest 2600 sud et D/1 décalé 1300 est 2600 sud,
+            dessus à -385; 2_9QKRj96IAyQ$DC9yGaC0
+    dalle TE-d en TE, contour D/5 décalé 300 est 1030 nord, E/5 décalé 1700 ouest 1030 nord,
+            E/5 décalé 1700 ouest 4200 nord et D/5 décalé 300 est 4200 nord, dessus à -40,
+            solives de A à F; 27UJQSaSOGR49gQVnOn6RB
+    escalier EST-d en ET1, de D/5 décalé 2300 est 4800 nord à D/5 décalé 2300 est 4200 nord,
+            hauteur 390, 2 marches, base -450; 3RTTnG7mcxmeBZc1ejeC0K
+    parapet CL-d en CL, le long de E/5 décalé 1070 nord et E/5 décalé 9500 nord, centré sur l'axe,
+            base -450; 0zQCnmvf1ST7omZd79VH20
+    # La maison e.
+    mur R0S-e en MGR, de E/1 décalé 12 est à F/1, face intérieure sur l'axe, hauteur 251, base -251; 2kEiwaYlDsQT6SpjV1tui6
+    mur R0N-e en MLR, de F/5 à E/5 décalé 12 est, face intérieure sur l'axe, hauteur 251, base -251; 2R8gV1dM5KhArMYKNxlR7a
+    mur R0E-e en MLR, de F/1 à F/5, face intérieure sur l'axe, hauteur 251, base -251; 2lfxkAZL9mCzdk8Rks_6rH
+    mur R0O1-e en MLR, de E/1 décalé 900 nord à E/1, face intérieure sur l'axe, hauteur 251, base -251; 1Mf_FkcTc_JQx0WMDPUvO3
+    mur R1S-e en MGR, de E/1 décalé 12 est à F/1, face intérieure sur l'axe, hauteur 251, base 2649; 1hsOEahS6QaOJsw1$s97dN
+    mur R1N-e en MLR, de F/5 à E/5 décalé 12 est, face intérieure sur l'axe, hauteur 251, base 2649; 3WFeE7WMsfILp9NV9Tx4U$
+    mur R1E-e en MLR, de F/1 à F/5, face intérieure sur l'axe, hauteur 251, base 2649; 3llndzyHYHKex3iGupQb9z
+    mur R1O1-e en MLR, de E/1 décalé 900 nord à E/1, face intérieure sur l'axe, hauteur 251, base 2649; 1TABXSsDaPmnx8pWjXHr8s
+    dalle PS1-e en PS, contour E/1 décalé 15 est 38 nord, F/1 décalé 15 ouest 38 nord,
+            F/5 décalé 15 ouest 38 sud et E/5 décalé 15 est 38 sud, dessus à 0,
+            solives de A à F; 1Rd2pBLPaBJyHs79F0XVUA
+        trémie PS1-e-T1, contour F/2 décalé 1090 ouest, F/2 décalé 150 ouest,
+                F/3 décalé 150 ouest 25 sud et F/3 décalé 1090 ouest 25 sud; 31A5l4MSiDqI4JwVfB5Mo8
+    mur MRS-e en MG, de E/1 décalé 12 est à F/1, structure sur l'axe, hauteur 2649; 1$IKZPNQ7Ee_2hwCjmgX1l
+        fenêtre Fe-4 en F1, centrée à 2188; 3Rwua7Ff5Br_B5Va9GoR3S
+        porte Pe-2 en P1, centrée à 5138; 1aTBa_afiKknBtfGC6V2wv
+    mur MRN-e en ML, de F/5 à E/5 décalé 12 est, structure sur l'axe, hauteur 2649; 0f$e$GI8O2i5BUJyNfDQC0
+        fenêtre Fe-5 en F2, centrée à 1300, allège 900; 2isjQla59tiJw1QZMc_4Y7
+        porte Pe-3 en P2, centrée à 4100; 0ed51ggCdbk1kmJ5FcGAQD
+    mur MRE-e en ML, de F/1 à F/5, structure sur l'axe, hauteur 2649; 1HyaiNhofaoiH8v$fptUsS
+    mur MRO1-e en ML, de E/1 décalé 900 nord à E/1, structure sur l'axe, hauteur 2649; 2CfuDihcVf8N8H45G_jdoQ
+    mur MRO2-e en MM, de E/5 décalé 12 est à E/1 décalé 12 est 900 nord, face extérieure sur l'axe, hauteur 2900; 2$IxXJW0k0DsRe9lUZSRcX
+    dalle FE1-e en FE, contour E/1 décalé 150 est 153 nord, F/1 décalé 153 ouest 153 nord,
+            F/5 décalé 153 ouest 153 sud et E/5 décalé 150 est 153 sud,
+            dessus à 19; 2WwGtSFGSavcP1F_JMfNnG
+        trémie FE1-e-T1, contour F/2 décalé 1090 ouest, F/2 décalé 150 ouest,
+                F/3 décalé 150 ouest 25 sud et F/3 décalé 1090 ouest 25 sud; 1nZJMh2QQlRIVZXSqrRlL8
+        trémie FE1-e-T2, contour E/2 décalé 155 est 1350 nord, E/2 décalé 1700 est 1350 nord,
+                E/3 décalé 1700 est 350 sud et E/3 décalé 155 est 350 sud; 165sGIgxTcnhcyapyuq43J
+    dalle FC1-e en FC, contour E/2 décalé 155 est 1350 nord, E/2 décalé 1700 est 1350 nord,
+            E/3 décalé 1700 est 350 sud et E/3 décalé 155 est 350 sud,
+            dessus à 19; 0Ufzrbxgy1Z0on$xbqs7t5
+    dalle PF1-e en PF, contour E/1 décalé 150 est 153 nord, F/1 décalé 153 ouest 153 nord,
+            F/5 décalé 153 ouest 153 sud et E/5 décalé 150 est 153 sud, dessus à 2649,
+            fourrures de 1 à 5; 16dxEtzp7oopwuBYR$K$pQ
+        trémie PF1-e-T1, contour F/2 décalé 1090 ouest, F/2 décalé 150 ouest,
+                F/3 décalé 150 ouest 25 sud et F/3 décalé 1090 ouest 25 sud; 21xOY9Yv7hLaciLIqW9C8v
+    mur CR1-e en C1, de E/2 décalé 150 est 1300 nord à E/2 décalé 1700 est 1300 nord, centré sur l'axe, hauteur 2649; 2vZK9UbbjZRJxRQGeQdMmG
+    mur CR2-e en C1, de E/2 décalé 1700 est 1240 nord à E/3 décalé 1700 est 240 sud, centré sur l'axe, hauteur 2649; 3vI5$Nvuwm$M3XU1UDQy2z
+        porte Pe-4 en P4, centrée à 1560; 0IqX5rbHONtnWznjBAKL_r
+    mur CR3-e en C1, de E/3 décalé 150 est 300 sud à E/3 décalé 1640 est 300 sud, centré sur l'axe, hauteur 2649; 3DAriG6e7kP9z748027nyj
+    mur CR4-e en C2, de F/2 décalé 1140 ouest 100 nord à F/3 décalé 1140 ouest 25 sud, centré sur l'axe, hauteur 2649; 2dCnXOz0mJPNAk$U0dFM0F
+    escalier ESR-e en EI, de F/2 décalé 640 ouest à F/3 décalé 640 ouest 25 sud, hauteur 2900,
+            16 marches; 2vZOL_CyVcdgOGpEx$ppKb
+    meuble TPe-2 en TP, à E/2 décalé 2100 est 1500 sud, base 19; 2wbl0DTaviXmiw8z1Dp81x
+    meuble CAe-2 en CA, à E/2 décalé 650 est 1500 sud, base 19,
+            tourné 90; 3pSYi2gS6sAVVrcK3n_BmM
+    meuble TBe-1 en TB, à E/2 décalé 2100 est 1500 sud, base 19,
+            tourné 90; 3hrtxfUS3ItiUZ3wTgTl2n
+    meuble FAe-1 en FA, à F/1 décalé 2500 ouest 1300 nord, base 19,
+            tourné 250; 3LaRQ9vdXfLf_3LO6aYAc7
+    meuble ETe-2 en ET, à E/2 décalé 1000 est 1080 nord, base 19; 219D2jKE8xWIl4UT0Ab50Z
+    meuble WCe-1 en WC, à E/2 décalé 700 est 1710 nord, base 19,
+            tourné 180; 37cdAW$H$DMbD5sVYlAAW9
+    meuble LVe-1 en LV, à E/3 décalé 700 est 600 sud, base 19; 0inV_IGaOKcEh_AtvBKrkg
+    meuble RFe-1 en RF, à F/5 décalé 523 ouest 750 sud, base 19,
+            tourné 270; 3j78oKWWJaHgv_SK9CoTWM
+    meuble CCe-1 en CC, à F/4 décalé 483 ouest 1050 nord, base 19,
+            tourné 270; 30nv9KW4Z2BODditphr8P1
+    meuble CUe-1 en CU, à F/4 décalé 493 ouest 540 sud, base 19,
+            tourné 270; 02rEOd9LlN6abd65NX9cjY
+    meuble ACe-1 en AC, à F/4 décalé 338 ouest 1050 nord, base 1469,
+            tourné 270; 1pSXF64tyxZgPy9BHrhFG_
+    meuble TMe-1 en TM, à E/4 décalé 2000 est 800 nord, base 19,
+            tourné 90; 2OIWN1mt3fQ38L6wjzCFCf
+    meuble CHe-1 en CH, à E/4 décalé 1380 est 192 nord, base 19,
+            tourné 90; 0lLQEaLWKo24GHTRm9y6qk
+    meuble CHe-2 en CH, à E/4 décalé 2620 est 192 nord, base 19,
+            tourné 270; 1TBHV7xO0FdOeE5Hn5ikZQ
+    meuble CHe-3 en CH, à E/4 décalé 1380 est 800 nord, base 19,
+            tourné 90; 0W9G84Va1VCBw6NLWgmf7N
+    meuble CHe-4 en CH, à E/4 décalé 2620 est 800 nord, base 19,
+            tourné 270; 0MYigBofzlG3RdeobvwPHb
+    meuble CHe-5 en CH, à E/4 décalé 1380 est 1408 nord, base 19,
+            tourné 90; 2wgg4UJyaYovdUN1EgQ5Kv
+    meuble CHe-6 en CH, à E/4 décalé 2620 est 1408 nord, base 19,
+            tourné 270; 2nsQz$y4LUYFScaeR47jX7
+    dalle PB-e en PB, contour F/1 décalé 1800 ouest 1500 sud, F/1 décalé 100 ouest 1500 sud,
+            F/1 décalé 100 ouest 170 sud et F/1 décalé 1800 ouest 170 sud,
+            dessus à -40; 1SWevBb$Bml2dPMrQZDK85
+    escalier ESP-e en EX, de F/1 décalé 950 ouest 2100 sud à F/1 décalé 950 ouest 1500 sud,
+            hauteur 390, 2 marches, base -450; 00ccLO5aEPhBDuZ3L0fhob
+    dalle AU-e en AU, contour F/1 décalé 1800 ouest 1300 sud, F/1 décalé 100 ouest 1300 sud,
+            F/1 décalé 100 ouest 170 sud et F/1 décalé 1800 ouest 170 sud,
+            dessus à 2500; 1oPDxEjPXxjhX$W2pVy$oW
+    dalle PV-e en PV, contour F/1 décalé 1700 ouest 8000 sud, F/1 décalé 200 ouest 8000 sud,
+            F/1 décalé 200 ouest 2100 sud et F/1 décalé 1700 ouest 2100 sud,
+            dessus à -385; 3evxPzXPmLkTJorB3f4XA4
+    dalle AS-e en AS, contour E/1 décalé 1300 est 8000 sud, F/1 décalé 2000 ouest 8000 sud,
+            F/1 décalé 2000 ouest 2600 sud et E/1 décalé 1300 est 2600 sud,
+            dessus à -385; 1dgskY2NQh8pkBZGhUyGSn
+    dalle TE-e en TE, contour E/5 décalé 300 est 130 nord, F/5 décalé 1700 ouest 130 nord,
+            F/5 décalé 1700 ouest 3300 nord et E/5 décalé 300 est 3300 nord, dessus à -40,
+            solives de A à F; 2xnHTsrCOgRwQC$MYmLNXK
+    escalier EST-e en ET1, de E/5 décalé 2300 est 3900 nord à E/5 décalé 2300 est 3300 nord,
+            hauteur 390, 2 marches, base -450; 34Q4DtzH5OQaxBtKr8n40A
+
+à etage
+    # La maison a.
+    dalle PS2-a en PS, contour A/1 décalé 15 est 38 nord, B/1 décalé 15 ouest 38 nord,
+            B/5 décalé 15 ouest 38 sud et A/5 décalé 15 est 38 sud, dessus à 0,
+            solives de A à F; 2f15tCoi0efGy7sB53oAo4
+        trémie PS2-a-T1, contour B/2 décalé 1090 ouest, B/2 décalé 150 ouest,
+                B/3 décalé 150 ouest 25 sud et B/3 décalé 1090 ouest 25 sud; 0YqgcWBzIu2BVKUAR8zX0a
+    mur MES-a en MG, de A/1 à B/1 décalé 12 ouest, structure sur l'axe, hauteur 2500; 3fkIwb$KGxKJue_PfGKRFd
+        fenêtre Fa-6 en F2, centrée à 1700; 2b9Vst0NpII1Tyst7QlMoe
+        fenêtre Fa-7 en F2, centrée à 4300; 3zGO$_4GyhfoSJBG5Ayxfm
+    mur MEN-a en ML, de B/5 décalé 12 ouest à A/5, structure sur l'axe, hauteur 2500; 3jN2llGmlKcOIjduDvGKn4
+        fenêtre Fa-8 en F2, centrée à 1488; 1BDBv7GfQHfoxsUwE2E1m9
+        fenêtre Fa-9 en F2, centrée à 4488; 3tiqGUQ18DpKzSPdLP2P40
+    mur MEE1-a en ML, de B/1 à B/1 décalé 900 nord, structure sur l'axe, sous VS-a et VN-a; 0$h1oC6U5CilV5K5h3J_R0
+    mur MEE2-a en MM, de B/1 décalé 12 ouest 900 nord à B/5 décalé 12 ouest, face extérieure sur l'axe, sous VS-a et VN-a; 3UbEnR8VQctu2KkDXGFam9
+    mur MEO-a en ML, de A/5 à A/1, structure sur l'axe, sous VS-a et VN-a; 2bBsos2e$A3sRJPGYxhJDj
+    dalle FE2-a en FE, contour A/1 décalé 153 est 153 nord, B/1 décalé 150 ouest 153 nord,
+            B/5 décalé 150 ouest 153 sud et A/5 décalé 153 est 153 sud,
+            dessus à 19; 0oD39bQ2AdvdkMK9ypTdcD
+        trémie FE2-a-T1, contour B/2 décalé 1090 ouest, B/2 décalé 150 ouest,
+                B/3 décalé 150 ouest 25 sud et B/3 décalé 1090 ouest 25 sud; 0pSuN_wEBnMXt3yzU6Xelr
+        trémie FE2-a-T2, contour A/2 décalé 155 est 50 nord, B/2 décalé 2250 ouest 50 nord,
+                B/3 décalé 2250 ouest 1250 sud et A/3 décalé 155 est 1250 sud; 1aJIJxMmQ9PLn01rJNsJtM
+    dalle FC2-a en FC, contour A/2 décalé 155 est 50 nord, B/2 décalé 2250 ouest 50 nord,
+            B/3 décalé 2250 ouest 1250 sud et A/3 décalé 155 est 1250 sud,
+            dessus à 19; 2XJ_CyRJRKM2hCn2518Aun
+    dalle IC-a en IC, contour A/1 décalé 153 est 153 nord, B/1 décalé 150 ouest 153 nord,
+            B/5 décalé 150 ouest 153 sud et A/5 décalé 153 est 153 sud,
+            dessus à 2814; 3G01QG0dP2i32Hol3l6k1H
+    mur CE1-a en C1, de A/2 décalé 150 est 50 sud à B/2 décalé 150 ouest 50 sud, centré sur l'axe, hauteur 2450; 2gyv2lV9F1t$y505naSlQ7
+        porte Pa-5 en P3, centrée à 4150; 2q45HI5n2V3cacOM99Q6u3
+    mur CE2-a en C1, de B/2 décalé 2200 ouest 10 nord à B/3 décalé 2200 ouest 60 sud, centré sur l'axe, hauteur 2450; 3f2PEAXXGnu_BiwsOBlMg3
+        porte Pa-6 en P4, centrée à 1190; 3bXvp0sVVTajl6lSyKBQe8
+        porte Pa-7 en P3, centrée à 3090; 3ZeSJqSL5D2f7rXw3JppyY
+    mur CE3-a en C1, de A/3 décalé 150 est 1200 sud à B/3 décalé 2260 ouest 1200 sud, centré sur l'axe, hauteur 2450; 0uOwf10B$lLDfiMj26U8Lv
+    mur CE4-a en C1, de A/3 décalé 150 est à B/3 décalé 2140 ouest, centré sur l'axe, hauteur 2450; 3DMZGAnhW5tS4KONsmTChn
+    mur CE5-a en C1, de A/4 décalé 150 est à B/4 décalé 150 ouest, centré sur l'axe, hauteur 2450; 18hBw0pPRco5ZOWDVjpOjJ
+        porte Pa-8 en P3, centrée à 2150; 3i01m$N5u0xTisL4SjO0Sm
+        porte Pa-9 en P3, centrée à 4150; 0WoXRecesvbf7uaWMZvR3w
+    mur CE6-a en C1, de A/4 décalé 3000 est 60 nord à A/5 décalé 3000 est 153 sud, centré sur l'axe, hauteur 2450; 3Yh687VT1DKFeB8OS2FezY
+    parapet GC-a en GC, le long de B/2 décalé 1115 ouest 10 nord et B/3 décalé 1115 ouest 50 sud,
+            centré sur l'axe; 3C0EpsXYWqaqWXWQoVvZP1
+    meuble LDa-1 en LD, à A/2 décalé 1250 est 1800 sud, base 19,
+            tourné 90; 3HJ0dBfp10O_mRq41RqGCZ
+    meuble CVa-1 en CV, à A/1 décalé 370 est 900 nord, base 19,
+            tourné 90; 1i6EmJNdd8zXWczIxHPIP3
+    meuble CVa-2 en CV, à A/2 décalé 370 est 700 sud, base 19,
+            tourné 90; 3N4IVBX8_$K74llGioa1HC
+    meuble GRa-1 en GR, à B/2 décalé 470 ouest 1500 sud, base 19,
+            tourné 270; 3ufNpOSFKVnJD8D6HOUQiO
+    meuble BAa-1 en BA, à A/3 décalé 980 est 1660 sud, base 19; 3uSjHLRlXwGZKH7ke3jRT1
+    meuble WCa-2 en WC, à A/3 décalé 2160 est 1620 sud, base 19; 26AoykUrUEW5KDEDWWdH6x
+    meuble LVa-2 en LV, à A/3 décalé 2910 est 1515 sud, base 19; 2gjgdKJEnFNdeE9xP1AtHg
+    meuble LGa-2 en LG, à A/3 décalé 1000 est 450 sud, base 19; 2pZHY4aeoCV3n3LkWUPa0Y
+    meuble LSa-1 en LS, à A/5 décalé 700 est 1220 sud, base 19; 2fMnJQgKpoFdhLOs2aOTh_
+    meuble BUa-1 en BU, à A/5 décalé 2500 est 950 sud, base 19,
+            tourné 270; 0pKcce20585wxB5DFzPJd1
+    meuble ETa-3 en ET, à A/4 décalé 1000 est 220 nord, base 19,
+            tourné 180; 1mW0xzknpd$SdToY$RM2oa
+    meuble LSa-2 en LS, à B/5 décalé 700 ouest 1220 sud, base 19; 1UbftVITl5oAM15UWVDVIn
+    meuble ETa-4 en ET, à B/5 décalé 2770 ouest 1200 sud, base 19,
+            tourné 90; 1w6Fg2$mC07lMETYerJ7Cz
+    # La maison b.
+    dalle PS2-b en PS, contour B/1 décalé 15 est 938 nord, C/1 décalé 15 ouest 938 nord,
+            C/5 décalé 15 ouest 862 nord et B/5 décalé 15 est 862 nord, dessus à 0,
+            solives de A à F; 15lLlRc5xcEdOX16cMTlWH
+        trémie PS2-b-T1, contour C/2 décalé 1090 ouest 900 nord, C/2 décalé 150 ouest 900 nord,
+                C/4 décalé 150 ouest 225 sud et C/4 décalé 1090 ouest 225 sud; 1JZJRPQXTdboEONIyER8OS
+    mur MES-b en MB, de B/1 décalé 12 est 900 nord à C/1 décalé 12 ouest 900 nord, structure sur l'axe, hauteur 2500; 2GNc9c8d1YniJL2ssl_hCz
+        fenêtre Fb-6 en F2, centrée à 1688; 35qxuCZGulA0PGAgZnKXQ3
+        fenêtre Fb-7 en F2, centrée à 4288; 0qRMIY$NhnSgdvqRBkJFOt
+    mur MEN-b en MU, de C/5 décalé 12 ouest 900 nord à B/5 décalé 12 est 900 nord, structure sur l'axe, hauteur 2500; 3PHJzYrOxYTrbvSVYx32qI
+        fenêtre Fb-8 en F2, centrée à 1488; 3wOoOq4QuAzVW7USUy_NSE
+        fenêtre Fb-9 en F2, centrée à 4488; 2BVeZWctT3rGIXmQqZm_uB
+    mur MEE1-b en MM, de C/1 décalé 12 ouest 900 nord à C/5 décalé 12 ouest, face extérieure sur l'axe, sous VS-b et VN-b; 0C0uSK9fucLzKxdP7K4of_
+    mur MEE2-b en MU, de C/5 à C/5 décalé 900 nord, structure sur l'axe, sous VS-b et VN-b; 1Dv5tQEOVSSXt__3fJYfCK
+    mur MEO1-b en MM, de B/5 décalé 12 est à B/1 décalé 12 est 900 nord, face extérieure sur l'axe, sous VS-b et VN-b; 08sszd1tA8RPM2Mnr6iX3c
+    mur MEO2-b en MU, de B/5 décalé 900 nord à B/5, structure sur l'axe, sous VS-b et VN-b; 2KGUeXqxdPi_QRWwIzlL4f
+    dalle FE2-b en FE, contour B/1 décalé 150 est 1053 nord, C/1 décalé 150 ouest 1053 nord,
+            C/5 décalé 150 ouest 747 nord et B/5 décalé 150 est 747 nord,
+            dessus à 19; 3Y4JwICNJX9sn8n2K9RPxU
+        trémie FE2-b-T1, contour C/2 décalé 1090 ouest 900 nord, C/2 décalé 150 ouest 900 nord,
+                C/4 décalé 150 ouest 225 sud et C/4 décalé 1090 ouest 225 sud; 2lGn9TWl8TYyBHDtSIvWXB
+        trémie FE2-b-T2, contour B/2 décalé 155 est 950 nord, C/2 décalé 2250 ouest 950 nord,
+                C/3 décalé 2250 ouest 350 sud et B/3 décalé 155 est 350 sud; 3daxuSLFkBTOt831CsuPKq
+    dalle FC2-b en FC, contour B/2 décalé 155 est 950 nord, C/2 décalé 2250 ouest 950 nord,
+            C/3 décalé 2250 ouest 350 sud et B/3 décalé 155 est 350 sud,
+            dessus à 19; 2KFDu_Eptqf_O0aeWQnSxv
+    dalle IC-b en IC, contour B/1 décalé 150 est 1053 nord, C/1 décalé 150 ouest 1053 nord,
+            C/5 décalé 150 ouest 747 nord et B/5 décalé 150 est 747 nord,
+            dessus à 2814; 3KHcQNZU3qAhjNQNprEMw3
+    mur CE1-b en C1, de B/2 décalé 150 est 850 nord à C/2 décalé 150 ouest 850 nord, centré sur l'axe, hauteur 2450; 0tfMZ4wOAvrtMWB7xc0Wfw
+        porte Pb-5 en P3, centrée à 4150; 0xjNCu2OR$RlYRV0dThajs
+    mur CE2-b en C1, de C/2 décalé 2200 ouest 910 nord à C/4 décalé 2200 ouest 260 sud, centré sur l'axe, hauteur 2450; 3xHdhjoJXE3_ya3uzPpAeB
+        porte Pb-6 en P4, centrée à 1190; 3jQ10QHJV841NXWwKmSZoE
+        porte Pb-7 en P3, centrée à 3090; 1Ny9FHVss_vKjucpCqYWco
+    mur CE3-b en C1, de B/3 décalé 150 est 300 sud à C/3 décalé 2260 ouest 300 sud, centré sur l'axe, hauteur 2450; 2UUJ1TeB0fFWUWYhlPAD0i
+    mur CE4-b en C1, de B/4 décalé 150 est 200 sud à C/4 décalé 2140 ouest 200 sud, centré sur l'axe, hauteur 2450; 2RfILjOrxfzzhJmd3pCm9n
+    mur CE5-b en C1, de B/4 décalé 150 est 900 nord à C/4 décalé 150 ouest 900 nord, centré sur l'axe, hauteur 2450; 2BT3DiGfeG_w25BCQA6AHB
+        porte Pb-8 en P3, centrée à 2150; 15iPiZbbV5O8rp$6Ab9LuW
+        porte Pb-9 en P3, centrée à 4150; 3CK$ze_nUuVwDRoJDKJoUV
+    mur CE6-b en C1, de B/4 décalé 3000 est 960 nord à B/5 décalé 3000 est 747 nord, centré sur l'axe, hauteur 2450; 1qClRaIwbminC$gQDVl6AK
+    parapet GC-b en GC, le long de C/2 décalé 1115 ouest 910 nord et C/4 décalé 1115 ouest 250 sud,
+            centré sur l'axe; 26T6ZdYHn8sbWJqgYT7W7s
+    meuble LDb-1 en LD, à B/2 décalé 1250 est 900 sud, base 19,
+            tourné 90; 32Y0zKz__0nVjRb3gJclhJ
+    meuble CVb-1 en CV, à B/1 décalé 370 est 1800 nord, base 19,
+            tourné 90; 07tjUP89mrVNzZfgI0FEin
+    meuble CVb-2 en CV, à B/2 décalé 370 est 200 nord, base 19,
+            tourné 90; 1qK0Ybv$COGsJUlz8fzlB1
+    meuble GRb-1 en GR, à C/2 décalé 470 ouest 600 sud, base 19,
+            tourné 270; 1fZI6nWJWXu4lQXQeehA16
+    meuble BAb-1 en BA, à B/3 décalé 980 est 760 sud, base 19; 3fDlxic0n6WqBbPOqJJUe1
+    meuble WCb-2 en WC, à B/3 décalé 2160 est 720 sud, base 19; 1xWqXt4$CzwhwXP7oCJn0$
+    meuble LVb-2 en LV, à B/3 décalé 2910 est 615 sud, base 19; 0xNWbwsFbxVU9pLjxkVLL6
+    meuble LGb-2 en LG, à B/3 décalé 1000 est 450 nord, base 19; 3lzbtwwKlQnqnRNooW0xwI
+    meuble LSb-1 en LS, à B/5 décalé 700 est 320 sud, base 19; 2ExJOX1xlYvurlRhN9PagZ
+    meuble BUb-1 en BU, à B/5 décalé 2500 est 50 sud, base 19,
+            tourné 270; 1gPjZgMpdHBkld_IrOVSuB
+    meuble GRb-2 en GR, à B/4 décalé 1200 est 1290 nord, base 19,
+            tourné 180; 12YNASAD3H6c9lqV1LyeQS
+    meuble LSb-2 en LS, à C/5 décalé 700 ouest 320 sud, base 19; 2Ejg4qvggRIkYD1pLmXc5q
+    meuble ETb-3 en ET, à C/5 décalé 2770 ouest 300 sud, base 19,
+            tourné 90; 1I5LMAu1c0GFkSNT_aKtJK
+    # La maison c.
+    dalle PS2-c en PS, contour C/1 décalé 15 est 38 nord, D/1 décalé 15 ouest 38 nord,
+            D/5 décalé 15 ouest 38 sud et C/5 décalé 15 est 38 sud, dessus à 0,
+            solives de A à F; 106kX22b7N8cawO9Y3DjO5
+        trémie PS2-c-T1, contour D/2 décalé 1090 ouest, D/2 décalé 150 ouest,
+                D/3 décalé 150 ouest 25 sud et D/3 décalé 1090 ouest 25 sud; 2$$gmtfGCJqPKdxdJgzQmc
+    mur MES-c en MG, de C/1 décalé 12 est à D/1 décalé 12 ouest, structure sur l'axe, hauteur 2500; 1AanfKFM5WZuSGq4ep3TZ6
+        fenêtre Fc-6 en F2, centrée à 1688; 1GdSMFR$6ZWw8$byAc61pN
+        fenêtre Fc-7 en F2, centrée à 4288; 19X7Nv2095Ncxz_2rYqllD
+    mur MEN-c en ML, de D/5 décalé 12 ouest à C/5 décalé 12 est, structure sur l'axe, hauteur 2500; 1RqqSx2xarf0Nv71ESCKAX
+        fenêtre Fc-8 en F2, centrée à 1488; 29S_mXtiP$y3dmFfCVvliK
+        fenêtre Fc-9 en F2, centrée à 4488; 3e1JEQAkrFpnijGTWZpm$C
+    mur MEE1-c en ML, de D/1 à D/1 décalé 900 nord, structure sur l'axe, sous VS-c et VN-c; 20tafC86fym6Gk$8VXANYg
+    mur MEE2-c en MM, de D/1 décalé 12 ouest 900 nord à D/5 décalé 12 ouest, face extérieure sur l'axe, sous VS-c et VN-c; 38Sknjz96IBlXOS6bWiPRL
+    mur MEO1-c en ML, de C/1 décalé 900 nord à C/1, structure sur l'axe, sous VS-c et VN-c; 30Xo1EtRzdyVdfo$nqfFv2
+    mur MEO2-c en MM, de C/5 décalé 12 est à C/1 décalé 12 est 900 nord, face extérieure sur l'axe, sous VS-c et VN-c; 3$oTK3dINyNJwWJKUhXh7c
+    dalle FE2-c en FE, contour C/1 décalé 150 est 153 nord, D/1 décalé 150 ouest 153 nord,
+            D/5 décalé 150 ouest 153 sud et C/5 décalé 150 est 153 sud,
+            dessus à 19; 3vIculuMGBcnnnyE1X57_p
+        trémie FE2-c-T1, contour D/2 décalé 1090 ouest, D/2 décalé 150 ouest,
+                D/3 décalé 150 ouest 25 sud et D/3 décalé 1090 ouest 25 sud; 1oLloWxSQAkfd1x9ESaoS4
+        trémie FE2-c-T2, contour C/2 décalé 155 est 50 nord, D/2 décalé 2250 ouest 50 nord,
+                D/3 décalé 2250 ouest 1250 sud et C/3 décalé 155 est 1250 sud; 0LnO7TVVGGUEmCpybLUQt$
+    dalle FC2-c en FC, contour C/2 décalé 155 est 50 nord, D/2 décalé 2250 ouest 50 nord,
+            D/3 décalé 2250 ouest 1250 sud et C/3 décalé 155 est 1250 sud,
+            dessus à 19; 15HGLR8IHE78q2BiPrTl0B
+    dalle IC-c en IC, contour C/1 décalé 150 est 153 nord, D/1 décalé 150 ouest 153 nord,
+            D/5 décalé 150 ouest 153 sud et C/5 décalé 150 est 153 sud,
+            dessus à 2814; 1uFyRpuQncG3u$lBMC9_4a
+    mur CE1-c en C1, de C/2 décalé 150 est 50 sud à D/2 décalé 150 ouest 50 sud, centré sur l'axe, hauteur 2450; 1z_URb1gSub3txp_gT$Unb
+        porte Pc-5 en P3, centrée à 4150; 19mQkZNXXDjwUeW4scWAnS
+    mur CE2-c en C1, de D/2 décalé 2200 ouest 10 nord à D/3 décalé 2200 ouest 60 sud, centré sur l'axe, hauteur 2450; 1$R5Jc4P3s5HrnSf$MpLs_
+        porte Pc-6 en P4, centrée à 1190; 1EidpK6T0tkbaPUDOIHxRG
+        porte Pc-7 en P3, centrée à 3090; 0_olhwYcGlBr1qdZYOLBr4
+    mur CE3-c en C1, de C/3 décalé 150 est 1200 sud à D/3 décalé 2260 ouest 1200 sud, centré sur l'axe, hauteur 2450; 1bWmGiWiTuRSHrNX4KBT5Y
+    mur CE4-c en C1, de C/3 décalé 150 est à D/3 décalé 2140 ouest, centré sur l'axe, hauteur 2450; 0_K_AlqywT2AbwMrzyMhGq
+    mur CE5-c en C1, de C/4 décalé 150 est à D/4 décalé 150 ouest, centré sur l'axe, hauteur 2450; 3yIrVQdfDtiIYUpnANxSPQ
+        porte Pc-8 en P3, centrée à 2150; 1tASZiWMb1Xq8$B0dro14d
+        porte Pc-9 en P3, centrée à 4150; 0BycLof4I0Irei63tac20v
+    mur CE6-c en C1, de C/4 décalé 3000 est 60 nord à C/5 décalé 3000 est 153 sud, centré sur l'axe, hauteur 2450; 16i5yFhxUGLAKEgCgAy7hH
+    parapet GC-c en GC, le long de D/2 décalé 1115 ouest 10 nord et D/3 décalé 1115 ouest 50 sud,
+            centré sur l'axe; 0UvooOcX5gSzEwmQmVyImw
+    meuble LDc-1 en LD, à C/2 décalé 1250 est 1800 sud, base 19,
+            tourné 90; 1iZkGcjPMNCmDjQwCHvX1n
+    meuble CVc-1 en CV, à C/1 décalé 370 est 900 nord, base 19,
+            tourné 90; 2mDEak3NnyCmZzZOSJNQr5
+    meuble CVc-2 en CV, à C/2 décalé 370 est 700 sud, base 19,
+            tourné 90; 2VrjsiBYSZD8gOY17iIelB
+    meuble GRc-1 en GR, à D/2 décalé 470 ouest 1500 sud, base 19,
+            tourné 270; 2qKe2MMXLV9D2yrO8E7bMj
+    meuble BAc-1 en BA, à C/3 décalé 980 est 1660 sud, base 19; 39RDJVitXfwW659UX6UI0d
+    meuble WCc-2 en WC, à C/3 décalé 2160 est 1620 sud, base 19; 3o7gPT2bZqcN$JGUyD6Q9V
+    meuble LVc-2 en LV, à C/3 décalé 2910 est 1515 sud, base 19; 2pR_n7_hQxKYTLZQDGs5US
+    meuble LGc-2 en LG, à C/3 décalé 1000 est 450 sud, base 19; 1uRXDC3NE2b7K8lMr9XYHC
+    meuble LSc-1 en LS, à C/5 décalé 700 est 1220 sud, base 19; 1K3z$YGLdCMmNIqBlAaKPz
+    meuble BUc-1 en BU, à C/5 décalé 2500 est 950 sud, base 19,
+            tourné 270; 3s64esUoevWpWM_P$hSr7G
+    meuble ETc-3 en ET, à C/4 décalé 1000 est 220 nord, base 19,
+            tourné 180; 1kAZaXfokdOsnUJCXMtxbE
+    meuble LSc-2 en LS, à D/5 décalé 700 ouest 1220 sud, base 19; 3iNpRsuFOO6IrD0FdNFFNr
+    meuble ETc-4 en ET, à D/5 décalé 2770 ouest 1200 sud, base 19,
+            tourné 90; 2TkglrXnckdSclGCtwGqjR
+    # La maison d.
+    dalle PS2-d en PS, contour D/1 décalé 15 est 938 nord, E/1 décalé 15 ouest 938 nord,
+            E/5 décalé 15 ouest 862 nord et D/5 décalé 15 est 862 nord, dessus à 0,
+            solives de A à F; 3NSG3dhZR14qWbmEe1rhX4
+        trémie PS2-d-T1, contour E/2 décalé 1090 ouest 900 nord, E/2 décalé 150 ouest 900 nord,
+                E/4 décalé 150 ouest 225 sud et E/4 décalé 1090 ouest 225 sud; 0oR0g9BZOf8J2_V8akfhXy
+    mur MES-d en MB, de D/1 décalé 12 est 900 nord à E/1 décalé 12 ouest 900 nord, structure sur l'axe, hauteur 2500; 0vS9YqC3crmLaW7d8sP6d0
+        fenêtre Fd-6 en F2, centrée à 1688; 3LruUWdrr6VNyVLEaH$QsK
+        fenêtre Fd-7 en F2, centrée à 4288; 3zEpsSSbraPFEmn5Qxycru
+    mur MEN-d en MU, de E/5 décalé 12 ouest 900 nord à D/5 décalé 12 est 900 nord, structure sur l'axe, hauteur 2500; 3f2n8HgNqcY3uZ1L$$CmeM
+        fenêtre Fd-8 en F2, centrée à 1488; 1HfABnjvbQdbceHIb6bS1U
+        fenêtre Fd-9 en F2, centrée à 4488; 2mlPwaZsv7qnkTKlH4cnld
+    mur MEE1-d en MM, de E/1 décalé 12 ouest 900 nord à E/5 décalé 12 ouest, face extérieure sur l'axe, sous VS-d et VN-d; 1wxHw0_kxKg2rHZYYpI1Pf
+    mur MEE2-d en MU, de E/5 à E/5 décalé 900 nord, structure sur l'axe, sous VS-d et VN-d; 1wGaqDWUHSZdGYdhQtNq92
+    mur MEO1-d en MM, de D/5 décalé 12 est à D/1 décalé 12 est 900 nord, face extérieure sur l'axe, sous VS-d et VN-d; 3bs2tEHwGAjRITPOCzXBFB
+    mur MEO2-d en MU, de D/5 décalé 900 nord à D/5, structure sur l'axe, sous VS-d et VN-d; 1I9jJFIjz9VFhhfoPVjChj
+    dalle FE2-d en FE, contour D/1 décalé 150 est 1053 nord, E/1 décalé 150 ouest 1053 nord,
+            E/5 décalé 150 ouest 747 nord et D/5 décalé 150 est 747 nord,
+            dessus à 19; 22QyuV4cbL0mlQWgfsucbf
+        trémie FE2-d-T1, contour E/2 décalé 1090 ouest 900 nord, E/2 décalé 150 ouest 900 nord,
+                E/4 décalé 150 ouest 225 sud et E/4 décalé 1090 ouest 225 sud; 2ZWt3mb$hWGtyaV1e5xfOC
+        trémie FE2-d-T2, contour D/2 décalé 155 est 950 nord, E/2 décalé 2250 ouest 950 nord,
+                E/3 décalé 2250 ouest 350 sud et D/3 décalé 155 est 350 sud; 3qr7Is3FBJJ4QZhtOnJLC5
+    dalle FC2-d en FC, contour D/2 décalé 155 est 950 nord, E/2 décalé 2250 ouest 950 nord,
+            E/3 décalé 2250 ouest 350 sud et D/3 décalé 155 est 350 sud,
+            dessus à 19; 0$mGTlr9QGaAa9h_8aeRdq
+    dalle IC-d en IC, contour D/1 décalé 150 est 1053 nord, E/1 décalé 150 ouest 1053 nord,
+            E/5 décalé 150 ouest 747 nord et D/5 décalé 150 est 747 nord,
+            dessus à 2814; 18C2Y0Acb5bOCC4wKieG9Y
+    mur CE1-d en C1, de D/2 décalé 150 est 850 nord à E/2 décalé 150 ouest 850 nord, centré sur l'axe, hauteur 2450; 0PpyGEsnES5MOZb04oGPF4
+        porte Pd-5 en P3, centrée à 4150; 3ZxShVNVY02f7XWAby4bhf
+    mur CE2-d en C1, de E/2 décalé 2200 ouest 910 nord à E/4 décalé 2200 ouest 260 sud, centré sur l'axe, hauteur 2450; 3gWmiZjMJmdOf5NZ8uH1z1
+        porte Pd-6 en P4, centrée à 1190; 3AXDuRcLS1RZoplyyAc3dN
+        porte Pd-7 en P3, centrée à 3090; 0bUCtkWZoiPIIyZTZ6$grW
+    mur CE3-d en C1, de D/3 décalé 150 est 300 sud à E/3 décalé 2260 ouest 300 sud, centré sur l'axe, hauteur 2450; 1_avgYvzopVv4EnM4NlAgi
+    mur CE4-d en C1, de D/4 décalé 150 est 200 sud à E/4 décalé 2140 ouest 200 sud, centré sur l'axe, hauteur 2450; 1_hFR24Ud0c9YA_2uKMHEt
+    mur CE5-d en C1, de D/4 décalé 150 est 900 nord à E/4 décalé 150 ouest 900 nord, centré sur l'axe, hauteur 2450; 28ZqRCb5M4RbOIXVDILG3W
+        porte Pd-8 en P3, centrée à 2150; 0zMJ3ZDp6NUuRZ15pClg5o
+        porte Pd-9 en P3, centrée à 4150; 39rwwdRN$g1yJN5e$2DCJE
+    mur CE6-d en C1, de D/4 décalé 3000 est 960 nord à D/5 décalé 3000 est 747 nord, centré sur l'axe, hauteur 2450; 0MU5WEpLyn0MxkO65$pK9V
+    parapet GC-d en GC, le long de E/2 décalé 1115 ouest 910 nord et E/4 décalé 1115 ouest 250 sud,
+            centré sur l'axe; 1nW55YMdbrRZH2EXyNKYYo
+    meuble LDd-1 en LD, à D/2 décalé 1250 est 900 sud, base 19,
+            tourné 90; 0X7EWOA6LmloqESExixPL5
+    meuble CVd-1 en CV, à D/1 décalé 370 est 1800 nord, base 19,
+            tourné 90; 2aeLsv2$D3_1sk1Tm85IRd
+    meuble CVd-2 en CV, à D/2 décalé 370 est 200 nord, base 19,
+            tourné 90; 3FqbEUGtrCBQpaFusx8DE3
+    meuble GRd-1 en GR, à E/2 décalé 470 ouest 600 sud, base 19,
+            tourné 270; 2puU76OwoAZn7O4h_ZYrlG
+    meuble BAd-1 en BA, à D/3 décalé 980 est 760 sud, base 19; 2HwHAkbZ0B5WlEcCcF7$P9
+    meuble WCd-2 en WC, à D/3 décalé 2160 est 720 sud, base 19; 24bKfWNqvql7ymDl1oBjf3
+    meuble LVd-2 en LV, à D/3 décalé 2910 est 615 sud, base 19; 1P4YOIXlXHTl$Ygt3HH3Ax
+    meuble LGd-2 en LG, à D/3 décalé 1000 est 450 nord, base 19; 275GMTW3g19XdG7ZAJCQaS
+    meuble LSd-1 en LS, à D/5 décalé 700 est 320 sud, base 19; 3RuVrC$85mhwLDkEFAMHIm
+    meuble BUd-1 en BU, à D/5 décalé 2500 est 50 sud, base 19,
+            tourné 270; 39sg6JtRfgoMSJIOZGgUTp
+    meuble GRd-2 en GR, à D/4 décalé 1200 est 1290 nord, base 19,
+            tourné 180; 3SYJEBd3tloLzqv5X_A8p$
+    meuble LSd-2 en LS, à E/5 décalé 700 ouest 320 sud, base 19; 3FwlnSNQAGwOiqxL_HFl0M
+    meuble ETd-3 en ET, à E/5 décalé 2770 ouest 300 sud, base 19,
+            tourné 90; 1ae1FH2qrF4Wpzb4e8_p66
+    # La maison e.
+    dalle PS2-e en PS, contour E/1 décalé 15 est 38 nord, F/1 décalé 15 ouest 38 nord,
+            F/5 décalé 15 ouest 38 sud et E/5 décalé 15 est 38 sud, dessus à 0,
+            solives de A à F; 18PtzaIZdOs57w9qvBxyNs
+        trémie PS2-e-T1, contour F/2 décalé 1090 ouest, F/2 décalé 150 ouest,
+                F/3 décalé 150 ouest 25 sud et F/3 décalé 1090 ouest 25 sud; 1ASeeiHyllV0Mwwatlu3g7
+    mur MES-e en MG, de E/1 décalé 12 est à F/1, structure sur l'axe, hauteur 2500; 3A5VNLShSuEJoc0HmooiW3
+        fenêtre Fe-6 en F2, centrée à 1688; 2t2$V7c7jDuyvJrT4apyh6
+        fenêtre Fe-7 en F2, centrée à 4288; 3x1ASBy4Vpw5kDOlu02T1H
+    mur MEN-e en ML, de F/5 à E/5 décalé 12 est, structure sur l'axe, hauteur 2500; 2G8tCheQg8a864NqSB8ykA
+        fenêtre Fe-8 en F2, centrée à 1500; 2RPa3JikBOUAetk14uK0my
+        fenêtre Fe-9 en F2, centrée à 4500; 0QKTMITA3$BSutgsb0gzEN
+    mur MEE-e en ML, de F/1 à F/5, structure sur l'axe, sous VS-e et VN-e; 1_9M1_C2D$R5oiRRIl6zk$
+    mur MEO1-e en ML, de E/1 décalé 900 nord à E/1, structure sur l'axe, sous VS-e et VN-e; 30bcxa$6JfJlxG6vRXypo3
+    mur MEO2-e en MM, de E/5 décalé 12 est à E/1 décalé 12 est 900 nord, face extérieure sur l'axe, sous VS-e et VN-e; 3Q_vFS4vD1Baed_VEs_EWM
+    dalle FE2-e en FE, contour E/1 décalé 150 est 153 nord, F/1 décalé 153 ouest 153 nord,
+            F/5 décalé 153 ouest 153 sud et E/5 décalé 150 est 153 sud,
+            dessus à 19; 2yV_$jhJ9PL$CXqG_ZNfQF
+        trémie FE2-e-T1, contour F/2 décalé 1090 ouest, F/2 décalé 150 ouest,
+                F/3 décalé 150 ouest 25 sud et F/3 décalé 1090 ouest 25 sud; 31trarCbglWekYcZhiDSh$
+        trémie FE2-e-T2, contour E/2 décalé 155 est 50 nord, F/2 décalé 2250 ouest 50 nord,
+                F/3 décalé 2250 ouest 1250 sud et E/3 décalé 155 est 1250 sud; 171A2nW2Q7QQdgyAiRpWkT
+    dalle FC2-e en FC, contour E/2 décalé 155 est 50 nord, F/2 décalé 2250 ouest 50 nord,
+            F/3 décalé 2250 ouest 1250 sud et E/3 décalé 155 est 1250 sud,
+            dessus à 19; 1nEKo9BRJ3fcU_JyFXtlxb
+    dalle IC-e en IC, contour E/1 décalé 150 est 153 nord, F/1 décalé 153 ouest 153 nord,
+            F/5 décalé 153 ouest 153 sud et E/5 décalé 150 est 153 sud,
+            dessus à 2814; 3SxsSZEGGYpIMvwSWMnSPs
+    mur CE1-e en C1, de E/2 décalé 150 est 50 sud à F/2 décalé 150 ouest 50 sud, centré sur l'axe, hauteur 2450; 1On8MyFCcdszn7QUdCji6k
+        porte Pe-5 en P3, centrée à 4150; 2qnBOUExikvxq37ayACAQl
+    mur CE2-e en C1, de F/2 décalé 2200 ouest 10 nord à F/3 décalé 2200 ouest 60 sud, centré sur l'axe, hauteur 2450; 1sfYjkY4E0CKyCmQqPAXst
+        porte Pe-6 en P4, centrée à 1190; 0Bik6ordG5cb8SP0HbageX
+        porte Pe-7 en P3, centrée à 3090; 37UCNE9nRMQpK5yViS_dVB
+    mur CE3-e en C1, de E/3 décalé 150 est 1200 sud à F/3 décalé 2260 ouest 1200 sud, centré sur l'axe, hauteur 2450; 3dnVQfOkXh_sVlH3AHJ8eQ
+    mur CE4-e en C1, de E/3 décalé 150 est à F/3 décalé 2140 ouest, centré sur l'axe, hauteur 2450; 00Lbt6I4_hb$UJ5oh289ee
+    mur CE5-e en C1, de E/4 décalé 150 est à F/4 décalé 150 ouest, centré sur l'axe, hauteur 2450; 1JRr0MQjNsg5GzRaCiETcj
+        porte Pe-8 en P3, centrée à 2150; 1XFcav9i0gr9fwHqusna3p
+        porte Pe-9 en P3, centrée à 4150; 1ZU_GelZ19dJp9f4rWk2uR
+    mur CE6-e en C1, de E/4 décalé 3000 est 60 nord à E/5 décalé 3000 est 153 sud, centré sur l'axe, hauteur 2450; 2TSwaDSAaUrmsUuwz0naD_
+    parapet GC-e en GC, le long de F/2 décalé 1115 ouest 10 nord et F/3 décalé 1115 ouest 50 sud,
+            centré sur l'axe; 3$WLDL1_PcCJpP30x8z0to
+    meuble LDe-1 en LD, à E/2 décalé 1250 est 1800 sud, base 19,
+            tourné 90; 0zE5hjGycLT7dkJp0WYDWi
+    meuble CVe-1 en CV, à E/1 décalé 370 est 900 nord, base 19,
+            tourné 90; 2Bwjszu1mHqRn_RKHCjpBo
+    meuble CVe-2 en CV, à E/2 décalé 370 est 700 sud, base 19,
+            tourné 90; 0nhCTBkC_sOfdetAA1Mjix
+    meuble GRe-1 en GR, à F/2 décalé 470 ouest 1500 sud, base 19,
+            tourné 270; 2zo$H0HXkWU57ueXcE$DY3
+    meuble BAe-1 en BA, à E/3 décalé 980 est 1660 sud, base 19; 0OIQNmcud5sWwH_lpoTksm
+    meuble WCe-2 en WC, à E/3 décalé 2160 est 1620 sud, base 19; 0pTHjKukBhg5zyWoJHT2Tj
+    meuble LVe-2 en LV, à E/3 décalé 2910 est 1515 sud, base 19; 365YGLPIEwVuTEYX3y0USq
+    meuble LGe-2 en LG, à E/3 décalé 1000 est 450 sud, base 19; 2jPqsZgx$ThtIdW95uZ6ER
+    meuble LSe-1 en LS, à E/5 décalé 700 est 1220 sud, base 19; 1JYkB3gD_pl_UsR0ZcdLTH
+    meuble BUe-1 en BU, à E/5 décalé 2500 est 950 sud, base 19,
+            tourné 270; 3fHFPL7io1noQY4JC9m9WI
+    meuble ETe-3 en ET, à E/4 décalé 1000 est 220 nord, base 19,
+            tourné 180; 1F3A6QYHxzXxiVXowjxvOl
+    meuble LSe-2 en LS, à F/5 décalé 700 ouest 1220 sud, base 19; 2BHMQR9EA9jzX3LMkCxZUj
+    meuble ETe-4 en ET, à F/5 décalé 2770 ouest 1200 sud, base 19,
+            tourné 90; 0IK4bdwgLQNUA6h0sAacOA
+
+au comble
+    # La maison a.
+    versant VS-a en TC, contour A/1 décalé 110 ouest 400 sud, B/1 décalé 12 ouest 400 sud,
+            B/3 décalé 12 ouest 1500 sud et A/3 décalé 110 ouest 1500 sud,
+            pente 6/12 vers le sud, pied à -200; 3g0$6s4OhkdxSeYyjagh6M
+    versant VN-a en TC, contour A/3 décalé 110 ouest 1500 sud, B/3 décalé 12 ouest 1500 sud,
+            B/5 décalé 12 ouest 400 nord et A/5 décalé 110 ouest 400 nord,
+            pente 6/12 vers le nord, pied à -200; 29h$f7err$rp3iyl8UBF7i
+    lisse BFS-a en BF, le long de A/1 décalé 110 ouest 400 sud et B/1 décalé 12 ouest 400 sud,
+            face intérieure sur l'axe, base -200; 2m46OWPNC09ZVI4Es8AUti
+    lisse BFN-a en BF, le long de B/5 décalé 12 ouest 400 nord et A/5 décalé 110 ouest 400 nord,
+            face intérieure sur l'axe, base -200; 24iZratcU$5Skii$$vFANR
+    lisse PF-a en PF1, le long de A/3 décalé 110 est 1500 sud et B/3 décalé 110 ouest 1500 sud,
+            centrée sur l'axe, base 2664; 3ceKwg5CrZuxaYSGmEK6zv
+    # La maison b.
+    versant VS-b en TC, contour B/1 décalé 12 est 500 nord, C/1 décalé 12 ouest 500 nord,
+            C/3 décalé 12 ouest 600 sud et B/3 décalé 12 est 600 sud,
+            pente 6/12 vers le sud, pied à -200; 2_2zguV8J_4zKjmO2WXNjP
+    versant VN-b en TC, contour B/3 décalé 12 est 600 sud, C/3 décalé 12 ouest 600 sud,
+            C/5 décalé 12 ouest 1300 nord et B/5 décalé 12 est 1300 nord,
+            pente 6/12 vers le nord, pied à -200; 0F2xLwcgjdRPcJICTfSZtI
+    lisse BFS-b en BF, le long de B/1 décalé 12 est 500 nord et C/1 décalé 12 ouest 500 nord,
+            face intérieure sur l'axe, base -200; 3PHzrw6Yv4Q4UoG5Z8AOd1
+    lisse BFN-b en BF, le long de C/5 décalé 12 ouest 1300 nord et B/5 décalé 12 est 1300 nord,
+            face intérieure sur l'axe, base -200; 0G4OCOXj_2C2tKwD_Z8eU8
+    lisse PF-b en PF1, le long de B/3 décalé 110 est 600 sud et C/3 décalé 110 ouest 600 sud,
+            centrée sur l'axe, base 2664; 14_AKDy0gWPUonA3Tl9G2s
+    # La maison c.
+    versant VS-c en TC, contour C/1 décalé 12 est 400 sud, D/1 décalé 12 ouest 400 sud,
+            D/3 décalé 12 ouest 1500 sud et C/3 décalé 12 est 1500 sud,
+            pente 6/12 vers le sud, pied à -200; 08h5EsyphcFwJyJaYy0LSI
+    versant VN-c en TC, contour C/3 décalé 12 est 1500 sud, D/3 décalé 12 ouest 1500 sud,
+            D/5 décalé 12 ouest 400 nord et C/5 décalé 12 est 400 nord,
+            pente 6/12 vers le nord, pied à -200; 2rrXjW7nqqhWa$ePgPcV__
+    lisse BFS-c en BF, le long de C/1 décalé 12 est 400 sud et D/1 décalé 12 ouest 400 sud,
+            face intérieure sur l'axe, base -200; 1Auv8XkidXaMFItYplGZ6$
+    lisse BFN-c en BF, le long de D/5 décalé 12 ouest 400 nord et C/5 décalé 12 est 400 nord,
+            face intérieure sur l'axe, base -200; 3I9skZbVK8DCITqteMrk1D
+    lisse PF-c en PF1, le long de C/3 décalé 110 est 1500 sud et D/3 décalé 110 ouest 1500 sud,
+            centrée sur l'axe, base 2664; 08DELPbzYRVUNl1dMok0Ip
+    # La maison d.
+    versant VS-d en TC, contour D/1 décalé 12 est 500 nord, E/1 décalé 12 ouest 500 nord,
+            E/3 décalé 12 ouest 600 sud et D/3 décalé 12 est 600 sud,
+            pente 6/12 vers le sud, pied à -200; 0tUKcOHm4YmDQmG$Ug57GC
+    versant VN-d en TC, contour D/3 décalé 12 est 600 sud, E/3 décalé 12 ouest 600 sud,
+            E/5 décalé 12 ouest 1300 nord et D/5 décalé 12 est 1300 nord,
+            pente 6/12 vers le nord, pied à -200; 0y9VdDqcn7Zpwfy1Qamzmv
+    lisse BFS-d en BF, le long de D/1 décalé 12 est 500 nord et E/1 décalé 12 ouest 500 nord,
+            face intérieure sur l'axe, base -200; 3vfgwT1_WmL$edBh1x44_$
+    lisse BFN-d en BF, le long de E/5 décalé 12 ouest 1300 nord et D/5 décalé 12 est 1300 nord,
+            face intérieure sur l'axe, base -200; 1J8vRJ3gIFqwZiBys$Ak5R
+    lisse PF-d en PF1, le long de D/3 décalé 110 est 600 sud et E/3 décalé 110 ouest 600 sud,
+            centrée sur l'axe, base 2664; 2vHSSZyHRA93MBlI2GMmrP
+    # La maison e.
+    versant VS-e en TC, contour E/1 décalé 12 est 400 sud, F/1 décalé 110 est 400 sud,
+            F/3 décalé 110 est 1500 sud et E/3 décalé 12 est 1500 sud,
+            pente 6/12 vers le sud, pied à -200; 0ezKQtqqU43L0qEi4$YUrp
+    versant VN-e en TC, contour E/3 décalé 12 est 1500 sud, F/3 décalé 110 est 1500 sud,
+            F/5 décalé 110 est 400 nord et E/5 décalé 12 est 400 nord,
+            pente 6/12 vers le nord, pied à -200; 3$sZW0dqINM76xCdx8p$ai
+    lisse BFS-e en BF, le long de E/1 décalé 12 est 400 sud et F/1 décalé 110 est 400 sud,
+            face intérieure sur l'axe, base -200; 2gAfff60vqkBxnEvUOaDTd
+    lisse BFN-e en BF, le long de F/5 décalé 110 est 400 nord et E/5 décalé 12 est 400 nord,
+            face intérieure sur l'axe, base -200; 0fPSUinns5XdaAzKGgWoAy
+    lisse PF-e en PF1, le long de E/3 décalé 110 est 1500 sud et F/3 décalé 110 ouest 1500 sud,
+            centrée sur l'axe, base 2664; 34dQmUkjEm3_PQ0EV2S$_D
