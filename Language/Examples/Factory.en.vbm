@@ -98,7 +98,7 @@ materials
     eau-chaude (Red PEX) look plain, colour C43A2F
     fonte-egout (Cast iron drain pipe) look metal, colour 3E3F42
     acier-gaz (Black steel, gas) look metal, colour D9A514
-    emt (Electrical metallic tubing (EMT)) look metal, colour A9ADB1
+    emt (Electrical metallic tubing, EMT) look metal, colour A9ADB1
     plastique (White plastic) look plain, colour F4F4F0
     coffret (Painted steel box) look metal, colour dark grey
     pvc-elec (Grey PVC) look plain, colour 8C9094

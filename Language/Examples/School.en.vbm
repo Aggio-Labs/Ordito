@@ -106,7 +106,7 @@ materials
     fonte-egout (Cast iron drain pipe) look metal, colour 3E3F42
     acier-gaz (Black steel, gas) look metal, colour D9A514
     nmd-240 (NMD90 cable for 240 V) look plain, colour red
-    emt (Electrical metallic tubing (EMT)) look metal, colour A9ADB1
+    emt (Electrical metallic tubing, EMT) look metal, colour A9ADB1
     ac90 (AC90 armoured cable) look metal, colour C9CDD0
     coffret (Painted steel box) look metal, colour dark grey
 

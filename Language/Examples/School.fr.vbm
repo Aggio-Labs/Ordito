@@ -106,7 +106,7 @@ matériaux
     fonte-egout (Fonte d'évacuation) aspect métal, couleur 3E3F42
     acier-gaz (Acier noir, gaz) aspect métal, couleur D9A514
     nmd-240 (Câble NMD90 pour 240 V) aspect uni, couleur rouge
-    emt (Tube d'acier électrique (EMT)) aspect métal, couleur A9ADB1
+    emt (Tube d'acier électrique, EMT) aspect métal, couleur A9ADB1
     ac90 (Câble armé AC90) aspect métal, couleur C9CDD0
     coffret (Coffret d'acier peint) aspect métal, couleur gris foncé
 
