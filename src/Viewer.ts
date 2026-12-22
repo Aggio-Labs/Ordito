@@ -7,10 +7,14 @@ import type * as FRAGS from '@thatopen/fragments'
 import workerUrl from '@thatopen/fragments/worker?url'
 import type { MeshBVH } from 'three-mesh-bvh'
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { CutBubble } from './CutBubble'
 import { related, typeOfIfc } from './Details'
+import { Display, paperColor, pickedColor, type DisplayMode } from './Display'
+import { linesOf } from './Edges'
 import type { Item } from './Language/Geometry'
 import type { Layer } from './Language/Model'
+import type { Reference } from './Language/References'
 import { Fly } from './Fly'
 import { Pilot } from './Pilot'
 import { Stick } from './Stick'
@@ -23,8 +27,8 @@ export type Picked =
 
 /** The near distance of the camera, in metres: one can come close to a wall before it is cut. */
 const near = 0.1
-/** The colour of the element touched, the brand blue of Aggio Labs, lighter. */
-const pickedColor = 0x3f7bff
+/** What has no lines in an IFC model: what is not a solid one sees. */
+const notDrawn = [/^IFCOPENING/, /^IFCSPACE$/, /^IFCSPATIALZONE$/, /^IFCANNOTATION$/, /^IFCGRID$/]
 /** What the visitor walks through in an IFC model: the doors, and what is not a solid. */
 const notObstacles = [/^IFCDOOR/, /^IFCOPENING/, /^IFCSPACE$/, /^IFCSPATIALZONE$/, /^IFCANNOTATION$/, /^IFCGRID$/]
 
@@ -65,6 +69,16 @@ export class Viewer {
     private readonly bubble = new CutBubble(near)
     /** What is hidden in the model of the text. */
     readonly visibility = new Visibility()
+    /** How the models are drawn. */
+    private readonly display = new Display(this.bubble)
+    /** The sky behind the models, in the modes that are not drawn on paper. */
+    private readonly sky = skyTexture(['#7fa9cc', '#c9dbe6', '#eef0ec', '#cfd0c6', '#8f9084'])
+    /** The lines of each IFC model, worked out the first time they are drawn. */
+    private readonly ifcLines = new Map<string, Promise<THREE.Group>>()
+    /** Which of what the text refers to is drawn. */
+    readonly references: Record<Reference, boolean> = { grids: true, levels: true }
+    /** The elevation the grid lines are drawn at, in millimetres. */
+    private gridElevation = 0
     /** What the person asks of the camera. */
     private readonly pilot: Pilot
     /** The flight, when there is no visit. */
@@ -75,8 +89,6 @@ export class Viewer {
     private readonly ifcObstacles = new Map<string, MeshBVH[]>()
     /** The view before the visit, found again after it: the place of the camera and its target. */
     private viewBefore?: [THREE.Vector3, THREE.Vector3]
-    /** The materials of the text model, each with its twin for the element touched. */
-    private readonly pickedMaterials = new Map<THREE.Material, THREE.Material>()
     /** Puts the element touched back as it was. */
     private unmark?: () => void
     /** The number of the last touch: an answer that comes after another touch is dropped. */
@@ -122,7 +134,10 @@ export class Viewer {
             this.world.scene.three.add(model.object)
             void this.fragments.core.update(true)
         })
-        this.fragments.core.models.materials.list.onItemSet.add(({ value }) => this.bubble.add(value))
+        this.fragments.core.models.materials.list.onItemSet.add(({ value }) => {
+            this.bubble.add(value)
+            this.display.addIfc(value)
+        })
 
         const canvas = this.world.renderer.three.domElement
         // The camera turns on itself, and not around a point: it follows the pilot, and its own
@@ -145,7 +160,7 @@ export class Viewer {
     // shadows are worked out only when the model changes.
     private setUpLight(): void {
         const scene = this.world.scene.three
-        scene.background = skyTexture(['#7fa9cc', '#c9dbe6', '#eef0ec', '#cfd0c6', '#8f9084'])
+        scene.background = this.sky
         // The light of the sky is paler than the sky itself, or the shadows would turn blue.
         scene.environment = skyTexture(['#dcdcd8', '#ecebe6', '#f6f2ea', '#cdc8bc', '#9a9486'])
         scene.environmentIntensity = 0.55
@@ -168,7 +183,7 @@ export class Viewer {
 
     // Puts the sun around the model, high in the south-east, its shadows as wide as the model.
     private aimSun(model: THREE.Object3D): void {
-        const sphere = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere())
+        const sphere = solidsOfText(model).getBoundingSphere(new THREE.Sphere())
         const radius = Math.max(5, sphere.radius)
         this.sun.target.position.copy(sphere.center)
         this.sun.position.copy(sphere.center).add(new THREE.Vector3(0.45, 0.75, 0.6).multiplyScalar(radius * 2))
@@ -192,8 +207,10 @@ export class Viewer {
      * Cuts the models at a height, so the rooms under it are seen from above.
      *
      * @param elevation - The height, in millimetres, or undefined to show everything.
+     * @param floor - The elevation the grid lines are drawn at: that of the level seen.
      */
-    cutAt(elevation: number | undefined): void {
+    cutAt(elevation: number | undefined, floor: number): void {
+        this.gridElevation = floor
         const renderer = this.world.renderer?.three
         if (!renderer) {
             return
@@ -225,6 +242,7 @@ export class Viewer {
         })
         this.measure()
         await this.fitAll()
+        await this.showIfcLines()
     }
 
     /**
@@ -247,13 +265,14 @@ export class Viewer {
         this.textModel = model
         if (frame) {
             this.visibility.clear()
+            this.visibility.clearAppearances()
         }
-        this.visibility.apply(model, this.bubble.cuts)
         model.traverse((object) => {
             if (object instanceof THREE.Mesh) {
                 this.bubble.add(object.material as THREE.Material)
             }
         })
+        this.draw(model)
         this.world.scene.three.add(model)
         this.grid.visible = !hasGround
         this.aimSun(model)
@@ -274,7 +293,7 @@ export class Viewer {
         const box = wallsOf(model)
         const { controls } = this.world.camera
         const sphere = box.isEmpty()
-            ? new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere())
+            ? solidsOfText(model).getBoundingSphere(new THREE.Sphere())
             : box.getBoundingSphere(new THREE.Sphere())
         // Room is left around the walls, for the terraces and the eaves that go past them.
         sphere.radius *= 1.3
@@ -290,7 +309,7 @@ export class Viewer {
         if (this.fragments.list.size > 0) {
             await this.world.camera.fitToItems()
         } else if (this.textModel) {
-            const sphere = new THREE.Box3().setFromObject(this.textModel).getBoundingSphere(new THREE.Sphere())
+            const sphere = solidsOfText(this.textModel).getBoundingSphere(new THREE.Sphere())
             if (sphere.radius > 0) {
                 await this.world.camera.controls.fitToSphere(sphere, true)
             }
@@ -377,10 +396,70 @@ export class Viewer {
         if (!this.textModel) {
             return
         }
-        this.visibility.apply(this.textModel, this.bubble.cuts)
-        this.renewShadows()
+        this.renewAppearance()
         if (this.walk.active) {
             this.walk.obstacles = await this.obstacles()
+        }
+    }
+
+    /**
+     * Shows the model of the text as see-through and as tinted as it now is. The element touched
+     * is no longer marked: the mark would hide the tint being chosen.
+     */
+    renewAppearance(): void {
+        this.textModel?.traverse((object) => (object.userData.isPicked = false))
+        if (this.textModel) {
+            this.draw(this.textModel)
+        }
+    }
+
+    // Draws the model of a text, with what is hidden, in the mode chosen.
+    private draw(model: THREE.Object3D): void {
+        for (const object of model.children) {
+            const reference = object.userData.reference as Reference | undefined
+            if (reference) {
+                object.visible = this.references[reference]
+                object.position.y = reference === 'grids' ? this.gridElevation / 1000 : 0
+            }
+        }
+        this.visibility.apply(model, this.bubble.cuts || this.display.mode === 'wires')
+        this.display.apply(model, this.visibility)
+        this.renewShadows()
+    }
+
+    /** How the models are drawn. */
+    get displayMode(): DisplayMode {
+        return this.display.mode
+    }
+
+    /**
+     * Draws the models in another mode; the lines of a large IFC model take a moment the first time.
+     *
+     * @param mode - The mode.
+     */
+    async setDisplayMode(mode: DisplayMode): Promise<void> {
+        this.display.mode = mode
+        this.world.scene.three.background = this.display.hasLines ? new THREE.Color(paperColor) : this.sky
+        if (this.textModel) {
+            this.draw(this.textModel)
+        }
+        this.display.applyIfc()
+        await this.showIfcLines()
+    }
+
+    // Shows or hides the lines of the IFC models, as the mode says.
+    private async showIfcLines(): Promise<void> {
+        for (const [id, model] of this.fragments.list) {
+            if (this.display.hasLines && !this.ifcLines.has(id)) {
+                this.ifcLines.set(id, gatherIfcLines(model))
+            }
+            const lines = await this.ifcLines.get(id)
+            if (lines) {
+                this.world.scene.three.add(lines)
+                // The mode may have changed while they were worked out.
+                lines.visible = this.display.hasLines
+                lines.children.forEach((each) => ((each as THREE.LineSegments).material = this.display.ifcLines))
+            }
         }
     }
 
@@ -454,12 +533,7 @@ export class Viewer {
         for (const model of this.fragments.list.values()) {
             box.union(model.box)
         }
-        this.textModel?.traverse((object) => {
-            if (object instanceof THREE.Mesh) {
-                box.expandByObject(object)
-            }
-        })
-        return box
+        return this.textModel ? box.union(solidsOfText(this.textModel)) : box
     }
 
     /** The height of the zero of the project: an IFC model is moved to the middle of the view. */
@@ -489,7 +563,8 @@ export class Viewer {
         const positions: number[] = []
         const corner = new THREE.Vector3()
         const gather = (object: THREE.Object3D): void => {
-            if (object.userData.door || object.userData.isPassable || !object.visible) {
+            const { door, isPassable, isDrawing } = object.userData
+            if (door || isPassable || isDrawing || !object.visible) {
                 return
             }
             if (object instanceof THREE.Mesh) {
@@ -576,7 +651,7 @@ export class Viewer {
 
         const solids: THREE.Object3D[] = []
         this.textModel?.traverseVisible((object) => {
-            if (object instanceof THREE.Mesh) {
+            if (object instanceof THREE.Mesh && !object.userData.isDrawing) {
                 solids.push(object)
             }
         })
@@ -620,16 +695,18 @@ export class Viewer {
         }
         // A wall is marked without its doors and windows, which are elements of their own, and by the
         // layer touched when it has some.
-        const marked: [THREE.Mesh, THREE.Material][] = []
         const layer = solid.userData.layer as Layer | undefined
         for (const part of element.children) {
             if (part instanceof THREE.Mesh && part.userData.layer === layer) {
-                const material = part.material as THREE.Material
-                marked.push([part as THREE.Mesh, material])
-                part.material = this.pickedMaterial(material)
+                part.userData.isPicked = true
             }
         }
-        this.unmark = () => marked.forEach(([part, material]) => (part.material = material))
+        const marked = element
+        this.display.apply(marked, this.visibility)
+        this.unmark = () => {
+            marked.children.forEach((part) => (part.userData.isPicked = false))
+            this.display.apply(marked, this.visibility)
+        }
         this.onPick({
             source: 'text',
             item: element.userData.item as Item,
@@ -672,25 +749,17 @@ export class Viewer {
         })
         await this.fragments.core.update(true)
     }
+}
 
-    /** The twin of a material for the element touched: tinted, but cut in the same colour. */
-    private pickedMaterial(material: THREE.Material): THREE.Material {
-        let twin = this.pickedMaterials.get(material)
-        if (!twin) {
-            twin = material.clone()
-            twin.side = material.userData.isSheet ? THREE.DoubleSide : THREE.FrontSide
-            if (twin instanceof THREE.MeshStandardMaterial) {
-                twin.color.lerp(new THREE.Color(pickedColor), 0.6)
-                twin.userData.cutColor ??= (material as THREE.MeshStandardMaterial).color
-                    .clone()
-                    .multiplyScalar(0.15)
-                    .getHex()
-            }
-            this.bubble.add(twin)
-            this.pickedMaterials.set(material, twin)
+// The box around the solids of the model of a text, without its grid lines and its levels.
+function solidsOfText(model: THREE.Object3D): THREE.Box3 {
+    const box = new THREE.Box3()
+    for (const object of model.children) {
+        if (!object.userData.reference) {
+            box.expandByObject(object)
         }
-        return twin
     }
+    return box
 }
 
 // The box around the walls of the model of a text, empty when it has none.
@@ -722,28 +791,38 @@ function placesOf(mesh: THREE.Mesh): THREE.Matrix4[] {
     })
 }
 
-// Gathers the solids of an IFC model that stop and carry the visitor, by groups of elements.
-async function gatherIfc(model: FRAGS.FragmentsModel): Promise<MeshBVH[]> {
-    const passed = new Set(Object.values(await model.getItemsOfCategories(notObstacles)).flat())
+/** How many elements of an IFC model are worked out at a time. */
+const groupSize = 500
+
+// Reads the solids of an IFC model, but those of some classes, by groups of elements: each solid
+// with its place in the scene.
+async function* solidsOf(
+    model: FRAGS.FragmentsModel,
+    leftOut: RegExp[],
+): AsyncGenerator<{ positions: ArrayLike<number>; indices: ArrayLike<number>; place: THREE.Matrix4 }[]> {
+    const passed = new Set(Object.values(await model.getItemsOfCategories(leftOut)).flat())
     const ids = (await model.getItemsIdsWithGeometry()).filter((id) => !passed.has(id))
     model.object.updateMatrixWorld(true)
-
-    const obstacles: MeshBVH[] = []
-    const place = new THREE.Matrix4()
-    const corner = new THREE.Vector3()
-    const groupSize = 500
     for (let start = 0; start < ids.length; start += groupSize) {
         const meshes = (await model.getItemsGeometry(ids.slice(start, start + groupSize))).flat()
-        const count = meshes.reduce((total, mesh) => total + (mesh.positions ? (mesh.indices?.length ?? 0) : 0), 0)
-        const positions = new Float32Array(count * 3)
+        yield meshes.flatMap(({ positions, indices, transform }) =>
+            positions && indices
+                ? [{ positions, indices, place: model.object.matrixWorld.clone().multiply(transform) }]
+                : [],
+        )
+    }
+}
+
+// Gathers the solids of an IFC model that stop and carry the visitor, by groups of elements.
+async function gatherIfc(model: FRAGS.FragmentsModel): Promise<MeshBVH[]> {
+    const obstacles: MeshBVH[] = []
+    const corner = new THREE.Vector3()
+    for await (const solids of solidsOf(model, notObstacles)) {
+        const positions = new Float32Array(solids.reduce((total, { indices }) => total + indices.length, 0) * 3)
         let next = 0
-        for (const { positions: corners, indices, transform } of meshes) {
-            if (!corners || !indices) {
-                continue
-            }
-            place.multiplyMatrices(model.object.matrixWorld, transform)
-            for (const index of indices) {
-                corner.fromArray(corners, index * 3).applyMatrix4(place)
+        for (const { positions: corners, indices, place } of solids) {
+            for (let index = 0; index < indices.length; index++) {
+                corner.fromArray(corners, indices[index] * 3).applyMatrix4(place)
                 corner.toArray(positions, next)
                 next += 3
             }
@@ -754,6 +833,23 @@ async function gatherIfc(model: FRAGS.FragmentsModel): Promise<MeshBVH[]> {
         }
     }
     return obstacles
+}
+
+// Works out the lines of an IFC model, by groups of elements.
+async function gatherIfcLines(model: FRAGS.FragmentsModel): Promise<THREE.Group> {
+    const group = new THREE.Group()
+    for await (const solids of solidsOf(model, notDrawn)) {
+        const lines = solids.map(({ positions, indices, place }) => {
+            const solid = new THREE.BufferGeometry()
+            solid.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+            solid.setIndex(Array.from(indices))
+            return linesOf(solid.applyMatrix4(place))
+        })
+        if (lines.length > 0) {
+            group.add(new THREE.LineSegments(mergeGeometries(lines)))
+        }
+    }
+    return group
 }
 
 // The sky all around the scene, drawn by the code from its top to the ground below, by five colours.

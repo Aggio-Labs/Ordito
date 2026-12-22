@@ -9,9 +9,11 @@ import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
 import { ClaudeLink, type LinkState } from './Claude'
 import { Details } from './Details'
+import { displayModes, type DisplayMode } from './Display'
 import { Editor } from './Editor'
 import { build } from './Language/Geometry'
 import { read, type Level, type Project } from './Language/Model'
+import { groundOf } from './Language/References'
 import { VbmParser } from './Language/Parser'
 import { language, text } from './Text'
 import { Viewer } from './Viewer'
@@ -45,6 +47,8 @@ const radiusValue = element<HTMLOutputElement>('radius-value')
 const ghostButton = element<HTMLButtonElement>('ghost')
 const walkButton = element<HTMLButtonElement>('walk')
 const showAllButton = element<HTMLButtonElement>('show-all')
+const clearLooksButton = element<HTMLButtonElement>('clear-looks')
+const modeGroup = element<HTMLDivElement>('display-modes')
 const visibilityButton = element<HTMLButtonElement>('visibility-button')
 const visibilityBox = element<HTMLElement>('visibility')
 const sensitivityButton = element<HTMLButtonElement>('sensitivity')
@@ -79,6 +83,9 @@ walkButton.textContent = text.walk
 walkButton.title = text.walkHint
 showAllButton.textContent = text.visibility.showAll
 showAllButton.title = text.visibility.showAllHint
+clearLooksButton.textContent = text.visibility.clearAppearances
+clearLooksButton.title = text.visibility.clearAppearancesHint
+modeGroup.ariaLabel = text.visibility.display
 visibilityButton.textContent = text.visibility.title
 visibilityButton.title = text.visibility.hint
 element('visibility-title').textContent = text.visibility.title
@@ -147,8 +154,14 @@ const details = new Details(
     },
     viewer.visibility,
     renewVisibility,
+    renewAppearance,
 )
-const visibilityPanel = new VisibilityPanel(element('visibility-content'), viewer.visibility, renewVisibility)
+const visibilityPanel = new VisibilityPanel(
+    element('visibility-content'),
+    viewer.visibility,
+    renewVisibility,
+    renewAppearance,
+)
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
 const cutHeight = 1800
@@ -258,10 +271,23 @@ async function update(source: string): Promise<void> {
 // Shows the model as what is ticked now says, and the button that shows everything again.
 function renewVisibility(): void {
     void viewer.renewVisibility()
-    showAllButton.hidden = !viewer.visibility.any
-    visibilityButton.classList.toggle('has-hidden', viewer.visibility.any)
+    showVisibilityState()
     // An element that has just been hidden is no longer the one touched.
     details.closeIfHidden(() => viewer.unpick())
+}
+
+// Shows the model as see-through and as tinted as what is set now says.
+function renewAppearance(): void {
+    viewer.renewAppearance()
+    showVisibilityState()
+}
+
+// Shows the buttons that undo what is hidden and what is tinted, and the dot that says there is some.
+function showVisibilityState(): void {
+    const { any, hasAppearances } = viewer.visibility
+    showAllButton.hidden = !any
+    clearLooksButton.hidden = !hasAppearances
+    visibilityButton.classList.toggle('has-hidden', any || hasAppearances)
 }
 
 // Fills the window of what is visible, when it is open.
@@ -288,7 +314,7 @@ function offerLevels(levels: Level[]): void {
     )
     levelSelect.value = sorted.some((level) => level.name === chosen) ? chosen : ''
     const level = levels.find((candidate) => candidate.name === levelSelect.value)
-    viewer.cutAt(level ? level.elevation + cutHeight : undefined)
+    viewer.cutAt(level && level.elevation + cutHeight, level?.elevation ?? groundOf(levels))
 }
 
 // Puts a new text in the editor, as when a file or the example is opened, and frames it.
@@ -342,6 +368,21 @@ function showText(isShown: boolean): void {
 function showSensitivity(isShown: boolean): void {
     sensitivityRange.hidden = !isShown
     sensitivityButton.setAttribute('aria-pressed', String(isShown))
+}
+
+// Draws the models in another mode, and says so while the lines of a large one are worked out.
+async function setDisplayMode(mode: DisplayMode): Promise<void> {
+    const wait = window.setTimeout(() => show(text.visibility.drawing), 300)
+    try {
+        await viewer.setDisplayMode(mode)
+    } catch (error) {
+        show(text.failed(error instanceof Error ? error.message : String(error)), true)
+    } finally {
+        window.clearTimeout(wait)
+    }
+    if (status.textContent === text.visibility.drawing) {
+        show('')
+    }
 }
 
 /** The shortest and the longest range of the cut, in metres. */
@@ -421,6 +462,42 @@ showAllButton.addEventListener('click', () => {
     renewVisibility()
     fillVisibility()
 })
+clearLooksButton.addEventListener('click', () => {
+    viewer.visibility.clearAppearances()
+    renewAppearance()
+    fillVisibility()
+})
+// The mode is kept on the device.
+const modeKey = 'ordito.display'
+for (const mode of displayModes) {
+    const choice = document.createElement('input')
+    choice.type = 'radio'
+    choice.name = 'display-mode'
+    choice.checked = mode === (localStorage.getItem(modeKey) ?? 'materials')
+    choice.addEventListener('change', () => {
+        localStorage.setItem(modeKey, mode)
+        void setDisplayMode(mode)
+    })
+    const label = document.createElement('label')
+    label.append(choice, text.visibility.modes[mode])
+    modeGroup.append(label)
+    if (choice.checked) {
+        void setDisplayMode(mode)
+    }
+}
+// The grid lines and the levels are drawn until the person unticks them; the choice is kept too.
+for (const reference of ['grids', 'levels'] as const) {
+    const input = element<HTMLInputElement>(`show-${reference}`)
+    const key = `ordito.show.${reference}`
+    element(`show-${reference}-label`).textContent = text.visibility.references[reference]
+    input.checked = localStorage.getItem(key) !== 'false'
+    viewer.references[reference] = input.checked
+    input.addEventListener('change', () => {
+        viewer.references[reference] = input.checked
+        localStorage.setItem(key, String(input.checked))
+        renewAppearance()
+    })
+}
 visibilityButton.addEventListener('click', () => {
     viewer.unpick()
     showSensitivity(false)

@@ -1,5 +1,5 @@
-// Visibility.ts - what is hidden in the 3D view of a project: by the kind of the elements, their
-// level, their type, the role of their layers, or one by one
+// Visibility.ts - what is hidden, see-through or tinted in the 3D view of a project: by the kind of the
+// elements, their level, their type, the role of their layers, or one by one
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import type * as THREE from 'three'
@@ -12,8 +12,19 @@ export type ItemKind = 'wall' | 'door' | 'window' | 'roof' | ObjectKind
 /** What the elements are told apart by: a value of each that is unticked is hidden. */
 export type Facet = 'kind' | 'level' | 'role' | 'type' | 'element' | 'layer'
 
+/** How something appears; what is left out stays as the project says. */
+export interface Appearance {
+    /** How solid it is, from 0 to 1. */
+    opacity?: number
+    /** The colour of its surfaces. */
+    tint?: number
+}
+
+/** The facets that say how an element appears, the most precise first: it has the last word. */
+const byPrecision: Facet[] = ['layer', 'element', 'role', 'type', 'level', 'kind']
+
 /**
- * What is hidden. It is kept by names, and not by the 3D objects, which are made again at each
+ * What is hidden, and how what is shown appears. It is kept by names, and not by the 3D objects, which are made again at each
  * change of the text.
  */
 export class Visibility {
@@ -24,6 +35,75 @@ export class Visibility {
         type: new Set(),
         element: new Set(),
         layer: new Set(),
+    }
+    private readonly appearances: Record<Facet, Map<string, Appearance>> = {
+        kind: new Map(),
+        level: new Map(),
+        role: new Map(),
+        type: new Map(),
+        element: new Map(),
+        layer: new Map(),
+    }
+
+    /** Whether anything is see-through or tinted. */
+    get hasAppearances(): boolean {
+        return Object.values(this.appearances).some((values) => values.size > 0)
+    }
+
+    /** Gives everything its own look again; `apply` then shows it in the model. */
+    clearAppearances(): void {
+        Object.values(this.appearances).forEach((values) => values.clear())
+    }
+
+    /**
+     * How a value was made to appear; empty when it was not.
+     *
+     * @param facet - What the elements are told apart by.
+     * @param value - The value: a kind, the name of a level...
+     */
+    appearance(facet: Facet, value: string): Appearance {
+        return this.appearances[facet].get(value) ?? {}
+    }
+
+    /**
+     * Makes a value see-through or tinted.
+     *
+     * @param facet - What the elements are told apart by.
+     * @param value - The value: a kind, the name of a level...
+     * @param appearance - How it appears from now on; empty for its own look.
+     */
+    setAppearance(facet: Facet, value: string, appearance: Appearance): void {
+        if (appearance.opacity === undefined && appearance.tint === undefined) {
+            this.appearances[facet].delete(value)
+        } else {
+            this.appearances[facet].set(value, appearance)
+        }
+    }
+
+    /**
+     * How an element, or one of its layers, appears: its opacity and its tint each come from the
+     * most precise facet that gives one.
+     *
+     * @param item - The element.
+     * @param layer - Its layer, or undefined for a part that has none.
+     */
+    appearanceOf(item: Item, layer: Layer | undefined): Appearance {
+        const values: Record<Facet, string | undefined> = {
+            kind: kindOf(item),
+            level: levelOf(item),
+            type: typeOf(item),
+            element: nameOf(item),
+            role: layer?.role,
+            layer: layer && layerKey(item, layer),
+        }
+        const found: Appearance = {}
+        for (const facet of byPrecision) {
+            const value = values[facet]
+            const { opacity, tint } = value === undefined ? {} : this.appearance(facet, value)
+            found.opacity ??= opacity
+            found.tint ??= tint
+        }
+        return found
     }
 
     /** Whether anything is hidden. */
@@ -69,13 +149,13 @@ export class Visibility {
     /**
      * Shows a model without what is hidden.
      *
-     * What the layers of a wall enclose is drawn only when one of them is hidden or the model is
-     * cut: its edges would show through the thin layers from afar, and it would be drawn for nothing.
+     * What the layers of a wall enclose is drawn only when one of them is hidden or see-through, or
+     * when the whole model is open: its edges would show through the thin layers from afar, and it would be drawn for nothing.
      *
      * @param model - The model of a text.
-     * @param isCut - Whether anything cuts it.
+     * @param isAllOpen - Whether one sees into every wall: something cuts them, or only lines are drawn.
      */
-    apply(model: THREE.Object3D, isCut: boolean): void {
+    apply(model: THREE.Object3D, isAllOpen: boolean): void {
         model.traverse((object) => {
             const item = object.userData.item as Item | undefined
             if (!item) {
@@ -90,7 +170,10 @@ export class Visibility {
             const isShown = (layer: Layer): boolean =>
                 !this.has('role', layer.role) && !this.has('layer', layerKey(item, layer))
             const parts = object.children.filter((part) => part.userData.layer)
-            const isOpen = isCut || parts.some((part) => !isShown(part.userData.layer as Layer))
+            const isSolid = (layer: Layer): boolean => (this.appearanceOf(item, layer).opacity ?? 1) === 1
+            const isOpen =
+                isAllOpen ||
+                parts.some(({ userData }) => !isShown(userData.layer as Layer) || !isSolid(userData.layer as Layer))
             for (const part of parts) {
                 part.visible = isShown(part.userData.layer as Layer) && (isOpen || !part.userData.isEnclosed)
             }
