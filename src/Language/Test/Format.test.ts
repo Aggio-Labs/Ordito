@@ -17,7 +17,18 @@ const grammar = await Language.load(new URL('public/tree-sitter-vbm.wasm', root)
 parser.setLanguage(grammar)
 
 const guid = '2Tgm86dQDbijTx4Hb9xMwh'
-const examples = ['SmallHouse', 'WoodHouse', 'Fallingwater']
+const examples = [
+    'SmallHouse',
+    'WoodHouse',
+    'Fallingwater',
+    'Bungalow',
+    'Triplex',
+    'RowHouses',
+    'School',
+    'CondoTower',
+    'TimberOffice',
+    'Factory',
+]
 
 /** The text of an example. */
 const example = (name: string): Promise<string> =>

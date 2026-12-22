@@ -21,10 +21,11 @@ au rdc
 > les matériaux, les types, les murs avec leurs ouvertures, les toits à deux
 > versants, les dalles, les vitrages, les escaliers, le mobilier, le site, les
 > jonctions, et les tuyaux, conduits et câbles. La grammaire est dans
-> [Grammar](Grammar), et trois maisons, dans les deux langues, dans
+> [Grammar](Grammar), et dix projets, dans les deux langues, dans
 > [Examples](Examples) : une petite maison, une maison à ossature de bois
-> détaillée de ses semelles à ses circuits électriques, et la Maison sur la
-> cascade de Frank Lloyd Wright. Ordito lit le texte, le vérifie, l'affiche en
+> détaillée de ses semelles à ses circuits électriques, la Maison sur la
+> cascade de Frank Lloyd Wright, et sept bâtiments inventés, de la maison de
+> plain-pied à l'usine. Ordito lit le texte, le vérifie, l'affiche en
 > 3D à mesure qu'il est écrit, le met en forme et le traduit (`src/Language`),
 > et l'exporte en IFC (`src/Ifc`).
 

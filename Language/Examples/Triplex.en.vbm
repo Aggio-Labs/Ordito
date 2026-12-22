@@ -1,0 +1,776 @@
+# Montreal triplex, in Voice Building Modeling, English version.
+# Triplex.fr.vbm is the same project in French: each line has its twin there.
+# A made-up triplex, as one sees in Montreal: three flats one over the other, balconies and outside stairs.
+# The east wall is shared with the neighbour. The street is to the south, the lane to the north. The axes follow the framing.
+# This is not a construction drawing: an architect and an engineer must check all of it.
+
+project (Montreal triplex), in English; 2PM5FXyiRjrIUaselvJ$5I
+    building (Triplex); 2JT95VNLd7mEg7_H6qK0BZ
+
+grids
+    A at x 0
+    B at x 4300
+    C at x 5500
+    D at x 7600
+    1 at y 0
+    2 at y 3600
+    3 at y 8000
+    4 at y 9000
+    5 at y 12800
+
+levels
+    vide (Crawl space) at -1800; 1aEUN5yyU86QjDMEdHFb17
+    rdc (First flat) at 0; 1nzF5ZSeYnSSukHcv_ql_A
+    etage2 (Second flat) at 3000; 2fM7TJ2swQaIrDzal4QllM
+    etage3 (Third flat) at 6000; 3d30B82hApeKfzSAymkOgD
+    toiture (Roof) at 9000; 014qycDAuhD1vuOvkG4EqS
+
+materials
+    beton (Concrete) look concrete, colour light grey
+    acier (Painted steel) look metal, colour 4A4F55
+    inox (Stainless steel) look metal, colour C4C8CB
+    garniture (Wood painted white) look plain, colour F4F3EF
+    epinette (Spruce-pine-fir) look wood, colour E3C08A
+    gypse (Painted gypsum board) look plain, colour F1EEE6
+    chene (Oak) look wood, colour C79A63
+    noyer-fonce (Walnut) look wood, colour 6E4A33
+    carreau (Ceramic tiles) look paving, colour light grey
+    laine (Mineral wool) look fabric, colour EAA9B4
+    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    caillou (Compacted clean stone) look gravel, colour grey
+    gazon (Topsoil and grass) look grass, colour green
+    asphalte (Asphalt) look gravel, colour 45474A
+    pave (Concrete pavers) look paving, colour B7B2A8
+    vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
+    email (Enamelled porcelain) look plain, colour FAFAF8
+    etoffe (Grey fabric) look fabric, colour 8C8F94
+    comptoir-pierre (Quartz) look stone, colour E8E6E0
+    brique (Red clay brick) look stone, colour A9614A
+    noir-air (Air space) look plain, colour 55524E
+    bloc (Concrete block) look concrete, colour A7A39A
+    corniche (Painted wood and sheet metal) look plain, colour 2F4A43
+    planche (Painted treated wood) look wood, colour 9A8F80
+    membrane-toit (White membrane) look plain, colour E4E4E0
+
+# The walls, the floors and the roof.
+
+type wall MB (Brick wall)
+    layers, from the outside in
+        90 cladding (Clay brick) of brique
+        25 sheathing (Drained air space) of noir-air
+        1 membrane (Air and weather barrier)
+        38 insulation (Rigid mineral wool) of laine
+        11 sheathing (OSB panel)
+        140 structure (Studs 38x140) of epinette, studs 38 every 400
+            between the studs, insulation (Mineral wool, RSI 3.87) of laine
+        1 membrane (Polyethylene 0.15 mm)
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: exterior, load-bearing, thermal transmittance 0.22 W/m²K
+
+type wall MBR (Brick wall, over the floor edge)
+    layers, from the outside in
+        90 cladding (Clay brick) of brique
+        25 sheathing (Drained air space) of noir-air
+        1 membrane (Air and weather barrier)
+        38 insulation (Rigid mineral wool) of laine
+        11 sheathing (OSB panel)
+    properties: exterior
+
+type wall MM (Shared fire wall)
+    layers, from the outside in
+        190 structure (Concrete block) of bloc
+        25 insulation (Mineral wool) of laine
+        89 structure (Studs 38x89) of epinette, studs 38 every 400
+            between the studs, insulation (Acoustic wool) of laine
+        16 finish (Gypsum board 15.9 mm, type X) of gypse
+    properties: interior, load-bearing, fire rating 120 min
+
+type wall MF (Foundation wall)
+    layers, from the outside in
+        365 structure (Concrete, 25 MPa) of beton
+        51 insulation (Extruded polystyrene) of xps
+    properties: exterior, load-bearing
+
+type wall C1 (Partition 38x89)
+    layers, from the outside in
+        13 finish (Gypsum board 12.7 mm) of gypse
+        89 structure (Studs 38x89) of epinette, studs 38 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: interior
+
+type wall C2 (Bearing wall 38x89)
+    layers, from the outside in
+        13 finish (Gypsum board 12.7 mm) of gypse
+        89 structure (Studs 38x89) of epinette, studs 38 every 300
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: interior, load-bearing
+
+type slab PS (Floor on joists)
+    layers, from the top down
+        16 sheathing (Plywood, glued and screwed)
+        235 structure (Joists 38x235) of epinette, joists 38 every 400
+            between the joists, insulation (Acoustic wool) of laine
+
+type slab FE (Oak floor)
+    layers, from the top down
+        19 finish (Oak strips) of chene
+
+type slab FC (Ceramic floor)
+    layers, from the top down
+        10 finish (Tiles and grout) of carreau
+        9 sheathing (Backer board)
+
+type slab PF (Ceiling)
+    layers, from the top down
+        19 sheathing (Resilient bars) of acier, furring 64 every 400
+        16 finish (Gypsum board 15.9 mm, type X) of gypse
+        16 finish (Gypsum board 15.9 mm, type X) of gypse
+
+type slab BP (Strip of clean stone)
+    geometry: thickness 200
+    material: caillou
+
+type slab PV (Pavers)
+    geometry: thickness 160
+    material: pave
+
+type footing SE (Strip footing)
+    geometry: 600 x 250
+    material: beton
+
+type slab DV (Crawl space slab)
+    layers, from the top down
+        75 structure (Concrete) of beton
+        1 membrane (Polyethylene 0.15 mm)
+        100 sheathing (Clean stone) of caillou
+
+type slab TT (Flat roof)
+    layers, from the top down
+        6 membrane (White modified bitumen membrane) of membrane-toit
+        100 insulation (Tapered polyisocyanurate) of laine
+        16 sheathing (Plywood)
+        235 structure (Joists 38x235) of epinette, joists 38 every 400
+            between the joists, insulation (Mineral wool) of laine
+
+type slab BL (Balcony)
+    layers, from the top down
+        32 cladding (Boards 32x140) of planche
+        140 structure (Treated joists 38x140) of planche, joists 38 every 400
+
+type plate SR (Rim joist 38x235)
+    geometry: 38 x 235
+    material: epinette
+
+type plate CO (Parapet coping)
+    geometry: 230 x 30
+    material: corniche
+
+type parapet CN (Cornice)
+    geometry: 280 x 620
+    material: corniche
+
+type beam PL (Beam 3 LVL 45x235)
+    geometry: 134 x 235
+    material: epinette
+
+type column PM (Steel post of the balconies)
+    geometry: 90 x 90
+    material: acier
+
+type column PT (Adjustable steel post)
+    geometry: round 89
+    material: acier
+
+type glazing GC (Steel and glass guard)
+    geometry: module 130 x 1070, frame 16
+    material: acier and vitre
+
+type stair EX (Outside steel stair)
+    geometry: width 900, thickness 40, stringers 12
+    material: planche and acier
+
+type door P1 (Glazed entrance door)
+    geometry: 914 x 2083, divided in 1 x 2, frame 110, lining 30, lintel 235, doubled studs
+    material: corniche and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type door P2 (Balcony door)
+    geometry: 1524 x 2083, divided in 2 x 1, frame 70, lining 30, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type door P3 (Inside door)
+    geometry: 762 x 2032, lining 19
+    material: garniture
+    properties: interior
+
+type door P4 (Bathroom door)
+    geometry: 711 x 2032, lining 19
+    material: garniture
+    properties: interior
+
+type window F1 (Living room window)
+    geometry: 1900 x 1600, sill 600, divided in 3 x 1, frame 60, lining 19, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F2 (Sash window)
+    geometry: 900 x 1500, sill 700, divided in 1 x 2, frame 60, lining 19, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F3 (Bedroom window)
+    geometry: 1300 x 1400, sill 800, divided in 2 x 1, frame 60, lining 19, lintel 235, doubled studs
+    material: garniture and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+# The furniture and the devices.
+
+type furniture LD (Double bed)
+    geometry: shape bed, 1600 x 2050 x 520
+    material: chene and etoffe
+
+type furniture LS (Single bed)
+    geometry: shape bed, 1000 x 2000 x 500
+    material: chene and etoffe
+
+type furniture GR (Wardrobe)
+    geometry: shape cabinet, 1800 x 600 x 2100
+    material: garniture
+
+type furniture CV (Night table)
+    geometry: shape box, 420 x 380 x 480
+    material: chene
+
+type furniture CA (Sofa)
+    geometry: shape bench, 2200 x 900 x 750
+    material: chene and etoffe
+
+type furniture FA (Armchair)
+    geometry: shape armchair, 800 x 820 x 780
+    material: chene and etoffe
+
+type furniture TB (Low table)
+    geometry: shape table, 1100 x 600 x 380
+    material: noyer-fonce
+
+type furniture TP (Rug)
+    geometry: shape rug, 2800 x 2000 x 12
+    material: etoffe and etoffe
+
+type furniture TM (Dining table)
+    geometry: shape table, 1800 x 900 x 740
+    material: noyer-fonce
+
+type furniture CH (Chair)
+    geometry: shape chair, 450 x 480 x 850
+    material: noyer-fonce and etoffe
+
+type furniture CC (Kitchen counter)
+    geometry: shape counter, 2400 x 640 x 910
+    material: garniture and comptoir-pierre
+
+type furniture AC (Wall cabinets)
+    geometry: shape cabinet, 2400 x 350 x 750
+    material: garniture
+
+type furniture RF (Refrigerator)
+    geometry: shape box, 800 x 700 x 1780
+    material: inox
+
+type furniture CU (Range)
+    geometry: shape box, 760 x 660 x 920
+    material: inox
+
+type furniture BA (Bathtub)
+    geometry: shape bathtub, 1520 x 760 x 520
+    material: email
+
+type furniture WC (Toilet)
+    geometry: shape toilet, 380 x 680 x 760
+    material: email
+
+type furniture LV (Washbasin)
+    geometry: shape sink, 600 x 470 x 860
+    material: email
+
+type furniture LG (Washer and dryer)
+    geometry: shape box, 1380 x 720 x 950
+    material: email
+
+type furniture BU (Desk)
+    geometry: shape desk, 1400 x 650 x 740
+    material: chene
+
+type furniture ET (Bookcase)
+    geometry: shape shelf, 1200 x 300 x 1900
+    material: chene
+
+type device CE (Water heater 180 L)
+    geometry: shape cylinder, 530 x 530 x 1500
+    material: email
+
+on vide
+    # The foundation, under the frost, and its slab.
+    footing SE-1 of SE, along A/1 offset 20 east 20 north, D/1 offset 185 west 20 north,
+            D/5 offset 185 west 20 south,
+            A/5 offset 20 east 20 south and A/1 offset 20 east 20 north, centred on the axis,
+            base -450; 1aA4IfdvbKujJM3wYgFfv7
+    wall MF-S of MF, from A/1 offset 165 west 165 south to D/1 offset 165 south, exterior face on the axis, height 1749, base -200; 1qjXbBbX_1u5n336vd1cC8
+    wall MF-E of MF, from D/1 offset 165 south to D/5 offset 165 north, exterior face on the axis, height 1749, base -200; 0xvCUxGrbmBJKgFPQXEc5A
+    wall MF-N of MF, from D/5 offset 165 north to A/5 offset 165 west 165 north, exterior face on the axis, height 1749, base -200; 3Smi_YW1fHcylii2qfp8_Q
+    wall MF-O of MF, from A/5 offset 165 west 165 north to A/1 offset 165 west 165 south, exterior face on the axis, height 1749, base -200; 17TE2TGT78acT7_cQlD2RK
+    slab DV-1 of DV, outline A/1 offset 255 east 255 north, D/1 offset 420 west 255 north,
+            D/5 offset 420 west 255 south and A/5 offset 255 east 255 south,
+            top at 0; 3TybcaEFS4XyTSxmukn4rM
+    mass SI-1 of beton, outline B/1 offset 350 west 1150 north, B/1 offset 350 east 1150 north,
+            B/2 offset 350 east 1750 south and B/2 offset 350 west 1750 south, height 250,
+            base -425; 1dcoBNHBpzssIP9db$gbF1
+    column PT-1 of PT, at B/1 offset 1500 north, height 1314; 28X1Z$LqVXHK5WK76GlbWe
+    mass SI-2 of beton, outline B/2 offset 350 west 550 north, B/2 offset 350 east 550 north,
+            B/2 offset 350 east 1250 north and B/2 offset 350 west 1250 north, height 250,
+            base -425; 1NDawW4QGefyD6Gavg_uX2
+    column PT-2 of PT, at B/2 offset 900 north, height 1314; 3$40FLqKE$S_AoEgESVnzH
+    mass SI-3 of beton, outline B/3 offset 350 west 1050 south, B/3 offset 350 east 1050 south,
+            B/3 offset 350 east 350 south and B/3 offset 350 west 350 south, height 250,
+            base -425; 3C1_Hrz75O1pvKXTApINQO
+    column PT-3 of PT, at B/3 offset 700 south, height 1314; 2AN8ZDC9Q$MLQNawFq6Cdc
+    mass SI-4 of beton, outline B/4 offset 350 west 750 north, B/4 offset 350 east 750 north,
+            B/4 offset 350 east 1450 north and B/4 offset 350 west 1450 north, height 250,
+            base -425; 1ZkvrHv0pqyjsvZJnkTgF3
+    column PT-4 of PT, at B/4 offset 1100 north, height 1314; 14nzgBSe7W0Jdcmfcdmgh_
+    beam PL-V of PL, from B/1 offset 260 north to B/5 offset 260 south,
+            top at 1549; 3l6N7kF1cb_E7yS4Lfgqej
+
+on rdc
+    # The floor and the walls.
+    slab PS-1 of PS, outline A/1 offset 38 east 38 north, D/1 offset 190 west 38 north,
+            D/5 offset 190 west 38 south and A/5 offset 38 east 38 south, top at 0,
+            joists from A to D; 3FNlf0q65U5gvxsLhJVsDs
+    plate SR-1 of SR, along D/1 offset 190 west, A/1, A/5 and D/5 offset 190 west,
+            interior face on the axis, base -251; 3P7ql$_DznrBmGxhgvALrR
+    wall M1-S of MB, from A/1 to D/1, structure on the axis, height 2749; 0q2C7pLX$o66EW5IGSI7er
+        window F-1 of F1, centred at 2150; 2QZ7_n0moE30dQdWb0r_hz
+        window F-2 of F2, centred at 5300; 0gcEz8j8jqUafAnIyHfLrc
+        door P-1 of P1, centred at 6850; 28nm5fN6qonXSXUGGKch8y
+    wall M1-E of MM, from D/1 to D/5, structure on the axis, height 3000; 1EJgOEkVKWEi08D8Ec3axp
+    wall M1-N of MB, from D/5 to A/5, structure on the axis, height 2749; 3_VqPl97cNiQlNwOgeZVDo
+        window F-3 of F3, centred at 1600; 1uLahsPuoxM8wbWOCXGuAw
+        door P-2 of P2, centred at 4700; 15F_NvBlCswyWJngwqVtdR
+        window F-4 of F2, centred at 6450; 31gQljVyv35fAhhP0S_hLY
+    wall M1-O of MB, from A/5 to A/1, structure on the axis, height 2749; 3VpnNWIHZHzMYfToO9DmZg
+        window F-5 of F3, centred at 6700; 233_wEapuYQxYdbmvgasbl
+        window F-6 of F2, centred at 10200; 0wJNfAbrUOemCh7Q6zONfI
+    wall R1-S of MBR, from A/1 to D/1, interior face on the axis, height 251, base 2749; 0o4cDpXA$dRFpPBmfxW$G9
+    wall R1-N of MBR, from D/5 to A/5, interior face on the axis, height 251, base 2749; 2emcsKIjy1mhvRKE6Irljq
+    wall R1-O of MBR, from A/5 to A/1, interior face on the axis, height 251, base 2749; 1WWuqG9ImOpN3J3JgWB0ST
+    wall R0-S of MBR, from A/1 to D/1, interior face on the axis, height 251, base -251; 3N4xg_hVJ$$P0k12iWH09V
+    wall R0-N of MBR, from D/5 to A/5, interior face on the axis, height 251, base -251; 3wkqci91uQG31RNNw$qbzk
+    wall R0-O of MBR, from A/5 to A/1, interior face on the axis, height 251, base -251; 3lLEaI9Kf5rga2ewcrkash
+    beam PL-1 of PL, from B/1 offset 155 north to B/2 offset 900 north,
+            top at 2749; 2AbxYd2Cw4SiqSJz8RxGiG
+    slab FE-1 of FE, outline A/1 offset 155 east 155 north, D/1 offset 320 west 155 north,
+            D/2 offset 320 west 60 south, C/2 offset 60 west 60 south, C/4 offset 60 west 60 north,
+            D/4 offset 320 west 60 north,
+            D/5 offset 320 west 155 south and A/5 offset 155 east 155 south,
+            top at 19; 3eoT2T0jfHkKKfqyhpXOSe
+    slab FC-1 of FC, outline C/2 offset 60 west 60 south, D/2 offset 320 west 60 south,
+            D/4 offset 320 west 60 north and C/4 offset 60 west 60 north,
+            top at 19; 2HEZtGHjIDL4ldC0oaYjNn
+    slab PF-1 of PF, outline A/1 offset 155 east 155 north, D/1 offset 320 west 155 north,
+            D/5 offset 320 west 155 south and A/5 offset 155 east 155 south, top at 2749,
+            furring from 1 to 5; 1xQzLu4DgEQolMUHkKNANi
+    # The rooms: the living room and the entrance, the bedrooms, the bathroom, the kitchen on the lane.
+    wall C1-1 of C2, from B/2 offset 900 north to B/5 offset 155 south, centred on the axis, height 2749; 1OrYcuRyXjP6neqi88Ml5d
+        door P-3 of P3, centred at 2900; 1bzAzIiwg1A_i6vADXp6$a
+        door P-4 of P3, centred at 4000; 1FRaHKd$8Yyh$EKrjED6sF
+    wall C1-2 of C1, from A/2 offset 155 east 900 north to B/2 offset 60 west 900 north, centred on the axis, height 2749; 2Mlhep7myzxRRG7rgUf8$A
+    wall C1-3 of C1, from A/3 offset 155 east to B/3 offset 60 west, centred on the axis, height 2749; 0q3cxzPVNEns2BYeUXQMxb
+    wall C1-4 of C1, from C/2 to C/4, centred on the axis, height 2749; 2zlHvtbCpXcjDvR7AhZhby
+        door P-5 of P4, centred at 800; 1XTOjlYCsGMWgIwqepU4IN
+        door P-6 of P3, centred at 4000; 0FXRR$r$KuOemaSzf7nUt2
+    wall C1-5 of C1, from C/2 offset 60 west to D/2 offset 320 west, centred on the axis, height 2749; 1lxTngRUjJH0J0b6s7W3em
+    wall C1-6 of C1, from C/3 offset 60 east 1700 south to D/3 offset 320 west 1700 south, centred on the axis, height 2749; 37_Nz7PZH0F_Lsh7M43TmZ
+    wall C1-7 of C1, from B/4 offset 60 east to D/4 offset 320 west, centred on the axis, height 2749; 0gL_IdY4tB4m_dlAjZEnKv
+        door P-7 of P3, centred at 540; 0NlAILr5uIuWquVFXo0wYg
+    furniture TP-1 of TP, at A/2 offset 2100 east 1300 south, base 19; 1ZtpAS4Pha_vUg5hndQBKC
+    furniture CA-1 of CA, at A/2 offset 650 east 1300 south, base 19,
+            turned 90; 0ij3yzx119PeR7G5_o4Ois
+    furniture TB-1 of TB, at A/2 offset 2100 east 1300 south, base 19,
+            turned 90; 2iOqpl4ZwoR5wqQ5QxA3p$
+    furniture FA-1 of FA, at B/1 offset 800 west 1300 north, base 19,
+            turned 270; 3vBi0JBL7uL3P1O6lyZ1BA
+    furniture ET-1 of ET, at A/2 offset 1200 east 690 north, base 19; 1Ir2HErfpOgE4x9zd7FTeE
+    furniture BU-1 of BU, at C/2 offset 700 east 420 south, base 19; 0CfTpm5keRpwMj6Newd5O8
+    furniture CH-1 of CH, at C/2 offset 700 east 900 south, base 19,
+            turned 180; 2iDe5R4bGio9ojrqqSprg6
+    furniture LD-1 of LD, at A/3 offset 1200 east 1750 south, base 19,
+            turned 90; 2ora4sZFqrQ9QHKsWfxh7W
+    furniture CV-1 of CV, at A/2 offset 370 east 1600 north, base 19,
+            turned 90; 3Sua5VWi9onvSgGZkZpZ4N
+    furniture CV-2 of CV, at A/3 offset 370 east 700 south, base 19,
+            turned 90; 1$bTcADtRF32HQ_Nr$F9zU
+    furniture GR-1 of GR, at B/2 offset 1300 west 1270 north, base 19,
+            turned 180; 1XFScC2rBmELcxuBGJVk1h
+    furniture BA-1 of BA, at C/3 offset 920 east 2150 south, base 19; 2OVlFIu_xeyvEHsQJDr01e
+    furniture WC-1 of WC, at D/2 offset 670 west 1350 north, base 19,
+            turned 270; 2XOfx2kn4Lm7gtmU_K1WdE
+    furniture LV-1 of LV, at D/2 offset 560 west 550 north, base 19,
+            turned 270; 2_VgXdlsJWirLg8nL2KJo8
+    furniture LG-1 of LG, at C/4 offset 920 east 440 south, base 19; 2r3Knt4St1dXmhl2MXIEwE
+    device CE-1 of CE, at D/3 offset 650 west 1300 south, base 19; 2jmUH_q9af8HCOqLU2Oryt
+    furniture LS-1 of LS, at C/4 offset 800 east 1100 north, base 19,
+            turned 180; 2oYtWZiBXj5_Wg4m1irN43
+    furniture GR-2 of GR, at B/5 offset 380 east 1600 south, base 19,
+            turned 90; 0hwOQV51PINIlTkl_nPt$8
+    furniture RF-1 of RF, at A/4 offset 535 east 350 south, base 19,
+            turned 90; 3POxI8ZzIHM0BPbJCtaeSO
+    furniture CC-1 of CC, at A/4 offset 495 east 1250 north, base 19,
+            turned 90; 2NpBx5caQpfQjmUdYBp4HJ
+    furniture CU-1 of CU, at A/5 offset 505 east 960 south, base 19,
+            turned 90; 35c9L_pXKzLpRkEETRsg05
+    furniture AC-1 of AC, at A/4 offset 350 east 1250 north, base 1469,
+            turned 90; 1TFpPPaWeIyof$5l5TgYSG
+    furniture TM-1 of TM, at B/4 offset 1800 west 1500 north, base 19,
+            turned 90; 2m0ZegOjkPrYywQgPpSBHY
+    furniture CH-2 of CH, at A/4 offset 1880 east 1050 north, base 19,
+            turned 90; 3Q2D7b_fJZ_qKEovh9l_9p
+    furniture CH-3 of CH, at B/4 offset 1180 west 1050 north, base 19,
+            turned 270; 3ZPzwp3Q5vt$_S3QbFjU8z
+    furniture CH-4 of CH, at A/5 offset 1880 east 1850 south, base 19,
+            turned 90; 24T2tLwjCYUV1_UB0sRX9s
+    furniture CH-5 of CH, at B/5 offset 1180 west 1850 south, base 19,
+            turned 270; 3vjOfhrE0fnJZlWcTXQ0Wr
+    # The balconies and the stairs, on the street then on the lane.
+    slab BL-A1 of BL, outline C/1 offset 400 east 1500 south, D/1 offset 1500 south,
+            D/1 offset 170 south and C/1 offset 400 east 170 south, top at -60,
+            joists from 1 to 5; 1It$d4zUSa6r3bFm6dZWRp
+    stair ES-PA1 of EX, from D/1 offset 750 west 2700 south to D/1 offset 750 west 1500 south,
+            height 840, 5 steps, base -900; 3MISZ4TQWZ3plU$v0cMrXQ
+    glazing GC-A1 of GC, along C/1 offset 860 east 1460 south,
+            C/1 offset 440 east 1460 south and C/1 offset 440 east 170 south, centred on the axis,
+            height 1070, base -60; 3UK5jCiwWQ2mjeYLbL_aKu
+    glazing GC-A1b of GC, along D/1 offset 40 west 1460 south and D/1 offset 40 west 170 south,
+            centred on the axis, height 1070, base -60; 0hI9htSsO3KgKRYAZxta_o
+    stair ES-A1 of EX, from A/1 offset 700 east 2150 south to C/1 offset 700 east 2150 south,
+            height 3840, 21 steps, base -900; 0B_RDFeJmk$RnC0LjpGzEE
+    slab BL-R1 of BL, outline D/5 offset 1500 north, A/5 offset 1500 north,
+            A/5 offset 170 north and D/5 offset 170 north, top at -60,
+            joists from 1 to 5; 1nTfB8QIHg96XUPmK3nOFh
+    stair ES-PR1 of EX, from A/5 offset 750 east 2700 north to A/5 offset 750 east 1500 north,
+            height 840, 5 steps, base -900; 1Tmm2L32bC0huxFa$pjVJv
+    glazing GC-R1 of GC, along A/5 offset 40 east 170 north and A/5 offset 40 east 1460 north,
+            centred on the axis, height 1070, base -60; 29nZqAL0Ksvtsr3qgyiOgZ
+    glazing GC-R1b of GC, along A/5 offset 1250 east 1460 north,
+            D/5 offset 40 west 1460 north and D/5 offset 40 west 170 north, centred on the axis,
+            height 1070, base -60; 1NqogBq$33Uy8jYO6rPgCV
+    stair ES-R1 of EX, from D/5 offset 700 west 2150 north to A/5 offset 1400 east 2150 north,
+            height 3840, 21 steps, base -900; 3dBKnHtGoAfrl3LWsCexmr
+    # The grounds.
+    terrain TER of gazon, outline A/1 offset 4000 west 7500 south, D/1 offset 7500 south,
+            D/5 offset 7200 north, A/5 offset 4000 west 7200 north, A/1 offset 4000 west 7500 south,
+            A/1 offset 45 west 45 south, A/5 offset 45 west 45 north, D/5 offset 120 west 45 north,
+            D/1 offset 120 west 45 south and A/1 offset 45 west 45 south; 1saxaXnjCCUFfF3CoO3JnX
+        contour at -960, through A/1 offset 4000 west 7500 south, D/1 offset 7500 south,
+                D/5 offset 7200 north,
+                A/5 offset 4000 west 7200 north and A/1 offset 4000 west 7500 south
+    slab BP-1 of BP, outline A/1 offset 665 west 665 south, D/1 offset 500 east 665 south,
+            D/5 offset 500 east 665 north and A/5 offset 665 west 665 north,
+            top at -880; 1C$MwFSEaa2uiE0H5unYJ1
+        void BP-1-T1, outline A/1 offset 170 west 170 south, D/1 offset 5 east 170 south,
+                D/5 offset 5 east 170 north and A/5 offset 170 west 170 north; 1tJNc$gBJz77UpSL9Zrmog
+    slab PV-1 of PV, outline C/1 offset 600 east 7500 south, D/1 offset 50 west 7500 south,
+            D/1 offset 50 west 2600 south and C/1 offset 600 east 2600 south,
+            top at -835; 3RlVWiFl_xAvsJj1bCuTNU
+    slab PV-2 of PV, outline A/5 offset 300 west 2600 north, A/5 offset 1500 east 2600 north,
+            A/5 offset 1500 east 7200 north and A/5 offset 300 west 7200 north,
+            top at -835; 1EmcPn0OeCRG9FAJiYvnpA
+    slab PV-3 of PV, outline A/1 offset 200 west 2700 south, A/1 offset 1200 east 2700 south,
+            A/1 offset 1200 east 1500 south and A/1 offset 200 west 1500 south,
+            top at -835; 1eLBAUCkP$sPK9TDls34Fx
+    tree AR-1, broadleaf, at A/1 offset 2300 west 5600 south, height 4.5 m; 2ukKpJUs_QfALAqh7ZlLA5
+    tree AR-2, broadleaf, at B/5 offset 300 east 5200 north, height 7 m; 2daHX5RH5gRyRUvSKhL4zm
+    tree AR-3, broadleaf, at A/5 offset 2600 west 4700 north, height 5 m; 0LP_6OHN2Ivgs0QJEm7w_T
+    tree AR-4, shrub, at A/1 offset 1700 east 900 south, height 1 m; 3wuyfiAPoJmLNEdMPhNZz5
+    tree AR-5, shrub, at B/1 offset 1400 west 900 south, height 1 m; 3i8NAZHQsD2hNZDBVlZG7W
+    tree AR-6, shrub, at B/1 offset 200 west 900 south, height 1 m; 35tWDIWY01tRUCRgTugKvK
+
+on etage2
+    # The floor and the walls.
+    slab PS-2 of PS, outline A/1 offset 38 east 38 north, D/1 offset 190 west 38 north,
+            D/5 offset 190 west 38 south and A/5 offset 38 east 38 south, top at 0,
+            joists from A to D; 0QD2W5STvwe_dWbxECmf1t
+    plate SR-2 of SR, along D/1 offset 190 west, A/1, A/5 and D/5 offset 190 west,
+            interior face on the axis, base -251; 0tJz8vzP9RvJWer9r297nJ
+    wall M2-S of MB, from A/1 to D/1, structure on the axis, height 2749; 33dGbiyGK78r4LKbOazkJt
+        window F-7 of F1, centred at 2150; 15Xyc6EjaC7aTGxb91OXh3
+        window F-8 of F2, centred at 5300; 1w9QbCo6V_$CPWS2J2jV3m
+        door P-8 of P1, centred at 6850; 2EF20oahFRqRG6xgyk3caX
+    wall M2-E of MM, from D/1 to D/5, structure on the axis, height 3000; 1Rz8UUfJXURWLAw9THuXhy
+    wall M2-N of MB, from D/5 to A/5, structure on the axis, height 2749; 13jX3erm9yo0Eksx7v6N4M
+        window F-9 of F3, centred at 1600; 0HEfp_qLi8zGx6OqBnaZ9G
+        door P-9 of P2, centred at 4700; 30FDT9eJPoZyVWmHniPQxG
+        window F-10 of F2, centred at 6450; 0kp8WH9vBpPwX05Q5tOd_X
+    wall M2-O of MB, from A/5 to A/1, structure on the axis, height 2749; 1JgNZL6gmyHR3zN14YVZqt
+        window F-11 of F3, centred at 6700; 0luKVu2Q2Mb$HoqdrqZ1aU
+        window F-12 of F2, centred at 10200; 1fCdNVykjtGo_331j7mRKI
+    wall R2-S of MBR, from A/1 to D/1, interior face on the axis, height 251, base 2749; 1P8gOme6svqa6Z$nrgB839
+    wall R2-N of MBR, from D/5 to A/5, interior face on the axis, height 251, base 2749; 0Doj_9WwbmPIqnC1NaEZC1
+    wall R2-O of MBR, from A/5 to A/1, interior face on the axis, height 251, base 2749; 2rFiTM0tMn8DwQNBi1$Ysv
+    beam PL-2 of PL, from B/1 offset 155 north to B/2 offset 900 north,
+            top at 2749; 3g3BGc6RHdjDXgMn0YecCh
+    slab FE-2 of FE, outline A/1 offset 155 east 155 north, D/1 offset 320 west 155 north,
+            D/2 offset 320 west 60 south, C/2 offset 60 west 60 south, C/4 offset 60 west 60 north,
+            D/4 offset 320 west 60 north,
+            D/5 offset 320 west 155 south and A/5 offset 155 east 155 south,
+            top at 19; 3h7vtic3Fq0Ft2AbjAjoid
+    slab FC-2 of FC, outline C/2 offset 60 west 60 south, D/2 offset 320 west 60 south,
+            D/4 offset 320 west 60 north and C/4 offset 60 west 60 north,
+            top at 19; 34dSPIxthk0_fVtZOG8NLE
+    slab PF-2 of PF, outline A/1 offset 155 east 155 north, D/1 offset 320 west 155 north,
+            D/5 offset 320 west 155 south and A/5 offset 155 east 155 south, top at 2749,
+            furring from 1 to 5; 2E1o9CF5J7S2BJlVDNc7N9
+    # The rooms: the living room and the entrance, the bedrooms, the bathroom, the kitchen on the lane.
+    wall C2-1 of C2, from B/2 offset 900 north to B/5 offset 155 south, centred on the axis, height 2749; 0fVcTVHJ4FzaLF6ouUElUy
+        door P-10 of P3, centred at 2900; 0GCVK7MDaji2WtNhmk6BQA
+        door P-11 of P3, centred at 4000; 0AvjAWOQ$jxYfwDZ0KuXw8
+    wall C2-2 of C1, from A/2 offset 155 east 900 north to B/2 offset 60 west 900 north, centred on the axis, height 2749; 2L6DPM4GDWTGerhcl2gA6x
+    wall C2-3 of C1, from A/3 offset 155 east to B/3 offset 60 west, centred on the axis, height 2749; 3i8uTYyM1_WKe9Hffe0L8E
+    wall C2-4 of C1, from C/2 to C/4, centred on the axis, height 2749; 1Y6HGYpoZwovAYhv0OYarl
+        door P-12 of P4, centred at 800; 1HrV2$F3gGj2cf1vQngs_$
+        door P-13 of P3, centred at 4000; 2ZeLReHEXbklBPGquSXP5K
+    wall C2-5 of C1, from C/2 offset 60 west to D/2 offset 320 west, centred on the axis, height 2749; 2ZnhuLQmuFa1GRpmplCGgM
+    wall C2-6 of C1, from C/3 offset 60 east 1700 south to D/3 offset 320 west 1700 south, centred on the axis, height 2749; 3tlnK1iAH2Obbo_klHpRHb
+    wall C2-7 of C1, from B/4 offset 60 east to D/4 offset 320 west, centred on the axis, height 2749; 18g2mLQBXW6MsJHO76CXsY
+        door P-14 of P3, centred at 540; 2oA_QkOkiE_NAIRNG2rL47
+    furniture TP-2 of TP, at A/2 offset 2100 east 1300 south, base 19; 336Q9F8a_W6zPmVBa6VsHo
+    furniture CA-2 of CA, at A/2 offset 2100 east 350 north, base 19; 3Fx5q34gv6pKVq69UkzcMx
+    furniture TB-2 of TB, at A/2 offset 2100 east 1300 south, base 19; 1hDdYGT89islW3hlty0ruV
+    furniture FA-2 of FA, at B/1 offset 800 west 1300 north, base 19,
+            turned 270; 1SiiqqGEWCHSEhzNp_LVA3
+    furniture ET-2 of ET, at A/1 offset 330 east 1200 north, base 19,
+            turned 90; 2XG$i6t2NOZAFzhnRQGAgj
+    furniture BU-2 of BU, at C/2 offset 700 east 420 south, base 19; 0nErkO4FXu8KAYjMc9DinG
+    furniture CH-6 of CH, at C/2 offset 700 east 900 south, base 19,
+            turned 180; 0aSivz5AxiS$OxmRdPnbo4
+    furniture LD-2 of LD, at A/3 offset 1200 east 1750 south, base 19,
+            turned 90; 0IrWC5bf3HIHsMsQ_81umw
+    furniture CV-3 of CV, at A/2 offset 370 east 1600 north, base 19,
+            turned 90; 09dh$tmF2ToRQqPHJVR_d$
+    furniture CV-4 of CV, at A/3 offset 370 east 700 south, base 19,
+            turned 90; 0n6WstalICYHxJ3swtHhio
+    furniture GR-3 of GR, at B/2 offset 1300 west 1270 north, base 19,
+            turned 180; 03Y9IDOT_mifPDHXqoT7dH
+    furniture BA-2 of BA, at C/3 offset 920 east 2150 south, base 19; 1J66C6Cf8NPbxzlFU$oc5b
+    furniture WC-2 of WC, at D/2 offset 670 west 1350 north, base 19,
+            turned 270; 03EThbFLQz9Hh22ROpziSV
+    furniture LV-2 of LV, at D/2 offset 560 west 550 north, base 19,
+            turned 270; 2jSJt_bwSI_PBgqgl9oqyg
+    furniture LG-2 of LG, at C/4 offset 920 east 440 south, base 19; 0tvRI299oVCQS6ojpvqcDi
+    device CE-2 of CE, at D/3 offset 650 west 1300 south, base 19; 2FmjH1N$PqK7v35GWfdGgv
+    furniture LD-3 of LD, at C/4 offset 800 east 1100 north, base 19,
+            turned 180; 1bDQBraVxKlX0rfxzALQrO
+    furniture GR-4 of GR, at B/5 offset 380 east 1600 south, base 19,
+            turned 90; 32RQ_ANZSwWLT6lV9BAhTc
+    furniture RF-2 of RF, at A/4 offset 535 east 350 south, base 19,
+            turned 90; 25cNYRCJdEcOTg6$xwIVaa
+    furniture CC-2 of CC, at A/4 offset 495 east 1250 north, base 19,
+            turned 90; 19ZFrIOCre_7u61BgV0v0T
+    furniture CU-2 of CU, at A/5 offset 505 east 960 south, base 19,
+            turned 90; 1PJZSFztqWhdbwI1mHUlgx
+    furniture AC-2 of AC, at A/4 offset 350 east 1250 north, base 1469,
+            turned 90; 1xQUgvryaroljhb8EUBO2V
+    furniture TM-2 of TM, at B/4 offset 1800 west 1500 north, base 19,
+            turned 90; 3y9ua6OIpltQvmQm1ZJZ5d
+    furniture CH-7 of CH, at A/4 offset 1880 east 1050 north, base 19,
+            turned 90; 0OxHOfRxJvAQrXTcQ0nZGQ
+    furniture CH-8 of CH, at B/4 offset 1180 west 1050 north, base 19,
+            turned 270; 07KHjNyc$$cCfPElmnthT3
+    furniture CH-9 of CH, at A/5 offset 1880 east 1850 south, base 19,
+            turned 90; 3OaBXU7TqSuLtTjmhdUgMH
+    furniture CH-10 of CH, at B/5 offset 1180 west 1850 south, base 19,
+            turned 270; 0W8jMXunYZEbFMoJ2xXpME
+    # The balconies and the stairs, on the street then on the lane.
+    slab BL-A2 of BL, outline A/1 offset 2700 south, A/1 offset 1600 east 2700 south,
+            A/1 offset 1600 east 1600 south, C/1 offset 700 east 1600 south,
+            C/1 offset 700 east 2700 south, D/1 offset 2700 south,
+            D/1 offset 170 south and A/1 offset 170 south, top at -60,
+            joists from 1 to 5; 1NIu$bn37KkoWk3zsUkACj
+    glazing GC-A2 of GC, along A/1 offset 40 east 170 south,
+            A/1 offset 40 east 2660 south and A/1 offset 1600 east 2660 south, centred on the axis,
+            height 1070, base -60; 01SgHTJHHsRHFHMfto4QZS
+    glazing GC-A2b of GC, along A/1 offset 1600 east 1640 south and C/1 offset 700 east 1640 south,
+            centred on the axis, height 1070, base -60; 1nAjBTlGNH9GDF0kygDPXY
+    stair ES-A2 of EX, from A/1 offset 1600 east 2150 south to C/1 offset 700 east 2150 south,
+            height 3000, 17 steps, base -60; 24DVUwa5GiGkZ88f$YWcOK
+    glazing GC-A2c of GC, along C/1 offset 740 east 2660 south,
+            D/1 offset 40 west 2660 south and D/1 offset 40 west 170 south, centred on the axis,
+            height 1070, base -60; 2PgFL2NBNTWKTpkDzc3UVR
+    column PM-A2-1 of PM, at A/1 offset 60 east 2640 south, height 3668,
+            base -3900; 2ryb9oj5Rjl5nH_tAnD1EM
+    column PM-A2-2 of PM, at C/1 offset 760 east 2640 south, height 3668,
+            base -3900; 1VLfxG9PZWYi0XohtUbmvx
+    column PM-A2-3 of PM, at D/1 offset 60 west 2640 south, height 3668,
+            base -3900; 0SJRO9Hi45DQ_00BJdFzsu
+    slab BL-R2 of BL, outline D/5 offset 2700 north, C/5 offset 500 east 2700 north,
+            C/5 offset 500 east 1600 north, A/5 offset 1400 east 1600 north,
+            A/5 offset 1400 east 2700 north, A/5 offset 2700 north,
+            A/5 offset 170 north and D/5 offset 170 north, top at -60,
+            joists from 1 to 5; 2Xu43_OCKidOb_ppIjfPHU
+    glazing GC-R2 of GC, along D/5 offset 40 west 170 north,
+            D/5 offset 40 west 2660 north and C/5 offset 500 east 2660 north, centred on the axis,
+            height 1070, base -60; 1JylN_2p_gZ353jYp$ZtX8
+    glazing GC-R2b of GC, along C/5 offset 500 east 1640 north and A/5 offset 1400 east 1640 north,
+            centred on the axis, height 1070, base -60; 0iP8w7k$TLcGdinkAE55vI
+    stair ES-R2 of EX, from C/5 offset 500 east 2150 north to A/5 offset 1400 east 2150 north,
+            height 3000, 17 steps, base -60; 3aF6kPVIFjE2HbsQkKYLa8
+    glazing GC-R2c of GC, along A/5 offset 1360 east 2660 north,
+            A/5 offset 40 east 2660 north and A/5 offset 40 east 170 north, centred on the axis,
+            height 1070, base -60; 356PNXLDqD3Ie3MKmh6ptk
+    column PM-R2-1 of PM, at D/5 offset 60 west 2640 north, height 3668,
+            base -3900; 26ASrOKtvMmEugH$h6KUK9
+    column PM-R2-2 of PM, at A/5 offset 1340 east 2640 north, height 3668,
+            base -3900; 1rTIgLx4mTYEFGFOkuh4X8
+    column PM-R2-3 of PM, at A/5 offset 60 east 2640 north, height 3668,
+            base -3900; 0OnWUnVH$RFrNL31qsnkG8
+
+on etage3
+    # The floor and the walls.
+    slab PS-3 of PS, outline A/1 offset 38 east 38 north, D/1 offset 190 west 38 north,
+            D/5 offset 190 west 38 south and A/5 offset 38 east 38 south, top at 0,
+            joists from A to D; 1mlsVacr7_w6IK5XoGzHEP
+    plate SR-3 of SR, along D/1 offset 190 west, A/1, A/5 and D/5 offset 190 west,
+            interior face on the axis, base -251; 3gGjFF8OvJWo6LNzlxXx4f
+    wall M3-S of MB, from A/1 to D/1, structure on the axis, height 2749; 2TN7fKKjeaWY_xoxNwOIfz
+        window F-13 of F1, centred at 2150; 1VAzPRxqEy92IsqWHbmcdZ
+        window F-14 of F2, centred at 5300; 1NAzxPoUzyjwOR0Daj5_d9
+        door P-15 of P1, centred at 6850; 1v38GwlZCDJyOrl0epwP$O
+    wall M3-E of MM, from D/1 to D/5, structure on the axis, height 3500; 13VXj4IfT2IobTaChCqPby
+    wall M3-N of MB, from D/5 to A/5, structure on the axis, height 2749; 2oLy_F0YV_E0y4UsPkHJiX
+        window F-15 of F3, centred at 1600; 0K0Y5UTZJ9q80ZNrbpFXPs
+        door P-16 of P2, centred at 4700; 3CsgYvntOawtVQ3EdnbHL4
+        window F-16 of F2, centred at 6450; 0Te938Rz2vyos7jBMLqpZa
+    wall M3-O of MB, from A/5 to A/1, structure on the axis, height 2749; 1$wINYxE3NaaMInGsAc4ws
+        window F-17 of F3, centred at 6700; 1XEWWIkxMizChMJuyaBmiw
+        window F-18 of F2, centred at 10200; 2mZTEUPn$Nlrq2jZY84Dg5
+    wall R3-S of MBR, from A/1 to D/1, interior face on the axis, height 751, base 2749; 1GFu0VrbfAbYHCGZNAoEC7
+    wall R3-N of MBR, from D/5 to A/5, interior face on the axis, height 751, base 2749; 3lOPmDExiuDCiqmEPlvifK
+    wall R3-O of MBR, from A/5 to A/1, interior face on the axis, height 751, base 2749; 2iMjymttfL0i6DfVP5wWQI
+    beam PL-3 of PL, from B/1 offset 155 north to B/2 offset 900 north,
+            top at 2749; 2nbvXnHlQPlG6g7r4z5UVq
+    slab FE-3 of FE, outline A/1 offset 155 east 155 north, D/1 offset 320 west 155 north,
+            D/2 offset 320 west 60 south, C/2 offset 60 west 60 south, C/4 offset 60 west 60 north,
+            D/4 offset 320 west 60 north,
+            D/5 offset 320 west 155 south and A/5 offset 155 east 155 south,
+            top at 19; 1ht_vG$Wud0T96M0_Ykp7D
+    slab FC-3 of FC, outline C/2 offset 60 west 60 south, D/2 offset 320 west 60 south,
+            D/4 offset 320 west 60 north and C/4 offset 60 west 60 north,
+            top at 19; 3kfx$Hk0uXWiYc7BCvji80
+    slab PF-3 of PF, outline A/1 offset 155 east 155 north, D/1 offset 320 west 155 north,
+            D/5 offset 320 west 155 south and A/5 offset 155 east 155 south, top at 2749,
+            furring from 1 to 5; 0EHpPYCwrZoXwwLwU08EIT
+    # The rooms: the living room and the entrance, the bedrooms, the bathroom, the kitchen on the lane.
+    wall C3-1 of C2, from B/2 offset 900 north to B/5 offset 155 south, centred on the axis, height 2749; 3QG8iHp0hkG$wXyr7s3i1m
+        door P-17 of P3, centred at 2900; 0OxgjrPEHkYyptP_sqjB$l
+        door P-18 of P3, centred at 4000; 2AwA5HOW2F8ziwtkzX2FvL
+    wall C3-2 of C1, from A/2 offset 155 east 900 north to B/2 offset 60 west 900 north, centred on the axis, height 2749; 3B0mUm$56Gx7CGotJ0Q2rh
+    wall C3-3 of C1, from A/3 offset 155 east to B/3 offset 60 west, centred on the axis, height 2749; 0nai9fZ7oxTKlvEL$TWbmB
+    wall C3-4 of C1, from C/2 to C/4, centred on the axis, height 2749; 0Bqs7K9ekoSwtOvNxyvFNx
+        door P-19 of P4, centred at 800; 0alHbSpygdBf96gLRhN4yM
+        door P-20 of P3, centred at 4000; 3aNqMUOkSQbrxeJNMuFlj0
+    wall C3-5 of C1, from C/2 offset 60 west to D/2 offset 320 west, centred on the axis, height 2749; 0n6Scl8j3MLLaDGyT5hIXA
+    wall C3-6 of C1, from C/3 offset 60 east 1700 south to D/3 offset 320 west 1700 south, centred on the axis, height 2749; 02Nfbam23Im5qmIuDvE$ch
+    wall C3-7 of C1, from B/4 offset 60 east to D/4 offset 320 west, centred on the axis, height 2749; 3PxKWpDXpU8gNrgBiAujhz
+        door P-21 of P3, centred at 540; 24WK67h2M3u6sVdCtIHHjZ
+    furniture TP-3 of TP, at A/2 offset 2100 east 1300 south, base 19; 00zHHwVCL$mr6j7MlB_THG
+    furniture CA-3 of CA, at A/2 offset 650 east 1300 south, base 19,
+            turned 90; 0QkI_rSQ0QGvCL3HZqe8ti
+    furniture TB-3 of TB, at A/2 offset 2100 east 1300 south, base 19,
+            turned 90; 1lKW61ImQuUE0WZOgUqOLt
+    furniture FA-3 of FA, at B/1 offset 800 west 1300 north, base 19,
+            turned 270; 0_ZFVCp6KctWKgSJrmNX58
+    furniture ET-3 of ET, at A/2 offset 1200 east 690 north, base 19; 0ibc0SO$x5a8ZmG99JCsu6
+    furniture BU-3 of BU, at C/2 offset 700 east 420 south, base 19; 1Cde9qb$oUjvEkqk$unZLU
+    furniture CH-11 of CH, at C/2 offset 700 east 900 south, base 19,
+            turned 180; 1lywgJfbcbJK$W9lLK_XWA
+    furniture LD-4 of LD, at A/3 offset 1200 east 1750 south, base 19,
+            turned 90; 3pQORt2OytHpT5HlUYOTo6
+    furniture CV-5 of CV, at A/2 offset 370 east 1600 north, base 19,
+            turned 90; 1hcmmo$cUcq4fJ8jCZwy_J
+    furniture CV-6 of CV, at A/3 offset 370 east 700 south, base 19,
+            turned 90; 32brJjTTVVZ9xhfGIa47UB
+    furniture GR-5 of GR, at B/2 offset 1300 west 1270 north, base 19,
+            turned 180; 2Nfg8V6nCWCgT5x0zRKSZG
+    furniture BA-3 of BA, at C/3 offset 920 east 2150 south, base 19; 0834jstoU9i$2ih3hSj7CF
+    furniture WC-3 of WC, at D/2 offset 670 west 1350 north, base 19,
+            turned 270; 3kUrLgnJf1c9qrCMqWq$qe
+    furniture LV-3 of LV, at D/2 offset 560 west 550 north, base 19,
+            turned 270; 0gSziGH8BEUgNRBSbVhWc0
+    furniture LG-3 of LG, at C/4 offset 920 east 440 south, base 19; 1AugPwxgDGijLb95vW8Pc0
+    device CE-3 of CE, at D/3 offset 650 west 1300 south, base 19; 01kqsdSwBTYVQnPETzl4P9
+    furniture LS-2 of LS, at C/4 offset 800 east 1100 north, base 19,
+            turned 180; 1KUju3gbGqliuXy2H4rFYf
+    furniture GR-6 of GR, at B/5 offset 380 east 1600 south, base 19,
+            turned 90; 3W1V_zna5B1Rfm2viw2qJr
+    furniture RF-3 of RF, at A/4 offset 535 east 350 south, base 19,
+            turned 90; 06P7GxmHgLpNEzolfP439c
+    furniture CC-3 of CC, at A/4 offset 495 east 1250 north, base 19,
+            turned 90; 0OYSGr1bBg8lP9MZCLS3Vu
+    furniture CU-3 of CU, at A/5 offset 505 east 960 south, base 19,
+            turned 90; 0TzSHcUUMWuwFtR9qBRrQS
+    furniture AC-3 of AC, at A/4 offset 350 east 1250 north, base 1469,
+            turned 90; 0SkSrrnEX3EM28h_WD9f7w
+    furniture TM-3 of TM, at B/4 offset 1800 west 1500 north, base 19,
+            turned 90; 0QiwPqIOUijVfQmjhzVbQ3
+    furniture CH-12 of CH, at A/4 offset 1880 east 1050 north, base 19,
+            turned 90; 1E3ZX0f9ve095_g47KciuX
+    furniture CH-13 of CH, at B/4 offset 1180 west 1050 north, base 19,
+            turned 270; 2TMayk4YkiS0eKD$nRPnYy
+    furniture CH-14 of CH, at A/5 offset 1880 east 1850 south, base 19,
+            turned 90; 1hATEjFxROFcc6qK_Q8LsQ
+    furniture CH-15 of CH, at B/5 offset 1180 west 1850 south, base 19,
+            turned 270; 3QMtm06tOnYIT_hykWSmI0
+    # The balconies and the stairs, on the street then on the lane.
+    slab BL-A3 of BL, outline A/1 offset 1600 south, C/1 offset 700 east 1600 south,
+            C/1 offset 700 east 2700 south, D/1 offset 2700 south,
+            D/1 offset 170 south and A/1 offset 170 south, top at -60,
+            joists from 1 to 5; 3ZuGgmhPgBorstQO_hbBui
+    glazing GC-A3 of GC, along A/1 offset 40 east 170 south,
+            A/1 offset 40 east 1560 south and C/1 offset 740 east 1560 south, centred on the axis,
+            height 1070, base -60; 1S6yfZwh6qULOcQrocLBfQ
+    glazing GC-A3c of GC, along C/1 offset 740 east 2660 south,
+            D/1 offset 40 west 2660 south and D/1 offset 40 west 170 south, centred on the axis,
+            height 1070, base -60; 2CTy54vw5pROZ4J2cxgmmU
+    column PM-A3-1 of PM, at A/1 offset 60 east 1540 south, height 6668,
+            base -6900; 3$$YMCNQCslGX02NAihKUZ
+    column PM-A3-2 of PM, at C/1 offset 760 east 2640 south, height 2828,
+            base -3060; 21b2lQ6QOikDI4OoT23qDD
+    column PM-A3-3 of PM, at D/1 offset 60 west 2640 south, height 2828,
+            base -3060; 1feUrDxLUDgNdl73nv8PLs
+    slab BL-R3 of BL, outline D/5 offset 1600 north, A/5 offset 1400 east 1600 north,
+            A/5 offset 1400 east 2700 north, A/5 offset 2700 north,
+            A/5 offset 170 north and D/5 offset 170 north, top at -60,
+            joists from 1 to 5; 1NgXhtPDTlno1x2i2n_ECs
+    glazing GC-R3 of GC, along D/5 offset 40 west 170 north,
+            D/5 offset 40 west 1560 north and A/5 offset 1360 east 1560 north, centred on the axis,
+            height 1070, base -60; 38Ec6SmmCoxDsURsE9eHiO
+    glazing GC-R3c of GC, along A/5 offset 1360 east 2660 north,
+            A/5 offset 40 east 2660 north and A/5 offset 40 east 170 north, centred on the axis,
+            height 1070, base -60; 2ovLDBJ$NOA8KnkyXbqCHK
+    column PM-R3-1 of PM, at D/5 offset 60 west 1540 north, height 6668,
+            base -6900; 0J7U6d74E$EngxGptY62kt
+    column PM-R3-2 of PM, at A/5 offset 1340 east 2640 north, height 2828,
+            base -3060; 1bzMjFd0Ko9Z5$mKmDp5Ts
+    column PM-R3-3 of PM, at A/5 offset 60 east 2640 north, height 2828,
+            base -3060; 2dhT5GcSjXHJIa_12jwGyl
+
+on toiture
+    # The flat roof, its parapet and its cornice.
+    slab TT-1 of TT, outline A/1 offset 5 east 5 north, D/1 offset 195 west 5 north,
+            D/5 offset 195 west 5 south and A/5 offset 5 east 5 south, top at 106,
+            joists from A to D; 0rUsOnR98F2NP_yjt7RSmy
+    plate CO-1 of CO, along D/5 offset 185 north, A/5 offset 185 west 185 north,
+            A/1 offset 185 west 185 south and D/1 offset 185 south, interior face on the axis,
+            base 500; 3lYJuipnvC7dhdHRvH2Ef0
+    parapet CN-1 of CN, along A/1 offset 165 west 165 south and D/1 offset 165 south,
+            interior face on the axis, base -60; 0AEhJP1gIu3pw7ICsFMMZQ

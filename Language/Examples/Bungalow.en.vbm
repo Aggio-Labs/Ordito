@@ -1,0 +1,478 @@
+# One-storey house with a garage, in Voice Building Modeling, English version.
+# Bungalow.fr.vbm is the same project in French: each line has its twin there.
+# A made-up house: all on one floor, one slope that rises to the garden in the south, a garage.
+# The axes follow the exterior face of the framing and of the concrete. The street is to the north.
+# This is not a construction drawing: an architect and an engineer must check all of it.
+
+project (One-storey house with a garage), in English; 3Yu6nqN70wPSlDQaZqB9Rd
+    building (House); 1TVvDEQkzSHyS$DTYC9RL_
+
+grids
+    A at x 0
+    B at x 4200
+    C at x 8600
+    D at x 13200
+    E at x 19800
+    1 at y 0
+    2 at y 2400
+    3 at y 4500
+    4 at y 6800
+    5 at y 9600
+
+levels
+    rdc (Ground floor) at 0; 1BQaOHm_7v3WQG57zhdTQl
+    toiture (Foot of the roof) at 3000; 2_fZbnhDCOl1KUKpC1mJJi
+
+materials
+    beton (Concrete) look concrete, colour light grey
+    acier (Painted steel) look metal, colour 4A4F55
+    inox (Stainless steel) look metal, colour C4C8CB
+    garniture (Wood painted white) look plain, colour F4F3EF
+    epinette (Spruce-pine-fir) look wood, colour E3C08A
+    gypse (Painted gypsum board) look plain, colour F1EEE6
+    chene (Oak) look wood, colour C79A63
+    noyer-fonce (Walnut) look wood, colour 6E4A33
+    carreau (Ceramic tiles) look paving, colour light grey
+    laine (Mineral wool) look fabric, colour EAA9B4
+    xps (Extruded polystyrene) look plain, colour 8FB6D9
+    caillou (Compacted clean stone) look gravel, colour grey
+    gazon (Topsoil and grass) look grass, colour green
+    asphalte (Asphalt) look gravel, colour 45474A
+    pave (Concrete pavers) look paving, colour B7B2A8
+    vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
+    email (Enamelled porcelain) look plain, colour FAFAF8
+    etoffe (Grey fabric) look fabric, colour 8C8F94
+    comptoir-pierre (Quartz) look stone, colour E8E6E0
+    cedre (Oiled cedar siding) look wood, colour B47B4C
+    fibrociment (Fibre cement panels) look plain, colour 3F464C
+    toile (Standing seam steel) look metal, colour 53585E
+    poli (Polished concrete) look concrete, colour C9C5BC
+
+# The walls, the floors and the roof.
+
+type wall MC (Exterior wall, cedar)
+    layers, from the outside in
+        19 cladding (Cedar siding) of cedre
+        19 sheathing (Furring 19x64 and air space) of epinette, furring 64 every 400
+        1 membrane (Air and weather barrier)
+        38 insulation (Rigid mineral wool) of laine
+        11 sheathing (OSB panel)
+        140 structure (Studs 38x140) of epinette, studs 38 every 400
+            between the studs, insulation (Mineral wool, RSI 3.87) of laine
+        1 membrane (Polyethylene 0.15 mm)
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: exterior, load-bearing, thermal transmittance 0.2 W/m²K
+
+type wall MP (Exterior wall, fibre cement)
+    layers, from the outside in
+        19 cladding (Fibre cement panels) of fibrociment
+        19 sheathing (Furring 19x64 and air space) of epinette, furring 64 every 400
+        1 membrane (Air and weather barrier)
+        38 insulation (Rigid mineral wool) of laine
+        11 sheathing (OSB panel)
+        140 structure (Studs 38x140) of epinette, studs 38 every 400
+            between the studs, insulation (Mineral wool, RSI 3.87) of laine
+        1 membrane (Polyethylene 0.15 mm)
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: exterior, load-bearing, thermal transmittance 0.2 W/m²K
+
+type wall MF (Foundation wall)
+    layers, from the outside in
+        200 structure (Concrete, 25 MPa) of beton
+        51 insulation (Extruded polystyrene) of xps
+    properties: exterior, load-bearing
+
+type wall C1 (Partition 38x89)
+    layers, from the outside in
+        13 finish (Gypsum board 12.7 mm) of gypse
+        89 structure (Studs 38x89) of epinette, studs 38 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+    properties: interior
+
+type slab DS (Heated slab on grade)
+    layers, from the top down
+        100 structure (Polished concrete, heating pipes) of poli
+        1 membrane (Polyethylene 0.15 mm)
+        102 insulation (Extruded polystyrene, RSI 3.5) of xps
+        150 sheathing (Clean stone) of caillou
+
+type slab DG (Garage slab)
+    layers, from the top down
+        125 structure (Reinforced concrete) of beton
+        200 sheathing (Clean stone) of caillou
+
+type slab TG (Flat roof of the garage)
+    layers, from the top down
+        6 membrane (Modified bitumen membrane) of toile
+        75 insulation (Tapered polyisocyanurate) of laine
+        16 sheathing (Plywood)
+        235 structure (Joists 38x235) of epinette, joists 38 every 400
+        13 finish (Gypsum board 12.7 mm) of gypse
+
+type slab TE (Cedar deck)
+    layers, from the top down
+        32 cladding (Cedar boards 32x140) of cedre
+        140 structure (Treated joists 38x140) of epinette, joists 38 every 400
+
+type slab BP (Strip of clean stone)
+    geometry: thickness 200
+    material: caillou
+
+type slab AS (Asphalt driveway)
+    geometry: thickness 160
+    material: asphalte
+
+type slab PV (Paved path)
+    geometry: thickness 160
+    material: pave
+
+type slab FC (Ceramic floor)
+    layers, from the top down
+        10 finish (Tiles and thinset) of carreau
+
+type roof TC (Slope on I-joists)
+    layers, from the top down
+        25 cladding (Standing seam steel) of toile
+        1 membrane (Self-adhered membrane)
+        16 sheathing (Plywood)
+        302 structure (I-joists 302 mm) of epinette, rafters 45 every 400
+            between the rafters, insulation (Mineral wool, RSI 7.7) of laine
+        13 finish (Gypsum board 12.7 mm) of gypse
+
+type footing SE (Strip footing)
+    geometry: 500 x 200
+    material: beton
+
+type plate BT (Fascia)
+    geometry: 25 x 340
+    material: toile
+
+type plate CO (Wall coping)
+    geometry: 290 x 30
+    material: toile
+
+type column PB (Cedar post)
+    geometry: 140 x 140
+    material: cedre
+
+type beam PL (Glued laminated beam)
+    geometry: 130 x 342
+    material: cedre
+
+type door P1 (Entrance door)
+    geometry: 965 x 2134, lining 30, lintel 235, doubled studs
+    material: cedre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type door P2 (Garden sliding door)
+    geometry: 3600 x 2400, divided in 3 x 1, frame 70, lining 30, lintel 286, doubled studs
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type door PG (Garage door)
+    geometry: 4880 x 2134, lintel 286, doubled studs
+    material: garniture
+    properties: exterior
+
+type door PX (Door from the garage)
+    geometry: 864 x 2032, lining 25
+    material: garniture
+    properties: exterior, fire rating 20 min
+
+type door P3 (Inside door)
+    geometry: 762 x 2032, lining 19
+    material: garniture
+    properties: interior
+
+type door P4 (Bathroom door)
+    geometry: 711 x 2032, lining 19
+    material: garniture
+    properties: interior
+
+type window F1 (Large living room window)
+    geometry: 2400 x 2400, sill 0, divided in 2 x 1, frame 60, lining 19, doubled studs
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F2 (High window)
+    geometry: 1800 x 700, sill 2900, divided in 2 x 1, frame 60, lining 19, doubled studs
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F3 (Bedroom window)
+    geometry: 1800 x 1500, sill 700, divided in 2 x 1, frame 60, lining 19, doubled studs
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F4 (Narrow window)
+    geometry: 600 x 1500, sill 900, divided in 1 x 1, frame 60, lining 19, doubled studs
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+type window F5 (Ribbon window)
+    geometry: 1500 x 600, sill 1500, divided in 2 x 1, frame 60, lining 19, doubled studs
+    material: acier and vitre
+    properties: exterior, thermal transmittance 1.4 W/m²K
+
+# The furniture.
+
+type furniture LD (Double bed)
+    geometry: shape bed, 1600 x 2050 x 520
+    material: chene and etoffe
+
+type furniture LS (Single bed)
+    geometry: shape bed, 1000 x 2000 x 500
+    material: chene and etoffe
+
+type furniture GR (Wardrobe)
+    geometry: shape cabinet, 1800 x 600 x 2100
+    material: garniture
+
+type furniture CV (Night table)
+    geometry: shape box, 420 x 380 x 480
+    material: chene
+
+type furniture CA (Sofa)
+    geometry: shape bench, 2200 x 900 x 750
+    material: chene and etoffe
+
+type furniture FA (Armchair)
+    geometry: shape armchair, 800 x 820 x 780
+    material: chene and etoffe
+
+type furniture TB (Low table)
+    geometry: shape table, 1100 x 600 x 380
+    material: noyer-fonce
+
+type furniture TP (Rug)
+    geometry: shape rug, 2800 x 2000 x 12
+    material: etoffe and etoffe
+
+type furniture TM (Dining table)
+    geometry: shape table, 1800 x 900 x 740
+    material: noyer-fonce
+
+type furniture CH (Chair)
+    geometry: shape chair, 450 x 480 x 850
+    material: noyer-fonce and etoffe
+
+type furniture CC (Kitchen counter)
+    geometry: shape counter, 2400 x 640 x 910
+    material: garniture and comptoir-pierre
+
+type furniture AC (Wall cabinets)
+    geometry: shape cabinet, 2400 x 350 x 750
+    material: garniture
+
+type furniture IL (Island)
+    geometry: shape counter, 1800 x 900 x 910
+    material: chene and comptoir-pierre
+
+type furniture RF (Refrigerator)
+    geometry: shape box, 800 x 700 x 1780
+    material: inox
+
+type furniture CU (Range)
+    geometry: shape box, 760 x 660 x 920
+    material: inox
+
+type furniture BA (Bathtub)
+    geometry: shape bathtub, 1520 x 760 x 520
+    material: email
+
+type furniture WC (Toilet)
+    geometry: shape toilet, 380 x 680 x 760
+    material: email
+
+type furniture LV (Washbasin)
+    geometry: shape sink, 600 x 470 x 860
+    material: email
+
+type furniture LG (Washer and dryer)
+    geometry: shape box, 1380 x 720 x 950
+    material: email
+
+type furniture BU (Desk)
+    geometry: shape desk, 1400 x 650 x 740
+    material: chene
+
+type furniture ET (Bookcase)
+    geometry: shape shelf, 1200 x 300 x 1900
+    material: chene
+
+type furniture ET2 (Garage storage)
+    geometry: shape cabinet, 2400 x 500 x 2000
+    material: acier
+
+type device CE (Water heater and electric boiler)
+    geometry: shape cylinder, 600 x 600 x 1500
+    material: email
+
+on rdc
+    # The foundation: footings under the frost, walls and slabs insulated from below.
+    footing SE-1 of SE, along A/1 offset 100 east 100 north, D/1 offset 100 west 100 north,
+            D/5 offset 100 west 100 south,
+            A/5 offset 100 east 100 south and A/1 offset 100 east 100 north, centred on the axis,
+            base -1700; 2EN30F5Xl1CK_1Oy9SShNd
+    footing SE-2 of SE, along D/2 offset 100 west 100 north, E/2 offset 100 west 100 north,
+            E/5 offset 100 west 100 south and D/5 offset 100 west 100 south, centred on the axis,
+            base -1700; 2b39eXKUnbh6JXOydZZR5t
+    wall MF-S of MF, from A/1 to D/1, structure on the axis, height 1490, base -1500; 0TixD6k9ugOWggkvi$2Xus
+    wall MF-E of MF, from D/1 to D/5, structure on the axis, height 1490, base -1500; 3dJO8SU3rKmavcUyheU2NX
+    wall MF-N of MF, from D/5 to A/5, structure on the axis, height 1490, base -1500; 3YO5NtSUbYM5l2s2awikEX
+    wall MF-O of MF, from A/5 to A/1, structure on the axis, height 1490, base -1500; 3d6cGK521T4PDkG4HLRZv0
+    wall MF-GS of MF, from D/2 to E/2, structure on the axis, height 1490, base -1500; 1tEnoQ1T8hRnyhVV8_gFsV
+    wall MF-GE of MF, from E/2 to E/5, structure on the axis, height 1490, base -1500; 0ABP$7faPz5rtO$ewqMJlc
+    wall MF-GN of MF, from E/5 to D/5, structure on the axis, height 1490, base -1500; 2EB8lIwaB3LD7oFtPMSXw5
+    slab DS-1 of DS, outline A/1 offset 251 east 251 north, D/1 offset 251 west 251 north,
+            D/5 offset 251 west 251 south and A/5 offset 251 east 251 south,
+            top at 0; 2jxxt_bfbir2L4jF2bRmDU
+    slab DG-1 of DG, outline D/2 offset 260 east 251 north, E/2 offset 251 west 251 north,
+            E/5 offset 251 west 251 south and D/5 offset 260 east 251 south,
+            top at -50; 0d_lgniRz7bsT5fv4BzHaS
+    # The envelope: the living room opens to the south, under the high part of the roof.
+    wall M-S of MC, from A/1 to D/1, structure on the axis, under V-1; 2tLnZXjbn7z0XdEfC58IJE
+        window F-1 of F3, centred at 2100; 2BMeTT_$35X$1DuHPQVBpE
+        window F-2 of F2, centred at 6000; 0PaMIB5RvIREaFoKByj0Op
+        door P-1 of P2, centred at 6900; 0vGfZk8FWh8FiMH3VQ$tM0
+        window F-3 of F2, centred at 7950; 1df73somWeHrKCfib$M$O9
+        window F-4 of F1, centred at 10900; 2Y0l43CXQH9l0tfCup13yn
+        window F-5 of F2, centred at 10900; 1i1Gv5UycEVJbJ5Cw6HrmH
+    wall M-E of MP, from D/1 to D/5, structure on the axis, under V-1; 2b_ZjRtGTLdE922K_u0Rgq
+        window F-6 of F4, centred at 1200; 20J_$4aDgywee53kFGTyge
+        door P-2 of PX, centred at 8200; 2HSpbBh6hS6atEZQaBxBvL
+    wall M-N of MC, from D/5 to A/5, structure on the axis, under V-1; 1gjEoIlrDMjbLmRmL11w8y
+        window F-7 of F5, centred at 3450; 0FYaXkf_LNDLtI$yfMyfwZ
+        door P-3 of P1, centred at 5600; 2Rq8AE3fyHMQhFQ8MrB9wU
+        window F-8 of F4, centred at 6700; 1obpgSeuxEun$8hoQCx0ug
+        window F-9 of F5, centred at 11100; 2v1ArLkx0lRiYT1b1P3CkJ
+    wall M-O of MP, from A/5 to A/1, structure on the axis, under V-1; 27zfx83sxFefn31h_7Mcc$
+        window F-10 of F4, centred at 1300; 37CIg5SZvjLiNK5WaIuYQC
+        window F-11 of F5, centred at 4050; 177x7KhijgqtLmP0_uCDLQ
+        window F-12 of F4, centred at 8100; 3GhXdUbu6B3sUEx_t_fWfh
+    wall G-S of MP, from D/2 to E/2, structure on the axis, height 2950; 2Y4ufW3YpCa66uFc5VAOgg
+        window F-13 of F5, centred at 3300; 0mtJWJKQxRVaWBGKGN0dpG
+    wall G-E of MP, from E/2 to E/5, structure on the axis, height 2950; 1Z87IDDMS4YAz$uc$LTszL
+        window F-14 of F5, centred at 3600; 1cYvfqOrvUTiujf3G5Stdd
+    wall G-N of MP, from E/5 to D/5, structure on the axis, height 2950; 0yKPloBkLocwynxIx_RZfg
+        door P-4 of PG, centred at 3300; 1p_JMJFvO56JSaS4$1TVTr
+    # The partitions go up to the sloped ceiling.
+    wall C-1 of C1, from B/1 offset 160 north to B/5 offset 160 south, centred on the axis, under V-1; 0F$w8RjdoQDwPLMfNfi8cN
+        door P-5 of P3, centred at 3790; 1HEsIfE4WDJBYwTvjUQrCu
+        door P-6 of P4, centred at 5440; 3TIDOL4bPniqRnp31oI$vg
+        door P-7 of P3, centred at 7140; 26a3Yi0fTN_N6F5BXIZpNq
+    wall C-2 of C1, from A/3 offset 160 east to B/3 offset 60 west, centred on the axis, under V-1; 3bWGLfJYb5CGyBImihxkwt
+    wall C-3 of C1, from A/4 offset 160 east 200 south to B/4 offset 60 west 200 south, centred on the axis, under V-1; 1SQE5INKORpvWjhzn5E_vY
+    wall C-4 of C1, from B/3 offset 1300 east 1000 south to B/4 offset 1300 east 100 north, centred on the axis, under V-1; 02emQnKPJfrYFHBMa1HWHu
+    wall C-5 of C1, from C/4 to C/5 offset 160 south, centred on the axis, under V-1; 18limPxK1ZXrtoVoyshHXP
+    wall C-6 of C1, from C/4 offset 60 east to D/4 offset 160 west, centred on the axis, under V-1; 19LXF3mwIjpHL7xpSUNv91
+        door P-8 of P4, centred at 1040; 223_d4LdYXw25S6R1VCAE5
+        door P-9 of P3, centred at 3340; 2bUHPwXwL6EWaSnf4Hv1Ld
+    wall C-7 of C1, from C/4 offset 2300 east 60 north to C/5 offset 2300 east 160 south, centred on the axis, under V-1; 2xCILKl2UbrtQ6jM3ap033
+    # The furniture: the two bedrooms and the bathroom in the west.
+    slab FC-1 of FC, outline A/3 offset 170 east 70 north, B/3 offset 70 west 70 north,
+            B/4 offset 70 west 270 south and A/4 offset 170 east 270 south,
+            top at 10; 1sG6xDV$5aR94sVrehbolQ
+    slab FC-2 of FC, outline C/4 offset 70 east 70 north, C/4 offset 2230 east 70 north,
+            C/5 offset 2230 east 170 south and C/5 offset 70 east 170 south,
+            top at 10; 1aVf7DT8Qc4_7yQV_TPshd
+    furniture LD-1 of LD, at A/2 offset 1200 east, turned 90; 2QpaBiA3MqR1AfGOoxZWRU
+    furniture CV-1 of CV, at A/2 offset 400 east 1100 south, turned 90; 1wZ8AupVmRFr0eePYYJBJn
+    furniture CV-2 of CV, at A/3 offset 400 east 1000 south, turned 90; 3G254UeSCV4s1nzpLrU9we
+    furniture GR-1 of GR, at B/2 offset 380 west 400 south, turned 270; 0L0cH_5cI9aWJgZfSxUkiN
+    furniture TP-1 of TP, at B/2 offset 1900 west, turned 90; 1SK7qrzgZs6rvKBCICNlaA
+    furniture BA-1 of BA, at A/4 offset 1070 east 660 south; 387tAADd3q1yIgANlME$jQ
+    furniture WC-1 of WC, at B/4 offset 1950 west 620 south; 0GAsKjJjklo8dYCedRXOay
+    furniture LV-1 of LV, at B/4 offset 1200 west 515 south; 3p8JXmnm82V93F_n3TNqjV
+    furniture LS-1 of LS, at A/5 offset 700 east 1250 south; 2Zn6DI31JDQo6KCcEgGpsg
+    furniture BU-1 of BU, at B/4 offset 1900 west 180 north, turned 180; 3xTztYDJyyFquT94G3EIxx
+    furniture CH-1 of CH, at B/4 offset 1900 west 700 north; 2ZbBHI4GN06nTxIhG6pm$w
+    furniture GR-2 of GR, at B/5 offset 1200 west 500 south; 2KoNbQ8ePymVkTJyqefpub
+    # The living room, the dining room and the kitchen.
+    furniture ET-1 of ET, at B/3 offset 1520 east 200 south, turned 90; 3FhopVyxPV4JkB94qxNZAw
+    furniture ET-2 of ET, at B/3 offset 1520 east 1050 north, turned 90; 0k$5qHtxj21mqGd5LTYACl
+    furniture TP-2 of TP, at C/2 offset 1700 west 100 south; 0Mw24aXFzSxOBrKNR68L4x
+    furniture CA-1 of CA, at C/3 offset 1700 west 1000 south; 3g_orkWqDLczavTIlZYEGp
+    furniture TB-1 of TB, at C/2 offset 1700 west 100 south; 2_S5jGw1zMMnqLzjDIeCgX
+    furniture FA-1 of FA, at B/2 offset 1100 east 500 south, turned 90; 2Pqrn2hDIXqjcmCYjZD1Ri
+    furniture TM-1 of TM, at C/2 offset 2300 east 500 south; 05ka683Asb_xEbCAuidBAZ
+    furniture CH-2 of CH, at C/2 offset 1692 east 1120 south, turned 180; 3yWp9icfMiWRDoB_8ix$1v
+    furniture CH-3 of CH, at C/2 offset 1692 east 120 north; 07AoTclCuS5dffy51u9$7x
+    furniture CH-4 of CH, at C/2 offset 2300 east 1120 south, turned 180; 1UsrsaaGAjXEOFJSt1mqH3
+    furniture CH-5 of CH, at C/2 offset 2300 east 120 north; 3IT9OuwDdREytyiRKVjvap
+    furniture CH-6 of CH, at D/2 offset 1692 west 1120 south, turned 180; 0fEjPyFOjZzlocabF44EDk
+    furniture CH-7 of CH, at D/2 offset 1692 west 120 north; 0kX6tjPX5TIAYrm_7imNLQ
+    furniture RF-1 of RF, at C/4 offset 700 east 430 south; 3shNCzhOSsvNPrPQBUP_Cp
+    furniture CC-1 of CC, at C/4 offset 2300 east 390 south; 1litztNFPwlnm_KOFtnpaX
+    furniture CU-1 of CU, at D/4 offset 710 west 400 south; 3l2FANM1vbocWcfTsKMaeW
+    furniture AC-1 of AC, at C/4 offset 2300 east 245 south, base 1450; 3zS7jHst5fOi_EcLYiqgmj
+    furniture IL-1 of IL, at C/3 offset 2300 east 100 north; 0Mly7hd0XV1vtqFqzEgyI5
+    furniture CH-8 of CH, at C/3 offset 1900 east 650 south, turned 180; 2uCktMGrfbG1Y$I4DmfSu4
+    furniture CH-9 of CH, at D/3 offset 1900 west 650 south, turned 180; 3lr3IEiF8ieyKLxKk7v7wg
+    # The laundry, the plant room and the garage.
+    furniture LG-1 of LG, at C/5 offset 900 east 540 south; 1O9l6xNeIJb$Op$JUK_jNB
+    furniture WC-2 of WC, at C/4 offset 410 east 900 north, turned 90; 2pFEKK61I1TSd$vWZUCTjA
+    furniture LV-2 of LV, at C/4 offset 1980 east 900 north, turned 270; 1Gtahf9wW2U6UGpKjXL17c
+    device CE-1 of CE, at D/5 offset 1850 west 500 south; 0MfpvHgeTAnBIeWPacYY3d
+    furniture ET2-1 of ET2, at E/3 offset 450 west 700 north, turned 270; 2HTy2Wm2D2qEjQbHwCvOsp
+    # The deck under the eave, the entrance and the grounds.
+    slab TE-1 of TE, outline B/1 offset 400 east 3400 south, D/1 offset 200 west 3400 south,
+            D/1 offset 200 west 120 south and B/1 offset 400 east 120 south, top at -20,
+            joists from 1 to 5; 0kK_pk7$66i5BmF48GZZfd
+    column PB-1 of PB, at B/1 offset 700 east 1900 south, height 4326,
+            base -172; 0F_MyIGYr9nny1RIdCqz8D
+    column PB-2 of PB, at C/1 offset 200 east 1900 south, height 4326,
+            base -172; 0cQ8A6tWggn5gQ81RuKqXA
+    column PB-3 of PB, at D/1 offset 500 west 1900 south, height 4326,
+            base -172; 3Zliw2aSJWYvl$ZOIRRxse
+    beam PL-1 of PL, from B/1 offset 400 east 1900 south to D/1 offset 200 west 1900 south,
+            top at 4496; 3J4NsDG4LZGIFZgSw7bJoJ
+    slab PV-1 of PV, outline C/5 offset 2000 west 130 north, C/5 offset 130 north,
+            C/5 offset 6000 north and C/5 offset 2000 west 6000 north,
+            top at -40; 1BI7FAMTv9tOqD9DcHABN4
+    slab AS-1 of AS, outline D/5 offset 500 east 150 north, E/5 offset 500 west 150 north,
+            E/5 offset 500 west 6000 north and D/5 offset 500 east 6000 north,
+            top at -80; 2gEcG2bMTKh7q_Mz_NolRN
+    terrain TER of gazon, outline A/1 offset 9000 west 11000 south,
+            E/1 offset 7200 east 11000 south, E/5 offset 7200 east 6000 north,
+            A/5 offset 9000 west 6000 north, A/1 offset 9000 west 11000 south,
+            A/1 offset 120 east 120 north, A/5 offset 120 east 120 south,
+            E/5 offset 120 west 120 south, E/2 offset 120 west 120 north,
+            D/2 offset 120 west 120 north,
+            D/1 offset 120 west 120 north and A/1 offset 120 east 120 north; 2qPuz6MV8t0meHQ$CtCIcq
+        contour at -210, through A/1 offset 9000 west 11000 south, E/1 offset 7200 east 11000 south,
+                E/5 offset 7200 east 6000 north,
+                A/5 offset 9000 west 6000 north and A/1 offset 9000 west 11000 south
+    slab BP-1 of BP, outline A/1 offset 500 west 500 south, D/1 offset 500 east 500 south,
+            D/2 offset 500 east 500 south, E/2 offset 500 east 500 south,
+            E/5 offset 500 east 500 north and A/5 offset 500 west 500 north,
+            top at -130; 312c3qIYaUJhjWFnZLbqXq
+        void BP-1-T1, outline A/1 offset 5 west 5 south, D/1 offset 5 east 5 south,
+                D/2 offset 5 east 5 south, E/2 offset 5 east 5 south,
+                E/5 offset 5 east 5 north and A/5 offset 5 west 5 north; 0OvP$eKSQqV58HJnsJxn_F
+    tree AR-1, broadleaf, at A/1 offset 6000 west 4500 south, height 9 m; 1zJj4_CIpOcI1$FSdtvgAt
+    tree AR-2, conifer, at E/1 offset 2700 east 4500 south, height 11 m; 3RSbpo0RuMaNFLiec1LjAm
+    tree AR-3, broadleaf, at B/5 offset 900 west 3400 north, height 7 m; 3kToL6A5NeUY3ig$Wc$3MC
+    tree AR-4, broadleaf, at E/4 offset 3400 east 300 south, height 8 m; 1lVGs7dmrZSDEEbDVGUZ0v
+    tree AR-5, conifer, at A/4 offset 4000 west 800 south, height 10 m; 0mKpp6XgvdgrDDh8DP9bKR
+    tree AR-6, broadleaf, at D/1 offset 2300 east 6500 south, height 6 m; 2xIl7cWP1nMJulG8SH0HBV
+    tree AR-7, shrub, at A/5 offset 900 east 1100 north, height 0.9 m; 0fTGPb0Cl7RpNme1Xw76Cm
+    tree AR-8, shrub, at A/5 offset 2100 east 1100 north, height 0.9 m; 0UMzHuqR6eOVLBLzhefsK8
+    tree AR-9, shrub, at B/5 offset 900 west 1100 north, height 0.9 m; 0XzUbJx93S8Kz6klbnGs0b
+    tree AR-10, shrub, at B/5 offset 300 east 1100 north, height 0.9 m; 3687uAvLr25kXvZpN6ek6E
+
+on toiture
+    # One slope, higher in the south, and the flat roof of the garage.
+    slope V-1 of TC, outline A/1 offset 600 west 2100 south, D/1 offset 300 east 2100 south,
+            D/5 offset 300 east 600 north and A/5 offset 600 west 600 north,
+            pitch 1.5/12 down to the north, foot at 0; 3JloCyeo2OYkVCYjUdV4z1
+    slab TG-1 of TG, outline D/2 offset 120 east 60 north, E/2 offset 60 west 60 north,
+            E/5 offset 60 west 60 south and D/5 offset 120 east 60 south, top at -110,
+            joists from 1 to 5; 2EDu7_WZTl7AHOe46yZo7c
+    plate BT-1 of BT, along A/1 offset 600 west 2100 south and D/1 offset 300 east 2100 south,
+            interior face on the axis, base 1536; 11Xm24H5M4En538iHUH2uN
+    plate BT-2 of BT, along D/5 offset 300 east 600 north and A/5 offset 600 west 600 north,
+            interior face on the axis; 0F9eqqkwHMIwcWW_0sD1C0
+    plate CO-1 of CO, along D/2 offset 120 east 90 south, E/2 offset 90 east 90 south,
+            E/5 offset 90 east 90 north and D/5 offset 120 east 90 north, exterior face on the axis,
+            base -52; 3g6kZScX$IpacWvTB0ZY1l
