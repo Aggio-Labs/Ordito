@@ -137,6 +137,20 @@ export function withTextureInMetres(source: THREE.BufferGeometry): THREE.BufferG
 }
 
 /**
+ * Turns the texture a quarter on the flat faces of a shape: it then runs north-south.
+ *
+ * @param geometry - The shape, its textures already in metres.
+ */
+export function turnTexture(geometry: THREE.BufferGeometry): void {
+    const [normal, uv] = [geometry.getAttribute('normal'), geometry.getAttribute('uv')]
+    for (let index = 0; index < uv.count; index++) {
+        if (Math.abs(normal.getY(index)) > 0.9) {
+            uv.setXY(index, uv.getY(index), uv.getX(index))
+        }
+    }
+}
+
+/**
  * A box between two ends along each axis of a frame, in millimetres.
  *
  * @param frame - The frame the box is in: x along, y up, z across.

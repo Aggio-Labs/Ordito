@@ -108,7 +108,12 @@ export class CutBubble {
         material.addEventListener('dispose', () => this.materials.delete(material))
 
         const written = material.userData.cutColor as THREE.ColorRepresentation | undefined
-        const cutColor = written === undefined ? material.color.clone().multiplyScalar(0.15) : new THREE.Color(written)
+        const cutColor =
+            written === undefined
+                ? new THREE.Color((material.userData.colour as number | undefined) ?? material.color).multiplyScalar(
+                      0.15,
+                  )
+                : new THREE.Color(written)
         // A sheet, as a leaf, has a back but no inside. A see-through solid, as a pane of glass, has no
         // cut face, unless it is one that was made so to look through it.
         const hasInside =

@@ -225,8 +225,15 @@ then named everywhere: in a layer (`of gres`, at the end of the line), on the
 `material:` line of a type, or right on an object of the site.
 
 - **The look** gives the texture and the relief: `plain`, `concrete`, `stone`,
-  `paving`, `rock`, `wood`, `metal`, `glass`, `fabric`, `gravel`, `grass` or
-  `water`.
+  `brick`, `paving`, `rock`, `wood`, `boards`, `fibreglass`, `ribbed`, `metal`,
+  `glass`, `fabric`, `gravel`, `grass` or `water`.
+    - `stone` is laid in uneven courses; `brick` is the modular brick
+      (194 x 57 mm, joints of 9.5 mm) in running bond, each course half a brick
+      past the one under it.
+    - For a patio or a balcony: `boards`, wood boards of 140 mm with open gaps of
+      5 mm; `fibreglass`, a sheet without a joint, its finish slip resistant;
+      `ribbed`, planks of aluminium fitted one in the other, without an open gap.
+      The boards and the planks run across the joists of the slab.
 - **The colour** is said by its name, after `light` or `dark` when needed:
   `white`, `black`, `grey`, `beige`, `ochre`, `cream`, `brown`, `walnut`, `red`,
   `cherokee`, `orange`, `yellow`, `green`, `blue`. Six digits and letters,
@@ -285,6 +292,12 @@ type window F1 (Living room window)
   wall. Without it, the lintel is drawn as high as a stud is thick.
 - `doubled studs` puts two studs on each side of the opening: the one against it
   carries the lintel, the other goes up to the top plate.
+- `sliding` makes the panels of a door slide in place of turning. `divided in
+  2 x 1` gives their number: of two, the second slides before the first; of
+  three, the one in the middle; of four, the two in the middle part. A single
+  panel, as the door of an elevator, goes into the wall, towards its start.
+- `threshold 30` lays an aluminium threshold 30 mm high under a door, across the
+  whole wall.
 
 ### A Roof Type and a Slab Type
 
@@ -337,7 +350,7 @@ type furniture TC (Three-legged stool)
 
 | Type | What `geometry:` says | `material:` |
 | --- | --- | --- |
-| `door`, `window` | width x height, `sill`, `lintel`, `doubled studs`, `divided in 2 x 4`, `frame` | the frame, then the glass |
+| `door`, `window` | width x height, `sill`, `lintel`, `doubled studs`, `lining`, `divided in 2 x 4`, `frame`, and for a door `sliding`, `threshold` | the frame, then the glass |
 | `glazing` | `module`: the largest pane, `frame` | the frame, then the glass |
 | `slab` | `thickness` when it has no layers, `rounded edge` | the slab |
 | `parapet` | thickness x height, `rounded edge` | the parapet |
@@ -693,6 +706,7 @@ does not change: the ids, the numbers, the units and the guids.
 | `pipe`, `duct`, `cable`, `device` | `tuyau`, `conduit`, `câble`, `appareil` |
 | `geometry:`, `sill`, `lintel` | `géométrie:`, `allège`, `linteau` |
 | `doubled studs` | `montants doublés` |
+| `sliding`, `threshold` | `coulissante`, `seuil` |
 | `properties:` | `propriétés:` |
 | `exterior`, `interior`, `load-bearing` | `extérieur`, `intérieur`, `porteur` |
 | `fire rating` | `résistance au feu` |

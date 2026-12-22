@@ -226,8 +226,15 @@ une fois, puis nommé partout : dans une couche (`en gres`, à la fin de la
 ligne), sur la ligne `matériau:` d'un type, ou directement sur un objet du site.
 
 - **L'aspect** donne la texture et le relief : `uni`, `béton`, `pierre`,
-  `dallage`, `roche`, `bois`, `métal`, `verre`, `tissu`, `gravier`, `herbe` ou
-  `eau`.
+  `brique`, `dallage`, `roche`, `bois`, `planches`, `fibre de verre`, `strié`,
+  `métal`, `verre`, `tissu`, `gravier`, `herbe` ou `eau`.
+    - `pierre` est posée en lits inégaux ; `brique` est la brique modulaire
+      (194 x 57 mm, joints de 9.5 mm) posée en panneresse, chaque rang décalé
+      d'une demi-brique.
+    - Pour un patio ou un balcon : `planches`, des planches de bois de 140 mm à
+      joints ouverts de 5 mm ; `fibre de verre`, un panneau sans joint au fini
+      antidérapant ; `strié`, des lames d'aluminium emboîtées, sans joint ouvert.
+      Les planches et les lames vont en travers des solives de la dalle.
 - **La couleur** se dit par son nom, suivi de `clair` ou de `foncé` au besoin :
   `blanc`, `noir`, `gris`, `beige`, `ocre`, `crème`, `brun`, `noyer`, `rouge`,
   `cherokee`, `orange`, `jaune`, `vert`, `bleu`. Six chiffres et lettres,
@@ -286,6 +293,13 @@ type fenêtre F1 (Fenêtre du salon)
   mur à montants. Sans lui, le linteau est dessiné de l'épaisseur d'un montant.
 - `montants doublés` met deux montants de chaque côté de l'ouverture : celui qui
   la touche porte le linteau, l'autre monte jusqu'à la sablière.
+- `coulissante` fait glisser les panneaux d'une porte au lieu de les faire
+  tourner. `divisée en 2 x 1` en donne le nombre : de deux, le second glisse
+  devant le premier ; de trois, celui du milieu ; de quatre, les deux du milieu
+  s'écartent. Un panneau seul, comme la porte d'un ascenseur, entre dans le mur,
+  vers son début.
+- `seuil 30` pose sous une porte un seuil d'aluminium de 30 mm de haut, sur toute
+  l'épaisseur du mur.
 
 ### Un type de toit et un type de dalle
 
@@ -338,7 +352,7 @@ type meuble TC (Tabouret à trois pieds)
 
 | Type | Ce que dit `géométrie:` | `matériau:` |
 | --- | --- | --- |
-| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `divisée en 2 x 4`, `cadre` | le cadre, puis le verre |
+| `porte`, `fenêtre` | largeur x hauteur, `allège`, `linteau`, `montants doublés`, `embrasure`, `divisée en 2 x 4`, `cadre`, et pour une porte `coulissante`, `seuil` | le cadre, puis le verre |
 | `vitrage` | `module` : le plus grand carreau, `cadre` | le cadre, puis le verre |
 | `dalle` | `épaisseur` s'il n'y a pas de couches, `bord arrondi` | la dalle |
 | `parapet` | épaisseur x hauteur, `bord arrondi` | le parapet |
@@ -701,6 +715,7 @@ change pas : les identifiants, les nombres, les unités et les guid.
 | `tuyau`, `conduit`, `câble`, `appareil` | `pipe`, `duct`, `cable`, `device` |
 | `géométrie:`, `allège`, `linteau` | `geometry:`, `sill`, `lintel` |
 | `montants doublés` | `doubled studs` |
+| `coulissante`, `seuil` | `sliding`, `threshold` |
 | `propriétés:` | `properties:` |
 | `extérieur`, `intérieur`, `porteur` | `exterior`, `interior`, `load-bearing` |
 | `résistance au feu` | `fire rating` |

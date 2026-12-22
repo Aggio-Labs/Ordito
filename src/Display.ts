@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import type { CutBubble } from './CutBubble'
 import { heightLinesOf, linesOf } from './Edges'
 import type { Item } from './Language/Geometry'
+import { colourOf } from './Language/Materials'
 import type { Layer } from './Language/Model'
 import type { Appearance, Visibility } from './Visibility'
 
@@ -196,6 +197,11 @@ export class Display {
                 material.map = null
                 material.bumpMap = null
             }
+            if (base.userData.colour !== undefined && (mode === 'colours' || tint !== undefined)) {
+                // Its texture has the colours: without it, the material takes its own, or the tint.
+                material.map = null
+                material.color.copy(tint === undefined ? colourOf(base) : colour)
+            }
             if (isPicked) {
                 material.color.lerp(new THREE.Color(pickedColor), 0.6)
             }
@@ -276,7 +282,7 @@ function cutColorOf(base: THREE.MeshStandardMaterial, tint: number | undefined):
     if (tint !== undefined) {
         return tint
     }
-    return (base.userData.cutColor as number | undefined) ?? base.color.clone().multiplyScalar(0.15).getHex()
+    return (base.userData.cutColor as number | undefined) ?? colourOf(base).multiplyScalar(0.15).getHex()
 }
 
 // Makes something drawn with a solid: it is neither touched, nor walked on, nor a part of the model.

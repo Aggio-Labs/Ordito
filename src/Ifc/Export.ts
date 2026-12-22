@@ -5,7 +5,7 @@
 
 import * as THREE from 'three'
 import { cutAround, frameWall, type Panel } from '../Language/Framing'
-import { buildWall, layOutWall, squareEnds, type Item, type WallLayout } from '../Language/Geometry'
+import { buildWall, layOutWall, slidesOf, squareEnds, type Item, type WallLayout } from '../Language/Geometry'
 import { isGuid } from '../Language/Guid'
 import { layJoists, type Strip } from '../Language/Joists'
 import { finishOf, Palette } from '../Language/Materials'
@@ -770,7 +770,7 @@ class Exporter {
         const guid = this.guidOf(undefined, this.projectGuid, `type ${type.kind} ${type.name}`)
         const predefined = word(kind.isOwn ? 'USERDEFINED' : (kind.predefined ?? 'NOTDEFINED'))
         const attributes: Record<string, Value[]> = {
-            IfcDoor: [word('DOOR'), word('NOTDEFINED'), null, null],
+            IfcDoor: [word('DOOR'), word(doorOperation(type)), null, null],
             IfcWindow: [word('WINDOW'), word('NOTDEFINED'), null, null],
             IfcFurniture: [word('NOTDEFINED'), predefined],
             IfcMechanicalFastener: [predefined, type.width, type.height],
@@ -1037,6 +1037,15 @@ function outlineOf(panel: Panel, across: Range, corners: [number, number], face:
         y: -step,
     })
     return [end(0, across[1]), end(1, across[1]), end(1, across[0]), end(0, across[0])]
+}
+
+// How a door opens, in the words of IFC, seen from the outside; left unsaid for one that swings.
+function doorOperation(type: ObjectType): string {
+    if (!type.sliding) {
+        return 'NOTDEFINED'
+    }
+    const moving = slidesOf(type.division?.[0] ?? 1).filter((side) => side !== 0)
+    return moving.length > 1 ? 'DOUBLE_DOOR_SLIDING' : 'SLIDING_TO_LEFT'
 }
 
 // How a mesh looks; one whose colour is given at each corner or each copy takes their average.

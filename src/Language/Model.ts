@@ -47,9 +47,13 @@ export type Look =
     | 'plain'
     | 'concrete'
     | 'stone'
+    | 'brick'
     | 'paving'
     | 'rock'
     | 'wood'
+    | 'boards'
+    | 'fibreglass'
+    | 'ribbed'
     | 'metal'
     | 'glass'
     | 'fabric'
@@ -166,6 +170,10 @@ export interface ObjectType {
     hanging?: boolean
     /** The thickness of the boards that line the hole of an opening. */
     lining?: Millimetres
+    /** The panels of a door slide one before the other, in place of turning on hinges. */
+    sliding?: boolean
+    /** The height of the aluminium threshold of a door. */
+    threshold?: Millimetres
     /** The thickness of the two boards that hold a stair. */
     stringers?: Millimetres
     /** How high the trusses of a roof are at the face of the walls. */
@@ -556,12 +564,20 @@ const looks: Record<string, Look> = {
     concrete: 'concrete',
     pierre: 'stone',
     stone: 'stone',
+    brique: 'brick',
+    brick: 'brick',
     dallage: 'paving',
     paving: 'paving',
     roche: 'rock',
     rock: 'rock',
     bois: 'wood',
     wood: 'wood',
+    planches: 'boards',
+    boards: 'boards',
+    'fibre de verre': 'fibreglass',
+    fibreglass: 'fibreglass',
+    strié: 'ribbed',
+    ribbed: 'ribbed',
     métal: 'metal',
     metal: 'metal',
     verre: 'glass',
@@ -1047,6 +1063,12 @@ function readTypeGeometry(node: Node, type: ObjectType): void {
                 break
             case 'lining':
                 type.lining = value
+                break
+            case 'sliding':
+                type.sliding = true
+                break
+            case 'threshold':
+                type.threshold = value
                 break
             case 'hanging':
                 type.hanging = true

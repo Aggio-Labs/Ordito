@@ -155,9 +155,13 @@ export default grammar({
                 ['uni', 'plain'],
                 ['béton', 'concrete'],
                 ['pierre', 'stone'],
+                ['brique', 'brick'],
                 ['dallage', 'paving'],
                 ['roche', 'rock'],
                 ['bois', 'wood'],
+                ['planches', 'boards'],
+                ['fibre de verre', 'fibreglass'],
+                ['strié', 'ribbed'],
                 ['métal', 'metal'],
                 ['verre', 'glass'],
                 ['tissu', 'fabric'],
@@ -284,6 +288,8 @@ export default grammar({
                 $.shape,
                 $.hanging,
                 $.lining,
+                $.sliding,
+                $.threshold,
                 $.stringers,
                 $.heel,
             ),
@@ -311,6 +317,12 @@ export default grammar({
 
         // The boards that line the hole of an opening, through the whole wall.
         lining: ($) => seq(word('embrasure', 'lining'), $.length),
+
+        // The panels of a door slide one before the other, in place of turning on hinges.
+        sliding: (_) => word('coulissante', 'sliding'),
+
+        // The aluminium threshold of a door, across the whole wall, and its height.
+        threshold: ($) => seq(word('seuil', 'threshold'), $.length),
 
         hanging: (_) => word('suspendu', 'hanging'),
 
