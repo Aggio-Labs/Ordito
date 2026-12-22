@@ -30,11 +30,11 @@ matériaux
     acier (Acier galvanisé) aspect métal, couleur gris
     clin (Clin de bois peint) aspect clin, couleur 5F7480
     platelage (Planches de cèdre, joints de 5 mm) aspect planches, couleur B08457
-    garniture (Bois peint blanc) aspect uni, couleur blanc
+    garniture (Bois peint blanc) aspect bois, peint, couleur blanc
     epinette (Épinette-pin-sapin, no 2 ou mieux) aspect bois, couleur E3C08A
     lvl (Bois de placage stratifié (LVL)) aspect bois lamellé, couleur C99A5B
     bardeau (Bardeaux d'asphalte) aspect bardeau d'asphalte, couleur gris foncé
-    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
     erable (Lames d'érable) aspect bois, couleur D9B27C
     carreau (Carreaux de céramique) aspect céramique, couleur gris clair
     laine (Laine minérale) aspect laine, couleur EAA9B4
@@ -55,7 +55,7 @@ matériaux
     nmd-240 (Câble NMD90 pour 240 V) aspect uni, couleur rouge
     plastique (Plastique blanc) aspect uni, couleur F4F4F0
     coffret (Coffret d'acier peint) aspect métal, couleur gris foncé
-    email (Porcelaine émaillée) aspect uni, couleur blanc
+    email (Porcelaine émaillée) aspect uni, lustré, couleur blanc
     etoffe (Tissu gris) aspect tissu, couleur gris
     parquet-erable (Lames d'érable clouées) aspect parquet, couleur D9B27C
 

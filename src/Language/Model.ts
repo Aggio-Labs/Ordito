@@ -5,8 +5,9 @@
 
 import type { Node, Tree } from 'web-tree-sitter'
 import { isAskable } from '../Ifc/Classes'
-import { layingOf, lookOf, standardOf, type AskedLaying, type Courses, type Laying, type Look } from './Catalogue'
+import { finishNamed, layingOf, type AskedLaying, type Courses, type Finish, type Laying, type Look } from './Catalogue'
 import { colourOf, type Shade } from './Colours'
+import { standingOf, type Standing } from './Library'
 
 /** A length, in millimetres. */
 export type Millimetres = number
@@ -50,6 +51,7 @@ export interface Material {
     look: Look
     /** How its pieces are laid, when it has any. */
     laying?: Laying
+    finish?: Finish
     colour: number
     line: number
 }
@@ -397,6 +399,7 @@ export type ProblemCode =
     | 'noSize'
     | 'unknownMaterial'
     | 'unknownColour'
+    | 'unknownLook'
     | 'missingPart'
     | 'noContours'
     | 'studsTooClose'
@@ -762,13 +765,20 @@ function readStatement(
             })
             return undefined
         case 'material': {
-            const look = lookOf(field('look')?.text.replaceAll('’', "'") ?? '') ?? 'plain'
+            const look = field('look')
+            const standing = standingOf(look?.text.replaceAll('’', "'").replace(/\s+/g, ' ') ?? '')
+            if (look && !standing) {
+                report('unknownLook', look, look.text)
+            }
+            const { look: base, laying, finish, colour } = standing ?? plain
+            const asked = node.namedChildren.find((child) => child.type === 'finish')?.text
             project.materials.push({
                 name: field('name')?.text ?? '',
                 text: textOf(field('text')),
-                look,
-                laying: layingOf(look, askedLayingOf(node, report)),
-                colour: writtenColour(node, report) ?? standardOf(look).colour,
+                look: base,
+                laying: layingOf(laying, askedLayingOf(node, report)),
+                finish: finishNamed(asked ?? '') ?? finish,
+                colour: writtenColour(node, report) ?? colour,
                 line: node.startPosition.row,
             })
             return undefined
@@ -1720,6 +1730,9 @@ function justifyOf(text: string): Justify {
             : 'centre'
 }
 
+/** What a material whose look is not known is drawn as. */
+const plain: Standing = { french: 'uni', english: 'plain', group: 'paint', look: 'plain', colour: 0xcccccc }
+
 /** The layings of a material, by their words in either language. */
 const courses: Record<string, Courses> = {
     'joints alignés': 'aligned',
@@ -1732,6 +1745,16 @@ const courses: Record<string, Courses> = {
     'random joints': 'random',
     'en bâtons rompus': 'herringbone',
     'in herringbone': 'herringbone',
+    'en chevrons': 'chevron',
+    'in chevrons': 'chevron',
+    'en panier': 'basket',
+    'in basket weave': 'basket',
+    'en hexagones': 'hexagon',
+    'in hexagons': 'hexagon',
+    'en pastilles': 'round',
+    'in rounds': 'round',
+    'en écailles': 'scale',
+    'in scales': 'scale',
 }
 
 /** The colour written on a line, reported when the language has none of that name; undefined when it says none. */
@@ -1758,12 +1781,14 @@ function writtenColour(
 function askedLayingOf(node: Node, report: (code: ProblemCode, node: Node, ...words: string[]) => void): AskedLaying {
     const find = (type: string): Node | undefined => node.namedChildren.find((child) => child.type === type)
     const [piece, joint, direction] = [find('piece'), find('joint'), find('direction')]
+    const checks = find('checks')
     const [size, height] = [piece?.childForFieldName('size'), piece?.childForFieldName('height')]
     return {
         length: size && height ? lengthOf(size) : undefined,
         height: height ? lengthOf(height) : size ? lengthOf(size) : undefined,
         joint: joint && lengthOf(joint.childForFieldName('width')),
         jointColour: joint && writtenColour(joint, report),
+        otherColour: checks && writtenColour(checks, report),
         courses: courses[find('laying')?.text ?? ''],
         isVertical: direction && direction.text === 'vertical',
     }

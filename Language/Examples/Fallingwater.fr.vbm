@@ -49,13 +49,13 @@ matériaux
     acier (Acier peint, rouge cherokee) aspect métal, couleur cherokee
     vitre (Verre clair) aspect verre, couleur A9CFD6
     noyer (Noyer noir de Caroline du Nord) aspect bois, couleur noyer clair
-    laine (Coussins de laine crème) aspect tissu, couleur crème
-    laine-rouge (Coussins de laine rouge) aspect tissu, couleur rouge
-    laine-ocre (Coussins de laine jaune) aspect tissu, couleur jaune
+    laine (Coussins de laine crème) aspect laine bouillie, couleur crème
+    laine-rouge (Coussins de laine rouge) aspect laine bouillie, couleur rouge
+    laine-ocre (Coussins de laine jaune) aspect laine bouillie, couleur jaune
     fourrure (Peau de mouton) aspect moquette, couleur blanc
     enduit (Enduit intérieur) aspect uni, couleur crème
     liege (Carreaux de liège des salles de bain) aspect linoléum 305 x 305, joint 1, joints alignés, couleur ocre
-    email (Émail blanc) aspect uni, couleur blanc
+    email (Émail blanc) aspect uni, lustré, couleur blanc
     fonte (Fonte noire) aspect métal, couleur noir
     gravier (Gravier beige des toits) aspect gravier, couleur beige clair
     sous-bois (Sol de la forêt) aspect herbe, couleur 8A8A5C

@@ -36,9 +36,9 @@ matériaux
     beton (Béton) aspect béton, couleur gris clair
     acier (Acier peint) aspect métal, couleur 4A4F55
     inox (Acier inoxydable) aspect métal brossé, couleur C4C8CB
-    garniture (Bois peint blanc) aspect uni, couleur F4F3EF
+    garniture (Bois peint blanc) aspect bois, peint, couleur F4F3EF
     epinette (Épinette-pin-sapin) aspect bois, couleur E3C08A
-    gypse (Plaque de plâtre peinte) aspect uni, couleur F1EEE6
+    gypse (Plaque de plâtre peinte) aspect peinture mate, couleur F1EEE6
     chene (Chêne) aspect bois, couleur C79A63
     noyer-fonce (Noyer) aspect bois, couleur 6E4A33
     carreau (Carreaux de céramique) aspect céramique, couleur gris clair
@@ -49,13 +49,13 @@ matériaux
     asphalte (Asphalte) aspect asphalte, couleur 45474A
     pave (Pavé de béton) aspect pavé, couleur B7B2A8
     vitre (Double vitrage, faible émissivité, argon) aspect verre, couleur A9CFD6
-    email (Porcelaine émaillée) aspect uni, couleur FAFAF8
+    email (Porcelaine émaillée) aspect uni, lustré, couleur FAFAF8
     etoffe (Tissu gris) aspect tissu, couleur 8C8F94
     comptoir-pierre (Quartz) aspect terrazzo, couleur E8E6E0
     galva (Acier galvanisé) aspect métal, couleur B4BABD
     tablier (Tablier d'acier) aspect tôle nervurée, couleur A9B0B4
     membrane-toit (Membrane blanche) aspect membrane de toit, couleur E4E4E0
-    peinture (Peinture de sol) aspect uni, couleur F2F2EE
+    peinture (Peinture de sol) aspect peinture au sol, couleur F2F2EE
     noir-air (Lame d'air) aspect uni, couleur 55524E
     bloc (Bloc de béton peint) aspect bloc de béton, couleur DAD6CB
     brique (Brique d'argile ocre) aspect brique, couleur C08E62
@@ -64,7 +64,7 @@ matériaux
     lino-couloir (Linoléum du corridor) aspect linoléum, couleur D2A85C
     erable (Érable verni) aspect bois, couleur DDB477
     tuile (Tuiles acoustiques) aspect tuile acoustique, couleur F0EFEA
-    tableau (Tableau blanc) aspect uni, couleur FBFBFB
+    tableau (Tableau blanc) aspect tableau blanc, couleur FBFBFB
     plastique (Plastique bleu) aspect uni, couleur 3F78A8
     casier (Casiers) aspect métal, couleur 6FA08B
     parquet-erable (Érable verni du gymnase) aspect parquet 57, couleur DDB477

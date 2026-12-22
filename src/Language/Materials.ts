@@ -3,9 +3,10 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import * as THREE from 'three'
-import { standardOf, type Laying, type Look } from './Catalogue'
+import { finishingOf, standardOf, type Finish, type Laying, type Look } from './Catalogue'
 import type { Layer, Material } from './Model'
-import { drawPattern } from './Patterns'
+import { drawPattern, isDark } from './Patterns'
+import { randomFrom } from './Random'
 
 /** The textures drawn so far, by what they show. */
 const textures = new Map<string, THREE.Texture | undefined>()
@@ -13,61 +14,113 @@ const textures = new Map<string, THREE.Texture | undefined>()
 /** The materials made so far, by look, laying and colour: a change of the text makes none again. */
 const made = new Map<string, THREE.MeshStandardMaterial>()
 
+/** What a material of the view shows, but for its colour. */
+export interface Dress {
+    /** The colour CutBubble.ts shows where it is cut, or none for its own, darkened. */
+    cutColor?: number
+    /** How its pieces are laid, or none for the usual way of its look. */
+    laying?: Laying
+    finish?: Finish
+}
+
+/** The sky the mirrors give back, drawn once. */
+let sky: THREE.Texture | null | undefined
+
 /**
  * The material of the view for a look and a colour, made once.
  *
  * @param look - What the surface looks like.
  * @param colour - Its colour.
- * @param cutColor - The colour CutBubble.ts shows where it is cut, or none for its own, darkened.
- * @param laying - How its pieces are laid, or none for the usual way of its look.
+ * @param dress - What else it shows.
  */
-export function materialOf(
-    look: Look,
-    colour: number,
-    cutColor?: number,
-    laying: Laying | undefined = standardOf(look).laying,
-): THREE.MeshStandardMaterial {
-    const key = `${look} ${colour} ${cutColor ?? ''} ${JSON.stringify(laying)}`
+export function materialOf(look: Look, colour: number, dress: Dress = {}): THREE.MeshStandardMaterial {
+    const standard = standardOf(look)
+    const { cutColor, laying = standard.laying, finish } = dress
+    const key = [look, colour, cutColor, finish, JSON.stringify(laying)].join(' ')
     const known = made.get(key)
     if (known) {
         return known
     }
-    const standard = standardOf(look)
+    const finishing = finish && finishingOf(finish)
+    const shown = new THREE.Color(colour).multiplyScalar(finishing?.tone ?? 1).getHex()
     const material = new THREE.MeshStandardMaterial({
-        color: colour,
-        roughness: standard.roughness,
-        metalness: standard.metalness ?? 0,
+        color: shown,
+        roughness: finishing?.roughness ?? standard.roughness,
+        // Paint hides the metal under it.
+        metalness: finish === 'painted' || finish === 'lacquered' ? 0 : (standard.metalness ?? 0),
         side: THREE.DoubleSide,
     })
     material.name = key
     if (cutColor !== undefined) {
         material.userData.cutColor = cutColor
     }
-    const texture = textureOf(look, laying)
+    const texture = textureOf(look, laying, finishing?.grain)
     if (texture) {
         material.map = texture
         material.bumpMap = texture
-        material.bumpScale = standard.relief ?? 1
+        material.bumpScale = (standard.relief ?? 1) * (finishing?.relief ?? 1)
     }
-    if (texture && laying?.jointColour !== undefined) {
+    const isColoured =
+        laying?.jointColour !== undefined ||
+        laying?.otherColour !== undefined ||
+        (standard.grain === 'veined' && laying !== undefined && isDark(shown))
+    if (texture && isColoured) {
         // The texture has the colours: the material says its own to what draws it without one.
-        material.map = textureOf(look, laying, colour) ?? null
+        material.map = textureOf(look, laying, finishing?.grain, shown) ?? null
         material.color.set(0xffffff)
-        material.userData.colour = colour
+        material.userData.colour = shown
     }
-    if (look === 'glass') {
+    if (standard.isMirror) {
+        material.envMap = sky ??= drawSky()
+        material.envMapIntensity = 1.1
+    }
+    if (standard.opacity !== undefined) {
         material.transparent = true
-        material.opacity = 0.2
-        material.depthWrite = false
-    } else if (look === 'frosted glass' || look === 'glass block') {
-        material.transparent = true
-        material.opacity = 0.75
-    } else if (look === 'water') {
-        material.transparent = true
-        material.opacity = 0.86
+        material.opacity = standard.opacity
+        material.depthWrite = standard.opacity > 0.5
     }
     made.set(key, material)
     return material
+}
+
+// Draws the sky a mirror gives back: blue above with a few clouds, light at the horizon, the ground below.
+function drawSky(): THREE.Texture | null {
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 256
+    const pen = canvas.getContext('2d')
+    if (!pen) {
+        return null
+    }
+    const air = pen.createLinearGradient(0, 0, 0, 256)
+    for (const [at, colour] of [
+        [0, '#5f93c4'],
+        [0.38, '#a9cbe2'],
+        [0.495, '#eef2ee'],
+        [0.505, '#7d8570'],
+        [1, '#55594d'],
+    ] as const) {
+        air.addColorStop(at, colour)
+    }
+    pen.fillStyle = air
+    pen.fillRect(0, 0, 512, 256)
+    const random = randomFrom('clouds')
+    for (let index = 0; index < 60; index++) {
+        const [x, y, reach] = [random() * 512, 40 + random() * 75, 14 + random() * 34]
+        const cloud = pen.createRadialGradient(0, 0, 0, 0, 0, reach)
+        cloud.addColorStop(0, 'rgba(255, 255, 255, 0.5)')
+        cloud.addColorStop(1, 'rgba(255, 255, 255, 0)')
+        pen.save()
+        pen.translate(x, y)
+        pen.scale(1.8, 0.45)
+        pen.fillStyle = cloud
+        pen.fillRect(-reach, -reach, reach * 2, reach * 2)
+        pen.restore()
+    }
+    const texture = new THREE.CanvasTexture(canvas)
+    texture.mapping = THREE.EquirectangularReflectionMapping
+    texture.colorSpace = THREE.SRGBColorSpace
+    return texture
 }
 
 /**
@@ -143,19 +196,28 @@ export class Palette {
     get(name: string | undefined, look: Look, colour: number, cutColor?: number): THREE.MeshStandardMaterial {
         const material = name === undefined ? undefined : this.materials.get(name)
         return material
-            ? materialOf(material.look, material.colour, cutColor, material.laying)
-            : materialOf(look, colour, cutColor)
+            ? materialOf(material.look, material.colour, {
+                  cutColor,
+                  laying: material.laying,
+                  finish: material.finish,
+              })
+            : materialOf(look, colour, { cutColor })
     }
 }
 
 // Draws the texture of a look, in grey or in the colours of a material, the first time it is asked for.
-function textureOf(look: Look, laying: Laying | undefined, colour?: number): THREE.Texture | undefined {
-    const key = `${look} ${JSON.stringify(laying)} ${colour ?? ''}`
+function textureOf(
+    look: Look,
+    laying: Laying | undefined,
+    strength?: number,
+    colour?: number,
+): THREE.Texture | undefined {
+    const key = [look, JSON.stringify(laying), strength, colour].join(' ')
     if (textures.has(key)) {
         return textures.get(key)
     }
     const { grain, edge, tones, isUneven } = standardOf(look)
-    const drawn = drawPattern({ grain, edge, tones, isUneven, laying }, colour)
+    const drawn = drawPattern({ grain, edge, tones, isUneven, strength, laying }, colour)
     let texture: THREE.Texture | undefined
     if (drawn) {
         texture = new THREE.CanvasTexture(drawn.canvas)

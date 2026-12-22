@@ -45,9 +45,9 @@ materials
     beton (Concrete) look concrete, colour light grey
     acier (Painted steel) look metal, colour 4A4F55
     inox (Stainless steel) look brushed metal, colour C4C8CB
-    garniture (Wood painted white) look plain, colour F4F3EF
+    garniture (Wood painted white) look wood, painted, colour F4F3EF
     epinette (Spruce-pine-fir) look wood, colour E3C08A
-    gypse (Painted gypsum board) look plain, colour F1EEE6
+    gypse (Painted gypsum board) look matte paint, colour F1EEE6
     chene (Oak) look wood, colour C79A63
     noyer-fonce (Walnut) look wood, colour 6E4A33
     carreau (Ceramic tiles) look tile, colour light grey
@@ -58,14 +58,14 @@ materials
     asphalte (Asphalt) look asphalt, colour 45474A
     pave (Concrete pavers) look paver, colour B7B2A8
     vitre (Double glazing, low emissivity, argon) look glass, colour A9CFD6
-    email (Enamelled porcelain) look plain, colour FAFAF8
+    email (Enamelled porcelain) look plain, glossy, colour FAFAF8
     etoffe (Grey fabric) look fabric, colour 8C8F94
     comptoir-pierre (Quartz) look terrazzo, colour E8E6E0
     beton-pale (Light architectural concrete) look concrete, colour DDD9D0
     panneau-noir (Charcoal aluminium panel) look metal panel, colour 3E4247
     panneau-bois (Wood-look laminate panel) look wood 2400 x 600, joint 8, aligned joints, colour A97548
     membrane-toit (White membrane) look roof membrane, colour E4E4E0
-    peinture (Floor paint) look plain, colour F2D25A
+    peinture (Floor paint) look floor paint, colour F2D25A
     marbre (Marble of the lobby) look marble, colour E3DED4
     aluminium (Anodized aluminium) look metal, colour 7C8388
     plantes (Extensive green roof) look grass, colour 7F9A55

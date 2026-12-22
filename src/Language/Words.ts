@@ -2,8 +2,9 @@
 // from which a text is written again in one language or the other
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
-import { lookNames } from './Catalogue.ts'
+import { finishNames } from './Catalogue.ts'
 import { colourNames } from './Colours.ts'
+import { library } from './Library.ts'
 
 /** A language a project is written in. */
 export type Language = 'fr' | 'en'
@@ -34,6 +35,12 @@ const everywhere: Pair[] = [
     ['joints au tiers', 'joints at a third'],
     ['joints au hasard', 'random joints'],
     ['en bâtons rompus', 'in herringbone'],
+    ['en chevrons', 'in chevrons'],
+    ['en panier', 'in basket weave'],
+    ['en hexagones', 'in hexagons'],
+    ['en pastilles', 'in rounds'],
+    ['en écailles', 'in scales'],
+    ['damier', 'chequered'],
     ['vertical', 'vertical'],
     ['horizontal', 'horizontal'],
     // The kinds.
@@ -193,7 +200,8 @@ const everywhere: Pair[] = [
 
 /** The words that mean one thing or another by the rule of the grammar they are in. */
 const byRule: Record<string, Pair[]> = {
-    look: [...lookNames],
+    look: library.map(({ french, english }) => [french, english]),
+    finish: [...finishNames],
     object_kind: [
         ['rocher', 'rock'],
         ["plan d'eau", 'water'],

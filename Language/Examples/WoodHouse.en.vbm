@@ -30,11 +30,11 @@ materials
     acier (Galvanized steel) look metal, colour grey
     clin (Painted wood siding) look siding, colour 5F7480
     platelage (Cedar boards, gaps of 5 mm) look boards, colour B08457
-    garniture (Wood painted white) look plain, colour white
+    garniture (Wood painted white) look wood, painted, colour white
     epinette (Spruce-pine-fir, No. 2 or better) look wood, colour E3C08A
     lvl (Laminated veneer lumber (LVL)) look laminated wood, colour C99A5B
     bardeau (Asphalt shingles) look asphalt shingle, colour dark grey
-    gypse (Painted gypsum board) look plain, colour F1EEE6
+    gypse (Painted gypsum board) look matte paint, colour F1EEE6
     erable (Maple strip flooring) look wood, colour D9B27C
     carreau (Ceramic tiles) look tile, colour light grey
     laine (Mineral wool) look wool, colour EAA9B4
@@ -55,7 +55,7 @@ materials
     nmd-240 (NMD90 cable for 240 V) look plain, colour red
     plastique (White plastic) look plain, colour F4F4F0
     coffret (Painted steel cabinet) look metal, colour dark grey
-    email (Enamelled porcelain) look plain, colour white
+    email (Enamelled porcelain) look plain, glossy, colour white
     etoffe (Grey fabric) look fabric, colour grey
     parquet-erable (Nailed maple strips) look strip flooring, colour D9B27C
 
