@@ -11,6 +11,7 @@ import type * as Compare from '../Compare'
 import type { Item } from '../Language/Geometry'
 import type { Project, read } from '../Language/Model'
 import { format } from '../Language/Format.ts'
+import { merge } from '../Merge.ts'
 import { nameOf } from '../Visibility.ts'
 
 const root = new URL('../../', import.meta.url)
@@ -23,7 +24,7 @@ const server = await createServer({
     logLevel: 'error',
 })
 after(() => server.close())
-const { compare, buildSide, elementOf } = (await server.ssrLoadModule('/src/Compare.ts')) as typeof Compare
+const { compare, buildSide, elementOf, straysOf } = (await server.ssrLoadModule('/src/Compare.ts')) as typeof Compare
 const model = (await server.ssrLoadModule('/src/Language/Model.ts')) as { read: typeof read }
 
 // The materials draw their patterns on a canvas, which this computer has not: what they draw is of no
@@ -145,4 +146,34 @@ void test('the newer side also shows what was removed, once and at its place', (
     assert.equal(walls.length, 4)
     const east = walls.find((object) => elementOf(object.userData.item as Item) === elementOf(gone[0].before!))
     assert.ok(east)
+})
+
+void test('the changes of a version are taken out of a later one, which keeps its own', () => {
+    const moved = change('F-102 en F2, centrée à 3600', 'F-102 en F2, centrée à 3900')
+    const later = change('fenêtre F-103 en F3, centrée à 3100', 'fenêtre F-103 en F3, centrée à 3300', moved)
+    const undone = merge(moved, later, house)
+    assert.ok(undone)
+    assert.deepEqual(said(house, undone), ['changed F-103 place'])
+    assert.equal(merge(moved, house, house), house, 'what is already undone stays so')
+
+    const again = change('F-102 en F2, centrée à 3900', 'F-102 en F2, centrée à 4200', moved)
+    assert.equal(merge(moved, again, house), undefined, 'the same line changed since')
+})
+
+void test('a window added since in a wall taken out does not go to another wall', () => {
+    const wall =
+        "    mur cloison en M1, de A/1 décalé 0 est 4000 nord à B/1 décalé 0 est 4000 nord, jusqu'au toit; 1URNaxUIb8w8sMlLTiB7xe\n"
+    const window = '        fenêtre F-200 en F2, centrée à 3000; 1URNaxUIb8w8sMlLTiB7xf\n'
+    const before = house
+    const added = change(/(?= {4}note N-1)/, wall)
+    const later = change(wall, wall + window, added)
+    const undone = merge(added, later, before)
+    assert.ok(undone, 'no line is changed twice')
+    const strays = straysOf(readText(later), readText(undone), compare(readText(before), readText(added)))
+    assert.deepEqual(strays.map(nameOf), ['F-200'])
+
+    const other = change('F-102 en F2, centrée à 3600', 'F-102 en F2, centrée à 3900', added)
+    const fine = merge(added, other, before)
+    assert.ok(fine)
+    assert.deepEqual(straysOf(readText(other), readText(fine), compare(readText(before), readText(added))), [])
 })

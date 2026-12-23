@@ -106,6 +106,38 @@ export function compare(before: Project, after: Project): Change[] {
 }
 
 /**
+ * Finds what taking changes out of a project would do by accident: an element that goes with them, or
+ * one that ends up in another wall or on another level, because the line above its own is gone.
+ *
+ * @param present - The project as it is.
+ * @param next - The project without the changes.
+ * @param undone - The changes taken out.
+ * @returns The elements touched that are not in the changes.
+ */
+export function straysOf(present: Project, next: Project, undone: Change[]): Item[] {
+    const keysOf = (item: Item): string[] => {
+        const kind = kindOf(item)
+        const { guid } = elementOf(item)
+        return [`${kind} ${nameOf(item)}`, ...(guid ? [`${kind} ${guid}`] : [])]
+    }
+    const meant = new Set(
+        undone.flatMap(({ before, after }) => [before, after].flatMap((item) => (item ? keysOf(item) : []))),
+    )
+    const homeOf = (project: Project, item: Item): string => {
+        if (item.kind === 'opening') {
+            return item.wall.guid ?? item.wall.name
+        }
+        const { level } = elementOf(item) as Wall | Roof | PlacedObject
+        return project.levels.find(({ name }) => name === level)?.guid ?? level
+    }
+    return compare(present, next).flatMap(({ before, after }) => {
+        const item = (before ?? after)!
+        const isMoved = !before || !after || homeOf(present, before) !== homeOf(next, after)
+        return isMoved && !keysOf(item).some((key) => meant.has(key)) ? [item] : []
+    })
+}
+
+/**
  * Builds the model of one of two versions compared. The newer one also has what was removed, at its
  * old place; the older one is as it was.
  *
