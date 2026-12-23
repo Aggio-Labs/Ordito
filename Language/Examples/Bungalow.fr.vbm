@@ -77,6 +77,14 @@ matériaux
     tuyau-gris (PVC et béton, égout pluvial) aspect uni, couleur A6A8A8
     tuyau-jaune (Polyéthylène jaune, gaz) aspect uni, couleur F0B81E
     fil (Conducteur aérien) aspect uni, couleur 26282B
+    abs (ABS noir) aspect uni, couleur 2B2B2D
+    eau-froide (PEX bleu) aspect uni, couleur 2F6FC4
+    eau-chaude (PEX rouge) aspect uni, couleur C43A2F
+    acier-gaz (Acier noir, gaz) aspect métal, couleur D9A514
+    nmd (Câble NMD90) aspect uni, couleur blanc
+    nmd-240 (Câble NMD90 pour 240 V) aspect uni, couleur rouge
+    plastique (Plastique blanc) aspect uni, couleur F4F4F0
+    coffret (Coffret d'acier peint) aspect métal, couleur gris foncé
 
 # Les murs, les planchers et le toit.
 
@@ -464,6 +472,116 @@ type câble FBT (Branchement aérien)
     géométrie: rond 26
     matériau: fil
 
+# La plomberie et l'électricité.
+
+type tuyau AB1 (Évacuation ABS 75)
+    géométrie: rond 89
+    matériau: abs
+
+type tuyau AB2 (Évacuation ABS 38)
+    géométrie: rond 48
+    matériau: abs
+
+type tuyau EF (Eau froide PEX 19)
+    géométrie: rond 22
+    matériau: eau-froide
+
+type tuyau EC (Eau chaude PEX 19)
+    géométrie: rond 22
+    matériau: eau-chaude
+
+type tuyau EF2 (Eau froide PEX 13)
+    géométrie: rond 16
+    matériau: eau-froide
+
+type tuyau EC2 (Eau chaude PEX 13)
+    géométrie: rond 16
+    matériau: eau-chaude
+
+type tuyau GA (Gaz, acier 19)
+    géométrie: rond 27
+    matériau: acier-gaz
+
+type câble N14 (NMD90 14/2, 15 A)
+    géométrie: rond 10
+    matériau: nmd
+
+type câble N12 (NMD90 12/2, 20 A)
+    géométrie: rond 11
+    matériau: nmd
+
+type câble N103 (NMD90 10/3, 30 A, 240 V)
+    géométrie: rond 15
+    matériau: nmd-240
+
+type câble CBR (Conduit du branchement, 200 A)
+    géométrie: rond 60
+    matériau: plastique
+
+type câble AF2 (Câble d'alimentation 200 A)
+    géométrie: rond 45
+    matériau: coffret
+
+type appareil PD (Prise double) classe IFC IfcOutlet
+    géométrie: forme boîte, 70 x 45 x 115
+    matériau: plastique
+
+type appareil PG1 (Prise à disjoncteur différentiel (DDFT)) classe IFC IfcOutlet
+    géométrie: forme boîte, 70 x 45 x 115
+    matériau: plastique
+
+type appareil PS2 (Prise de sécheuse, 30 A) classe IFC IfcOutlet
+    géométrie: forme boîte, 115 x 45 x 115
+    matériau: plastique
+
+type appareil IN (Interrupteur) classe IFC IfcSwitchingDevice
+    géométrie: forme boîte, 70 x 45 x 115
+    matériau: plastique
+
+type appareil LU1 (Plafonnier DEL) classe IFC IfcLightFixture
+    géométrie: forme boîte, 300 x 300 x 50
+    matériau: plastique
+
+type appareil AU (Avertisseur de fumée et de CO) classe IFC IfcAlarm
+    géométrie: forme boîte, 140 x 140 x 45
+    matériau: plastique
+
+type appareil PU (Panneau 200 A, 40 circuits) classe IFC IfcElectricDistributionBoard
+    géométrie: forme boîte, 356 x 95 x 1000
+    matériau: coffret
+
+type appareil SEC (Interrupteur principal 200 A) classe IFC IfcSwitchingDevice
+    géométrie: forme boîte, 300 x 95 x 600
+    matériau: coffret
+
+type appareil CM (Compteur électrique) classe IFC IfcFlowMeter
+    géométrie: forme boîte, 300 x 150 x 450
+    matériau: coffret
+
+type appareil EV (Évier double en acier inoxydable) classe IFC IfcSanitaryTerminal
+    géométrie: forme boîte, 780 x 460 x 200
+    matériau: inox
+
+type appareil RO (Robinet) classe IFC IfcValve
+    géométrie: forme boîte, 40 x 180 x 260
+    matériau: inox
+
+type appareil RD (Douche et robinet de baignoire) classe IFC IfcValve
+    géométrie: forme boîte, 160 x 60 x 160
+    matériau: inox
+
+type appareil AS2 (Avaloir de sol) classe IFC IfcWasteTerminal
+    géométrie: forme boîte, 200 x 200 x 60
+    matériau: inox
+
+type appareil BL2 (Boîte de laveuse : eau et renvoi) classe IFC IfcSanitaryTerminal
+    géométrie: forme boîte, 260 x 90 x 220
+    matériau: plastique
+
+type appareil NO1 (Nourrice d'eau froide et chaude)
+    géométrie: forme boîte, 600 x 90 x 300
+    matériau: coffret
+
 au rdc
     # La fondation : semelles sous le gel, murs et dalles isolées dessous.
     semelle SE-1 en SE, le long de A/1 décalé 100 est 100 nord, D/1 décalé 100 ouest 100 nord,
@@ -724,6 +842,150 @@ au rdc
     arbre AR-8, arbuste, à A/5 décalé 2100 est 1100 nord, hauteur 0.9 m; 0UMzHuqR6eOVLBLzhefsK8
     arbre AR-9, arbuste, à B/5 décalé 900 ouest 1100 nord, hauteur 0.9 m; 0XzUbJx93S8Kz6klbnGs0b
     arbre AR-10, arbuste, à B/5 décalé 300 est 1100 nord, hauteur 0.9 m; 3687uAvLr25kXvZpN6ek6E
+    # La plomberie : les renvois sous la dalle, en pente de 2 % vers l'égout, puis les évents par le toit.
+    tuyau AB1-1 en AB1, le long de B/4 décalé 1950 ouest 585 sud, B/4 décalé 1950 ouest 585 sud -480 haut, D/4 décalé 900 ouest 585 sud -681 haut et D/5 décalé 900 ouest 900 sud -731 haut; 2XdBWTM6Yd1KhYT59mz5w$
+    tuyau AB2-1 en AB2, le long de A/4 décalé 1570 est 660 sud 60 haut, A/4 décalé 1570 est 660 sud -466 haut, A/4 décalé 1570 est 585 sud -467 haut et B/4 décalé 1950 ouest 585 sud -480 haut; 0ua6961Cu9Pq4$iLQ$nfxt
+    tuyau AB2-2 en AB2, le long de B/4 décalé 1200 ouest 470 sud 560 haut, B/4 décalé 1172 ouest 470 sud 555 haut, B/4 décalé 1172 ouest 220 sud 545 haut, B/4 décalé 1172 ouest 220 sud -480 haut et B/4 décalé 1172 ouest 585 sud -495.6 haut; 19avQz1UiJqPPHKbtQSkPw
+    tuyau AB2-3 en AB2, le long de B/4 décalé 1172 ouest 220 sud 545 haut, B/4 décalé 1172 ouest 220 sud 3112.5 haut, B/4 décalé 1127 ouest 220 sud 3126 haut et B/4 décalé 1127 ouest 220 sud 3362.5 haut; 2PSTNJrmyWPz_iTxRpblBq
+    tuyau AB1-2 en AB1, le long de B/4 décalé 1127 ouest 220 sud 3362.5 haut et B/4 décalé 1127 ouest 220 sud 4102.5 haut; 2ZbIqkxytSBIxCKHzkWp0I
+    tuyau AB1-3 en AB1, le long de C/4 décalé 375 est 900 nord, C/4 décalé 375 est 900 nord -484 haut, D/4 décalé 900 ouest 900 nord -551 haut et D/4 décalé 900 ouest 900 nord -711 haut; 35L6A9R6o60cRNcRG4XWTu
+    tuyau AB2-4 en AB2, le long de C/5 décalé 20 ouest 540 sud 900 haut, C/5 décalé 20 ouest 540 sud -450 haut, C/4 décalé 20 ouest 900 nord -477 haut et C/4 décalé 375 est 900 nord -484 haut; 03iqxITQrVDUmoAhgeVfIf
+    tuyau AB2-5 en AB2, le long de C/5 décalé 20 ouest 540 sud 900 haut, C/5 décalé 20 ouest 540 sud 2802.5 haut, C/5 décalé 70 ouest 540 sud 2817.5 haut et C/5 décalé 70 ouest 540 sud 3052.5 haut; 3eWqPxOqXLIq0eMYefTKaP
+    tuyau AB1-4 en AB1, le long de C/5 décalé 70 ouest 540 sud 3052.5 haut et C/5 décalé 70 ouest 540 sud 3792.5 haut; 2h05ITC5gblQw2JzUsrA3N
+    tuyau AB2-6 en AB2, le long de C/4 décalé 2020 est 900 nord 560 haut, C/4 décalé 2020 est 928 nord 555 haut, C/4 décalé 2280 est 928 nord 545 haut, C/4 décalé 2280 est 928 nord -519 haut et C/4 décalé 2280 est 900 nord -522.3 haut; 3VcgUJOBMgMnHS79WMfCH$
+    tuyau AB2-7 en AB2, le long de C/4 décalé 2280 est 928 nord 545 haut et C/4 décalé 2280 est 928 nord 3219 haut; 3zKnW5FSQJC7M2Ou$brhkT
+    tuyau AB1-5 en AB1, le long de C/4 décalé 2280 est 928 nord 3219 haut et C/4 décalé 2280 est 928 nord 3959 haut; 26O_RRZ3ozqJlwwiG9kjxd
+    tuyau AB2-8 en AB2, le long de C/4 décalé 2000 est 300 sud 640 haut, C/4 décalé 2000 est 20 sud 600 haut, C/4 décalé 2000 est 20 sud -630 haut et C/4 décalé 2000 est 585 sud -647 haut; 1Se45zIFG6tPN5B3Bb96Ye
+    tuyau AB2-9 en AB2, le long de C/4 décalé 2000 est 20 sud 600 haut, C/4 décalé 2000 est 20 sud 2450 haut, C/4 décalé 2280 est 20 sud 2470 haut et C/4 décalé 2280 est 928 nord 2490 haut; 25k8gDVGCbOILtFiD3iWWq
+    tuyau AB2-10 en AB2, le long de D/5 décalé 1250 ouest 900 sud, D/5 décalé 1250 ouest 900 sud -737 haut et D/5 décalé 900 ouest 900 sud -742 haut; 1NlREb3qLct0LZW1hTHgk2
+    appareil AS2-1 en AS2, à D/5 décalé 1250 ouest 900 sud, base -50; 0i6khPc6wQliBfKHGPJSR_
+    appareil EV-1 en EV, à C/4 décalé 2000 est 370 sud, base 720; 2MmKMXpNEw6p67Dj4oZcuz
+    appareil RO-1 en RO, à C/4 décalé 2000 est 160 sud, base 912; 3r7yNXKuQYXqxB_CMveUCm
+    appareil RD-1 en RD, à A/4 décalé 1070 est 285 sud, base 800; 3EeMWOLNPwfvqozYbnjkN9
+    appareil BL2-1 en BL2, à C/5 décalé 18.5 est 700 sud, base 900, tourné 90; 2sQwOiVjfIfolAO5clBC7N
+    # L'eau : de l'entrée au chauffe-eau et à la nourrice, puis un tuyau par appareil, sous la dalle.
+    appareil NO1-1 en NO1, à D/5 décalé 2207.5 ouest 1270 sud, base 1100, tourné 90; 0dVV$8bjE5Mm0koXzpSBa5
+    tuyau EF-1 en EF, le long de D/5 décalé 1600 ouest 900 sud 560 haut, D/5 décalé 1600 ouest 900 sud 2350 haut, D/5 décalé 1600 ouest 1120 sud 2350 haut, D/5 décalé 2190 ouest 1120 sud 2350 haut et D/5 décalé 2190 ouest 1120 sud 1380 haut; 2Fahx0TbL6zvsfjqe$g3r3
+    tuyau EF-2 en EF, le long de D/5 décalé 1770 ouest 1120 sud 2350 haut, D/5 décalé 1770 ouest 500 sud 2350 haut et D/5 décalé 1770 ouest 500 sud 1480 haut; 3M$nE6IMqkx5wdyHLZgKal
+    tuyau EC-1 en EC, le long de D/5 décalé 1950 ouest 500 sud 1480 haut, D/5 décalé 1950 ouest 500 sud 2250 haut, D/5 décalé 1950 ouest 1050 sud 2250 haut, D/5 décalé 2190 ouest 1050 sud 2250 haut et D/5 décalé 2190 ouest 1050 sud 1380 haut; 0b5OUIDdbm2IGpMIZ1lhpO
+    tuyau EF2-1 en EF2, le long de D/4 décalé 2238 ouest 1290 nord 1150 haut, C/4 décalé 2280 est 1290 nord 1130 haut, C/4 décalé 2280 est 1290 nord 360 haut, C/4 décalé 2280 est 1160 nord 360 haut, C/4 décalé 2280 est 1160 nord 600 haut et C/4 décalé 2160 est 1160 nord 600 haut; 1U8JdvOD$Ez2GJiXqg8zNh
+    tuyau EC2-1 en EC2, le long de D/4 décalé 2238 ouest 1314 nord 1150 haut, C/4 décalé 2280 est 1314 nord 1130 haut, C/4 décalé 2280 est 1314 nord 300 haut, C/4 décalé 2280 est 1010 nord 300 haut, C/4 décalé 2280 est 1010 nord 600 haut et C/4 décalé 2160 est 1010 nord 600 haut; 1H$gGYdGoP7w$Y6oQHkuhk
+    tuyau EF2-2 en EF2, le long de D/4 décalé 2238 ouest 1338 nord 1150 haut, C/4 décalé 2280 est 1338 nord 1130 haut, C/4 décalé 2280 est 1338 nord -230 haut, B/4 décalé 1330 ouest 1338 nord -230 haut, B/4 décalé 1330 ouest 220 sud -230 haut, B/4 décalé 1330 ouest 220 sud 600 haut et B/4 décalé 1330 ouest 380 sud 600 haut; 24h40WgXw014U9ybakV3y6
+    tuyau EC2-2 en EC2, le long de D/4 décalé 2238 ouest 1362 nord 1150 haut, C/4 décalé 2280 est 1362 nord 1130 haut, C/4 décalé 2280 est 1362 nord -262 haut, B/4 décalé 1070 ouest 1362 nord -262 haut, B/4 décalé 1070 ouest 220 sud -262 haut, B/4 décalé 1070 ouest 220 sud 600 haut et B/4 décalé 1070 ouest 380 sud 600 haut; 3m5jmb8HEKJdbAQUPpxN84
+    tuyau EF2-3 en EF2, le long de D/4 décalé 2238 ouest 1386 nord 1150 haut, C/4 décalé 2280 est 1386 nord 1130 haut, C/4 décalé 2280 est 1386 nord -294 haut, B/4 décalé 1760 ouest 1386 nord -294 haut, B/4 décalé 1760 ouest 220 sud -294 haut, B/4 décalé 1760 ouest 220 sud 200 haut et B/4 décalé 1800 ouest 300 sud 200 haut; 0b0kBFq_zJh__QFB7sWV2D
+    tuyau EF2-4 en EF2, le long de D/5 décalé 2238 ouest 1390 sud 1150 haut, C/5 décalé 2280 est 1390 sud 1130 haut, C/5 décalé 2280 est 1390 sud -326 haut, A/5 décalé 1000 est 1390 sud -326 haut, A/4 décalé 1000 est 220 sud -326 haut, A/4 décalé 1000 est 220 sud 860 haut et A/4 décalé 1000 est 270 sud 860 haut; 3HGO7RoFfMVspVxHlx2VpC
+    tuyau EC2-3 en EC2, le long de D/5 décalé 2238 ouest 1366 sud 1150 haut, C/5 décalé 2280 est 1366 sud 1130 haut, C/5 décalé 2280 est 1366 sud -358 haut, A/5 décalé 1150 est 1366 sud -358 haut, A/4 décalé 1150 est 220 sud -358 haut, A/4 décalé 1150 est 220 sud 860 haut et A/4 décalé 1150 est 270 sud 860 haut; 3uBVU6vtUGvgytMi1aakHM
+    tuyau EF2-5 en EF2, le long de D/5 décalé 2238 ouest 1342 sud 1150 haut, C/5 décalé 2280 est 1342 sud 1130 haut, C/5 décalé 2280 est 1342 sud -390 haut, C/5 décalé 20 ouest 1342 sud -390 haut, C/4 décalé 20 ouest 1150 nord -390 haut, C/4 décalé 20 ouest 1150 nord 200 haut et C/4 décalé 80 est 1150 nord 200 haut; 2kBVWCGPQtbXidTzWf4H3n
+    tuyau EF2-6 en EF2, le long de D/5 décalé 2238 ouest 1318 sud 1150 haut, C/5 décalé 2280 est 1318 sud 1130 haut, C/5 décalé 2280 est 1318 sud -230 haut, C/5 décalé 20 ouest 1318 sud -230 haut, C/5 décalé 20 ouest 860 sud -230 haut, C/5 décalé 20 ouest 860 sud 1000 haut et C/5 décalé 40 est 860 sud 1000 haut; 21ZJoqSumRUBcRJ8HGyA8H
+    tuyau EC2-4 en EC2, le long de D/5 décalé 2238 ouest 1294 sud 1150 haut, C/5 décalé 2280 est 1294 sud 1130 haut, C/5 décalé 2280 est 1294 sud -262 haut, C/5 décalé 20 ouest 1294 sud -262 haut, C/5 décalé 20 ouest 740 sud -262 haut, C/5 décalé 20 ouest 740 sud 1000 haut et C/5 décalé 40 est 740 sud 1000 haut; 3YpU7Z5njeb8bGH7gGJCKl
+    tuyau EF2-7 en EF2, le long de D/5 décalé 2238 ouest 1270 sud 1150 haut, C/5 décalé 2280 est 1270 sud 1130 haut, C/5 décalé 2280 est 1270 sud -422 haut, C/5 décalé 2150 est 1270 sud -422 haut, C/4 décalé 2150 est 20 sud -422 haut, C/4 décalé 2150 est 20 sud 850 haut et C/4 décalé 2150 est 240 sud 850 haut; 2wrs0_BbiLEIrGS_nD5F2Y
+    tuyau EC2-5 en EC2, le long de D/5 décalé 2238 ouest 1246 sud 1150 haut, C/5 décalé 2280 est 1246 sud 1130 haut, C/5 décalé 2280 est 1246 sud -454 haut, C/5 décalé 1850 est 1246 sud -454 haut, C/4 décalé 1850 est 20 sud -454 haut, C/4 décalé 1850 est 20 sud 850 haut et C/4 décalé 1850 est 240 sud 850 haut; 31FUExOjoz9fdJyVKeTUj5
+    # Le gaz, du compteur à la cuisinière, dans les cloisons.
+    tuyau GA-1 en GA, le long de C/5 décalé 1400 est 300 nord 740 haut, C/5 décalé 1400 est 300 nord 2620 haut, C/5 décalé 1400 est 90 sud 2620 haut, D/5 décalé 115 ouest 90 sud 2620 haut, D/4 décalé 115 ouest 70 nord 2620 haut, D/4 décalé 115 ouest 70 nord 2470 haut, D/4 décalé 115 ouest 20 sud 2470 haut, D/4 décalé 700 ouest 20 sud 2470 haut, D/4 décalé 700 ouest 20 sud 500 haut et D/4 décalé 700 ouest 80 sud 500 haut; 3gV6xyN38PBlCEnAjjQc2U
+    # Le branchement : le mât et le compteur au coin du garage, l'interrupteur principal, puis l'alimentation du panneau par le toit du garage.
+    appareil CM-1 en CM, à E/5 décalé 350 ouest 220 nord, base 1450, tourné 180; 1vImol0FL9ign4Os8dhQwq
+    câble CBR-1 en CBR, le long de E/5 décalé 100 ouest 180 nord 3350 haut, E/5 décalé 100 ouest 190 nord 2000 haut, E/5 décalé 350 ouest 190 nord 2000 haut et E/5 décalé 350 ouest 190 nord 1890 haut; 0M3PGSZds61jZDNXD3XIb$
+    appareil PU-1 en PU, à D/4 décalé 1940 ouest 18 nord, base 900, tourné 180; 0tORXqbTAsbp74xMu4T$vv
+    appareil SEC-1 en SEC, à E/5 décalé 350 ouest 114.5 sud, base 1200; 1jYdrK9Bgi7qG5PeYf81Qx
+    câble AF2-1 en AF2, le long de E/5 décalé 350 ouest 70 sud 1790 haut, E/5 décalé 350 ouest 70 sud 2650 haut, D/5 décalé 74 ouest 70 sud 2650 haut, D/4 décalé 74 ouest 20 sud 2650 haut, D/4 décalé 74 ouest 20 sud 2560 haut, D/4 décalé 1790 ouest 20 sud 2560 haut et D/4 décalé 1790 ouest 20 sud 1880 haut; 0iXwDIzi0krIVdXJ6FO2ai
+    # Circuit 1, 15 A : les prises de la grande chambre.
+    appareil PD-1 en PD, à B/2 décalé 41 ouest 755 sud, base 300, tourné 270; 2c_QWyPCZW0g7vafNam8dH
+    appareil PD-2 en PD, à B/1 décalé 1087 ouest 137.5 nord, base 300, tourné 180; 1AyRYaupda4j71HFcxF2Ua
+    appareil PD-3 en PD, à A/1 décalé 1087 est 137.5 nord, base 300, tourné 180; 3WhIYvPe34qFQraE2fFK9p
+    appareil PD-4 en PD, à A/1 décalé 137.5 est 1003 nord, base 300, tourné 90; 0qC3N6BDMiUb0QDP5YpyDj
+    appareil PD-5 en PD, à A/2 décalé 137.5 est 915 nord, base 300, tourné 90; 3l4vw62J8fdgekQCkYczKf
+    appareil PD-6 en PD, à A/3 décalé 1225 est 41 sud, base 300; 33ezCRHiTpr1gAK16vE9y7
+    appareil PD-7 en PD, à B/3 décalé 1135 ouest 41 sud, base 300; 2MYfZfXKSjUVULJdoMlCdv
+    câble N14-1 en N14, le long de D/4 décalé 2082 ouest 25.5 nord 1880 haut, D/4 décalé 2082 ouest 25.5 nord 2703 haut, D/4 décalé 2082 ouest 14 nord 2703 haut, C/4 décalé 14 est 14 nord 2703 haut, C/5 décalé 14 est 56 sud 2703 haut, B/5 décalé 14 est 56 sud 2703 haut, B/2 décalé 14 est 755 sud 2703 haut, B/2 décalé 36 est 755 sud 2703 haut, B/2 décalé 36 est 755 sud 485 haut, B/2 décalé 41 ouest 755 sud 357.5 haut, B/2 décalé 36 est 773 sud 485 haut, B/2 décalé 36 est 773 sud 2703 haut, B/2 décalé 14 est 773 sud 2703 haut, B/1 décalé 14 est 84 nord 2703 haut, B/1 décalé 1087 ouest 84 nord 2703 haut, B/1 décalé 1087 ouest 95.5 nord 2703 haut, B/1 décalé 1087 ouest 95.5 nord 485 haut, B/1 décalé 1087 ouest 137.5 nord 357.5 haut, B/1 décalé 1087 ouest 95.5 nord 485 haut, A/1 décalé 1087 est 95.5 nord 485 haut, A/1 décalé 1087 est 137.5 nord 357.5 haut, A/1 décalé 1069 est 95.5 nord 485 haut, A/1 décalé 1069 est 95.5 nord 2703 haut, A/1 décalé 1069 est 84 nord 2703 haut, A/1 décalé 84 est 84 nord 2703 haut, A/1 décalé 84 est 1003 nord 2703 haut, A/1 décalé 95.5 est 1003 nord 2703 haut, A/1 décalé 95.5 est 1003 nord 485 haut, A/1 décalé 137.5 est 1003 nord 357.5 haut, A/1 décalé 95.5 est 1003 nord 485 haut, A/2 décalé 95.5 est 915 nord 485 haut, A/2 décalé 137.5 est 915 nord 357.5 haut, A/2 décalé 95.5 est 933 nord 485 haut, A/2 décalé 95.5 est 933 nord 2703 haut, A/2 décalé 84 est 933 nord 2703 haut, A/3 décalé 84 est 14 nord 2703 haut, A/3 décalé 1225 est 14 nord 2703 haut, A/3 décalé 1225 est 36 nord 2703 haut, A/3 décalé 1225 est 36 nord 485 haut, A/3 décalé 1225 est 41 sud 357.5 haut, A/3 décalé 1225 est 36 nord 485 haut, B/3 décalé 1135 ouest 36 nord 485 haut et B/3 décalé 1135 ouest 41 sud 357.5 haut; 0mhNAYPzNZb$bEz9doGBMV
+    # Circuit 2, 15 A : les prises de la petite chambre.
+    appareil PD-8 en PD, à A/4 décalé 1225 est 159 sud, base 300, tourné 180; 2_UW$OcQgF33jdX3xb0UtX
+    appareil PD-9 en PD, à B/4 décalé 1135 ouest 159 sud, base 300, tourné 180; 1AQnzaOm7TZ4i2$topeSwr
+    appareil PD-10 en PD, à A/4 décalé 137.5 est 1003 nord, base 300, tourné 90; 3vuZ3LT8hdq8QakOxOe4ky
+    appareil PD-11 en PD, à A/5 décalé 1143 est 137.5 sud, base 300; 05D2pXxgGb3d6RjubY8mDU
+    appareil PD-12 en PD, à B/5 décalé 1135 ouest 137.5 sud, base 300; 1ZNHorAe93LogjTXaNAiOo
+    câble N14-2 en N14, le long de D/4 décalé 2069 ouest 25.5 nord 1880 haut, D/4 décalé 2069 ouest 25.5 nord 2716 haut, D/4 décalé 2069 ouest 14 nord 2716 haut, C/4 décalé 14 est 14 nord 2716 haut, C/5 décalé 14 est 56 sud 2716 haut, B/5 décalé 14 est 56 sud 2716 haut, B/4 décalé 14 est 186 sud 2716 haut, A/4 décalé 1225 est 186 sud 2716 haut, A/4 décalé 1225 est 174.5 sud 2716 haut, A/4 décalé 1225 est 174.5 sud 485 haut, A/4 décalé 1225 est 159 sud 357.5 haut, A/4 décalé 1225 est 174.5 sud 485 haut, B/4 décalé 1135 ouest 174.5 sud 485 haut, B/4 décalé 1135 ouest 159 sud 357.5 haut, B/4 décalé 1153 ouest 174.5 sud 485 haut, B/4 décalé 1153 ouest 174.5 sud 2716 haut, B/4 décalé 1153 ouest 186 sud 2716 haut, A/4 décalé 84 est 186 sud 2716 haut, A/4 décalé 84 est 1003 nord 2716 haut, A/4 décalé 95.5 est 1003 nord 2716 haut, A/4 décalé 95.5 est 1003 nord 485 haut, A/4 décalé 137.5 est 1003 nord 357.5 haut, A/4 décalé 95.5 est 1021 nord 485 haut, A/4 décalé 95.5 est 1021 nord 2716 haut, A/4 décalé 84 est 1021 nord 2716 haut, A/5 décalé 84 est 56 sud 2716 haut, A/5 décalé 1143 est 56 sud 2716 haut, A/5 décalé 1143 est 34 sud 2716 haut, A/5 décalé 1143 est 34 sud 485 haut, A/5 décalé 1143 est 137.5 sud 357.5 haut, A/5 décalé 1143 est 34 sud 485 haut, B/5 décalé 1135 ouest 34 sud 485 haut et B/5 décalé 1135 ouest 137.5 sud 357.5 haut; 0$9mUsc3l4px2NIgxz9pIW
+    # Circuit 3, 15 A : les prises de l'entrée et du séjour.
+    appareil PD-13 en PD, à B/5 décalé 1457 est 137.5 sud, base 300; 1WIijMmdbx29rclLIxZEpa
+    appareil PD-14 en PD, à B/5 décalé 41 est 1097 sud, base 300, tourné 90; 1zpTc6PtgPIOVFR91aPCmr
+    appareil PD-15 en PD, à B/4 décalé 41 est 365 sud, base 300, tourné 90; 2TmexbSMvKIn8FIdOI_vXG
+    appareil PD-16 en PD, à B/2 décalé 41 est 525 sud, base 300, tourné 90; 3zILNa7oHN7zjFYBGzar50
+    câble N14-3 en N14, le long de D/4 décalé 2056 ouest 25.5 nord 1880 haut, D/4 décalé 2056 ouest 25.5 nord 2729 haut, D/4 décalé 2056 ouest 14 nord 2729 haut, C/4 décalé 14 est 14 nord 2729 haut, C/5 décalé 14 est 56 sud 2729 haut, B/5 décalé 1457 est 56 sud 2729 haut, B/5 décalé 1457 est 34 sud 2729 haut, B/5 décalé 1457 est 34 sud 485 haut, B/5 décalé 1457 est 137.5 sud 357.5 haut, B/5 décalé 1439 est 34 sud 485 haut, B/5 décalé 1439 est 34 sud 2729 haut, B/5 décalé 1439 est 56 sud 2729 haut, B/5 décalé 14 est 56 sud 2729 haut, B/5 décalé 14 est 1097 sud 2729 haut, B/5 décalé 25.5 est 1097 sud 2729 haut, B/5 décalé 25.5 est 1097 sud 485 haut, B/5 décalé 41 est 1097 sud 357.5 haut, B/5 décalé 25.5 est 1115 sud 485 haut, B/5 décalé 25.5 est 1115 sud 2729 haut, B/5 décalé 14 est 1115 sud 2729 haut, B/4 décalé 14 est 365 sud 2729 haut, B/4 décalé 25.5 est 365 sud 2729 haut, B/4 décalé 25.5 est 365 sud 485 haut, B/4 décalé 41 est 365 sud 357.5 haut, B/4 décalé 25.5 est 383 sud 485 haut, B/4 décalé 25.5 est 383 sud 2729 haut, B/4 décalé 14 est 383 sud 2729 haut, B/2 décalé 14 est 525 sud 2729 haut, B/2 décalé 25.5 est 525 sud 2729 haut, B/2 décalé 25.5 est 525 sud 485 haut et B/2 décalé 41 est 525 sud 357.5 haut; 3hs6uPSa0V1PWnYmHnsUyC
+    # Circuit 4, 15 A : les prises de la salle à manger.
+    appareil PD-17 en PD, à D/2 décalé 137.5 ouest 575 sud, base 300, tourné 270; 08Y9btxzRZiwoMMCuwaEu2
+    appareil PD-18 en PD, à D/3 décalé 137.5 ouest 365 nord, base 300, tourné 270; 1L5aNjxjTVAKBzKjrDuJcV
+    appareil PD-19 en PD, à D/1 décalé 603 ouest 137.5 nord, base 300, tourné 180; 15iQH0hy50tt6pzOsFZ7Im
+    câble N14-4 en N14, le long de D/4 décalé 2043 ouest 25.5 nord 1880 haut, D/4 décalé 2043 ouest 25.5 nord 2742 haut, D/4 décalé 2043 ouest 14 nord 2742 haut, D/4 décalé 56 ouest 14 nord 2742 haut, D/2 décalé 56 ouest 575 sud 2742 haut, D/2 décalé 34 ouest 575 sud 2742 haut, D/2 décalé 34 ouest 575 sud 485 haut, D/2 décalé 137.5 ouest 575 sud 357.5 haut, D/2 décalé 34 ouest 575 sud 485 haut, D/3 décalé 34 ouest 365 nord 485 haut, D/3 décalé 137.5 ouest 365 nord 357.5 haut, D/3 décalé 34 ouest 347 nord 485 haut, D/3 décalé 34 ouest 347 nord 2742 haut, D/3 décalé 56 ouest 347 nord 2742 haut, D/1 décalé 56 ouest 84 nord 2742 haut, D/1 décalé 603 ouest 84 nord 2742 haut, D/1 décalé 603 ouest 95.5 nord 2742 haut, D/1 décalé 603 ouest 95.5 nord 485 haut et D/1 décalé 603 ouest 137.5 nord 357.5 haut; 3aG_qxlyeRVzvT207kftpq
+    appareil PG1-1 en PG1, à C/4 décalé 1532 est 41 sud, base 1080; 2vJRIak4JGfQTtMRAFaRXs
+    # Circuit 5, 20 A : le comptoir de la cuisine, à gauche.
+    câble N12-1 en N12, le long de D/4 décalé 2030 ouest 25.5 nord 1880 haut, D/4 décalé 2030 ouest 25.5 nord 2755 haut, D/4 décalé 2030 ouest 14 nord 2755 haut, C/4 décalé 1532 est 14 nord 2755 haut, C/4 décalé 1532 est 36 nord 2755 haut, C/4 décalé 1532 est 36 nord 1265 haut et C/4 décalé 1532 est 41 sud 1137.5 haut; 0RppTToFs_czMn7ZHwtZBq
+    appareil PG1-2 en PG1, à D/4 décalé 1656 ouest 41 sud, base 1080; 297dUgmPr7y9tymoN_yY5e
+    # Circuit 6, 20 A : le comptoir de la cuisine, à droite.
+    câble N12-2 en N12, le long de D/4 décalé 2017 ouest 25.5 nord 1880 haut, D/4 décalé 2017 ouest 25.5 nord 2768 haut, D/4 décalé 2017 ouest 14 nord 2768 haut, D/4 décalé 1656 ouest 14 nord 2768 haut, D/4 décalé 1656 ouest 36 nord 2768 haut, D/4 décalé 1656 ouest 36 nord 1265 haut et D/4 décalé 1656 ouest 41 sud 1137.5 haut; 2sFI2umwFW_PWjxbBsqrCA
+    appareil PD-20 en PD, à C/4 décalé 516 est 41 sud, base 500; 2TuZOB8w77SfBL_Dnd$ZSN
+    # Circuit 7, 15 A : le réfrigérateur.
+    câble N14-5 en N14, le long de D/4 décalé 2004 ouest 25.5 nord 1880 haut, D/4 décalé 2004 ouest 25.5 nord 2781 haut, D/4 décalé 2004 ouest 14 nord 2781 haut, C/4 décalé 516 est 14 nord 2781 haut, C/4 décalé 516 est 36 nord 2781 haut, C/4 décalé 516 est 36 nord 685 haut et C/4 décalé 516 est 41 sud 557.5 haut; 3nzP8ADeHd6VS70c4qmIxj
+    appareil PD-21 en PD, à D/4 décalé 596 ouest 41 sud, base 300; 2B_SCayoLUZ7KihhGR$Ctr
+    # Circuit 8, 15 A : la cuisinière au gaz.
+    câble N14-6 en N14, le long de D/4 décalé 1991 ouest 25.5 nord 1880 haut, D/4 décalé 1991 ouest 25.5 nord 2794 haut, D/4 décalé 1991 ouest 14 nord 2794 haut, D/4 décalé 596 ouest 14 nord 2794 haut, D/4 décalé 596 ouest 36 nord 2794 haut, D/4 décalé 596 ouest 36 nord 485 haut et D/4 décalé 596 ouest 41 sud 357.5 haut; 32NRU7Dk0nS0B6G_DHS6hY
+    appareil PG1-3 en PG1, à B/4 décalé 650 ouest 241 sud, base 1000; 11FsD0KQtUthJieLnETMxS
+    # Circuit 9, 20 A : la prise de la salle de bains.
+    câble N12-3 en N12, le long de D/4 décalé 1978 ouest 25.5 nord 1880 haut, D/4 décalé 1978 ouest 25.5 nord 2807 haut, D/4 décalé 1978 ouest 14 nord 2807 haut, C/4 décalé 14 est 14 nord 2807 haut, C/5 décalé 14 est 56 sud 2807 haut, B/5 décalé 14 est 56 sud 2807 haut, B/4 décalé 14 est 186 sud 2807 haut, B/4 décalé 650 ouest 186 sud 2807 haut, B/4 décalé 650 ouest 164 sud 2807 haut, B/4 décalé 650 ouest 164 sud 1185 haut et B/4 décalé 650 ouest 241 sud 1057.5 haut; 0wZ50WuYpuOSYSeFh0cKMV
+    appareil PG1-4 en PG1, à C/4 décalé 2259 est 400 nord, base 1000, tourné 270; 3it6FgcfNbcc9$68L_re$A
+    # Circuit 10, 20 A : la prise de la salle d'eau.
+    câble N12-4 en N12, le long de D/4 décalé 1965 ouest 25.5 nord 1880 haut, D/4 décalé 1965 ouest 25.5 nord 2820 haut, D/4 décalé 1965 ouest 14 nord 2820 haut, D/4 décalé 2286 ouest 14 nord 2820 haut, D/4 décalé 2286 ouest 400 nord 2820 haut, D/4 décalé 2264 ouest 400 nord 2820 haut, D/4 décalé 2264 ouest 400 nord 1185 haut et C/4 décalé 2259 est 400 nord 1057.5 haut; 0Nm1cp_AjZg9Pi$3LUDXz4
+    appareil PD-22 en PD, à C/5 décalé 41 est 1100 sud, base 900, tourné 90; 0LyR$emLyFsb65xcFM8P7n
+    # Circuit 11, 20 A : la laveuse.
+    câble N12-5 en N12, le long de D/4 décalé 1952 ouest 25.5 nord 1880 haut, D/4 décalé 1952 ouest 25.5 nord 2833 haut, D/4 décalé 1952 ouest 14 nord 2833 haut, C/4 décalé 14 est 14 nord 2833 haut, C/5 décalé 14 est 1100 sud 2833 haut, C/5 décalé 25.5 est 1100 sud 2833 haut, C/5 décalé 25.5 est 1100 sud 1085 haut et C/5 décalé 41 est 1100 sud 957.5 haut; 2u1KM5d5TeRKdM9KBduIQU
+    appareil PS2-1 en PS2, à C/5 décalé 2259 est 450 sud, base 900, tourné 270; 214QHyxVPN4Nnthtvx6INQ
+    # Circuit 12, 30 A, 240 V : la sécheuse.
+    câble N103-1 en N103, le long de D/4 décalé 1939 ouest 25.5 nord 1880 haut, D/4 décalé 1939 ouest 25.5 nord 2846 haut, D/4 décalé 1939 ouest 14 nord 2846 haut, D/4 décalé 2286 ouest 14 nord 2846 haut, D/5 décalé 2286 ouest 450 sud 2846 haut, D/5 décalé 2264 ouest 450 sud 2846 haut, D/5 décalé 2264 ouest 450 sud 1085 haut et C/5 décalé 2259 est 450 sud 957.5 haut; 38uUSMmyzuAck24AOpH5RQ
+    # Circuit 13, 30 A, 240 V : le chauffe-eau et chaudière.
+    câble N103-2 en N103, le long de D/4 décalé 1926 ouest 25.5 nord 1880 haut, D/4 décalé 1926 ouest 25.5 nord 2859 haut, D/4 décalé 1926 ouest 3.5 nord 2859 haut, D/4 décalé 2264 ouest 3.5 nord 2859 haut, D/5 décalé 2264 ouest 370 sud 2859 haut, D/5 décalé 2264 ouest 370 sud 1300 haut et D/5 décalé 2120 ouest 370 sud 1300 haut; 0ZekLAj5mjpqy8oXdmmS8B
+    appareil PG1-5 en PG1, à D/4 décalé 71.5 est 842 nord, base 1100, tourné 90; 20$3ebHifl86Huvna4Mmj6
+    # Circuit 14, 20 A : les prises du garage.
+    appareil PD-23 en PD, à D/2 décalé 2150 est 137.5 nord, base 1100, tourné 180; 0MBtqi$s_34QP5vcTBexJj
+    appareil PD-24 en PD, à E/3 décalé 137.5 ouest 150 sud, base 1100, tourné 270; 2BFkit_qJV$E0rjGwguPZR
+    appareil PD-25 en PD, à E/4 décalé 137.5 ouest 840 nord, base 1100, tourné 270; 1E$LyXlSG4Zd4YYefua$nI
+    câble N12-6 en N12, le long de D/4 décalé 1913 ouest 25.5 nord 1880 haut, D/4 décalé 1913 ouest 25.5 nord 2872 haut, D/4 décalé 1913 ouest 14 nord 2872 haut, D/4 décalé 56 ouest 14 nord 2872 haut, D/4 décalé 56 ouest 842 nord 2872 haut, D/4 décalé 44.5 ouest 842 nord 2872 haut, D/4 décalé 44.5 ouest 842 nord 1285 haut, D/4 décalé 71.5 est 842 nord 1157.5 haut, D/4 décalé 44.5 ouest 824 nord 1285 haut, D/4 décalé 44.5 ouest 824 nord 2872 haut, D/4 décalé 56 ouest 824 nord 2872 haut, D/2 décalé 56 ouest 84 nord 2872 haut, D/2 décalé 2150 est 84 nord 2872 haut, D/2 décalé 2150 est 95.5 nord 2872 haut, D/2 décalé 2150 est 95.5 nord 1285 haut, D/2 décalé 2150 est 137.5 nord 1157.5 haut, D/2 décalé 2168 est 95.5 nord 1285 haut, D/2 décalé 2168 est 95.5 nord 2872 haut, D/2 décalé 2168 est 84 nord 2872 haut, E/2 décalé 56 ouest 84 nord 2872 haut, E/3 décalé 56 ouest 150 sud 2872 haut, E/3 décalé 34 ouest 150 sud 2872 haut, E/3 décalé 34 ouest 150 sud 1285 haut, E/3 décalé 137.5 ouest 150 sud 1157.5 haut, E/3 décalé 34 ouest 150 sud 1285 haut, E/4 décalé 34 ouest 840 nord 1285 haut et E/4 décalé 137.5 ouest 840 nord 1157.5 haut; 0XmretHZrZuB3591tDu50v
+    # Circuit 15, 15 A : l'éclairage de la grande chambre.
+    appareil IN-1 en IN, à B/2 décalé 41 ouest 904 nord, base 1100, tourné 270; 12HSIBV$jqZ5jl$C3j93NJ
+    câble N14-7 en N14, le long de D/4 décalé 1900 ouest 25.5 nord 1880 haut, D/4 décalé 1900 ouest 25.5 nord 2885 haut, D/4 décalé 1900 ouest 14 nord 2885 haut, C/4 décalé 14 est 14 nord 2885 haut, C/5 décalé 14 est 56 sud 2885 haut, B/5 décalé 14 est 56 sud 2885 haut, B/2 décalé 14 est 904 nord 2885 haut, B/2 décalé 36 est 904 nord 2885 haut, B/2 décalé 36 est 904 nord 1285 haut et B/2 décalé 41 ouest 904 nord 1157.5 haut; 0S_2zs5Fx9AEE3$24isyr5
+    appareil LU1-1 en LU1, à A/2 décalé 2100 est, base 3923; 1iAp$Ba6pO6P7fmiBeAwy$
+    câble N14-8 en N14, le long de B/2 décalé 41 ouest 904 nord 1157.5 haut, B/2 décalé 36 est 922 nord 1285 haut, B/2 décalé 36 est 922 nord 4009.8 haut, A/2 décalé 2100 est 922 nord 4009.8 haut, A/2 décalé 2100 est 4125 haut et A/2 décalé 2100 est 3965 haut; 0IPsQK8oQjLjXTqu7dZQfd
+    # Circuit 16, 15 A : l'éclairage de la salle de bains.
+    appareil IN-2 en IN, à B/3 décalé 41 ouest 550 nord, base 1100, tourné 270; 0fWYcIdwMSg5yTeD7t70nC
+    câble N14-9 en N14, le long de D/4 décalé 1887 ouest 25.5 nord 1880 haut, D/4 décalé 1887 ouest 25.5 nord 2898 haut, D/4 décalé 1887 ouest 14 nord 2898 haut, C/4 décalé 14 est 14 nord 2898 haut, C/5 décalé 14 est 56 sud 2898 haut, B/5 décalé 14 est 56 sud 2898 haut, B/3 décalé 14 est 550 nord 2898 haut, B/3 décalé 36 est 550 nord 2898 haut, B/3 décalé 36 est 550 nord 1285 haut et B/3 décalé 41 ouest 550 nord 1157.5 haut; 3RSKpIq$bM8A0R6SSHZo39
+    appareil LU1-2 en LU1, à A/3 décalé 2100 est 1000 nord, base 3535.5; 1Uvjtx5HaKxJnwoBVrCnhv
+    câble N14-10 en N14, le long de B/3 décalé 41 ouest 550 nord 1157.5 haut, B/3 décalé 36 est 568 nord 1285 haut, B/3 décalé 36 est 568 nord 3807.5 haut, A/3 décalé 2100 est 568 nord 3807.5 haut, A/3 décalé 2100 est 1000 nord 3753.5 haut et A/3 décalé 2100 est 1000 nord 3577.5 haut; 1cW6AzcDhy9KEbS7G6xVSW
+    # Circuit 17, 15 A : l'éclairage de la petite chambre.
+    appareil IN-3 en IN, à B/4 décalé 41 ouest 44 nord, base 1100, tourné 270; 16$Sc1cRlzGc4J$60LAgOM
+    câble N14-11 en N14, le long de D/4 décalé 1874 ouest 25.5 nord 1880 haut, D/4 décalé 1874 ouest 25.5 nord 2911 haut, D/4 décalé 1874 ouest 14 nord 2911 haut, C/4 décalé 14 est 14 nord 2911 haut, C/5 décalé 14 est 56 sud 2911 haut, B/5 décalé 14 est 56 sud 2911 haut, B/4 décalé 14 est 44 nord 2911 haut, B/4 décalé 36 est 44 nord 2911 haut, B/4 décalé 36 est 44 nord 1285 haut et B/4 décalé 41 ouest 44 nord 1157.5 haut; 3pBR1_qxVVQ0GpwpyNGttD
+    appareil LU1-3 en LU1, à A/4 décalé 2100 est 1200 nord, base 3223; 2oy1cZAA_AXX_EODOwLW75
+    câble N14-12 en N14, le long de B/4 décalé 41 ouest 44 nord 1157.5 haut, B/4 décalé 36 est 62 nord 1285 haut, B/4 décalé 36 est 62 nord 3599.2 haut, A/4 décalé 2100 est 62 nord 3599.2 haut, A/4 décalé 2100 est 1200 nord 3457 haut et A/4 décalé 2100 est 1200 nord 3265 haut; 1W2nwuEZqACWIyE2Yyjl3t
+    # Circuit 18, 15 A : l'éclairage de l'entrée et l'avertisseur de fumée.
+    appareil IN-4 en IN, à C/5 décalé 300 ouest 137.5 sud, base 1100; 2rikBxk8a6ZSBecHDFP5T9
+    câble N14-13 en N14, le long de D/4 décalé 1861 ouest 25.5 nord 1880 haut, D/4 décalé 1861 ouest 25.5 nord 2924 haut, D/4 décalé 1861 ouest 14 nord 2924 haut, C/4 décalé 14 est 14 nord 2924 haut, C/5 décalé 14 est 56 sud 2924 haut, C/5 décalé 300 ouest 56 sud 2924 haut, C/5 décalé 300 ouest 34 sud 2924 haut, C/5 décalé 300 ouest 34 sud 1285 haut et C/5 décalé 300 ouest 137.5 sud 1157.5 haut; 2wxZ1Cl65KQPygpR22Pl01
+    appareil LU1-4 en LU1, à B/4 décalé 2200 est 1100 nord, base 3235.5; 3svXl8BPGMnBHgTlAM4Y_k
+    appareil AU-1 en AU, à B/4 décalé 500 est 500 sud, base 3440.5; 3E4udshbQLnAx3IutJl_z7
+    câble N14-14 en N14, le long de C/5 décalé 300 ouest 137.5 sud 1157.5 haut, C/5 décalé 282 ouest 34 sud 1285 haut, C/5 décalé 282 ouest 34 sud 3277.2 haut, B/5 décalé 2200 est 34 sud 3277.2 haut, B/4 décalé 2200 est 1100 nord 3485.5 haut, B/4 décalé 2200 est 1100 nord 3277.5 haut, B/4 décalé 2200 est 1118 nord 3485.5 haut, B/4 décalé 500 est 1118 nord 3483.2 haut, B/4 décalé 500 est 500 sud 3685.5 haut et B/4 décalé 500 est 500 sud 3477.5 haut; 31s1fbxvT6HnsimmG0inix
+    # Circuit 19, 15 A : l'éclairage du séjour, de la salle à manger et de la cuisine.
+    appareil IN-5 en IN, à C/4 décalé 41 ouest 300 nord, base 1100, tourné 270; 11lLSfAGmxTuXRDgApvC7e
+    câble N14-15 en N14, le long de D/4 décalé 1848 ouest 25.5 nord 1880 haut, D/4 décalé 1848 ouest 25.5 nord 2937 haut, D/4 décalé 1848 ouest 14 nord 2937 haut, C/4 décalé 14 est 14 nord 2937 haut, C/4 décalé 14 est 300 nord 2937 haut, C/4 décalé 36 est 300 nord 2937 haut, C/4 décalé 36 est 300 nord 1285 haut et C/4 décalé 41 ouest 300 nord 1157.5 haut; 1ez$PWvBl17kOOOrXcncOF
+    appareil LU1-5 en LU1, à C/2 décalé 1700 ouest 100 sud, base 3935.5; 1ZRl91TDV28$qJtsPocMKw
+    appareil LU1-6 en LU1, à C/2 décalé 2300 est 500 sud, base 3985.5; 2NjUglysR$296ALrxcal7f
+    appareil LU1-7 en LU1, à C/3 décalé 2300 est 200 nord, base 3635.5; 3Zfr5wTFlaS0PczqaWvuLC
+    appareil LU1-8 en LU1, à C/3 décalé 1100 est 1100 nord, base 3523; 2HebwR$DdYGP7zH4nSeXhy
+    câble N14-16 en N14, le long de C/4 décalé 41 ouest 300 nord 1157.5 haut, C/4 décalé 36 est 318 nord 1285 haut, C/4 décalé 36 est 318 nord 3599.2 haut, C/4 décalé 1700 ouest 318 nord 3599.2 haut, C/2 décalé 1700 ouest 100 sud 4201.5 haut, C/2 décalé 1700 ouest 100 sud 3977.5 haut, C/2 décalé 1700 ouest 82 sud 4201.5 haut, C/2 décalé 2300 est 82 sud 4199.2 haut, C/2 décalé 2300 est 500 sud 4251.5 haut, C/2 décalé 2300 est 500 sud 4027.5 haut, C/2 décalé 2300 est 482 sud 4251.5 haut, C/2 décalé 2300 est 482 sud 4249.2 haut, C/3 décalé 2300 est 200 nord 3901.5 haut, C/3 décalé 2300 est 200 nord 3677.5 haut, C/3 décalé 2300 est 218 nord 3901.5 haut, C/3 décalé 1100 est 218 nord 3899.2 haut, C/3 décalé 1100 est 1100 nord 3789 haut et C/3 décalé 1100 est 1100 nord 3565 haut; 3zOiydIyDeOnqOzQ6nF4LK
+    # Circuit 20, 15 A : l'éclairage de la salle d'eau.
+    appareil IN-6 en IN, à C/4 décalé 1604 est 41 nord, base 1100, tourné 180; 3VWsA0V_DVjj3ZR6BU3QT2
+    câble N14-17 en N14, le long de D/4 décalé 1835 ouest 25.5 nord 1880 haut, D/4 décalé 1835 ouest 25.5 nord 2950 haut, D/4 décalé 1835 ouest 14 nord 2950 haut, C/4 décalé 1604 est 14 nord 2950 haut, C/4 décalé 1604 est 25.5 nord 2950 haut, C/4 décalé 1604 est 25.5 nord 1285 haut et C/4 décalé 1604 est 41 nord 1157.5 haut; 0_L7I4ooRxaOk5vX6pL8Y8
+    appareil LU1-9 en LU1, à C/4 décalé 1255 est 1200 nord, base 3223; 08T5_uZj9b$ZOnFQ2mAofq
+    câble N14-18 en N14, le long de C/4 décalé 1604 est 41 nord 1157.5 haut, C/4 décalé 1622 est 25.5 nord 1285 haut, C/4 décalé 1622 est 25.5 nord 3571.8 haut, C/4 décalé 1255 est 25.5 nord 3571.8 haut, C/4 décalé 1255 est 1200 nord 3425 haut et C/4 décalé 1255 est 1200 nord 3265 haut; 2eFjCkedrDQH0mRqgpc9Iq
+    # Circuit 21, 15 A : l'éclairage du local technique.
+    appareil IN-7 en IN, à D/4 décalé 1684 ouest 41 nord, base 1100, tourné 180; 3K8d29VsO$dKx6lZAdeQtF
+    câble N14-19 en N14, le long de D/4 décalé 1822 ouest 25.5 nord 1880 haut, D/4 décalé 1822 ouest 25.5 nord 2963 haut, D/4 décalé 1822 ouest 14 nord 2963 haut, D/4 décalé 1684 ouest 14 nord 2963 haut, D/4 décalé 1684 ouest 25.5 nord 2963 haut, D/4 décalé 1684 ouest 25.5 nord 1285 haut et D/4 décalé 1684 ouest 41 nord 1157.5 haut; 002YwA7noEuV6e_6Kn6ESg
+    appareil LU1-10 en LU1, à D/4 décalé 1200 ouest 1200 nord, base 3223; 1px8cHmhdcrEEgtT_BvOhh
+    câble N14-20 en N14, le long de D/4 décalé 1684 ouest 41 nord 1157.5 haut, D/4 décalé 1666 ouest 25.5 nord 1285 haut, D/4 décalé 1666 ouest 25.5 nord 3587.8 haut, D/4 décalé 1200 ouest 25.5 nord 3587.8 haut, D/4 décalé 1200 ouest 1200 nord 3441 haut et D/4 décalé 1200 ouest 1200 nord 3265 haut; 11iZj72S$mWjFMYTKO31hF
 
 au toiture
     # Un seul versant, plus haut au sud, et le toit plat du garage.
