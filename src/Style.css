@@ -46,6 +46,9 @@ body {
 body {
     display: grid;
     grid-template-rows: auto 1fr auto;
+
+    /* No wider than the screen: a long name of project is cut short, not the buttons after it */
+    grid-template-columns: minmax(0, 1fr);
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-synthesis-weight: none;
     color: var(--text);
