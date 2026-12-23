@@ -6,7 +6,7 @@ import type { Item } from './Language/Geometry'
 import type { Project } from './Language/Model'
 import { placeList } from './Place'
 import { text } from './Text'
-import { kindOf, levelOf, nameOf, typeOf, type ItemKind, type Visibility } from './Visibility'
+import { itemsOf, kindOf, levelOf, nameOf, typeOf, type ItemKind, type Visibility } from './Visibility'
 
 /** Two touches of a line closer than this, in milliseconds, are a double one. */
 const doubleTouch = 400
@@ -188,18 +188,6 @@ export class Navigator {
         this.chosen = button
         button?.setAttribute('aria-current', 'true')
     }
-}
-
-// Every element of a project, in the order of the text; those that cannot be drawn too.
-function itemsOf(project: Project): Item[] {
-    return [
-        ...project.walls.flatMap((wall): Item[] => [
-            { kind: 'wall', wall },
-            ...wall.openings.map((opening): Item => ({ kind: 'opening', wall, opening })),
-        ]),
-        ...project.roofs.map((roof): Item => ({ kind: 'roof', roof })),
-        ...project.objects.map((object): Item => ({ kind: 'object', object })),
-    ]
 }
 
 // What tells an element from the others of its kind: what its type or its material is, and the wall
