@@ -77,6 +77,9 @@ export interface TouchedModel extends Touched {
     model?: FRAGS.FragmentsModel
 }
 
+/** How long the graphics card may be away before the view is said to be lost, in milliseconds. */
+const lostDelay = 2000
+
 type ViewerWorld = OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBC.SimpleRenderer>
 
 /**
@@ -157,6 +160,8 @@ export class Viewer {
     })
     /** Called after onPick when an element is touched twice, to frame it. */
     onDoublePick?: () => void
+    /** Called when the device takes the graphics card away for good, and the view is empty; then when it gives it back. */
+    onLost?: (isLost: boolean) => void
     /** The number of the last touch: an answer that comes after another touch is dropped. */
     private pickNumber = 0
     /** The box of the house, by which the flight is slow near it and fast far from it. */
@@ -209,6 +214,7 @@ export class Viewer {
         })
 
         const canvas = this.world.renderer.three.domElement
+        this.watchContext(canvas)
         // The camera turns on itself, and not around a point: it follows the pilot, and its own
         // controls only take it to a view, as the one that shows everything.
         this.world.camera.controls.disconnect()
@@ -219,7 +225,6 @@ export class Viewer {
             void this.find(x, y).then((found) => found && this.fly.aimAt(found.distance))
         }
         this.world.renderer.onBeforeUpdate.add(() => this.step())
-        this.world.renderer.three.clippingPlanes = this.cuts
         this.sections = new Sections(container, this.world.scene.three, () => this.house.clone())
         this.measures = new Measures(container, this.world.scene.three, (x, y) => this.touch(x, y))
         this.notes = new NotePins(container, (place) => this.isPlaceCut(place), onNote)
@@ -250,14 +255,39 @@ export class Viewer {
         this.sun.shadow.mapSize.set(4096, 4096)
         this.sun.shadow.normalBias = 0.06
         this.sun.shadow.bias = -0.0004
+        this.setUpRenderer()
+    }
+
+    // Sets how the renderer draws: its cuts, its shadows and its colours.
+    private setUpRenderer(): void {
         const renderer = this.world.renderer?.three
         if (renderer) {
+            renderer.clippingPlanes = this.cuts
             renderer.shadowMap.enabled = true
             renderer.shadowMap.type = THREE.PCFSoftShadowMap
             renderer.shadowMap.autoUpdate = false
             renderer.toneMapping = THREE.ACESFilmicToneMapping
             renderer.toneMappingExposure = 1.05
         }
+    }
+
+    // Follows the loss of the graphics card, which a tablet takes away from a page left in the
+    // background or short of memory. That Open Engine then makes a new renderer on the same canvas,
+    // with none of the settings of the first.
+    private watchContext(canvas: HTMLCanvasElement): void {
+        let wait: number | undefined
+        canvas.addEventListener('webglcontextlost', () => {
+            window.clearTimeout(wait)
+            wait = window.setTimeout(() => this.onLost?.(true), lostDelay)
+        })
+        canvas.addEventListener('webglcontextrestored', () => {
+            window.clearTimeout(wait)
+            this.world.renderer?.three.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+            this.world.renderer?.resize()
+            this.setUpRenderer()
+            this.renewShadows()
+            this.onLost?.(false)
+        })
     }
 
     // Puts the sun around the model, high in the south-east, its shadows as wide as the model.

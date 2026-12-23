@@ -46,6 +46,9 @@ body {
 body {
     display: grid;
     grid-template-rows: auto 1fr auto;
+
+    /* No wider than the screen: a long name of project is cut short, not the buttons after it */
+    grid-template-columns: minmax(0, 1fr);
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-synthesis-weight: none;
     color: var(--text);
@@ -761,6 +764,21 @@ select.button {
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--text);
+}
+
+/* Over the view that has stopped, with a button to touch */
+.lost {
+    z-index: 2;
+    gap: 0.75rem;
+    justify-items: center;
+    padding: 1rem;
+    background: var(--background);
+    pointer-events: auto;
+}
+
+.lost p {
+    max-width: 24rem;
+    margin: 0;
 }
 
 /* What floats over the view: the buttons, their sliders, the sticks, the data */

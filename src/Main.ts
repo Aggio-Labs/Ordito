@@ -214,6 +214,10 @@ element('claude-steps').replaceChildren(
 )
 element('empty-title').textContent = text.empty
 element('empty-hint').textContent = text.emptyHint
+element('lost-title').textContent = text.lost.title
+element('lost-hint').textContent = text.lost.hint
+element('lost-reload').textContent = text.lost.reload
+element('lost-reload').addEventListener('click', () => window.location.reload())
 
 /** The project shown the first time, which is there with the page. */
 const firstExample = language === 'fr' ? smallHouseFrench : smallHouseEnglish
@@ -346,6 +350,7 @@ const materialPanel = new MaterialPanel(element('materials-content'), {
     remove: (name) => void reviseText((tree, source) => removeMaterial(tree, source, name), text.materials.removed),
 })
 viewer.sections.onPlace = (kind) => cutPanel.sayPlaced(kind)
+viewer.onLost = (isLost) => (element('lost').hidden = !isLost)
 viewer.onDoublePick = () => void viewer.zoomTo(undefined, freeArea())
 
 /** How far above a level the project is cut, in millimetres: over the furniture, under the ceiling. */
