@@ -94,7 +94,7 @@ interface AppWords {
     /** What each application does, in the order of the menu. */
     sentences: string[]
     all: string
-    /** The website of Aggio Labs, in the language of the interface. */
+    /** The page of all the applications, in the language of the interface. */
     address: string
 }
 
@@ -793,7 +793,7 @@ const french: Words = {
         change: "Ordito, changer d'application",
         sentences: ['Un programme en bulles', 'Un bâtiment en mots', 'Un dépôt GitHub en graphe'],
         all: "Toutes les applications d'Aggio Labs",
-        address: 'https://aggiolabs.com/',
+        address: 'https://aggiolabs.app/',
     },
     home: {
         hint: "Aller à la page d'accueil",
@@ -1351,7 +1351,7 @@ const english: Words = {
         change: 'Ordito, change application',
         sentences: ['A program in bubbles', 'A building in words', 'A GitHub repository as a graph'],
         all: 'All the applications of Aggio Labs',
-        address: 'https://aggiolabs.com/en/',
+        address: 'https://aggiolabs.app/en/',
     },
     home: {
         hint: 'Go to the home page',
