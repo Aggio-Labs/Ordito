@@ -200,6 +200,20 @@
                         <span id="version-branch-words">Branche</span>
                         <select id="version-branch" class="field"></select>
                     </label>
+                    <div id="branch-buttons" class="buttons" hidden>
+                        <button id="branch-new" class="button" type="button">Nouvelle branche</button>
+                        <button id="branch-abandon" class="button" type="button" hidden>Abandonner cette branche</button>
+                    </div>
+                    <form id="branch-form" hidden>
+                        <label class="version-choice" for="branch-name">
+                            <span id="branch-name-label">Nom</span>
+                            <input id="branch-name" class="field" type="text" maxlength="80" autocomplete="off" required>
+                        </label>
+                        <div class="buttons">
+                            <button id="branch-make" class="button primary" type="submit">Créer</button>
+                            <button id="branch-cancel" class="button" type="button">Annuler</button>
+                        </div>
+                    </form>
                     <p id="version-state" role="status"></p>
                     <form id="version-form" hidden>
                         <label class="version-choice" for="version-before">

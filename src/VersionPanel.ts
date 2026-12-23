@@ -2,10 +2,11 @@
 // two versions to compare, and what changed between them, with its bar over the view
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
+import { ask } from './Ask'
 import { elementOf, type Change, type Side, type Status } from './Compare'
 import type { Current } from './Current'
 import { element, make, makeButton } from './Element'
-import { GitHubError, type Commit, type GitHub, type Place } from './GitHub'
+import { GitHubError, slugOf, type Commit, type GitHub, type Place } from './GitHub'
 import { sayProblem } from './Home'
 import { language, text } from './Text'
 import { kindOf, nameOf } from './Visibility'
@@ -16,6 +17,8 @@ export interface Version {
     label: string
     /** Gives its text, empty when the project was not there yet. */
     read: () => Promise<string>
+    /** Whether it is on another branch: what it changed was not done here, and is not undone here. */
+    isElsewhere?: boolean
 }
 
 /** A comparison shown in the view. */
@@ -24,6 +27,10 @@ export interface Comparison {
     after: string
     changes: Change[]
     side: Side
+    /** Whether what changed can be taken out of the text as it is now. */
+    canUndo: boolean
+    /** Whether the text can go back to the version shown. */
+    canRestore: boolean
 }
 
 /** What the window asks of the application. */
@@ -32,8 +39,17 @@ export interface VersionActions {
     current(): { current: Current; isChanged: boolean; text: string }
     /** Compares two versions, and shows the result. */
     compare(before: Version, after: Version): Promise<void>
-    /** Opens the project as it is on another branch; gives false when the person keeps the one open. */
-    openBranch(place: Place, branch: string): Promise<boolean>
+    /**
+     * Opens the project as it was read on another branch; gives false when the person keeps the one
+     * open. They are not asked when they already agreed to lose what is not saved.
+     */
+    open(found: { text: string; place: Place }, isAgreed: boolean): Promise<boolean>
+    /** Keeps the text open, to be saved at another place from now on. */
+    moveTo(place: Place): void
+    /** Takes what changed between the versions compared out of the text. */
+    undo(): Promise<void>
+    /** Puts the version shown in the place of the text. */
+    restore(): Promise<void>
     /** Shows one of the two versions compared. */
     showSide(side: Side): void
     /** Marks an element that changed, and brings the camera to it. */
@@ -55,6 +71,12 @@ export class VersionPanel {
     private shown?: string
     private commits: Commit[] = []
     private branches: string[] = []
+    /** The main branch of the repository, once it is known. */
+    private main?: string
+    /** The branches abandoned: GitHub may still list one for a moment. */
+    private readonly gone = new Set<string>()
+    /** The reading of the history under way, and the file it is of. */
+    private reading?: { key: string | undefined; done: Promise<void> }
     private hasMore = false
     /** How many pages of the history were read. */
     private pages = 0
@@ -69,6 +91,10 @@ export class VersionPanel {
     private readonly changesBox = element('version-changes')
     private readonly state = element('version-state')
     private readonly branchLabel = element('version-branch-label')
+    private readonly branchButtons = element('branch-buttons')
+    private readonly branchForm = element<HTMLFormElement>('branch-form')
+    private readonly branchName = element<HTMLInputElement>('branch-name')
+    private readonly abandonButton = element<HTMLButtonElement>('branch-abandon')
     private readonly branchSelect = element<HTMLSelectElement>('version-branch')
     private readonly form = element<HTMLFormElement>('version-form')
     private readonly beforeSelect = element<HTMLSelectElement>('version-before')
@@ -89,6 +115,12 @@ export class VersionPanel {
         element('version-before-label').textContent = words.before
         element('version-after-label').textContent = words.after
         element('version-compare').textContent = words.compare
+        element('branch-new').textContent = words.newBranch
+        this.abandonButton.textContent = words.abandon
+        element('branch-name-label').textContent = words.branchName
+        this.branchName.placeholder = words.branchHint
+        element('branch-make').textContent = words.make
+        element('branch-cancel').textContent = words.cancel
         this.more.textContent = words.older
         this.trama.textContent = words.trama
         element('comparison-leave').textContent = words.leave
@@ -100,6 +132,13 @@ export class VersionPanel {
         element('comparison-leave').addEventListener('click', () => actions.leave())
         this.more.addEventListener('click', () => void this.readMore())
         this.branchSelect.addEventListener('change', () => void this.changeBranch())
+        element('branch-new').addEventListener('click', () => this.showBranchForm(true))
+        element('branch-cancel').addEventListener('click', () => this.showBranchForm(false))
+        this.abandonButton.addEventListener('click', () => void this.abandon())
+        this.branchForm.addEventListener('submit', (event) => {
+            event.preventDefault()
+            void this.makeBranch()
+        })
         this.form.addEventListener('submit', (event) => {
             event.preventDefault()
             const [before, after] = [this.beforeSelect, this.afterSelect].map(
@@ -117,14 +156,24 @@ export class VersionPanel {
             this.shown = key
             this.commits = []
             this.branches = place ? [place.branch] : []
+            this.main = undefined
             this.pages = 0
             this.hasMore = false
+            this.showBranchForm(false)
         }
         this.fill()
         if (!place) {
             this.say(words.onDevice)
         } else if (this.pages === 0) {
             await this.readMore()
+        }
+    }
+
+    /** Follows the text: whether it has changes that are not saved. */
+    renew(): void {
+        const { place } = this.actions.current().current
+        if ((place && keyOf(place)) === this.shown) {
+            this.fill()
         }
     }
 
@@ -140,7 +189,7 @@ export class VersionPanel {
         if (!comparison) {
             return
         }
-        const { before, after, changes, side } = comparison
+        const { before, after, changes, side, canUndo, canRestore } = comparison
         element<HTMLInputElement>(`side-${side}`).checked = true
         element('comparison-counts').replaceChildren(
             ...statuses.map((status) => {
@@ -149,6 +198,14 @@ export class VersionPanel {
             }),
         )
         this.changesBox.append(make('p', words.between(before, after)))
+        const buttons = make('div', '', 'buttons')
+        if (canUndo) {
+            buttons.append(makeButton(words.undo, () => void this.run(() => this.actions.undo())))
+        }
+        if (canRestore) {
+            buttons.append(makeButton(words.restore[side], () => void this.run(() => this.actions.restore())))
+        }
+        this.changesBox.append(buttons)
         if (changes.length === 0) {
             this.changesBox.append(make('p', words.same))
         }
@@ -196,8 +253,22 @@ export class VersionPanel {
         return row
     }
 
-    // Reads the next page of the history, and the branches with the first one.
+    // Reads the next page of the history; one asked for twice is read once.
     private async readMore(): Promise<void> {
+        if (!this.reading || this.reading.key !== this.shown) {
+            const reading = { key: this.shown, done: this.readPage() }
+            this.reading = reading
+            void reading.done.finally(() => {
+                if (this.reading === reading) {
+                    this.reading = undefined
+                }
+            })
+        }
+        await this.reading.done
+    }
+
+    // Reads the next page of the history, and the branches with the first one.
+    private async readPage(): Promise<void> {
         const { place } = this.actions.current().current
         if (!place) {
             return
@@ -206,9 +277,10 @@ export class VersionPanel {
         this.say(words.loading)
         this.more.disabled = true
         try {
-            const [{ commits, hasMore }, branches] = await Promise.all([
+            const [{ commits, hasMore }, branches, main] = await Promise.all([
                 this.github.history(place, this.pages + 1),
                 this.pages === 0 ? this.github.branches(place) : this.branches,
+                this.main ?? this.github.mainBranch(place),
             ])
             // Another project may have been opened in the meantime.
             if (key !== this.shown) {
@@ -217,7 +289,11 @@ export class VersionPanel {
             this.pages++
             this.commits.push(...commits)
             this.hasMore = hasMore
-            this.branches = branches
+            // GitHub may not list yet a branch just made.
+            this.branches = [...new Set([...branches, place.branch])].filter(
+                (branch) => branch === place.branch || !this.gone.has(nameIn(place, branch)),
+            )
+            this.main = main
             this.say('')
             this.fill()
         } catch (error) {
@@ -242,6 +318,8 @@ export class VersionPanel {
         const canCompareSaved = isChanged && saved !== undefined
 
         this.branchLabel.hidden = !place
+        this.branchButtons.hidden = !place || !this.branchForm.hidden
+        this.abandonButton.hidden = !place || this.main === undefined || place.branch === this.main
         this.branchSelect.replaceChildren(...this.branches.map((branch) => new Option(branch)))
         this.branchSelect.value = place?.branch ?? ''
         this.trama.hidden = !place
@@ -252,7 +330,11 @@ export class VersionPanel {
         const others = place
             ? this.branches
                   .filter((branch) => branch !== place.branch)
-                  .map((branch): Version => ({ label: branch, read: () => this.github.readAt(place, branch) }))
+                  .map((branch): Version => ({
+                      label: branch,
+                      read: () => this.github.readAt(place, branch),
+                      isElsewhere: true,
+                  }))
             : []
         const own = canCompareSaved ? [present, ...versions] : versions
         this.offered = [...own, ...others]
@@ -308,7 +390,7 @@ export class VersionPanel {
         let found = this.texts.get(key)
         if (!found) {
             found = this.github.readAt(place, sha).catch((error: unknown) => {
-                if (error instanceof GitHubError && error.problem === 'missing') {
+                if (isMissing(error)) {
                     return ''
                 }
                 this.texts.delete(key)
@@ -322,14 +404,98 @@ export class VersionPanel {
     // Compares two versions, and says why when they cannot be read.
     private async compare(before: Version, after: Version): Promise<void> {
         this.say(words.comparing)
-        try {
+        await this.run(async () => {
             await this.actions.compare(before, after)
             this.say('')
             // What changed is listed at the top of the window.
             element('versions').scrollTop = 0
+        })
+    }
+
+    // Does something, and says why when it cannot be done.
+    private async run(action: () => Promise<void>): Promise<void> {
+        try {
+            await action()
         } catch (error) {
             this.say(sayProblem(error), true)
         }
+    }
+
+    // Shows the field that names a new branch, in the place of the buttons, or takes it away.
+    private showBranchForm(isShown: boolean): void {
+        this.branchForm.hidden = !isShown
+        this.branchButtons.hidden = isShown
+        if (isShown) {
+            this.branchName.value = ''
+            this.branchName.focus()
+        }
+    }
+
+    // Makes a branch from the one open, and goes to it with the text as it is, saved or not.
+    private async makeBranch(): Promise<void> {
+        const { place } = this.actions.current().current
+        const name = this.branchName.value.split('/').map(slugOf).filter(Boolean).join('/')
+        if (!place || name === '') {
+            this.say(words.nameless, true)
+            return
+        }
+        this.say(words.making)
+        await this.run(async () => {
+            await this.github.makeBranch(place, name, await this.github.lastCommit(place))
+            this.gone.delete(nameIn(place, name))
+            this.actions.moveTo({ ...place, branch: name })
+            await this.open()
+            this.say(words.made(name))
+        })
+    }
+
+    // Abandons the branch open once the person agrees, and goes back to the main one.
+    private async abandon(): Promise<void> {
+        const { current, isChanged } = this.actions.current()
+        const { place } = current
+        const { main } = this
+        if (!place || main === undefined || place.branch === main) {
+            return
+        }
+        this.say(words.loading)
+        await this.run(async () => {
+            // The project must be there to go back to, before anything is taken away.
+            const [found, sha, count] = await Promise.all([
+                this.github.readAgain({ ...place, branch: main }).catch((error: unknown) => {
+                    throw isMissing(error) ? new GitHubError('other', words.notOnBranch(main)) : error
+                }),
+                this.github.lastCommit(place),
+                this.github.ownCommits(place, main),
+            ])
+            this.say('')
+            const { title, message, go, cancel } = words.abandoning
+            const answer = await ask(title, message(place.branch, main, count, isChanged), { go }, cancel)
+            if (answer === undefined) {
+                return
+            }
+            await this.github.removeBranch(place)
+            this.gone.add(nameIn(place, place.branch))
+            await this.actions.open(found, true)
+            await this.open()
+            this.say(words.abandoned(place.branch))
+            this.state.append(
+                ' ',
+                makeButton(words.bringBack, () => void this.bringBack(place, sha)),
+            )
+        })
+    }
+
+    // Makes again a branch just abandoned, at its last commit, and opens it.
+    private async bringBack(place: Place, sha: string): Promise<void> {
+        this.say(words.making)
+        await this.run(async () => {
+            await this.github.makeBranch(place, place.branch, sha)
+            this.gone.delete(nameIn(place, place.branch))
+            if (await this.actions.open(await this.github.readAgain(place), false)) {
+                await this.open()
+            }
+            this.say(words.broughtBack(place.branch))
+        })
     }
 
     // Opens the project on the branch chosen; the list goes back to the present one when it is not there.
@@ -341,14 +507,14 @@ export class VersionPanel {
         }
         this.say(words.loading)
         try {
-            if (await this.actions.openBranch(place, branch)) {
+            const found = await this.github.readAgain({ ...place, branch })
+            if (await this.actions.open(found, false)) {
                 await this.open()
                 return
             }
             this.say('')
         } catch (error) {
-            const isMissing = error instanceof GitHubError && error.problem === 'missing'
-            this.say(isMissing ? words.notOnBranch(branch) : sayProblem(error), true)
+            this.say(isMissing(error) ? words.notOnBranch(branch) : sayProblem(error), true)
         }
         this.branchSelect.value = place.branch
     }
@@ -367,6 +533,16 @@ export class VersionPanel {
  */
 export function sayAspects({ aspects }: Change): string {
     return aspects.map((aspect) => words.aspects[aspect]).join(', ')
+}
+
+// Whether GitHub refused because there is no such file or branch.
+function isMissing(error: unknown): boolean {
+    return error instanceof GitHubError && error.problem === 'missing'
+}
+
+// The name of a branch, told apart from those of the other repositories.
+function nameIn({ owner, repository }: Place, branch: string): string {
+    return `${owner}/${repository} ${branch}`
 }
 
 // What tells a file, and the version of it that is open: a save makes the history longer.

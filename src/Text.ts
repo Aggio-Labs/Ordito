@@ -1,7 +1,7 @@
 // Text.ts - the words Ordito shows, in French and in English
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
-import type { Aspect, Status } from './Compare'
+import type { Aspect, Side, Status } from './Compare'
 import type { WindSide } from './Language/Location'
 import type { LinkState } from './Claude'
 import type { DisplayMode } from './Display'
@@ -176,6 +176,34 @@ interface VersionWords {
     /** Said when a version has lines Ordito cannot read: their elements would seem removed. */
     unread: (count: number) => string
     leave: string
+    newBranch: string
+    branchName: string
+    branchHint: string
+    nameless: string
+    make: string
+    making: string
+    cancel: string
+    made: (branch: string) => string
+    abandon: string
+    /** The question asked before a branch is taken away: how many versions only it has. */
+    abandoning: {
+        title: string
+        message: (branch: string, main: string, count: number, isChanged: boolean) => string
+        go: string
+        cancel: string
+    }
+    abandoned: (branch: string) => string
+    bringBack: string
+    broughtBack: (branch: string) => string
+    undo: string
+    undone: string
+    undoneAlready: string
+    cannotUndo: string
+    /** Puts back the version shown, of the two compared. */
+    restore: Record<Side, string>
+    restored: string
+    /** The question asked before changes that are not saved are replaced. */
+    restoring: { title: string; message: string; go: string; cancel: string }
 }
 
 /** The words of the window of what is visible. */
@@ -747,6 +775,43 @@ const french: Words = {
         unread: (count) =>
             `Ordito ne comprend pas ${count} ligne${count > 1 ? 's' : ''} de ces versions : la comparaison peut être incomplète.`,
         leave: 'Terminer',
+        newBranch: 'Nouvelle branche',
+        branchName: 'Nom',
+        branchHint: 'cuisine-agrandie',
+        nameless: 'Donnez à la branche un nom avec au moins une lettre ou un chiffre.',
+        make: 'Créer',
+        making: 'Création de la branche…',
+        cancel: 'Annuler',
+        made: (branch) =>
+            `Vous êtes sur la branche ${branch}. Enregistrer y écrira ; les autres branches ne changent pas.`,
+        abandon: 'Abandonner cette branche',
+        abandoning: {
+            title: 'Abandonner la branche',
+            message: (branch, main, count, isChanged) =>
+                `La branche ${branch} sera supprimée de GitHub pour tout le dépôt, et le projet reviendra à ${main}. ` +
+                (count > 0
+                    ? `${count} version${count > 1 ? 's' : ''} de cette branche ${count > 1 ? 'ne sont' : "n'est"} pas dans ${main}. `
+                    : `Toutes ses versions sont déjà dans ${main}. `) +
+                (isChanged ? 'Vos changements non enregistrés seront perdus.' : ''),
+            go: 'Abandonner',
+            cancel: 'Garder',
+        },
+        abandoned: (branch) => `La branche ${branch} est abandonnée.`,
+        bringBack: 'La rétablir',
+        broughtBack: (branch) => `La branche ${branch} est rétablie.`,
+        undo: 'Défaire ces changements',
+        undone: 'Changements défaits, à enregistrer pour en faire une nouvelle version',
+        undoneAlready: 'Ces changements ne sont déjà plus dans le texte.',
+        cannotUndo:
+            "Des changements plus récents dépendent de ceux-ci : défaites d'abord les plus récents, ou revenez à la version entière.",
+        restore: { before: "Revenir à la version d'avant", after: "Revenir à la version d'après" },
+        restored: 'Version reprise, à enregistrer pour en faire une nouvelle version',
+        restoring: {
+            title: 'Changements non enregistrés',
+            message: 'Le projet a des changements qui ne sont pas enregistrés. Cette version les remplacera.',
+            go: 'Remplacer',
+            cancel: 'Annuler',
+        },
     },
     visibility: {
         title: 'Visibilité',
@@ -1331,6 +1396,41 @@ const english: Words = {
         unread: (count) =>
             `Ordito does not understand ${count} line${count > 1 ? 's' : ''} of these versions: the comparison may not be complete.`,
         leave: 'Done',
+        newBranch: 'New branch',
+        branchName: 'Name',
+        branchHint: 'larger-kitchen',
+        nameless: 'Give the branch a name with at least one letter or digit.',
+        make: 'Create',
+        making: 'Making the branch…',
+        cancel: 'Cancel',
+        made: (branch) => `You are on the branch ${branch}. Save writes there; the other branches do not change.`,
+        abandon: 'Abandon this branch',
+        abandoning: {
+            title: 'Abandon the branch',
+            message: (branch, main, count, isChanged) =>
+                `The branch ${branch} will be deleted from GitHub for the whole repository, and the project will go back to ${main}. ` +
+                (count > 0
+                    ? `${count} version${count > 1 ? 's' : ''} of this branch ${count > 1 ? 'are' : 'is'} not in ${main}. `
+                    : `All its versions are already in ${main}. `) +
+                (isChanged ? 'Your changes that are not saved will be lost.' : ''),
+            go: 'Abandon',
+            cancel: 'Keep',
+        },
+        abandoned: (branch) => `The branch ${branch} is abandoned.`,
+        bringBack: 'Bring it back',
+        broughtBack: (branch) => `The branch ${branch} is back.`,
+        undo: 'Undo these changes',
+        undone: 'Changes undone, to be saved as a new version',
+        undoneAlready: 'These changes are no longer in the text.',
+        cannotUndo: 'Later changes depend on these: undo the later ones first, or go back to the whole version.',
+        restore: { before: 'Go back to the version before', after: 'Go back to the version after' },
+        restored: 'Version taken back, to be saved as a new version',
+        restoring: {
+            title: 'Changes not saved',
+            message: 'The project has changes that are not saved. This version will replace them.',
+            go: 'Replace',
+            cancel: 'Cancel',
+        },
     },
     visibility: {
         title: 'Visibility',

@@ -1501,6 +1501,9 @@ input.tint:not(.chosen)::-moz-color-swatch {
 }
 
 .version-choice[hidden],
+#branch-buttons[hidden],
+#branch-form[hidden],
+#branch-abandon[hidden],
 #version-form[hidden],
 #version-more[hidden],
 #version-trama[hidden],

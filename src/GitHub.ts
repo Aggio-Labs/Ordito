@@ -252,6 +252,50 @@ export class GitHub {
         }
     }
 
+    /** Gives the main branch of the repository of a project. */
+    async mainBranch({ owner, repository }: Place): Promise<string> {
+        const { default_branch: main } = await this.ask<RepositoryAnswer>(`/repos/${owner}/${repository}`)
+        return main
+    }
+
+    /** Gives the last commit of the branch of a project. */
+    async lastCommit({ owner, repository, branch }: Place): Promise<string> {
+        const { object } = await this.ask<{ object: { sha: string } }>(
+            `/repos/${owner}/${repository}/git/ref/heads/${pathOf(branch)}`,
+        )
+        return object.sha
+    }
+
+    /**
+     * Counts the commits of the branch of a project that another branch does not have.
+     *
+     * @param place - The project, on its branch.
+     * @param main - The other branch.
+     */
+    async ownCommits({ owner, repository, branch }: Place, main: string): Promise<number> {
+        const between = `${encodeURIComponent(main)}...${encodeURIComponent(branch)}`
+        const answer = await this.ask<{ ahead_by: number }>(
+            `/repos/${owner}/${repository}/compare/${between}?per_page=1`,
+        )
+        return answer.ahead_by
+    }
+
+    /**
+     * Makes a branch in the repository of a project.
+     *
+     * @param place - The project.
+     * @param name - The name of the branch.
+     * @param sha - The commit it starts from.
+     */
+    async makeBranch({ owner, repository }: Place, name: string, sha: string): Promise<void> {
+        await this.ask(`/repos/${owner}/${repository}/git/refs`, 'POST', { ref: `refs/heads/${name}`, sha })
+    }
+
+    /** Takes away the branch of a project from its repository. */
+    async removeBranch({ owner, repository, branch }: Place): Promise<void> {
+        await this.ask(`/repos/${owner}/${repository}/git/refs/heads/${pathOf(branch)}`, 'DELETE')
+    }
+
     /**
      * Saves a project in a new commit, and gives its place with its new version. It is refused as a
      * clash when the file changed on GitHub since the version of the place.
@@ -334,7 +378,8 @@ export class GitHub {
         if (!response.ok) {
             throw await problemOf(response, method)
         }
-        return (await response.json()) as T
+        // What is taken away is answered with nothing.
+        return (response.status === 204 ? undefined : await response.json()) as T
     }
 
     // Sends one request to the API of GitHub.
@@ -421,7 +466,12 @@ function repositoryOf(answer: RepositoryAnswer): Repository {
 
 // The address of a file in the API.
 function addressOf(owner: string, repository: string, path: string): string {
-    return `/repos/${owner}/${repository}/contents/${path.split('/').map(encodeURIComponent).join('/')}`
+    return `/repos/${owner}/${repository}/contents/${pathOf(path)}`
+}
+
+// Writes a path, or the name of a branch, in an address.
+function pathOf(path: string): string {
+    return path.split('/').map(encodeURIComponent).join('/')
 }
 
 // Writes a text in base 64, as GitHub takes a file.

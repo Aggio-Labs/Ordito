@@ -10,7 +10,7 @@ import newEnglish from '../Language/Examples/New.en.vbm?raw'
 import { Vector3 } from 'three'
 import { ask } from './Ask'
 import { ClaudeLink, type LinkState } from './Claude'
-import { appearancesOf, buildSide, compare, elementOf, statusesOf, type Change, type Side } from './Compare'
+import { appearancesOf, buildSide, compare, elementOf, statusesOf, straysOf, type Change, type Side } from './Compare'
 import { recall, remember, type Current } from './Current'
 import { CutPanel } from './CutPanel'
 import { Details } from './Details'
@@ -38,6 +38,7 @@ import { groundOf } from './Language/References'
 import { VbmParser } from './Language/Parser'
 import { toScene } from './Language/Shapes'
 import { MaterialPanel } from './MaterialPanel'
+import { merge } from './Merge'
 import { MeasurePanel } from './MeasurePanel'
 import { Navigator } from './Navigator'
 import { NotePanel } from './NotePanel'
@@ -373,6 +374,10 @@ interface Compared {
     before: Project
     after: Project
     names: { before: string; after: string }
+    /** The texts of both, as they were read. */
+    sources: Record<Side, string>
+    /** Whether both are versions of the branch open, whose changes can be undone in its text. */
+    isOwn: boolean
     changes: Change[]
     /** What became of each element, in either version. */
     statuses: Map<object, Change>
@@ -407,10 +412,14 @@ const home = new Home(
 const versionPanel = new VersionPanel(github, {
     current: () => ({ current, isChanged: isChanged(), text: editor.text }),
     compare: compareVersions,
-    async openBranch(place, branch) {
-        const found = await github.readAgain({ ...place, branch })
-        return openProject(found.text, current.name, found.place)
+    open: (found, isAgreed) => openProject(found.text, current.name, found.place, isAgreed),
+    moveTo(place) {
+        current = { ...current, place }
+        remember(current)
+        showCurrent()
     },
+    undo: undoChanges,
+    restore: restoreSide,
     showSide: (side) => void showSide(side),
     goTo: (change) => void goToChange(change),
     leave: () => void update(editor.text),
@@ -495,6 +504,9 @@ async function update(source: string): Promise<void> {
     fillVisibility()
     emptyBox.hidden = source.trim() !== ''
     setViewButtons(source.trim() !== '')
+    if (!versionsBox.hidden) {
+        versionPanel.renew()
+    }
     const openings = found.walls.reduce((total, wall) => total + wall.openings.length, 0)
     const said = news
     news = undefined
@@ -519,6 +531,8 @@ async function compareVersions(before: Version, after: Version): Promise<void> {
         before: older.project,
         after: newer.project,
         names: { before: before.label, after: after.label },
+        sources: { before: old, after: next },
+        isOwn: !before.isElsewhere && !after.isElsewhere,
         changes,
         statuses: statusesOf(changes),
         side: 'after',
@@ -528,14 +542,65 @@ async function compareVersions(before: Version, after: Version): Promise<void> {
     show(unread > 0 ? text.versions.unread(unread) : '', unread > 0)
 }
 
+// Takes what changed between the versions compared out of the text as it is now, and keeps what was
+// done since. Nothing is saved: the person sees the result first, and the history keeps every version.
+async function undoChanges(): Promise<void> {
+    if (!comparison) {
+        return
+    }
+    const { sources, changes } = comparison
+    const vbm = await parser
+    const source = editor.text
+    const present = readVersion(vbm, source)
+    const [base, target] = [sources.after, sources.before].map((each) =>
+        inLanguage(vbm, each, present.project.language),
+    )
+    const undone = merge(base, source, target)
+    if (undone === source) {
+        show(text.versions.undoneAlready)
+        return
+    }
+    const next = undone === undefined ? undefined : readVersion(vbm, undone)
+    if (
+        undone === undefined ||
+        !next ||
+        next.problems > present.problems ||
+        straysOf(present.project, next.project, changes).length > 0
+    ) {
+        show(text.versions.cannotUndo, true)
+        return
+    }
+    news = text.versions.undone
+    editor.revise(undone)
+}
+
+// Puts the version shown in the place of the text; it is not saved.
+async function restoreSide(): Promise<void> {
+    if (!comparison) {
+        return
+    }
+    const source = comparison.sources[comparison.side]
+    if (isChanged()) {
+        const { title, message, go, cancel } = text.versions.restoring
+        if ((await ask(title, message, { go }, cancel)) === undefined) {
+            return
+        }
+    }
+    news = text.versions.restored
+    editor.revise(source)
+}
+
+// Writes a text in a language, or leaves it as it is when it is already in it.
+function inLanguage(vbm: VbmParser, source: string, to: 'fr' | 'en'): string {
+    const tree = vbm.parse(source)
+    const said = source.trim() === '' || languageOf(tree) === to ? source : format(tree, source, to)
+    tree.delete()
+    return said
+}
+
 // Reads the project a version holds, in a language, and counts the problems of its text.
 function readVersion(vbm: VbmParser, source: string, to?: 'fr' | 'en'): { project: Project; problems: number } {
-    let tree = vbm.parse(source)
-    if (to && source.trim() !== '' && languageOf(tree) !== to) {
-        const translated = format(tree, source, to)
-        tree.delete()
-        tree = vbm.parse(translated)
-    }
+    const tree = vbm.parse(to ? inLanguage(vbm, source, to) : source)
     const { project: found, problems } = read(tree)
     tree.delete()
     // An empty text is a project that was not there yet.
@@ -547,11 +612,18 @@ async function showSide(side: Side): Promise<void> {
     if (!comparison) {
         return
     }
-    const { before, after, names, changes } = comparison
+    const { before, after, names, changes, sources, isOwn } = comparison
     comparison.side = side
     const shown = side === 'before' ? before : after
     project = shown
-    versionPanel.show({ ...names, changes, side })
+    versionPanel.show({
+        ...names,
+        changes,
+        side,
+        // The first version has nothing before it to go back to.
+        canUndo: isOwn && sources.before.trim() !== '' && sources.before !== sources.after,
+        canRestore: sources[side].trim() !== '' && sources[side].replaceAll('\r\n', '\n') !== editor.text,
+    })
     versionsButton.classList.add('has-hidden')
     viewer.visibility.comparison = appearancesOf(changes)
     offerLevels(shown.levels)
@@ -954,8 +1026,8 @@ function setSaved(saved: string, name: string, place?: Place): void {
 }
 
 // Opens a project in the place of the one open; gives false when the person keeps the one open.
-async function openProject(source: string, name: string, place?: Place): Promise<boolean> {
-    if (isChanged() && editor.text.trim() !== '') {
+async function openProject(source: string, name: string, place?: Place, isAgreed = false): Promise<boolean> {
+    if (!isAgreed && isChanged() && editor.text.trim() !== '') {
         const { title, message, save: first, go, cancel } = text.home.replace
         const answer = await ask(title, message(current.name), { save: first, go }, cancel)
         if (answer === undefined || (answer === 'save' && !(await save()))) {
