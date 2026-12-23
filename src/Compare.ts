@@ -227,6 +227,7 @@ class Painter {
         }
     }
 
+    // The parts of a wall: its height follows its levels and the slopes over it.
     private partsOfWall(wall: Wall): ReturnType<Painter['partsOf']> {
         const { project } = this
         const [start, ...path] = this.path([wall.from, wall.to])
@@ -239,6 +240,7 @@ class Painter {
         }
     }
 
+    // The parts of a door or a window, placed in the plan and not along its wall.
     private partsOfOpening(wall: Wall, opening: Opening): ReturnType<Painter['partsOf']> {
         const { project } = this
         const [from, to] = [pointOf(project, wall.from), pointOf(project, wall.to)]
@@ -255,6 +257,7 @@ class Painter {
         }
     }
 
+    // The parts of a roof, whose place is that of the walls it covers.
     private partsOfRoof(roof: Roof): ReturnType<Painter['partsOf']> {
         const { project } = this
         const gridAt = (name: string): Value => {
@@ -273,6 +276,7 @@ class Painter {
         }
     }
 
+    // The parts of any other object: its paths, its heights and its measures.
     private partsOfObject(object: PlacedObject): ReturnType<Painter['partsOf']> {
         const { project } = this
         const { from, to, descent, contours, voids } = object
@@ -358,6 +362,7 @@ class Painter {
         ]
     }
 
+    // What a layer is made of, with its studs and what is between them.
     private layer({ thickness, role, text, material, studs, between }: Layer): Value {
         return [thickness, role, text, this.material(material), studs && { ...studs }, between && this.layer(between)]
     }

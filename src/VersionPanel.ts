@@ -297,6 +297,7 @@ export class VersionPanel {
         return line
     }
 
+    // Gives the version a commit holds, called by its date and its message.
     private versionOf(place: Place, { sha, title, date }: Commit): Version {
         return { label: `${sayDate(date)} · ${title}`, read: () => this.readCommit(place, sha) }
     }
