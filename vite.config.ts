@@ -35,7 +35,7 @@ export default defineConfig({
                 short_name: 'Ordito',
                 description: "Visionneuse de modèles IFC pour le chantier, d'Aggio Labs.",
                 lang: 'fr',
-                theme_color: '#f6f8fc',
+                theme_color: '#1c1c1e',
                 background_color: '#f6f8fc',
                 display: 'standalone',
                 icons: [
