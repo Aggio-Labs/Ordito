@@ -62,7 +62,9 @@ new one, or opens one kept on GitHub: *Connect GitHub* signs in, and the person
 chooses there the repositories that Ordito may see. A new project gets a
 repository of its own, one that exists, or stays on the device. *Save* then
 writes a version (a commit) in the repository, never over a change made
-elsewhere without asking.
+elsewhere without asking. On the bar, the name of Ordito opens a menu that goes
+to the home page and to the other applications of Aggio Labs, and *FR* or *EN*
+changes the language.
 
 In a project, the left side holds its navigator: its levels, the kinds of
 elements of each, the elements and the types. A click on one marks it in the 3D
@@ -116,7 +118,7 @@ The first start downloads the tools that build the grammar in WebAssembly
 | Folder | What it holds |
 | --- | --- |
 | `src` | The code of the application, in TypeScript |
-| `public` | The files served as they are (the icons) |
+| `public` | The files served as they are (the icons, the font) |
 | `Language` | Voice Building Modeling: its description, grammar and examples |
 | `Connector` | The connector that lets Claude change a project open in Ordito, and the sign-in with GitHub |
 | `Conventions` | The rules of this repository |
@@ -140,6 +142,7 @@ The first start downloads the tools that build the grammar in WebAssembly
 | [Model Context Protocol](https://modelcontextprotocol.io) and [Zod](https://zod.dev) | Anthropic and the MCP contributors, MIT; Colin McDonnell, MIT | Give Claude the tools of the connector, and check what it sends |
 | [Cloudflare Workers](https://workers.cloudflare.com), with Wrangler | Cloudflare, MIT or Apache 2.0 for Wrangler | Runs the connector and the preview site; Wrangler publishes and tries it |
 | [GitHub](https://docs.github.com/rest) | GitHub | Signs in the person, and keeps the projects and their versions in the repositories chosen |
+| [Space Grotesk](https://github.com/floriankarsten/space-grotesk) | Florian Karsten, [SIL Open Font License 1.1](public/fonts/OFL.txt) | The font of the application |
 | [undici](https://undici.nodejs.org) | The Node.js team, MIT | Opens the project as a page does, in the tests of the connector |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | The language of the application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) and [WebAssembly](https://webassembly.org) | The browser | Draw the 3D view and run web-ifc |

@@ -67,7 +67,9 @@ en crée un nouveau, ou en ouvre un gardé sur GitHub : *Connecter GitHub* ouvre
 la session, et la personne y choisit les dépôts qu'Ordito peut voir. Un nouveau
 projet reçoit son propre dépôt, va dans un dépôt existant, ou reste sur
 l'appareil. *Enregistrer* écrit alors une version (un commit) dans le dépôt,
-jamais par-dessus un changement fait ailleurs sans le demander.
+jamais par-dessus un changement fait ailleurs sans le demander. Dans la
+barre, le nom d'Ordito ouvre un menu qui mène à la page d'accueil et aux autres
+applications d'Aggio Labs, et *EN* ou *FR* change la langue.
 
 Dans un projet, la gauche contient son navigateur : ses étages, les genres
 d'éléments de chacun, les éléments et les types. Un clic sur l'un d'eux le
@@ -125,7 +127,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | Dossier | Ce qu'il contient |
 | --- | --- |
 | `src` | Le code de l'application, en TypeScript |
-| `public` | Les fichiers servis tels quels (les icônes) |
+| `public` | Les fichiers servis tels quels (les icônes, la police) |
 | `Language` | Voice Building Modeling : sa description, sa grammaire et ses exemples |
 | `Connector` | Le connecteur qui laisse Claude modifier un projet ouvert dans Ordito, et la connexion à GitHub |
 | `Conventions` | Les règles de ce dépôt |
@@ -149,6 +151,7 @@ WebAssembly (environ 110 Mo, une seule fois).
 | [Model Context Protocol](https://modelcontextprotocol.io) et [Zod](https://zod.dev) | Anthropic et les contributeurs de MCP, MIT; Colin McDonnell, MIT | Donnent à Claude les outils du connecteur, et vérifient ce qu'il envoie |
 | [Cloudflare Workers](https://workers.cloudflare.com), avec Wrangler | Cloudflare, MIT ou Apache 2.0 pour Wrangler | Fait tourner le connecteur et le site d'essai ; Wrangler le publie et l'essaie |
 | [GitHub](https://docs.github.com/fr/rest) | GitHub | Connecte la personne, et garde les projets et leurs versions dans les dépôts choisis |
+| [Space Grotesk](https://github.com/floriankarsten/space-grotesk) | Florian Karsten, [SIL Open Font License 1.1](public/fonts/OFL.txt) | La police de l'application |
 | [undici](https://undici.nodejs.org) | L'équipe de Node.js, MIT | Ouvre le projet comme une page, dans les essais du connecteur |
 | [TypeScript](https://www.typescriptlang.org) | Microsoft, Apache 2.0 | Le langage de l'application |
 | [WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) et [WebAssembly](https://webassembly.org) | Le navigateur | Dessinent la vue 3D et font tourner web-ifc |
