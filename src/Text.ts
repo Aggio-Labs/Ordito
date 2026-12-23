@@ -1,6 +1,7 @@
 // Text.ts - the words Ordito shows, in French and in English
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
+import type { Aspect, Status } from './Compare'
 import type { WindSide } from './Language/Location'
 import type { LinkState } from './Claude'
 import type { DisplayMode } from './Display'
@@ -137,6 +138,44 @@ interface HomeWords {
     clash: { title: string; message: string; mine: string; theirs: string; cancel: string }
     problems: Record<Exclude<GitHubProblem, 'other'>, string>
     otherProblem: (reason: string) => string
+}
+
+/** The words of the versions of a project, and of what changed between two of them. */
+interface VersionWords {
+    title: string
+    hint: string
+    /** Said of a project that is not on GitHub. */
+    onDevice: string
+    loading: string
+    comparing: string
+    branch: string
+    otherBranches: string
+    /** Said when the project is not on the branch chosen. */
+    notOnBranch: (branch: string) => string
+    before: string
+    after: string
+    /** The choice of the version shown in the view. */
+    sides: string
+    compare: string
+    history: string
+    older: string
+    trama: string
+    /** The text as it is written now, and as it was last saved. */
+    present: string
+    saved: string
+    unsaved: string
+    unsavedHint: string
+    /** The version before the one touched. */
+    previous: string
+    between: (before: string, after: string) => string
+    same: string
+    counts: Record<Status, (count: number) => string>
+    aspects: Record<Aspect, string>
+    /** Said of an element touched while two versions are compared. */
+    touched: (name: string, status: Status | undefined, aspects: string) => string
+    /** Said when a version has lines Ordito cannot read: their elements would seem removed. */
+    unread: (count: number) => string
+    leave: string
 }
 
 /** The words of the window of what is visible. */
@@ -368,6 +407,7 @@ interface Words {
     materials: MaterialPanelWords
     notes: NoteWords
     navigator: NavigatorWords
+    versions: VersionWords
     place: PlaceWords
     visibility: VisibilityWords
     walk: string
@@ -665,6 +705,48 @@ const french: Words = {
             tree: 'Arbres',
             woods: 'Boisés',
         },
+    },
+    versions: {
+        title: 'Versions',
+        hint: "Voir l'historique du projet, changer de branche et comparer deux versions",
+        onDevice:
+            'Ce projet est seulement sur cet appareil. Gardé dans un dépôt GitHub, chaque enregistrement devient une version à revoir ici.',
+        loading: "Lecture de l'historique…",
+        comparing: 'Comparaison des versions…',
+        branch: 'Branche',
+        otherBranches: 'Autres branches',
+        notOnBranch: (branch) => `Ce projet n'est pas sur la branche ${branch}.`,
+        before: 'Avant',
+        after: 'Après',
+        sides: 'Version montrée',
+        compare: 'Comparer',
+        history: "Touchez une version pour voir ce qu'elle a changé",
+        older: 'Versions plus anciennes',
+        trama: 'Voir le graphe dans Trama',
+        present: 'Texte actuel, non enregistré',
+        saved: 'Dernier enregistrement',
+        unsaved: 'Changements non enregistrés',
+        unsavedHint: 'Depuis le dernier enregistrement',
+        previous: 'Version précédente',
+        between: (before, after) => `De «\u00a0${before}\u00a0» à «\u00a0${after}\u00a0»`,
+        same: 'Le bâtiment est le même dans les deux versions.',
+        counts: {
+            added: (count) => `${count} ajouté${count > 1 ? 's' : ''}`,
+            changed: (count) => `${count} modifié${count > 1 ? 's' : ''}`,
+            removed: (count) => `${count} retiré${count > 1 ? 's' : ''}`,
+        },
+        aspects: {
+            place: 'position',
+            size: 'dimensions',
+            make: 'composition',
+            properties: 'propriétés',
+            name: 'nom',
+        },
+        touched: (name, status, aspects) =>
+            `${name} : ${status ? { added: 'ajouté', changed: `modifié (${aspects})`, removed: 'retiré' }[status] : 'inchangé'}`,
+        unread: (count) =>
+            `Ordito ne comprend pas ${count} ligne${count > 1 ? 's' : ''} de ces versions : la comparaison peut être incomplète.`,
+        leave: 'Terminer',
     },
     visibility: {
         title: 'Visibilité',
@@ -1207,6 +1289,48 @@ const english: Words = {
             tree: 'Trees',
             woods: 'Woods',
         },
+    },
+    versions: {
+        title: 'Versions',
+        hint: 'See the history of the project, change its branch and compare two versions',
+        onDevice:
+            'This project is only on this device. Kept in a GitHub repository, each save becomes a version to see again here.',
+        loading: 'Reading the history…',
+        comparing: 'Comparing the versions…',
+        branch: 'Branch',
+        otherBranches: 'Other branches',
+        notOnBranch: (branch) => `This project is not on the branch ${branch}.`,
+        before: 'Before',
+        after: 'After',
+        sides: 'Version shown',
+        compare: 'Compare',
+        history: 'Touch a version to see what it changed',
+        older: 'Older versions',
+        trama: 'See the graph in Trama',
+        present: 'Present text, not saved',
+        saved: 'Last save',
+        unsaved: 'Changes not saved',
+        unsavedHint: 'Since the last save',
+        previous: 'Version before',
+        between: (before, after) => `From “${before}” to “${after}”`,
+        same: 'The building is the same in both versions.',
+        counts: {
+            added: (count) => `${count} added`,
+            changed: (count) => `${count} changed`,
+            removed: (count) => `${count} removed`,
+        },
+        aspects: {
+            place: 'position',
+            size: 'dimensions',
+            make: 'composition',
+            properties: 'properties',
+            name: 'name',
+        },
+        touched: (name, status, aspects) =>
+            `${name}: ${status ? { added: 'added', changed: `changed (${aspects})`, removed: 'removed' }[status] : 'unchanged'}`,
+        unread: (count) =>
+            `Ordito does not understand ${count} line${count > 1 ? 's' : ''} of these versions: the comparison may not be complete.`,
+        leave: 'Done',
     },
     visibility: {
         title: 'Visibility',

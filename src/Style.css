@@ -638,7 +638,7 @@ select.button {
     background: var(--surface);
 }
 
-/* A dot says that something is hidden */
+/* A dot says that something is hidden, or compared */
 .tools .button.has-hidden::after {
     margin-left: 0.4rem;
     color: var(--accent);
@@ -1483,6 +1483,157 @@ input.tint:not(.chosen)::-moz-color-swatch {
 
 .details .button {
     margin-top: 0.75rem;
+}
+
+/* The versions: the branch, the two to compare, the history, and what changed */
+.version-choice {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.version-choice .field {
+    width: 100%;
+    min-width: 0;
+    text-overflow: ellipsis;
+}
+
+.version-choice[hidden],
+#version-form[hidden],
+#version-more[hidden],
+#version-trama[hidden],
+#version-list-title:empty,
+#version-state:empty,
+.comparison[hidden] {
+    display: none;
+}
+
+#version-state.error {
+    color: var(--error);
+}
+
+.versions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.version {
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.5rem;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    background: transparent;
+    align-content: center;
+    overflow-wrap: anywhere;
+}
+
+.version strong {
+    font-weight: 600;
+}
+
+.version small {
+    color: var(--ink-soft);
+}
+
+.version[aria-current],
+.version[aria-current] small {
+    color: #fff;
+    background: var(--accent);
+}
+
+.versions summary {
+    min-height: 2.75rem;
+    font-weight: 600;
+    line-height: 2.75rem;
+    cursor: pointer;
+}
+
+.details .link {
+    color: var(--link);
+}
+
+/* What is compared, over the bottom of the view: the colours, the version shown, the way out; it is
+   over the mark of That Open Engine, as the data are */
+.comparison {
+    position: absolute;
+    bottom: 0.75rem;
+    left: max(0.75rem, env(safe-area-inset-left));
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: calc(100% - 1.5rem);
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    background: var(--surface);
+}
+
+@media (width > 50rem) {
+    /* Beside the window of the versions, not over it */
+    #versions:not([hidden]) ~ .comparison {
+        max-width: calc(100% - 22.25rem);
+    }
+}
+
+.comparison-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin: 0;
+}
+
+/* The same colours as those of the elements in the view (Compare.ts) */
+.status-added::before,
+.status-changed::before,
+.status-removed::before {
+    margin-right: 0.3rem;
+    content: '●';
+}
+
+.status-added::before {
+    color: #2f9e44;
+}
+
+.status-changed::before {
+    color: #f08c00;
+}
+
+.status-removed::before {
+    color: #e03131;
+}
+
+.sides {
+    display: flex;
+}
+
+.sides label {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    cursor: pointer;
+}
+
+.sides input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--accent);
 }
 
 /* The button lit while Claude sees the project, and the window that connects it */
