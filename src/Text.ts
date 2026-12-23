@@ -86,13 +86,32 @@ interface ClaudeWords {
     clash: string
 }
 
+/** The words of the menu of the bar, which goes from one application of Aggio Labs to another. */
+interface AppWords {
+    title: string
+    /** The button that opens it. */
+    change: string
+    /** What each application does, in the order of the menu. */
+    sentences: string[]
+    all: string
+    /** The website of Aggio Labs, in the language of the interface. */
+    address: string
+}
+
 /** The words of the home page, and of the projects kept on GitHub. */
 interface HomeWords {
-    /** The link of the bar that goes to the home page. */
+    /** The entry of Ordito in the menu of the applications, which goes to the home page. */
     hint: string
     lead: string
+    /** The three points under it: the word that says each, then the rest of its sentence. */
+    points: [string, string][]
+    /** The project to resume, with its repository when it comes from GitHub. */
+    last: (name: string, place: string | undefined, isSaved: boolean) => string
     resume: string
-    open: string
+    /** The end of the page. */
+    end: string
+    /** The name of the other language, in that language: the hint of the button that changes it. */
+    otherLanguage: string
     onDevice: string
     notSaved: string
     repositories: string
@@ -388,6 +407,7 @@ interface Words {
     sensitivityLook: string
     walkStartedKeys: string
     claude: ClaudeWords
+    apps: AppWords
     home: HomeWords
     details: DetailWords
     /** The sentence of a problem found by the check, with the line it is on (from 1). */
@@ -768,11 +788,27 @@ const french: Words = {
         changed: 'Claude a modifié le projet',
         clash: 'Claude a modifié le projet en même temps que vous\u00a0; Annuler (Ctrl+Z) redonne votre texte',
     },
+    apps: {
+        title: "Applications d'Aggio Labs",
+        change: "Ordito, changer d'application",
+        sentences: ['Un programme en bulles', 'Un bâtiment en mots', 'Un dépôt GitHub en graphe'],
+        all: "Toutes les applications d'Aggio Labs",
+        address: 'https://aggiolabs.com/',
+    },
     home: {
         hint: "Aller à la page d'accueil",
         lead: 'Dessinez un bâtiment en le décrivant avec des mots.',
+        points: [
+            ['En 3D', '\u00a0: chaque changement se voit aussitôt.'],
+            ['Sur GitHub', '\u00a0: chaque version est gardée.'],
+            ['Fichiers', ' .vbm et IFC.'],
+        ],
+        last: (name, place, isSaved) =>
+            `Dernier projet\u00a0: ${name}, gardé ${place ? `dans ${place}` : 'sur cet appareil'}` +
+            `${isSaved ? '' : ', avec des changements non enregistrés'}.`,
+        end: "Une application libre d'Aggio Labs",
+        otherLanguage: 'English',
         resume: 'Reprendre',
-        open: 'Ouvrir',
         onDevice: 'Sur cet appareil',
         notSaved: 'non enregistré',
         repositories: 'Projets sur GitHub',
@@ -803,7 +839,7 @@ const french: Words = {
         privateRepository: 'Dépôt privé',
         make: 'Créer',
         making: 'Création du projet sur GitHub…',
-        openFile: 'Ouvrir un fichier .vbm ou IFC',
+        openFile: 'Ouvrir un fichier',
         firstCommit: (name) => `Créer le projet ${name}`,
         commit: (file) => `Modifier ${file}`,
         saveHint: 'Enregistrer une nouvelle version du projet sur GitHub',
@@ -1310,11 +1346,27 @@ const english: Words = {
         changed: 'Claude changed the project',
         clash: 'Claude changed the project at the same time as you; Undo (Ctrl+Z) gives your text back',
     },
+    apps: {
+        title: 'Applications of Aggio Labs',
+        change: 'Ordito, change application',
+        sentences: ['A program in bubbles', 'A building in words', 'A GitHub repository as a graph'],
+        all: 'All the applications of Aggio Labs',
+        address: 'https://aggiolabs.com/en/',
+    },
     home: {
         hint: 'Go to the home page',
         lead: 'Draw a building by describing it in words.',
+        points: [
+            ['In 3D', ': each change shows at once.'],
+            ['On GitHub', ': each version is kept.'],
+            ['Files', ' in .vbm and IFC.'],
+        ],
+        last: (name, place, isSaved) =>
+            `Last project: ${name}, kept ${place ? `in ${place}` : 'on this device'}` +
+            `${isSaved ? '' : ', with changes not saved'}.`,
+        end: 'A free and open source application by Aggio Labs',
+        otherLanguage: 'Français',
         resume: 'Resume',
-        open: 'Open',
         onDevice: 'On this device',
         notSaved: 'not saved',
         repositories: 'Projects on GitHub',
@@ -1345,7 +1397,7 @@ const english: Words = {
         privateRepository: 'Private repository',
         make: 'Create',
         making: 'Making the project on GitHub…',
-        openFile: 'Open a .vbm or IFC file',
+        openFile: 'Open a file',
         firstCommit: (name) => `Create the project ${name}`,
         commit: (file) => `Change ${file}`,
         saveHint: 'Save a new version of the project on GitHub',
@@ -1508,8 +1560,27 @@ const english: Words = {
     },
 }
 
-/** The language of the device: French when it asks for French, English otherwise. */
-export const language: 'fr' | 'en' = navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
+/** The language chosen on the bar is kept on the device, under this key. */
+const languageKey = 'ordito.language'
 
-/** The words of the interface in the language of the device. */
+// The language chosen on the bar, or else the one of the device: French when it asks for French,
+// English otherwise. The tests, run by Node.js, keep nothing.
+function findLanguage(): 'fr' | 'en' {
+    const chosen = typeof localStorage === 'undefined' ? null : localStorage.getItem(languageKey)
+    if (chosen === 'fr' || chosen === 'en') {
+        return chosen
+    }
+    return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
+}
+
+/** The language of the interface. */
+export const language = findLanguage()
+
+/** Changes the language of the interface; the page starts again, its project being on the device. */
+export function changeLanguage(): void {
+    localStorage.setItem(languageKey, language === 'fr' ? 'en' : 'fr')
+    window.location.reload()
+}
+
+/** The words of the interface, in its language. */
 export const text: Words = language === 'fr' ? french : english

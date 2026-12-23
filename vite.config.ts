@@ -29,14 +29,14 @@ export default defineConfig({
             // A preview (preview.yml) is never kept on the device: it would show the change before the last.
             disable: process.env.ORDITO_PREVIEW === 'true',
             registerType: 'autoUpdate',
-            includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png'],
+            includeAssets: ['icon.svg', 'mark.svg', 'icon-192.png', 'icon-512.png'],
             manifest: {
                 name: 'Ordito',
                 short_name: 'Ordito',
                 description: "Visionneuse de modèles IFC pour le chantier, d'Aggio Labs.",
                 lang: 'fr',
-                theme_color: '#0b3fa8',
-                background_color: '#f4f6fa',
+                theme_color: '#5c260b',
+                background_color: '#f6f8fc',
                 display: 'standalone',
                 icons: [
                     { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -47,7 +47,7 @@ export default defineConfig({
             // The viewer is kept on the device, with web-ifc and the worker of the fragments, so it
             // opens again on a site with no network.
             workbox: {
-                globPatterns: ['**/*.{js,mjs,css,html,svg,png,wasm}'],
+                globPatterns: ['**/*.{js,mjs,css,html,svg,png,ttf,wasm}'],
                 maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
             },
         }),

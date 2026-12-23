@@ -1,19 +1,37 @@
 /* Style.css - the look of Ordito: the bar, the text of a project, the 3D view and the status bar
    Copyright (C) 2026  Samuel Martineau, GNU General Public License v3 */
 
-/* The colours and sizes, the brand blue of Aggio Labs first */
+/* The font of Aggio Labs, served with the application */
+@font-face {
+    font-family: 'Space Grotesk';
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/SpaceGrotesk-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Space Grotesk';
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/SpaceGrotesk-SemiBold.ttf') format('truetype');
+}
+
+/* The colours and sizes, with the names of the convention of Web Design of Aggio Labs */
 :root {
-    --accent: #0b3fa8;
-    --accent-light: #c9d4ee;
-    --link: #0b3fa8;
-    --ink: #1c2430;
-    --ink-soft: #5b6676;
-    --paper: #f4f6fa;
-    --line: #d5dbe5;
-    --error: #b3261e;
+    --bar: #5c260b;
+    --action: #b04a18;
+    --accent: #b04a18;
+    --note: #f8e8e0;
+    --background: #f6f8fc;
     --surface: #fff;
-    --bar-height: 3.25rem;
-    --radius: 0.5rem;
+    --text: #141b2b;
+    --text-muted: #525d72;
+    --line: #d5dbe8;
+    --error: #b3261e;
+    --bar-height: 52px;
+    --button-height: 2.75rem;
+    --radius: 8px;
+    --radius-large: 14px;
 
     color-scheme: light dark;
 }
@@ -28,23 +46,28 @@ body {
 body {
     display: grid;
     grid-template-rows: auto 1fr auto;
-    font-family:
-        system-ui,
-        -apple-system,
-        'Segoe UI',
-        Roboto,
-        sans-serif;
-    color: var(--ink);
-    background: var(--paper);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-synthesis-weight: none;
+    color: var(--text);
+    background: var(--background);
 }
 
-/* The home page, over the project: a column on a phone, two on a wider screen */
+/* The mark of Ordito, in the colour of the text around it */
+.mark {
+    flex: none;
+    background: currentcolor;
+    mask: url('/mark.svg') center / contain no-repeat;
+}
+
+/* The home page, over the project: one centred column */
 .home {
     position: fixed;
     inset: 0;
     z-index: 10;
+    display: flex;
+    flex-direction: column;
     overflow: auto;
-    background: var(--paper);
+    background: var(--background);
 }
 
 .home[hidden] {
@@ -53,18 +76,134 @@ body {
 
 .home-page {
     display: grid;
-    gap: 1rem;
+    flex: 1 0 auto;
+    gap: 1.5rem;
+    align-content: start;
+    justify-items: center;
     box-sizing: border-box;
-    max-width: 64rem;
+    width: 100%;
+    max-width: 35rem;
     margin: 0 auto;
-    padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
-        max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    padding: 2.25rem max(1.25rem, env(safe-area-inset-right)) 2rem max(1.25rem, env(safe-area-inset-left));
+}
+
+.home-mark {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 104px;
+    height: 104px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    color: var(--accent);
+    background: var(--surface);
+}
+
+.home-mark .mark {
+    width: 78px;
+    height: 40px;
 }
 
 .home-head {
+    display: grid;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.home-head h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.home-head p {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    text-wrap: balance;
+}
+
+.points {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    line-height: 1.45;
+    list-style: none;
+}
+
+.points li {
+    position: relative;
+    padding-left: 20px;
+}
+
+.points li::before {
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    content: '';
+    background: var(--accent);
+}
+
+.points strong {
+    font-weight: 600;
+}
+
+/* The buttons of the home page, a little larger than the others */
+.home-page > .button,
+.home-buttons .button {
+    min-height: 48px;
+    padding: 0 22px;
+    font-weight: 600;
+}
+
+.home-buttons {
     display: flex;
-    gap: 1rem;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.note {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    background: var(--note);
+    overflow-wrap: anywhere;
+}
+
+/* A link that does something here; the room around it is for a finger */
+.link {
+    margin: -0.75rem -0.5rem;
+    padding: 0.75rem 0.5rem;
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+    background: transparent;
+}
+
+.link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -4px;
+}
+
+.home-end {
+    padding: 0.875rem 1.25rem max(0.875rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--text-muted);
 }
 
 .home-head h1,
@@ -74,24 +213,15 @@ body {
     margin: 0;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 1rem;
-    align-items: start;
-}
-
-.cards-side {
-    display: grid;
-    gap: 1rem;
-}
-
+/* The projects on GitHub, further down the page */
 .card {
     display: grid;
+    box-sizing: border-box;
+    width: 100%;
     gap: 0.75rem;
     padding: 1.25rem;
     border: 1px solid var(--line);
-    border-radius: calc(2 * var(--radius));
+    border-radius: var(--radius-large);
     background: var(--surface);
 }
 
@@ -99,22 +229,13 @@ body {
     font-size: 1.05rem;
 }
 
-.card.resume {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-}
-
-.resume-name {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-}
-
 .soft {
-    font-size: 0.875rem;
-    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    color: var(--text-muted);
 }
 
-.home .error {
+.home .error,
+.dialog .error {
     color: var(--error);
 }
 
@@ -131,20 +252,20 @@ body {
     display: none;
 }
 
-.home a.button {
+a.button {
     text-decoration: none;
 }
 
 .field {
     box-sizing: border-box;
     width: 100%;
-    min-height: 2.75rem;
+    min-height: var(--button-height);
     padding: 0 0.75rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     font: inherit;
-    color: var(--ink);
-    background: var(--paper);
+    color: var(--text);
+    background: var(--background);
 }
 
 .field[hidden],
@@ -174,7 +295,7 @@ body {
     padding: 0.75rem 0.25rem;
     border: none;
     font: inherit;
-    color: var(--ink);
+    color: var(--text);
     text-align: left;
     cursor: pointer;
     background: transparent;
@@ -183,11 +304,11 @@ body {
 
 .repository:hover,
 .repository:focus-visible {
-    background: var(--paper);
+    background: var(--background);
 }
 
 .repository small {
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .inside {
@@ -198,36 +319,51 @@ body {
     padding: 0 0.25rem 0.75rem;
 }
 
-/* The bar: the name and the buttons, large enough for a finger */
+/* The bar, in the colour of Ordito: the mark, the name and the buttons, large enough for a finger */
 .bar {
     display: flex;
+    flex: none;
     gap: 0.5rem;
     align-items: center;
-    min-height: var(--bar-height);
-    padding: 0 max(0.75rem, env(safe-area-inset-right)) 0 max(0.75rem, env(safe-area-inset-left));
-    padding-top: env(safe-area-inset-top);
-    border-bottom: 1px solid var(--line);
+    box-sizing: border-box;
+    min-height: calc(var(--bar-height) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left));
+    color: #fff;
+    background: var(--bar);
 }
 
 .brand {
     display: flex;
     gap: 0.75rem;
-    align-items: baseline;
+    align-items: center;
     min-width: 0;
     margin: 0 auto 0 0;
-    color: var(--accent);
 }
 
-.brand h1 {
-    margin: 0;
-    font-size: 1.15rem;
-}
-
-.brand a {
-    display: block;
-    line-height: 2.5rem;
+.bar-link {
+    padding: 0 0.5rem;
+    border: none;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: var(--button-height);
+    white-space: nowrap;
     color: inherit;
     text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.bar-link:hover {
+    text-decoration: underline;
+}
+
+.bar :focus-visible {
+    outline-color: #fff;
+}
+
+/* Under the bar, lower on a phone whose screen goes behind its clock */
+#app-menu {
+    top: calc(var(--bar-height) + env(safe-area-inset-top) + 4px);
 }
 
 .project-name {
@@ -235,21 +371,44 @@ body {
     margin: 0;
     overflow: hidden;
     font-size: 0.875rem;
-    color: var(--ink-soft);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .button {
-    min-height: 2.5rem;
+    min-height: var(--button-height);
     padding: 0 1rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     font: inherit;
-    line-height: 2.5rem;
-    color: var(--ink);
+    line-height: var(--button-height);
+    color: var(--text);
     cursor: pointer;
+    background: var(--surface);
+}
+
+/* On the bar, a button is a line; the one that is on is filled with white */
+.bar .button {
+    border-color: rgb(255 255 255 / 40%);
+    font-size: 0.9375rem;
+    color: #fff;
     background: transparent;
+}
+
+.bar .button.primary {
+    border-color: var(--action);
+    background: var(--action);
+}
+
+.bar .button[aria-pressed='true'] {
+    border-color: #fff;
+    color: var(--bar);
+    background: #fff;
+}
+
+.bar option {
+    color: var(--text);
+    background: var(--surface);
 }
 
 /* A list of the bar, no wider than its buttons */
@@ -259,9 +418,9 @@ select.button {
 }
 
 .button.primary {
-    border-color: var(--accent);
+    border-color: var(--action);
     color: #fff;
-    background: var(--accent);
+    background: var(--action);
 }
 
 .button:disabled {
@@ -319,11 +478,11 @@ select.button {
 
 .tabs button {
     flex: 1;
-    min-height: 2.75rem;
+    min-height: var(--button-height);
     border: none;
     border-bottom: 3px solid transparent;
     font: inherit;
-    color: var(--ink-soft);
+    color: var(--text-muted);
     cursor: pointer;
     background: transparent;
 }
@@ -331,7 +490,7 @@ select.button {
 .tabs button[aria-pressed='true'] {
     border-bottom-color: var(--accent);
     font-weight: 600;
-    color: var(--ink);
+    color: var(--text);
 }
 
 /* The navigator: groups that fold, and lines as high as a finger */
@@ -349,7 +508,7 @@ select.button {
 
 .navigator p {
     margin: 0.75rem 0.5rem;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .navigator summary,
@@ -359,13 +518,13 @@ select.button {
     align-items: center;
     box-sizing: border-box;
     width: 100%;
-    min-height: 2.75rem;
+    min-height: var(--button-height);
     padding: 0.25rem 0.5rem;
     border: none;
     border-radius: var(--radius);
     font: inherit;
     text-align: left;
-    color: var(--ink);
+    color: var(--text);
     cursor: pointer;
     background: transparent;
 }
@@ -385,7 +544,7 @@ select.button {
     width: 0.4rem;
     height: 0.4rem;
     margin: 0 0.2rem;
-    border: solid var(--ink-soft);
+    border: solid var(--text-muted);
     border-width: 0 2px 2px 0;
     content: '';
     transform: rotate(-45deg);
@@ -420,7 +579,7 @@ select.button {
 
 .navigator small {
     font-weight: 400;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .navigator summary small {
@@ -429,7 +588,7 @@ select.button {
 
 .navigator button[aria-current] {
     color: #fff;
-    background: var(--accent);
+    background: var(--action);
 }
 
 .navigator button[aria-current] small {
@@ -445,7 +604,7 @@ select.button {
 .navigator dt {
     margin-top: 0.5rem;
     font-size: 0.8125rem;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .navigator dd {
@@ -465,7 +624,7 @@ select.button {
 @media (hover: hover) {
     .navigator summary:hover,
     .navigator button:not([aria-current]):hover {
-        background: var(--paper);
+        background: var(--background);
     }
 }
 
@@ -492,24 +651,24 @@ select.button {
 
 .editor .cm-editor {
     height: 100%;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
 }
 
 .editor .cm-scroller {
-    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-family: ui-monospace, monospace;
     line-height: 1.6;
 }
 
 .editor .cm-gutters {
     border-right: 1px solid var(--line);
-    color: var(--ink-soft);
+    color: var(--text-muted);
     background: var(--surface);
 }
 
 /* The categories of words of Voice Building Modeling (Language/README.md, Highlighting) */
 .vbm-kind {
     font-weight: 600;
-    color: var(--ink);
+    color: var(--text);
 }
 
 .vbm-name {
@@ -555,7 +714,7 @@ select.button {
     overflow: auto;
     list-style: none;
     border-top: 1px solid var(--line);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
 }
 
 .problems:empty {
@@ -569,7 +728,7 @@ select.button {
 }
 
 .problems li:hover {
-    background: var(--paper);
+    background: var(--background);
 }
 
 /* The 3D view, and the message shown while no model is open */
@@ -589,7 +748,7 @@ select.button {
     display: grid;
     place-content: center;
     text-align: center;
-    color: var(--ink-soft);
+    color: var(--text-muted);
     pointer-events: none;
 }
 
@@ -601,7 +760,7 @@ select.button {
     margin: 0 0 0.25rem;
     font-size: 1.25rem;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--text);
 }
 
 /* What floats over the view: the buttons, their sliders, the sticks, the data */
@@ -650,9 +809,9 @@ select.button {
 }
 
 .tools .button[aria-pressed='true'] {
-    border-color: var(--accent);
+    border-color: var(--action);
     color: #fff;
-    background: var(--accent);
+    background: var(--action);
 }
 
 .icon-button {
@@ -680,7 +839,7 @@ select.button {
     padding: 0 0.75rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     background: var(--surface);
 }
 
@@ -689,14 +848,14 @@ select.button {
     grid-column: 1 / -1;
     gap: 0.6rem;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--button-height);
     cursor: pointer;
 }
 
 .range input[type='range'] {
     min-width: 0;
     width: 100%;
-    height: 2.5rem;
+    height: var(--button-height);
     margin: 0;
     accent-color: var(--accent);
 }
@@ -765,12 +924,12 @@ select.button {
 }
 
 .cut-list .button {
-    min-height: 2.5rem;
+    min-height: var(--button-height);
     padding: 0 0.6rem;
 }
 
 .cut-list .remove {
-    width: 2.5rem;
+    width: var(--button-height);
     font-size: 1.25rem;
 }
 
@@ -786,9 +945,9 @@ select.button {
 
 .cut-buttons .button[aria-pressed='true'],
 #note-add[aria-pressed='true'] {
-    border-color: var(--accent);
+    border-color: var(--action);
     color: #fff;
-    background: var(--accent);
+    background: var(--action);
 }
 
 /* The handles of the cuts, laid over their places in the model; the arrow says which way each goes */
@@ -851,7 +1010,7 @@ select.button {
 
 .cut-list small {
     display: block;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 /* An end of a measure: a ring, or a square on a corner, with room around it for a finger */
@@ -897,7 +1056,7 @@ select.button {
     z-index: 2;
     padding: 0.15rem 0.5rem;
     border-radius: 0.75rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
     color: #fff;
@@ -921,7 +1080,7 @@ select.button {
     border-radius: 50% 50% 50% 0;
     overflow: hidden;
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #16191f;
     cursor: pointer;
     background: #ffd43b;
@@ -932,7 +1091,7 @@ select.button {
 .note-pin.chosen {
     z-index: 2;
     color: #fff;
-    background: var(--accent);
+    background: var(--action);
 }
 
 .note-list {
@@ -1002,7 +1161,7 @@ select.button {
     overflow: auto;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
 
     /* Not quite opaque: Chromium leaves a hole in the view behind an opaque panel that scrolls */
     background: color-mix(in srgb, var(--surface) 96%, transparent);
@@ -1019,12 +1178,12 @@ select.button {
 
 .details-close {
     float: right;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: var(--button-height);
+    height: var(--button-height);
     margin: -0.4rem -0.6rem 0 0.5rem;
     border: none;
     font-size: 1.5rem;
-    color: var(--ink-soft);
+    color: var(--text-muted);
     cursor: pointer;
     background: transparent;
 }
@@ -1037,12 +1196,12 @@ select.button {
 .details h3 {
     margin: 0.9rem 0 0.25rem;
     font-size: 0.8rem;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .details p {
     margin: 0.1rem 0 0;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .details dl {
@@ -1053,7 +1212,7 @@ select.button {
 }
 
 .details dt {
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .details dd {
@@ -1063,7 +1222,7 @@ select.button {
 
 .details .touched {
     font-weight: 600;
-    color: var(--ink);
+    color: var(--text);
 }
 
 .details .layers {
@@ -1097,13 +1256,13 @@ select.button {
 .layer-text {
     flex: 1;
     min-width: 0;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .layer-text strong {
     display: block;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--text);
 }
 
 .details .layers .touched .layer-text strong {
@@ -1119,7 +1278,7 @@ select.button {
     display: flex;
     gap: 0.5rem;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--button-height);
 }
 
 .everywhere input {
@@ -1143,7 +1302,7 @@ select.button {
     display: flex;
     gap: 0.6rem;
     align-items: center;
-    min-height: 2.5rem;
+    min-height: var(--button-height);
 }
 
 .tick span {
@@ -1153,7 +1312,7 @@ select.button {
 }
 
 .tick small {
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .tick input {
@@ -1208,7 +1367,7 @@ select.button {
 .materials small {
     display: block;
     font-weight: 400;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .material-swatch {
@@ -1254,7 +1413,7 @@ select.button {
 
 .material-field > span {
     font-size: 0.8rem;
-    color: var(--ink-soft);
+    color: var(--text-muted);
 }
 
 .material-sizes {
@@ -1272,11 +1431,11 @@ select.button {
 .material-colour input {
     box-sizing: border-box;
     width: 100%;
-    height: 2.75rem;
+    height: var(--button-height);
     padding: 0.2rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--paper);
+    background: var(--background);
 }
 
 .material-grid {
@@ -1319,7 +1478,7 @@ select.button {
 .modes label {
     display: grid;
     place-items: center;
-    min-height: 2.5rem;
+    min-height: var(--button-height);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     text-align: center;
@@ -1332,9 +1491,9 @@ select.button {
 }
 
 .modes label:has(:checked) {
-    border-color: var(--accent);
+    border-color: var(--action);
     color: #fff;
-    background: var(--accent);
+    background: var(--action);
 }
 
 .modes label:has(:focus-visible) {
@@ -1373,8 +1532,8 @@ select.button {
     display: grid;
     flex: none;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: var(--button-height);
+    height: var(--button-height);
     padding: 0;
     border: none;
     border-radius: var(--radius);
@@ -1386,9 +1545,9 @@ select.button {
     box-sizing: border-box;
     width: 1.25rem;
     height: 1.25rem;
-    border: 1px solid var(--ink-soft);
+    border: 1px solid var(--text-muted);
     border-radius: 50%;
-    background: linear-gradient(90deg, var(--ink-soft) 50%, transparent 50%);
+    background: linear-gradient(90deg, var(--text-muted) 50%, transparent 50%);
 }
 
 .look.changed {
@@ -1396,7 +1555,7 @@ select.button {
 }
 
 .look[aria-expanded='true'] {
-    background: var(--paper);
+    background: var(--background);
 }
 
 .look-settings {
@@ -1404,7 +1563,7 @@ select.button {
     box-sizing: border-box;
     padding: 0.25rem 0.6rem 0.6rem;
     border-radius: var(--radius);
-    background: var(--paper);
+    background: var(--background);
 }
 
 .transparency {
@@ -1416,7 +1575,7 @@ select.button {
 
 .transparency input {
     min-width: 0;
-    height: 2.5rem;
+    height: var(--button-height);
     margin: 0;
     accent-color: var(--accent);
 }
@@ -1485,20 +1644,14 @@ input.tint:not(.chosen)::-moz-color-swatch {
     margin-top: 0.75rem;
 }
 
-/* The button lit while Claude sees the project, and the window that connects it */
-#claude[aria-pressed='true'] {
-    border-color: var(--accent);
-    color: #fff;
-    background: var(--accent);
-}
-
+/* The windows over the page: a question, a new project, the examples, the connection of Claude */
 .dialog {
     box-sizing: border-box;
     width: min(34rem, calc(100% - 1.5rem));
     padding: 1.25rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    color: var(--ink);
+    color: var(--text);
     background: var(--surface);
 }
 
@@ -1516,7 +1669,7 @@ input.tint:not(.chosen)::-moz-color-swatch {
 }
 
 .dialog a {
-    color: var(--link);
+    color: var(--accent);
 }
 
 .claude-state {
@@ -1536,8 +1689,18 @@ input.tint:not(.chosen)::-moz-color-swatch {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     font: inherit;
-    color: var(--ink);
-    background: var(--paper);
+    color: var(--text);
+    background: var(--background);
+}
+
+.examples {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.dialog .new-project {
+    margin-top: 1rem;
 }
 
 .dialog-buttons {
@@ -1556,8 +1719,8 @@ input.tint:not(.chosen)::-moz-color-swatch {
 .status {
     min-height: 1.25rem;
     margin: 0;
-    font-size: 0.875rem;
-    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    color: var(--text-muted);
 }
 
 .status.error {
@@ -1566,8 +1729,12 @@ input.tint:not(.chosen)::-moz-color-swatch {
 
 /* A narrow screen, a phone held upright: the pane above the view, and the bar wraps */
 
-/* A tablet held sideways: the buttons are closer, on one row. */
+/* A tablet held sideways: the buttons are closer, on one row, and the links stay on the home page. */
 @media (width <= 80rem) {
+    .bar .wide-only {
+        display: none;
+    }
+
     .bar .button {
         padding: 0 0.65rem;
         white-space: nowrap;
@@ -1576,9 +1743,9 @@ input.tint:not(.chosen)::-moz-color-swatch {
 
 /* A tablet held upright: the buttons that do not fit go on a second row. */
 @media (width <= 70rem) {
-    .bar {
+    .workspace-bar {
         flex-wrap: wrap;
-        padding-block: 0.4rem;
+        padding-bottom: 0.4rem;
     }
 }
 
@@ -1594,21 +1761,21 @@ input.tint:not(.chosen)::-moz-color-swatch {
         border-bottom: 1px solid var(--line);
     }
 
-    .bar {
-        flex-wrap: wrap;
-        padding-bottom: 0.4rem;
+    .workspace-bar {
+        gap: 0.4rem;
+    }
+
+    .bar select.button {
+        flex: 1 1 6rem;
+        min-width: 0;
     }
 
     .bar .button {
         padding: 0 0.6rem;
     }
 
-    .brand {
+    .workspace-bar .brand {
         flex-basis: 100%;
-    }
-
-    .cards {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     /* The data under the two rows of buttons, with room left below for the thumbs */
@@ -1628,13 +1795,14 @@ input.tint:not(.chosen)::-moz-color-swatch {
 /* The dark mode */
 @media (prefers-color-scheme: dark) {
     :root {
-        --ink: #e6e9ef;
-        --ink-soft: #a3acbb;
-        --paper: #141820;
-        --line: #2c3442;
+        --accent: #f0875a;
+        --note: #2e1a12;
+        --background: #0c1120;
+        --surface: #151c30;
+        --text: #eef1f8;
+        --text-muted: #a5afc4;
+        --line: #2a334a;
         --error: #f2b8b5;
-        --surface: #1b212b;
-        --link: #93b4ff;
     }
 
     .vbm-name {
@@ -1655,9 +1823,5 @@ input.tint:not(.chosen)::-moz-color-swatch {
 
     .vbm-ifc {
         color: #57534e;
-    }
-
-    .brand {
-        color: var(--accent-light);
     }
 }

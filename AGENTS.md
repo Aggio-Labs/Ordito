@@ -16,7 +16,7 @@ models.
 - The conventions of Aggio Labs, in
   <https://github.com/Aggio-Labs/.github/tree/main/conventions>: Git, Files,
   Markdown, Credits, GitHub Actions, and those of the languages used here
-  (TypeScript, HTML, CSS).
+  (TypeScript, HTML, CSS), and Web Design for how the application looks.
 
 ## Checks to run
 

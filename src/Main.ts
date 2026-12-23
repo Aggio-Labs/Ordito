@@ -3,6 +3,7 @@
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
 import './Style.css'
+import './AppMenu.css'
 import smallHouseEnglish from '../Language/Examples/SmallHouse.en.vbm?raw'
 import smallHouseFrench from '../Language/Examples/SmallHouse.fr.vbm?raw'
 import newFrench from '../Language/Examples/New.fr.vbm?raw'
@@ -41,7 +42,7 @@ import { MeasurePanel } from './MeasurePanel'
 import { Navigator } from './Navigator'
 import { NotePanel } from './NotePanel'
 import type { ShownNote } from './NotePins'
-import { language, text } from './Text'
+import { changeLanguage, language, text } from './Text'
 import { Viewer, type Area } from './Viewer'
 import { VisibilityPanel } from './VisibilityPanel'
 
@@ -102,7 +103,31 @@ const claudeClose = element<HTMLButtonElement>('claude-close')
 const homePage = element<HTMLElement>('home')
 
 document.documentElement.lang = language
-element('to-home').title = text.home.hint
+const appMenu = element('app-menu')
+appMenu.ariaLabel = text.apps.title
+for (const button of document.querySelectorAll('.app-menu-button')) {
+    button.ariaLabel = text.apps.change
+}
+for (const [index, words] of [...appMenu.querySelectorAll('.app-menu-words')].entries()) {
+    words.textContent = text.apps.sentences[index]
+}
+const allApps = element<HTMLAnchorElement>('app-menu-all')
+allApps.textContent = text.apps.all
+allApps.href = text.apps.address
+// Ordito is the application open: its entry goes to the home page, without loading it again.
+const ownEntry = appMenu.querySelector<HTMLAnchorElement>('[aria-current]')
+if (ownEntry) {
+    ownEntry.title = text.home.hint
+    ownEntry.addEventListener('click', () => appMenu.hidePopover())
+}
+for (const button of document.querySelectorAll<HTMLElement>('.language')) {
+    const other = language === 'fr' ? 'en' : 'fr'
+    button.textContent = other.toUpperCase()
+    button.lang = other
+    button.title = text.home.otherLanguage
+    button.ariaLabel = `${button.textContent}, ${text.home.otherLanguage}`
+    button.addEventListener('click', changeLanguage)
+}
 element('open-text').textContent = text.open
 openLabel.title = text.openHint
 fitButton.textContent = text.fit
@@ -837,7 +862,7 @@ function showPage(): void {
         void setWalk(false)
     }
     homePage.hidden = !isHome
-    for (const part of document.querySelectorAll<HTMLElement>('.bar, .workspace, .status-bar')) {
+    for (const part of document.querySelectorAll<HTMLElement>('body > .bar, .workspace, .status-bar')) {
         part.inert = isHome
     }
 }

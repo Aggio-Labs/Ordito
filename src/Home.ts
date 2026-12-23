@@ -48,6 +48,8 @@ export class Home {
     private readonly privateInput = element<HTMLInputElement>('new-private')
     private readonly makeButton = element<HTMLButtonElement>('new-make')
     private readonly newState = element('new-state')
+    private readonly newDialog = element<HTMLDialogElement>('new-dialog')
+    private readonly examplesDialog = element<HTMLDialogElement>('examples-dialog')
 
     /**
      * @param github - GitHub, for the person signed in.
@@ -59,8 +61,17 @@ export class Home {
         this.actions = actions
         this.writeWords()
         element('home-examples').replaceChildren(
-            ...Object.entries(examples).map(([name, label]) => makeButton(label, () => void actions.openExample(name))),
+            ...Object.entries(examples).map(([name, label]) =>
+                makeButton(label, () => {
+                    this.examplesDialog.close()
+                    void actions.openExample(name)
+                }),
+            ),
         )
+        element('home-new').addEventListener('click', () => this.showNew())
+        element('new-close').addEventListener('click', () => this.newDialog.close())
+        element('home-show-examples').addEventListener('click', () => this.examplesDialog.showModal())
+        element('examples-close').addEventListener('click', () => this.examplesDialog.close())
         element('resume').addEventListener('click', () => actions.resume())
         this.search.addEventListener('input', () => this.showRepositories())
         this.placeSelect.addEventListener('change', () => this.followPlace())
@@ -73,9 +84,8 @@ export class Home {
 
     /** Shows the project open, to go back to it. */
     showCurrent({ name, place }: Current, isChanged: boolean): void {
-        element('resume-name').textContent = name
-        const where = place ? `${place.owner}/${place.repository}` : text.home.onDevice
-        element('resume-place').textContent = isChanged ? `${where} · ${text.home.notSaved}` : where
+        const where = place && `${place.owner}/${place.repository}`
+        element('resume-words').textContent = text.home.last(name, where, !isChanged)
     }
 
     /**
@@ -90,10 +100,9 @@ export class Home {
             const login = await this.github.login()
             this.reach = await this.github.reach()
             const { isInstalled, repositories } = this.reach
-            const isEmpty = repositories.length === 0
             this.show(
                 isInstalled ? text.home.connected(login, repositories.length) : text.home.notInstalled(login),
-                makeLink(text.home.choose, installAddress, isEmpty),
+                makeLink(text.home.choose, installAddress),
                 makeButton(text.home.leave, () => void this.leave()),
             )
         } catch (error) {
@@ -108,7 +117,7 @@ export class Home {
         const problem = error instanceof GitHubError ? error.problem : 'other'
         if (problem === 'signedOut') {
             const said = outcome === 'refused' || outcome === 'failed' ? text.home.outcomes[outcome] : text.home.why
-            this.show(said, makeLink(text.home.connect, connectAddress, true))
+            this.show(said, makeLink(text.home.connect, connectAddress))
         } else if (problem === 'notReady') {
             this.show(text.home.problems.notReady)
         } else {
@@ -215,11 +224,18 @@ export class Home {
         await this.actions.open(source, fileOf(path), place)
     }
 
-    // Leads to the form, to make a project in a repository that has none.
+    // Opens the window that makes a project.
+    private showNew(): void {
+        this.sayNew('')
+        this.newDialog.showModal()
+        this.nameInput.focus()
+    }
+
+    // Opens that window to make a project in a repository that has none.
     private startIn(repository: Repository): void {
         this.placeSelect.value = nameOf(repository)
         this.followPlace()
-        this.nameInput.focus()
+        this.showNew()
     }
 
     // Offers where a new project can be kept: a new repository, one that exists, or the device.
@@ -276,6 +292,7 @@ export class Home {
             this.sayNew('')
             if (await this.actions.open(source, path, place)) {
                 this.nameInput.value = ''
+                this.newDialog.close()
             }
         } catch (error) {
             this.sayNew(sayProblem(error), true)
@@ -298,20 +315,31 @@ export class Home {
     private writeWords(): void {
         const words = {
             'home-lead': text.home.lead,
-            'resume-title': text.home.resume,
-            resume: text.home.open,
+            'home-new': text.home.newProject,
+            resume: text.home.resume,
+            'home-show-examples': text.example,
+            'home-end': text.home.end,
             'repositories-title': text.home.repositories,
             'new-title': text.home.newProject,
             'new-name-label': text.home.name,
             'new-place-label': text.home.where,
             'new-private-words': text.home.privateRepository,
             'new-make': text.home.make,
+            'new-close': text.home.replace.cancel,
             'examples-title': text.example,
+            'examples-close': text.details.close,
             'home-open': text.home.openFile,
         }
         for (const [id, said] of Object.entries(words)) {
             element(id).textContent = said
         }
+        element('home-points').replaceChildren(
+            ...text.home.points.map(([word, rest]) => {
+                const point = make('li', '')
+                point.append(make('strong', word), rest)
+                return point
+            }),
+        )
         this.search.placeholder = text.home.search
         this.search.ariaLabel = text.home.search
         this.nameInput.placeholder = text.home.nameHint
@@ -337,8 +365,8 @@ function fileOf(path: string): string {
 }
 
 // Makes a link that looks like a button.
-function makeLink(words: string, address: string, isPrimary: boolean): HTMLAnchorElement {
-    const link = make('a', words, isPrimary ? 'button primary' : 'button')
+function makeLink(words: string, address: string): HTMLAnchorElement {
+    const link = make('a', words, 'button')
     link.href = address
     return link
 }
