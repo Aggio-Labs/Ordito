@@ -29,7 +29,7 @@ export default defineConfig({
             // A preview (preview.yml) is never kept on the device: it would show the change before the last.
             disable: process.env.ORDITO_PREVIEW === 'true',
             registerType: 'autoUpdate',
-            includeAssets: ['icon.svg', 'mark.svg', 'icon-192.png', 'icon-512.png'],
+            includeAssets: ['*.svg', '*.png', 'favicon.ico'],
             manifest: {
                 name: 'Ordito',
                 short_name: 'Ordito',
@@ -47,7 +47,7 @@ export default defineConfig({
             // The viewer is kept on the device, with web-ifc and the worker of the fragments, so it
             // opens again on a site with no network.
             workbox: {
-                globPatterns: ['**/*.{js,mjs,css,html,svg,png,ttf,wasm}'],
+                globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,ttf,wasm}'],
                 maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
             },
         }),
