@@ -1805,8 +1805,7 @@ input.tint:not(.chosen)::-moz-color-swatch {
         --error: #f2b8b5;
     }
 
-    .editor .cm-editor .cm-activeLine,
-    .editor .cm-editor .cm-activeLineGutter {
+    .editor .cm-editor [class*='cm-activeLine'] {
         background: rgb(255 255 255 / 8%);
     }
 
