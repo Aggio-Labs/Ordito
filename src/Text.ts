@@ -338,6 +338,8 @@ interface Words {
     openHint: string
     empty: string
     emptyHint: string
+    /** Shown in the view when the device took the graphics card away. */
+    lost: { title: string; hint: string; reload: string }
     loading: string
     converting: (percent: number) => string
     loaded: (name: string) => string
@@ -451,6 +453,11 @@ const french: Words = {
     openHint: 'Ouvrir un projet .vbm ou un modèle IFC de cet appareil',
     empty: 'Aucun modèle ouvert',
     emptyHint: "Écrivez un projet dans l'onglet Texte, ou ouvrez un fichier .vbm ou IFC.",
+    lost: {
+        title: "La vue 3D s'est arrêtée",
+        hint: "L'appareil a repris sa mémoire graphique. Votre projet est gardé ; un modèle IFC sera à ouvrir de nouveau.",
+        reload: 'Recharger la vue',
+    },
     loading: 'Lecture du fichier…',
     converting: (percent) => `Préparation du modèle… ${percent} %`,
     loaded: (name) => `${name} ouvert`,
@@ -1008,6 +1015,11 @@ const english: Words = {
     openHint: 'Open a .vbm project or an IFC model of this device',
     empty: 'No model open',
     emptyHint: 'Write a project in the Text tab, or open a .vbm or IFC file.',
+    lost: {
+        title: 'The 3D view has stopped',
+        hint: 'The device took back its graphics memory. Your project is kept; an IFC model will have to be opened again.',
+        reload: 'Reload the view',
+    },
     loading: 'Reading the file…',
     converting: (percent) => `Preparing the model… ${percent}%`,
     loaded: (name) => `${name} open`,
