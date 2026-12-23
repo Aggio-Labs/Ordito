@@ -62,6 +62,19 @@ export interface Place {
     version: string
 }
 
+/** A version of a project: a commit that changed its file. */
+export interface Commit {
+    /** What names the commit. */
+    sha: string
+    /** The commit before it, on its branch; none for the first of the repository. */
+    parent?: string
+    /** The first line of its message. */
+    title: string
+    author: string
+    /** When it was made. */
+    date: string
+}
+
 /** What Ordito may see of GitHub. */
 export interface Reach {
     /** The accounts where Ordito is installed and may make a repository. */
@@ -88,11 +101,20 @@ interface RepositoryAnswer {
     pushed_at: string | null
 }
 
+/** The parts used of a commit, as GitHub gives it. */
+interface CommitAnswer {
+    sha: string
+    parents: { sha: string }[]
+    commit: { message: string; author: { name: string; date: string } | null }
+}
+
 /** The connector, which holds the sign-in; VITE_CONNECTOR gives the one run on this computer. */
 const connector = (import.meta.env.VITE_CONNECTOR as string | undefined) ?? 'https://ordito-claude.aggiolabs.app'
 
 const api = 'https://api.github.com'
 const pageSize = 100
+/** How many versions of a project are asked at a time. */
+const historySize = 30
 
 /** The end of the name of a project. */
 const extension = '.vbm'
@@ -181,6 +203,100 @@ export class GitHub {
     }
 
     /**
+     * Reads the text of a project as it was in a version, or as it is on another branch.
+     *
+     * @param place - The file.
+     * @param version - The commit, or the branch.
+     */
+    async readAt({ owner, repository, path }: Place, version: string): Promise<string> {
+        const { text } = await this.read(
+            { owner, name: repository, branch: version, isPrivate: false, changed: '' },
+            path,
+        )
+        return text
+    }
+
+    /**
+     * Lists the versions of a project on its branch, the last one first, a page at a time.
+     *
+     * @param place - The file.
+     * @param page - The page, from 1.
+     * @returns The versions, and whether there may be older ones.
+     */
+    async history(place: Place, page: number): Promise<{ commits: Commit[]; hasMore: boolean }> {
+        const { owner, repository, branch, path } = place
+        const asked = new URLSearchParams({ sha: branch, path, per_page: String(historySize), page: String(page) })
+        const answers = await this.ask<CommitAnswer[]>(`/repos/${owner}/${repository}/commits?${asked}`)
+        return {
+            commits: answers.map(({ sha, parents, commit }) => ({
+                sha,
+                parent: parents.at(0)?.sha,
+                title: commit.message.split('\n')[0],
+                author: commit.author?.name ?? '',
+                date: commit.author?.date ?? '',
+            })),
+            hasMore: answers.length === historySize,
+        }
+    }
+
+    /** Lists the branches of the repository of a project. */
+    async branches({ owner, repository }: Place): Promise<string[]> {
+        const all: string[] = []
+        for (let page = 1; ; page++) {
+            const asked = `per_page=${pageSize}&page=${page}`
+            const answer = await this.ask<{ name: string }[]>(`/repos/${owner}/${repository}/branches?${asked}`)
+            all.push(...answer.map(({ name }) => name))
+            if (answer.length < pageSize) {
+                return all
+            }
+        }
+    }
+
+    /** Gives the main branch of the repository of a project. */
+    async mainBranch({ owner, repository }: Place): Promise<string> {
+        const { default_branch: main } = await this.ask<RepositoryAnswer>(`/repos/${owner}/${repository}`)
+        return main
+    }
+
+    /** Gives the last commit of the branch of a project. */
+    async lastCommit({ owner, repository, branch }: Place): Promise<string> {
+        const { object } = await this.ask<{ object: { sha: string } }>(
+            `/repos/${owner}/${repository}/git/ref/heads/${pathOf(branch)}`,
+        )
+        return object.sha
+    }
+
+    /**
+     * Counts the commits of the branch of a project that another branch does not have.
+     *
+     * @param place - The project, on its branch.
+     * @param main - The other branch.
+     */
+    async ownCommits({ owner, repository, branch }: Place, main: string): Promise<number> {
+        const between = `${encodeURIComponent(main)}...${encodeURIComponent(branch)}`
+        const answer = await this.ask<{ ahead_by: number }>(
+            `/repos/${owner}/${repository}/compare/${between}?per_page=1`,
+        )
+        return answer.ahead_by
+    }
+
+    /**
+     * Makes a branch in the repository of a project.
+     *
+     * @param place - The project.
+     * @param name - The name of the branch.
+     * @param sha - The commit it starts from.
+     */
+    async makeBranch({ owner, repository }: Place, name: string, sha: string): Promise<void> {
+        await this.ask(`/repos/${owner}/${repository}/git/refs`, 'POST', { ref: `refs/heads/${name}`, sha })
+    }
+
+    /** Takes away the branch of a project from its repository. */
+    async removeBranch({ owner, repository, branch }: Place): Promise<void> {
+        await this.ask(`/repos/${owner}/${repository}/git/refs/heads/${pathOf(branch)}`, 'DELETE')
+    }
+
+    /**
      * Saves a project in a new commit, and gives its place with its new version. It is refused as a
      * clash when the file changed on GitHub since the version of the place.
      *
@@ -262,7 +378,8 @@ export class GitHub {
         if (!response.ok) {
             throw await problemOf(response, method)
         }
-        return (await response.json()) as T
+        // What is taken away is answered with nothing.
+        return (response.status === 204 ? undefined : await response.json()) as T
     }
 
     // Sends one request to the API of GitHub.
@@ -349,7 +466,12 @@ function repositoryOf(answer: RepositoryAnswer): Repository {
 
 // The address of a file in the API.
 function addressOf(owner: string, repository: string, path: string): string {
-    return `/repos/${owner}/${repository}/contents/${path.split('/').map(encodeURIComponent).join('/')}`
+    return `/repos/${owner}/${repository}/contents/${pathOf(path)}`
+}
+
+// Writes a path, or the name of a branch, in an address.
+function pathOf(path: string): string {
+    return path.split('/').map(encodeURIComponent).join('/')
 }
 
 // Writes a text in base 64, as GitHub takes a file.

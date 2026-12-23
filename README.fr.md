@@ -69,6 +69,21 @@ projet reçoit son propre dépôt, va dans un dépôt existant, ou reste sur
 l'appareil. *Enregistrer* écrit alors une version (un commit) dans le dépôt,
 jamais par-dessus un changement fait ailleurs sans le demander.
 
+*Versions* lit cet historique : il ouvre le projet sur une autre branche, et
+toucher une version montre en couleur, sur le modèle, ce qu'elle a ajouté,
+modifié et retiré, le reste demeurant pâle. Deux versions quelconques, deux
+branches, ou le texte pas encore enregistré se comparent de la même façon ;
+*Avant* et *Après* passent de l'une à l'autre, et la liste amène la caméra à
+chaque changement. Les éléments sont comparés par ce qui est construit, et non
+par la façon dont le texte est écrit. *Défaire ces changements* retire du texte
+actuel ce qu'une version a fait et garde ce qui a été fait depuis, ou refuse
+quand des changements plus récents en dépendent ; on peut aussi revenir à une
+version entière. Les deux s'enregistrent comme une nouvelle version :
+l'historique ne perd rien. *Nouvelle branche* en commence une à partir du projet
+ouvert, pour essayer une idée ; *Abandonner cette branche* la supprime de
+GitHub, une fois confirmé, et revient à la branche principale. Un lien ouvre le
+graphe du dépôt dans [Trama](https://github.com/Aggio-Labs/Trama).
+
 Dans un projet, la gauche contient son navigateur : ses étages, les genres
 d'éléments de chacun, les éléments et les types. Un clic sur l'un d'eux le
 marque dans la vue 3D, même derrière un mur, et montre ses données ; un double

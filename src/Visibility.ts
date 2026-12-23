@@ -4,7 +4,7 @@
 
 import type * as THREE from 'three'
 import type { Item } from './Language/Geometry'
-import type { Layer, ObjectKind } from './Language/Model'
+import type { Layer, ObjectKind, Project } from './Language/Model'
 
 /** The kind of an element, as it is shown to the user. */
 export type ItemKind = 'wall' | 'door' | 'window' | 'roof' | ObjectKind
@@ -44,6 +44,12 @@ export class Visibility {
         element: new Map(),
         layer: new Map(),
     }
+
+    /**
+     * How each element appears while two versions are compared, in the place of what was chosen for
+     * it, which comes back after.
+     */
+    comparison?: (item: Item) => Appearance
 
     /** Whether anything is see-through or tinted. */
     get hasAppearances(): boolean {
@@ -88,6 +94,9 @@ export class Visibility {
      * @param layer - Its layer, or undefined for a part that has none.
      */
     appearanceOf(item: Item, layer: Layer | undefined): Appearance {
+        if (this.comparison) {
+            return this.comparison(item)
+        }
         const values: Record<Facet, string | undefined> = {
             kind: kindOf(item),
             level: levelOf(item),
@@ -209,7 +218,9 @@ export class Visibility {
             const isShown = (layer: Layer): boolean =>
                 !this.has('role', layer.role) && !this.has('layer', layerKey(item, layer))
             const parts = object.children.filter((part) => part.userData.layer)
-            const isSolid = (layer: Layer): boolean => (this.appearanceOf(item, layer).opacity ?? 1) === 1
+            // What did not change is see-through as a whole: its inside is not what is looked for.
+            const isSolid = (layer: Layer): boolean =>
+                this.comparison !== undefined || (this.appearanceOf(item, layer).opacity ?? 1) === 1
             const isOpen =
                 isAllOpen ||
                 parts.some(({ userData }) => !isShown(userData.layer as Layer) || !isSolid(userData.layer as Layer))
@@ -218,6 +229,22 @@ export class Visibility {
             }
         })
     }
+}
+
+/**
+ * Every element of a project, in the order of the text; those that cannot be drawn too.
+ *
+ * @param project - The project.
+ */
+export function itemsOf(project: Project): Item[] {
+    return [
+        ...project.walls.flatMap((wall): Item[] => [
+            { kind: 'wall', wall },
+            ...wall.openings.map((opening): Item => ({ kind: 'opening', wall, opening })),
+        ]),
+        ...project.roofs.map((roof): Item => ({ kind: 'roof', roof })),
+        ...project.objects.map((object): Item => ({ kind: 'object', object })),
+    ]
 }
 
 /**

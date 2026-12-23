@@ -10,6 +10,7 @@ import newEnglish from '../Language/Examples/New.en.vbm?raw'
 import { Vector3 } from 'three'
 import { ask } from './Ask'
 import { ClaudeLink, type LinkState } from './Claude'
+import { appearancesOf, buildSide, compare, elementOf, statusesOf, straysOf, type Change, type Side } from './Compare'
 import { recall, remember, type Current } from './Current'
 import { CutPanel } from './CutPanel'
 import { Details } from './Details'
@@ -37,12 +38,15 @@ import { groundOf } from './Language/References'
 import { VbmParser } from './Language/Parser'
 import { toScene } from './Language/Shapes'
 import { MaterialPanel } from './MaterialPanel'
+import { merge } from './Merge'
 import { MeasurePanel } from './MeasurePanel'
 import { Navigator } from './Navigator'
 import { NotePanel } from './NotePanel'
 import type { ShownNote } from './NotePins'
 import { language, text } from './Text'
+import { sayAspects, VersionPanel, type Version } from './VersionPanel'
 import { Viewer, type Area } from './Viewer'
+import { kindOf, nameOf } from './Visibility'
 import { VisibilityPanel } from './VisibilityPanel'
 
 const view = element<HTMLDivElement>('view')
@@ -88,6 +92,8 @@ const materialsButton = element<HTMLButtonElement>('materials-button')
 const materialsBox = element<HTMLElement>('materials')
 const visibilityButton = element<HTMLButtonElement>('visibility-button')
 const visibilityBox = element<HTMLElement>('visibility')
+const versionsButton = element<HTMLButtonElement>('versions-button')
+const versionsBox = element<HTMLElement>('versions')
 const sensitivityButton = element<HTMLButtonElement>('sensitivity')
 const sticksInput = element<HTMLInputElement>('has-sticks')
 const sensitivityRange = element<HTMLDivElement>('sensitivity-range')
@@ -153,6 +159,10 @@ materialsButton.textContent = text.materials.title
 materialsButton.title = text.materials.hint
 element('materials-title').textContent = text.materials.title
 element('materials-close').ariaLabel = text.details.close
+versionsButton.textContent = text.versions.title
+versionsButton.title = text.versions.hint
+element('versions-title').textContent = text.versions.title
+element('versions-close').ariaLabel = text.details.close
 visibilityButton.textContent = text.visibility.title
 visibilityButton.title = text.visibility.hint
 element('visibility-title').textContent = text.visibility.title
@@ -224,8 +234,13 @@ const viewer = new Viewer(
     element('move-stick'),
     element('look-stick'),
     (picked) => {
+        const item = picked?.source === 'text' ? picked.item : undefined
+        contents.follow(item)
+        if (comparison && (item || !picked)) {
+            sayTouched(item)
+            return
+        }
         details.show(picked, project)
-        contents.follow(picked?.source === 'text' ? picked.item : undefined)
         if (picked) {
             letTouchesThrough()
             showPanel(undefined)
@@ -354,6 +369,24 @@ const editor = new Editor(element('editor'), (source) => {
     showCurrent()
 })
 
+/** Two versions of the project compared in the view, in the place of the text as it is written. */
+interface Compared {
+    before: Project
+    after: Project
+    names: { before: string; after: string }
+    /** The texts of both, as they were read. */
+    sources: Record<Side, string>
+    /** Whether both are versions of the branch open, whose changes can be undone in its text. */
+    isOwn: boolean
+    changes: Change[]
+    /** What became of each element, in either version. */
+    statuses: Map<object, Change>
+    side: Side
+}
+
+/** The comparison shown, when there is one: the text can still be changed, which ends it. */
+let comparison: Compared | undefined
+
 const github = new GitHub()
 const home = new Home(
     github,
@@ -375,6 +408,22 @@ const home = new Home(
     },
     text.examples,
 )
+
+const versionPanel = new VersionPanel(github, {
+    current: () => ({ current, isChanged: isChanged(), text: editor.text }),
+    compare: compareVersions,
+    open: (found, isAgreed) => openProject(found.text, current.name, found.place, isAgreed),
+    moveTo(place) {
+        current = { ...current, place }
+        remember(current)
+        showCurrent()
+    },
+    undo: undoChanges,
+    restore: restoreSide,
+    showSide: (side) => void showSide(side),
+    goTo: (change) => void goToChange(change),
+    leave: () => void update(editor.text),
+})
 
 const claude = new ClaudeLink({
     get text() {
@@ -406,6 +455,7 @@ async function update(source: string): Promise<void> {
         show(text.grammarFailed(error instanceof Error ? error.message : String(error)), true)
         return
     }
+    endComparison()
     const tree = vbm.parse(source)
     const { project: found, problems } = read(tree)
     project = found
@@ -454,6 +504,9 @@ async function update(source: string): Promise<void> {
     fillVisibility()
     emptyBox.hidden = source.trim() !== ''
     setViewButtons(source.trim() !== '')
+    if (!versionsBox.hidden) {
+        versionPanel.renew()
+    }
     const openings = found.walls.reduce((total, wall) => total + wall.openings.length, 0)
     const said = news
     news = undefined
@@ -463,6 +516,162 @@ async function update(source: string): Promise<void> {
         show(said)
     } else if (source.trim() !== '') {
         show(text.projectFine(found.walls.length, openings, found.objects.length + found.roofs.length))
+    }
+}
+
+// Compares two versions of the project, and shows in the view what changed between them.
+async function compareVersions(before: Version, after: Version): Promise<void> {
+    const vbm = await parser
+    const [old, next] = await Promise.all([before.read(), after.read()])
+    const newer = readVersion(vbm, next)
+    // The words of a project translated between the two are not a change.
+    const older = readVersion(vbm, old, newer.project.language)
+    const changes = compare(older.project, newer.project)
+    comparison = {
+        before: older.project,
+        after: newer.project,
+        names: { before: before.label, after: after.label },
+        sources: { before: old, after: next },
+        isOwn: !before.isElsewhere && !after.isElsewhere,
+        changes,
+        statuses: statusesOf(changes),
+        side: 'after',
+    }
+    await showSide('after')
+    const unread = older.problems + newer.problems
+    show(unread > 0 ? text.versions.unread(unread) : '', unread > 0)
+}
+
+// Takes what changed between the versions compared out of the text as it is now, and keeps what was
+// done since. Nothing is saved: the person sees the result first, and the history keeps every version.
+async function undoChanges(): Promise<void> {
+    if (!comparison) {
+        return
+    }
+    const { sources, changes } = comparison
+    const vbm = await parser
+    const source = editor.text
+    const present = readVersion(vbm, source)
+    const [base, target] = [sources.after, sources.before].map((each) =>
+        inLanguage(vbm, each, present.project.language),
+    )
+    const undone = merge(base, source, target)
+    if (undone === source) {
+        show(text.versions.undoneAlready)
+        return
+    }
+    const next = undone === undefined ? undefined : readVersion(vbm, undone)
+    if (
+        undone === undefined ||
+        !next ||
+        next.problems > present.problems ||
+        straysOf(present.project, next.project, changes).length > 0
+    ) {
+        show(text.versions.cannotUndo, true)
+        return
+    }
+    news = text.versions.undone
+    editor.revise(undone)
+}
+
+// Puts the version shown in the place of the text; it is not saved.
+async function restoreSide(): Promise<void> {
+    if (!comparison) {
+        return
+    }
+    const source = comparison.sources[comparison.side]
+    if (isChanged()) {
+        const { title, message, go, cancel } = text.versions.restoring
+        if ((await ask(title, message, { go }, cancel)) === undefined) {
+            return
+        }
+    }
+    news = text.versions.restored
+    editor.revise(source)
+}
+
+// Writes a text in a language, or leaves it as it is when it is already in it.
+function inLanguage(vbm: VbmParser, source: string, to: 'fr' | 'en'): string {
+    const tree = vbm.parse(source)
+    const said = source.trim() === '' || languageOf(tree) === to ? source : format(tree, source, to)
+    tree.delete()
+    return said
+}
+
+// Reads the project a version holds, in a language, and counts the problems of its text.
+function readVersion(vbm: VbmParser, source: string, to?: 'fr' | 'en'): { project: Project; problems: number } {
+    const tree = vbm.parse(to ? inLanguage(vbm, source, to) : source)
+    const { project: found, problems } = read(tree)
+    tree.delete()
+    // An empty text is a project that was not there yet.
+    return { project: found, problems: source.trim() === '' ? 0 : problems.length }
+}
+
+// Shows one of the two versions compared, with what changed in colour; the camera stays still.
+async function showSide(side: Side): Promise<void> {
+    if (!comparison) {
+        return
+    }
+    const { before, after, names, changes, sources, isOwn } = comparison
+    comparison.side = side
+    const shown = side === 'before' ? before : after
+    project = shown
+    versionPanel.show({
+        ...names,
+        changes,
+        side,
+        // The first version has nothing before it to go back to.
+        canUndo: isOwn && sources.before.trim() !== '' && sources.before !== sources.after,
+        canRestore: sources[side].trim() !== '' && sources[side].replaceAll('\r\n', '\n') !== editor.text,
+    })
+    versionsButton.classList.add('has-hidden')
+    viewer.visibility.comparison = appearancesOf(changes)
+    offerLevels(shown.levels)
+    contents.fill(shown)
+    await viewer.showText(
+        buildSide(before, after, changes, side),
+        false,
+        shown.objects.some((object) => object.kind === 'terrain'),
+    )
+    await showNotes()
+    renewVisibility()
+    fillVisibility()
+}
+
+// Ends the comparison; the text as it is written is shown by what calls it.
+function endComparison(): void {
+    if (comparison) {
+        comparison = undefined
+        viewer.visibility.comparison = undefined
+        versionsButton.classList.remove('has-hidden')
+        versionPanel.show(undefined)
+    }
+}
+
+// Says what became of an element touched while two versions are compared.
+function sayTouched(item: Item | undefined): void {
+    const change = item && comparison?.statuses.get(elementOf(item))
+    versionPanel.follow(change)
+    const name = item && `${text.visibility.kinds[kindOf(item)]} ${nameOf(item)}`
+    show(name ? text.versions.touched(name, change?.status, change ? sayAspects(change) : '') : '')
+}
+
+// Marks an element that changed and brings the camera to it, in the version shown if it is there.
+async function goToChange(change: Change): Promise<void> {
+    if (comparison?.side === 'before' && !change.before) {
+        await showSide('after')
+    }
+    const item = comparison?.side === 'before' ? change.before : (change.after ?? change.before)
+    if (!item) {
+        return
+    }
+    if (view.clientWidth < 512) {
+        // On a narrow view the window would hide the element.
+        showPanel(undefined)
+    }
+    await zoomTo([item], false)
+    if (!viewer.visibility.hides(item)) {
+        sayTouched(item)
     }
 }
 
@@ -593,6 +802,18 @@ function showMaterials(isShown: boolean): void {
     materialsButton.setAttribute('aria-pressed', String(isShown))
 }
 
+// Opens or closes the window of the versions; the comparison stays when it is closed.
+function showVersions(isShown: boolean): void {
+    if (isShown === !versionsBox.hidden) {
+        return
+    }
+    versionsBox.hidden = !isShown
+    versionsButton.setAttribute('aria-pressed', String(isShown))
+    if (isShown) {
+        void versionPanel.open()
+    }
+}
+
 /** The windows of the view, by what each opens or closes; one is open at most. */
 const panels = {
     cuts: showCuts,
@@ -600,6 +821,7 @@ const panels = {
     measures: showMeasures,
     notes: showNoteList,
     sensitivity: showSensitivity,
+    versions: showVersions,
     visibility: showVisibility,
 }
 
@@ -798,11 +1020,14 @@ function setSaved(saved: string, name: string, place?: Place): void {
     current = { name, saved, place }
     remember(current)
     showCurrent()
+    if (!versionsBox.hidden) {
+        void versionPanel.open()
+    }
 }
 
 // Opens a project in the place of the one open; gives false when the person keeps the one open.
-async function openProject(source: string, name: string, place?: Place): Promise<boolean> {
-    if (isChanged() && editor.text.trim() !== '') {
+async function openProject(source: string, name: string, place?: Place, isAgreed = false): Promise<boolean> {
+    if (!isAgreed && isChanged() && editor.text.trim() !== '') {
         const { title, message, save: first, go, cancel } = text.home.replace
         const answer = await ask(title, message(current.name), { save: first, go }, cancel)
         if (answer === undefined || (answer === 'save' && !(await save()))) {
@@ -915,7 +1140,7 @@ function choose(items: Item[]): void {
         offerLevels(project?.levels ?? [])
     }
     // On a narrow view the data would hide the element: a touch of it in the view shows them.
-    if (items.length === 1 && view.clientWidth >= 512) {
+    if (items.length === 1 && view.clientWidth >= 512 && !comparison) {
         showPanel(undefined)
         details.show({ source: 'text', item }, project)
     }
@@ -947,8 +1172,8 @@ function freeArea(): Area {
     const whole = view.getBoundingClientRect()
     const top = element('ghost').parentElement!.getBoundingClientRect().bottom - whole.top
     const free: Area = { x: 0, y: top, width: whole.width, height: whole.height - top }
-    const panel = element('details')
-    if (panel.hidden) {
+    const panel = [element('details'), versionsBox].find((each) => !each.hidden)
+    if (!panel) {
         return free
     }
     const box = panel.getBoundingClientRect()
@@ -1236,6 +1461,9 @@ materialsButton.addEventListener('click', () => togglePanel('materials', materia
 element('materials-close').addEventListener('click', () => showMaterials(false))
 visibilityButton.addEventListener('click', () => togglePanel('visibility', visibilityBox))
 element('visibility-close').addEventListener('click', () => showVisibility(false))
+
+versionsButton.addEventListener('click', () => togglePanel('versions', versionsBox))
+element('versions-close').addEventListener('click', () => showVersions(false))
 
 sensitivityButton.addEventListener('click', () => togglePanel('sensitivity', sensitivityRange))
 // The sticks are off until the person turns them on; the choice is kept on the device.

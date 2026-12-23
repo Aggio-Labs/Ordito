@@ -98,6 +98,7 @@
                 <div class="controls">
                     <div class="tools">
                         <button id="ghost" class="button" type="button" aria-pressed="false" hidden>Traverser</button>
+                        <button id="versions-button" class="button" type="button" aria-pressed="false">Versions</button>
                         <button id="cut" class="button" type="button" aria-pressed="false" disabled>Coupe</button>
                         <button id="measure" class="button" type="button" aria-pressed="false" disabled>Mesure</button>
                         <button id="notes-button" class="button" type="button" aria-pressed="false" disabled>Notes</button>
@@ -191,10 +192,57 @@
                     <h2 id="materials-title">Matériaux</h2>
                     <div id="materials-content" class="materials"></div>
                 </aside>
+                <aside id="versions" class="details" aria-labelledby="versions-title" hidden>
+                    <button id="versions-close" class="details-close" type="button">×</button>
+                    <h2 id="versions-title">Versions</h2>
+                    <div id="version-changes" class="versions"></div>
+                    <label id="version-branch-label" class="version-choice" for="version-branch">
+                        <span id="version-branch-words">Branche</span>
+                        <select id="version-branch" class="field"></select>
+                    </label>
+                    <div id="branch-buttons" class="buttons" hidden>
+                        <button id="branch-new" class="button" type="button">Nouvelle branche</button>
+                        <button id="branch-abandon" class="button" type="button" hidden>Abandonner cette branche</button>
+                    </div>
+                    <form id="branch-form" hidden>
+                        <label class="version-choice" for="branch-name">
+                            <span id="branch-name-label">Nom</span>
+                            <input id="branch-name" class="field" type="text" maxlength="80" autocomplete="off" required>
+                        </label>
+                        <div class="buttons">
+                            <button id="branch-make" class="button primary" type="submit">Créer</button>
+                            <button id="branch-cancel" class="button" type="button">Annuler</button>
+                        </div>
+                    </form>
+                    <p id="version-state" role="status"></p>
+                    <form id="version-form" hidden>
+                        <label class="version-choice" for="version-before">
+                            <span id="version-before-label">Avant</span>
+                            <select id="version-before" class="field"></select>
+                        </label>
+                        <label class="version-choice" for="version-after">
+                            <span id="version-after-label">Après</span>
+                            <select id="version-after" class="field"></select>
+                        </label>
+                        <button id="version-compare" class="button" type="submit">Comparer</button>
+                    </form>
+                    <h3 id="version-list-title">Historique</h3>
+                    <ul id="version-list" class="versions"></ul>
+                    <button id="version-more" class="button" type="button" hidden>Versions plus anciennes</button>
+                    <p><a id="version-trama" class="link" target="_blank" rel="noreferrer" href="https://aggio-labs.github.io/Trama/" hidden>Voir le graphe dans Trama</a></p>
+                </aside>
                 <aside id="details" class="details" aria-label="Données" hidden>
                     <button id="details-close" class="details-close" type="button">×</button>
                     <div id="details-content"></div>
                 </aside>
+                <div id="comparison" class="comparison" hidden>
+                    <p id="comparison-counts" class="comparison-counts" role="status"></p>
+                    <div id="comparison-sides" class="sides" role="radiogroup" aria-label="Version montrée">
+                        <label><input id="side-before" type="radio" name="side"><span id="side-before-label">Avant</span></label>
+                        <label><input id="side-after" type="radio" name="side" checked><span id="side-after-label">Après</span></label>
+                    </div>
+                    <button id="comparison-leave" class="button" type="button">Terminer</button>
+                </div>
                 <div id="empty" class="empty">
                     <p id="empty-title" class="empty-title">Aucun modèle ouvert</p>
                     <p id="empty-hint">Écrivez un projet dans l'onglet Texte, ou ouvrez un fichier .vbm ou IFC.</p>

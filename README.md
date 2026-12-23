@@ -64,6 +64,19 @@ repository of its own, one that exists, or stays on the device. *Save* then
 writes a version (a commit) in the repository, never over a change made
 elsewhere without asking.
 
+*Versions* reads that history: it opens the project on another branch, and a
+touch on a version shows in colour, on the model, what it added, changed and
+removed, the rest left pale. Any two versions, two branches, or the text not yet
+saved are compared the same way; *Before* and *After* go from one to the other,
+and the list brings the camera to each change. The elements are compared by what
+is built, not by how the text is written. *Undo these changes* takes what a
+version did out of the present text and keeps what was done since, or refuses
+when later changes depend on it; a whole version can be taken back too. Both are
+saved as a new version: the history loses nothing. *New branch* starts one from
+the project open, to try an idea; *Abandon this branch* deletes it from GitHub,
+once confirmed, and goes back to the main one. A link opens the graph of the
+repository in [Trama](https://github.com/Aggio-Labs/Trama).
+
 In a project, the left side holds its navigator: its levels, the kinds of
 elements of each, the elements and the types. A click on one marks it in the 3D
 view, even behind a wall, and shows its data; a double click, there or in the

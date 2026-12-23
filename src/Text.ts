@@ -1,6 +1,7 @@
 // Text.ts - the words Ordito shows, in French and in English
 // Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 
+import type { Aspect, Side, Status } from './Compare'
 import type { WindSide } from './Language/Location'
 import type { LinkState } from './Claude'
 import type { DisplayMode } from './Display'
@@ -137,6 +138,72 @@ interface HomeWords {
     clash: { title: string; message: string; mine: string; theirs: string; cancel: string }
     problems: Record<Exclude<GitHubProblem, 'other'>, string>
     otherProblem: (reason: string) => string
+}
+
+/** The words of the versions of a project, and of what changed between two of them. */
+interface VersionWords {
+    title: string
+    hint: string
+    /** Said of a project that is not on GitHub. */
+    onDevice: string
+    loading: string
+    comparing: string
+    branch: string
+    otherBranches: string
+    /** Said when the project is not on the branch chosen. */
+    notOnBranch: (branch: string) => string
+    before: string
+    after: string
+    /** The choice of the version shown in the view. */
+    sides: string
+    compare: string
+    history: string
+    older: string
+    trama: string
+    /** The text as it is written now, and as it was last saved. */
+    present: string
+    saved: string
+    unsaved: string
+    unsavedHint: string
+    /** The version before the one touched. */
+    previous: string
+    between: (before: string, after: string) => string
+    same: string
+    counts: Record<Status, (count: number) => string>
+    aspects: Record<Aspect, string>
+    /** Said of an element touched while two versions are compared. */
+    touched: (name: string, status: Status | undefined, aspects: string) => string
+    /** Said when a version has lines Ordito cannot read: their elements would seem removed. */
+    unread: (count: number) => string
+    leave: string
+    newBranch: string
+    branchName: string
+    branchHint: string
+    nameless: string
+    make: string
+    making: string
+    cancel: string
+    made: (branch: string) => string
+    abandon: string
+    /** The question asked before a branch is taken away: how many versions only it has. */
+    abandoning: {
+        title: string
+        message: (branch: string, main: string, count: number, isChanged: boolean) => string
+        go: string
+        cancel: string
+    }
+    abandoned: (branch: string) => string
+    bringBack: string
+    broughtBack: (branch: string) => string
+    undo: string
+    undone: string
+    undoneAlready: string
+    cannotUndo: string
+    /** Puts back the version shown, of the two compared. */
+    restore: Record<Side, string>
+    restored: string
+    /** The question asked before changes that are not saved are replaced. */
+    restoring: { title: string; message: string; go: string; cancel: string }
 }
 
 /** The words of the window of what is visible. */
@@ -368,6 +435,7 @@ interface Words {
     materials: MaterialPanelWords
     notes: NoteWords
     navigator: NavigatorWords
+    versions: VersionWords
     place: PlaceWords
     visibility: VisibilityWords
     walk: string
@@ -664,6 +732,85 @@ const french: Words = {
             rock: 'Rochers',
             tree: 'Arbres',
             woods: 'Boisés',
+        },
+    },
+    versions: {
+        title: 'Versions',
+        hint: "Voir l'historique du projet, changer de branche et comparer deux versions",
+        onDevice:
+            'Ce projet est seulement sur cet appareil. Gardé dans un dépôt GitHub, chaque enregistrement devient une version à revoir ici.',
+        loading: "Lecture de l'historique…",
+        comparing: 'Comparaison des versions…',
+        branch: 'Branche',
+        otherBranches: 'Autres branches',
+        notOnBranch: (branch) => `Ce projet n'est pas sur la branche ${branch}.`,
+        before: 'Avant',
+        after: 'Après',
+        sides: 'Version montrée',
+        compare: 'Comparer',
+        history: "Touchez une version pour voir ce qu'elle a changé",
+        older: 'Versions plus anciennes',
+        trama: 'Voir le graphe dans Trama',
+        present: 'Texte actuel, non enregistré',
+        saved: 'Dernier enregistrement',
+        unsaved: 'Changements non enregistrés',
+        unsavedHint: 'Depuis le dernier enregistrement',
+        previous: 'Version précédente',
+        between: (before, after) => `De «\u00a0${before}\u00a0» à «\u00a0${after}\u00a0»`,
+        same: 'Le bâtiment est le même dans les deux versions.',
+        counts: {
+            added: (count) => `${count} ajouté${count > 1 ? 's' : ''}`,
+            changed: (count) => `${count} modifié${count > 1 ? 's' : ''}`,
+            removed: (count) => `${count} retiré${count > 1 ? 's' : ''}`,
+        },
+        aspects: {
+            place: 'position',
+            size: 'dimensions',
+            make: 'composition',
+            properties: 'propriétés',
+            name: 'nom',
+        },
+        touched: (name, status, aspects) =>
+            `${name} : ${status ? { added: 'ajouté', changed: `modifié (${aspects})`, removed: 'retiré' }[status] : 'inchangé'}`,
+        unread: (count) =>
+            `Ordito ne comprend pas ${count} ligne${count > 1 ? 's' : ''} de ces versions : la comparaison peut être incomplète.`,
+        leave: 'Terminer',
+        newBranch: 'Nouvelle branche',
+        branchName: 'Nom',
+        branchHint: 'cuisine-agrandie',
+        nameless: 'Donnez à la branche un nom avec au moins une lettre ou un chiffre.',
+        make: 'Créer',
+        making: 'Création de la branche…',
+        cancel: 'Annuler',
+        made: (branch) =>
+            `Vous êtes sur la branche ${branch}. Enregistrer y écrira ; les autres branches ne changent pas.`,
+        abandon: 'Abandonner cette branche',
+        abandoning: {
+            title: 'Abandonner la branche',
+            message: (branch, main, count, isChanged) =>
+                `La branche ${branch} sera supprimée de GitHub pour tout le dépôt, et le projet reviendra à ${main}. ` +
+                (count > 0
+                    ? `${count} version${count > 1 ? 's' : ''} de cette branche ${count > 1 ? 'ne sont' : "n'est"} pas dans ${main}. `
+                    : `Toutes ses versions sont déjà dans ${main}. `) +
+                (isChanged ? 'Vos changements non enregistrés seront perdus.' : ''),
+            go: 'Abandonner',
+            cancel: 'Garder',
+        },
+        abandoned: (branch) => `La branche ${branch} est abandonnée.`,
+        bringBack: 'La rétablir',
+        broughtBack: (branch) => `La branche ${branch} est rétablie.`,
+        undo: 'Défaire ces changements',
+        undone: 'Changements défaits, à enregistrer pour en faire une nouvelle version',
+        undoneAlready: 'Ces changements ne sont déjà plus dans le texte.',
+        cannotUndo:
+            "Des changements plus récents dépendent de ceux-ci : défaites d'abord les plus récents, ou revenez à la version entière.",
+        restore: { before: "Revenir à la version d'avant", after: "Revenir à la version d'après" },
+        restored: 'Version reprise, à enregistrer pour en faire une nouvelle version',
+        restoring: {
+            title: 'Changements non enregistrés',
+            message: 'Le projet a des changements qui ne sont pas enregistrés. Cette version les remplacera.',
+            go: 'Remplacer',
+            cancel: 'Annuler',
         },
     },
     visibility: {
@@ -1206,6 +1353,83 @@ const english: Words = {
             rock: 'Rocks',
             tree: 'Trees',
             woods: 'Woods',
+        },
+    },
+    versions: {
+        title: 'Versions',
+        hint: 'See the history of the project, change its branch and compare two versions',
+        onDevice:
+            'This project is only on this device. Kept in a GitHub repository, each save becomes a version to see again here.',
+        loading: 'Reading the history…',
+        comparing: 'Comparing the versions…',
+        branch: 'Branch',
+        otherBranches: 'Other branches',
+        notOnBranch: (branch) => `This project is not on the branch ${branch}.`,
+        before: 'Before',
+        after: 'After',
+        sides: 'Version shown',
+        compare: 'Compare',
+        history: 'Touch a version to see what it changed',
+        older: 'Older versions',
+        trama: 'See the graph in Trama',
+        present: 'Present text, not saved',
+        saved: 'Last save',
+        unsaved: 'Changes not saved',
+        unsavedHint: 'Since the last save',
+        previous: 'Version before',
+        between: (before, after) => `From “${before}” to “${after}”`,
+        same: 'The building is the same in both versions.',
+        counts: {
+            added: (count) => `${count} added`,
+            changed: (count) => `${count} changed`,
+            removed: (count) => `${count} removed`,
+        },
+        aspects: {
+            place: 'position',
+            size: 'dimensions',
+            make: 'composition',
+            properties: 'properties',
+            name: 'name',
+        },
+        touched: (name, status, aspects) =>
+            `${name}: ${status ? { added: 'added', changed: `changed (${aspects})`, removed: 'removed' }[status] : 'unchanged'}`,
+        unread: (count) =>
+            `Ordito does not understand ${count} line${count > 1 ? 's' : ''} of these versions: the comparison may not be complete.`,
+        leave: 'Done',
+        newBranch: 'New branch',
+        branchName: 'Name',
+        branchHint: 'larger-kitchen',
+        nameless: 'Give the branch a name with at least one letter or digit.',
+        make: 'Create',
+        making: 'Making the branch…',
+        cancel: 'Cancel',
+        made: (branch) => `You are on the branch ${branch}. Save writes there; the other branches do not change.`,
+        abandon: 'Abandon this branch',
+        abandoning: {
+            title: 'Abandon the branch',
+            message: (branch, main, count, isChanged) =>
+                `The branch ${branch} will be deleted from GitHub for the whole repository, and the project will go back to ${main}. ` +
+                (count > 0
+                    ? `${count} version${count > 1 ? 's' : ''} of this branch ${count > 1 ? 'are' : 'is'} not in ${main}. `
+                    : `All its versions are already in ${main}. `) +
+                (isChanged ? 'Your changes that are not saved will be lost.' : ''),
+            go: 'Abandon',
+            cancel: 'Keep',
+        },
+        abandoned: (branch) => `The branch ${branch} is abandoned.`,
+        bringBack: 'Bring it back',
+        broughtBack: (branch) => `The branch ${branch} is back.`,
+        undo: 'Undo these changes',
+        undone: 'Changes undone, to be saved as a new version',
+        undoneAlready: 'These changes are no longer in the text.',
+        cannotUndo: 'Later changes depend on these: undo the later ones first, or go back to the whole version.',
+        restore: { before: 'Go back to the version before', after: 'Go back to the version after' },
+        restored: 'Version taken back, to be saved as a new version',
+        restoring: {
+            title: 'Changes not saved',
+            message: 'The project has changes that are not saved. This version will replace them.',
+            go: 'Replace',
+            cancel: 'Cancel',
         },
     },
     visibility: {
