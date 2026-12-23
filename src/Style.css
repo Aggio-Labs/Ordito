@@ -46,6 +46,9 @@ body {
 body {
     display: grid;
     grid-template-rows: auto 1fr auto;
+
+    /* As wide as the screen, whatever the length of the name of the project */
+    grid-template-columns: minmax(0, 1fr);
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-synthesis-weight: none;
     color: var(--text);
@@ -359,6 +362,18 @@ a.button {
 
 .bar :focus-visible {
     outline-color: #fff;
+}
+
+/* The bar of a project: what does not fit goes on a second row, never out of the page. A long name is cut first. */
+.workspace-bar {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+    padding-top: calc(3px + env(safe-area-inset-top));
+    padding-bottom: 3px;
+}
+
+.workspace-bar .brand {
+    flex: 1 1 15rem;
 }
 
 /* Under the bar, lower on a phone whose screen goes behind its clock */
@@ -1730,7 +1745,7 @@ input.tint:not(.chosen)::-moz-color-swatch {
 /* A narrow screen, a phone held upright: the pane above the view, and the bar wraps */
 
 /* A tablet held sideways: the buttons are closer, on one row, and the links stay on the home page. */
-@media (width <= 80rem) {
+@media (width <= 84rem) {
     .bar .wide-only {
         display: none;
     }
@@ -1739,13 +1754,9 @@ input.tint:not(.chosen)::-moz-color-swatch {
         padding: 0 0.65rem;
         white-space: nowrap;
     }
-}
 
-/* A tablet held upright: the buttons that do not fit go on a second row. */
-@media (width <= 70rem) {
-    .workspace-bar {
-        flex-wrap: wrap;
-        padding-bottom: 0.4rem;
+    .bar select.button {
+        max-width: 8.5rem;
     }
 }
 
