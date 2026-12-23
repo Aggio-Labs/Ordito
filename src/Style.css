@@ -1797,12 +1797,17 @@ input.tint:not(.chosen)::-moz-color-swatch {
     :root {
         --accent: #f0875a;
         --note: #2e1a12;
-        --background: #0c1120;
-        --surface: #151c30;
-        --text: #eef1f8;
-        --text-muted: #a5afc4;
-        --line: #2a334a;
+        --background: #191919;
+        --surface: #252525;
+        --text: #f2f2f2;
+        --text-muted: #adadad;
+        --line: #3b3b3b;
         --error: #f2b8b5;
+    }
+
+    .editor .cm-editor .cm-activeLine,
+    .editor .cm-editor .cm-activeLineGutter {
+        background: rgb(255 255 255 / 8%);
     }
 
     .vbm-name {
